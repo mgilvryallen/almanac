@@ -494,16 +494,19 @@ function dayGap(a, b) {
 function sunDay(date, place) {
     const from = startOfDay(date), to = addDays(from, 1);
     const alt = t => sunAltitude(t, place.lat, place.lon);
-    const horizon = crossings(alt, from, to, -0.833);
-    const civil = crossings(alt, from, to, -6);
-    const rise = horizon.find(c => c.rising), set = horizon.find(c => !c.rising && (!rise || c.t > rise.t));
-    const dawn = civil.find(c => c.rising), dusk = civil.find(c => !c.rising && (!dawn || c.t > dawn.t));
+    // Look 14 h past midnight too, so a sunset that falls after the phone's midnight
+    // (a place far west of the phone's time zone) still counts for this day
+    const late = new Date(to.valueOf() + 14 * 3600000);
+    const horizon = crossings(alt, from, late, -0.833).filter(c => c.t < to || !c.rising);
+    const civil = crossings(alt, from, late, -6).filter(c => c.t < to || !c.rising);
+    const rise = horizon.find(c => c.rising), set = horizon.find(c => !c.rising && (!rise || c.t > rise.t) && (rise || c.t < to));
+    const dawn = civil.find(c => c.rising), dusk = civil.find(c => !c.rising && (!dawn || c.t > dawn.t) && (dawn || c.t < to));
     return {
         rise: rise && rise.t, set: set && set.t,
         dawn: dawn && dawn.t, dusk: dusk && dusk.t,
         noonAlt: alt(new Date((from.valueOf() + to.valueOf()) / 2)),
-        allDay: !horizon.length && alt(from) > -0.833,
-        allNight: !horizon.length && alt(from) <= -0.833
+        allDay: !rise && !set && alt(from) > -0.833,
+        allNight: !rise && !set && alt(from) <= -0.833
     };
 }
 
