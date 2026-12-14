@@ -1,18 +1,21 @@
 # Almanac
 
-A quiet almanac for the Rogue Valley, painted in ink: tonight's moon, the light left in the day, and the days to the solstice, over Mount McLoughlin and the Table Rocks.
+A quiet almanac for the Rogue Valley, painted in ink: tonight's moon and planets, the light left in the day, and the days to the solstice, over Mount McLoughlin and the Table Rocks.
 
 **Use it:** https://mgilvryallen.github.io/almanac/
 
 - **The moon** in its phase tonight, with how much of it is lit.
 - **The sun's road** across today: the part it's walked in ink, the part still to come dotted, and the sun itself as a red seal. The big number underneath is the light left (or the time until sunrise, or when it set), with how much longer or shorter the day is than yesterday.
 - **Days to the solstice** in the red stamp in the corner.
+- **Microseason:** under the stamp, which of Japan's 72 five-day seasons (the shichijūni kō) it is, in a plain English translation of the names Japan's National Astronomical Observatory lists.
+- **Planets:** after dark, the bright planets up right now and which way to look.
+- **Frost and rain:** tonight's low, whether frost is likely, and the rain since October 1, from Open-Meteo's free weather models. This is the one part that needs a connection; the last reading stays on the phone.
 - **In season:** three things happening in the Rogue Valley right now (wildflowers, birds, the river, the garden, meteor showers). A different three each day, from a list for each half of the month.
 - **Day and night:** the paper darkens with the real sky, so it's dim after dark.
-- **Tap anywhere** for the details: first and last light, sunrise and sunset, moonrise and moonset, the next quarter, full and new moons, the exact time of the next solstice and equinox, and the whole in-season list.
+- **Tap anywhere** for the details: first and last light, sunrise and sunset, moonrise and moonset, the next quarter, full and new moons, each planet's evening (when it's up, where, and when it's highest), the wheel of the year with the solstices, equinoxes and the halfway days between them, the microseason in Japanese with its dates and the next one, tonight's low and the rain so far, and the whole in-season list.
 - **Your location:** it works out the sky for the Rogue Valley by default. In the details, **Use my location** works it out for wherever you are (the in-season list stays the Rogue Valley's).
 
-Everything is worked out on the phone, so it works offline and needs no account.
+Everything but the weather is worked out on the phone (planets from JPL's approximate orbital elements), so it works offline and needs no account.
 
 ## Put it on your phone
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills, with a few things in season here right now.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills. Also the wheel of the year, frost and rain, Japan's 72 microseasons and a few things in season here right now.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -126,8 +126,31 @@
             letter-spacing: 0.02em;
         }
 
+        .seal .kou {
+            margin-top: 10px;
+            max-width: 40vw;
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--text);
+            text-wrap: balance;
+        }
+
+        .moon-label .planets {
+            display: block;
+            white-space: normal;
+            text-wrap: balance;
+            margin-top: 6px;
+            font-size: 11px;
+            letter-spacing: 0.02em;
+        }
+
+        .moon-label .planets span {
+            white-space: nowrap;
+        }
+
         .moon-label {
             position: absolute;
+            width: max-content;
             text-align: center;
             font-size: 13px;
             line-height: 1.4;
@@ -169,9 +192,19 @@
         }
 
         .light .more {
+            text-wrap: balance;
             font-size: 12px;
             margin-top: 6px;
             color: var(--text-soft);
+        }
+
+        .light .weather {
+            margin-top: 3px;
+            text-wrap: balance;
+        }
+
+        .light .weather:empty {
+            display: none;
         }
 
         .season {
@@ -261,6 +294,7 @@
         }
 
         .row span:last-child {
+            white-space: nowrap;
             text-align: right;
         }
 
@@ -286,6 +320,42 @@
             color: var(--soft);
             margin-top: 8px;
             text-wrap: pretty;
+        }
+
+        .wheel {
+            display: block;
+            width: 100%;
+            max-width: 330px;
+            margin: 4px auto 6px;
+        }
+
+        .wheel .wl {
+            font-family: 'Lumios Typewriter', Georgia, serif;
+            font-size: 10.5px;
+            fill: #3a332a;
+        }
+
+        .wheel .wl.soft {
+            fill: var(--soft);
+            font-size: 9.5px;
+        }
+
+        .wheel .wc {
+            font-family: 'Rug Pull', Georgia, serif;
+            font-size: 20px;
+            fill: #3a332a;
+        }
+
+        .kou-big {
+            font-size: 18px;
+            line-height: 1.4;
+            margin: 2px 0 4px;
+            text-wrap: balance;
+        }
+
+        .kou-jp {
+            color: var(--soft);
+            font-size: 13px;
         }
 
         .sheet-inner button {
@@ -343,6 +413,7 @@
                 <div class="num" id="sealNum"></div>
             </div>
             <div class="cap" id="sealCap"></div>
+            <div class="kou" id="kouLine"></div>
         </div>
 
         <div class="moon-label" id="moonLabel"></div>
@@ -352,6 +423,7 @@
                 <div class="big" id="lightBig"></div>
                 <div class="what" id="lightWhat"></div>
                 <div class="more" id="lightMore"></div>
+                <div class="more weather" id="weatherLine"></div>
             </div>
             <ul class="season" id="season"></ul>
         </div>
@@ -538,14 +610,14 @@ function nextPhase(after, target) {
 }
 
 // Next solstice and equinox, when the sun's longitude passes 0, 90, 180 or 270 degrees
-function nextSeasonMarks(after) {
+function nextSeasonMarks(after, targets = [0, 90, 180, 270]) {
     const marks = [];
     const step = DAY;
     let t0 = after.valueOf(), l0 = sunLongitude(new Date(t0));
-    for (let i = 0; i < 380 && marks.length < 4; i++) {
+    for (let i = 0; i < 380 && marks.length < targets.length; i++) {
         const t1 = t0 + step, l1 = sunLongitude(new Date(t1));
         const delta = ((l1 - l0) + 360) % 360;
-        for (const target of [0, 90, 180, 270]) {
+        for (const target of targets) {
             const need = ((target - l0) + 360) % 360;
             if (need > 0 && need <= delta) {
                 let a = t0, b = t1;
@@ -581,6 +653,356 @@ function phaseName(p) {
     if (p < 0.75) return 'waning gibbous';
     return 'waning crescent';
 }
+
+
+// ---------------------------------------------------------------------------
+// Planets: their orbits from JPL's "Approximate positions of the planets"
+// (Keplerian elements good for 1800-2050), to a fraction of a degree.
+// ---------------------------------------------------------------------------
+
+const ELEMENTS = {
+    // a, e, I, L, longitude of perihelion, longitude of node, then each one's change per century
+    Mercury: [0.38709927, 0.20563593, 7.00497902, 252.25032350, 77.45779628, 48.33076593,
+              0.00000037, 0.00001906, -0.00594749, 149472.67411175, 0.16047689, -0.12534081],
+    Venus:   [0.72333566, 0.00677672, 3.39467605, 181.97909950, 131.60246718, 76.67984255,
+              0.00000390, -0.00004107, -0.00078890, 58517.81538729, 0.00268329, -0.27769418],
+    Earth:   [1.00000261, 0.01671123, -0.00001531, 100.46457166, 102.93768193, 0.0,
+              0.00000562, -0.00004392, -0.01294668, 35999.37244981, 0.32327364, 0.0],
+    Mars:    [1.52371034, 0.09339410, 1.84969142, -4.55343205, -23.94362959, 49.55953891,
+              0.00001847, 0.00007882, -0.00813131, 19140.30268499, 0.44441088, -0.29257343],
+    Jupiter: [5.20288700, 0.04838624, 1.30439695, 34.39644051, 14.72847983, 100.47390909,
+              -0.00011607, -0.00013253, -0.00183714, 3034.74612775, 0.21252668, 0.20469106],
+    Saturn:  [9.53667594, 0.05386179, 2.48599187, 49.95424423, 92.59887831, 113.66242448,
+              -0.00125060, -0.00050991, 0.00193609, 1222.49362201, -0.41897216, -0.28867794]
+};
+const PLANETS = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
+
+function helio(name, T) {
+    const k = ELEMENTS[name];
+    const a = k[0] + k[6] * T, e = k[1] + k[7] * T, I = (k[2] + k[8] * T) * RAD;
+    const L = k[3] + k[9] * T, wbar = k[4] + k[10] * T, node = k[5] + k[11] * T;
+    const w = (wbar - node) * RAD, O = node * RAD;
+    const M = ((((L - wbar) % 360) + 540) % 360 - 180) * RAD;
+    let E = M + e * sin(M);
+    for (let i = 0; i < 8; i++) E -= (E - e * sin(E) - M) / (1 - e * cos(E));
+    const xp = a * (cos(E) - e), yp = a * Math.sqrt(1 - e * e) * sin(E);
+    return [
+        (cos(w) * cos(O) - sin(w) * sin(O) * cos(I)) * xp + (-sin(w) * cos(O) - cos(w) * sin(O) * cos(I)) * yp,
+        (cos(w) * sin(O) + sin(w) * cos(O) * cos(I)) * xp + (-sin(w) * sin(O) + cos(w) * cos(O) * cos(I)) * yp,
+        (sin(w) * sin(I)) * xp + (cos(w) * sin(I)) * yp
+    ];
+}
+
+function planetAltAz(name, date, lat, lon) {
+    const d = toDays(date), T = d / 36525;
+    const p = helio(name, T), e = helio('Earth', T);
+    // seen from Earth, turned for the slow drift of the equinox since 2000
+    const pr = RAD * 1.3969713 * T;
+    let x = p[0] - e[0], y = p[1] - e[1];
+    const z = p[2] - e[2];
+    [x, y] = [x * cos(pr) - y * sin(pr), x * sin(pr) + y * cos(pr)];
+    const l = atan2(y, x), b = atan2(z, Math.hypot(x, y));
+    const ra = rightAscension(l, b), dec = declination(l, b);
+    const H = siderealTime(d, RAD * -lon) - ra, phi = RAD * lat;
+    const alt = altitudeOf(H, phi, dec) / RAD;
+    const az = (atan2(sin(H), cos(H) * sin(phi) - tan(dec) * cos(phi)) / RAD + 540) % 360; // from north, clockwise
+    return { alt, az };
+}
+
+const COMPASS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
+const compass = az => COMPASS[Math.round(az / 45) % 8];
+const lowest = name => (name === 'Mercury' || name === 'Venus') ? 4 : 8; // degrees up before it's worth looking
+
+// Which planets are up while it's dark tonight (or for the rest of tonight), and where
+function planetsTonight(s) {
+    const { now, place, today, tomorrow } = s;
+    let from, to;
+    if (s.sunAlt < -6 && today.rise && now < today.rise) { from = now; to = today.dawn || today.rise; }
+    else { from = (now > (today.dusk || today.set || now)) ? now : (today.dusk || today.set); to = tomorrow.dawn || tomorrow.rise; }
+    if (!from || !to || to <= from) return [];
+    const already = from === now;
+    const step = 10 * 60000, out = [];
+    for (const name of PLANETS) {
+        const pts = [];
+        for (let t = from.valueOf(); t <= to.valueOf(); t += step) {
+            const date = new Date(t);
+            if (sunAltitude(date, place.lat, place.lon) > -6) continue;
+            pts.push({ t: date, ...planetAltAz(name, date, place.lat, place.lon) });
+        }
+        const up = pts.filter(p => p.alt > lowest(name));
+        if (!up.length) continue;
+        const first = up[0], last = up[up.length - 1];
+        const peak = up.reduce((a, p) => p.alt > a.alt ? p : a);
+        const parts = [];
+        parts.push(first === pts[0] ? 'in the ' + compass(first.az) + (already ? ' now' : ' at dark') : 'up in the ' + compass(first.az) + ' by ' + clock(first.t));
+        if (peak !== first && peak !== last) parts.push('highest in the ' + compass(peak.az) + ' around ' + clock(roundTo(peak.t, 30)));
+        parts.push(last === pts[pts.length - 1] ? 'still up at dawn'
+            : 'down' + (compass(last.az) !== compass(first.az) ? ' in the ' + compass(last.az) : '') + ' by ' + clock(roundTo(last.t, 10)).replace(/^12:00 am$/, 'midnight'));
+        out.push({ name, words: parts.join(', ').replace(/(\d) ([ap]m)/g, '$1\u00a0$2'), first: first.t });
+    }
+    return out.sort((a, b) => a.first - b.first);
+}
+
+function roundTo(d, mins) {
+    const m = mins * 60000;
+    return new Date(Math.round(d.valueOf() / m) * m);
+}
+
+// The ones up right now, for the line under the moon
+function planetsNow(s) {
+    if (s.sunAlt > -6) return [];
+    return PLANETS.map(name => ({ name, ...planetAltAz(name, s.now, s.place.lat, s.place.lon) }))
+        .filter(p => p.alt > lowest(p.name))
+        .sort((a, b) => a.az - b.az);
+}
+
+// ---------------------------------------------------------------------------
+// The wheel of the year: solstices, equinoxes and the days halfway between
+// ---------------------------------------------------------------------------
+
+// The four old Gaelic quarter days sit about halfway; these are the true halfway points of the sun
+const HALFWAY = { 315: 'Imbolc', 45: 'Beltane', 135: 'Lughnasadh', 225: 'Samhain' };
+
+// When the sun's longitude next reaches target (degrees), searching forward from after
+function whenSunAt(after, target) {
+    const marks = nextSeasonMarks(after, [target]);
+    return marks.length ? marks[0].t : null;
+}
+
+function wheelSVG(s) {
+    const north = s.place.lat >= 0;
+    const lam = sunLongitude(s.now);
+    const base = north ? 270 : 90;           // midwinter at the bottom, midsummer at the top
+    const cx = 170, cy = 160, r = 92;
+    const at = (deg, rr) => {
+        const th = (deg - base) * RAD;      // clockwise from the bottom: winter, spring, summer, autumn
+        return [cx - rr * sin(th), cy + rr * cos(th)];
+    };
+    const f = n => n.toFixed(1);
+    let g = '';
+    // the dark half of the year, washed in
+    g += `<path d="M${cx - r} ${cy} A${r} ${r} 0 0 0 ${cx + r} ${cy} Z" fill="rgba(36,32,27,0.07)"/>`;
+    // the ring, brushed
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(36,32,27,0.78)" stroke-width="2.4" filter="url(#wheelRough)"/>`;
+    // this year's road so far, from midwinter to today
+    const from = base, sweep = ((lam - base) + 360) % 360;
+    if (sweep > 0.5) {
+        const [x0, y0] = at(from, r), [x1, y1] = at(lam, r);
+        g += `<path d="M${f(x0)} ${f(y0)} A${r} ${r} 0 ${sweep > 180 ? 1 : 0} 1 ${f(x1)} ${f(y1)}" fill="none" stroke="rgba(36,32,27,0.85)" stroke-width="6" stroke-linecap="round" filter="url(#wheelRough)" opacity="0.55"/>`;
+    }
+    const names = {
+        [north ? 270 : 90]: 'winter solstice', [north ? 90 : 270]: 'summer solstice',
+        [north ? 0 : 180]: 'spring equinox', [north ? 180 : 0]: 'autumn equinox'
+    };
+    for (const deg of [0, 90, 180, 270]) {
+        const [a, b] = at(deg, r - 9), [c, d] = at(deg, r + 9);
+        const side = Math.abs(((deg - base + 360) % 180) - 90) < 1;   // the equinoxes sit at the sides
+        const [tx, ty] = at(deg, side ? r + 14 : r + 24);
+        const anchor = !side ? 'middle' : (tx < cx ? 'end' : 'start');
+        g += `<line x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}" stroke="rgba(36,32,27,0.8)" stroke-width="1.6"/>`;
+        const words = names[deg].split(' ');
+        g += `<text x="${f(tx)}" y="${f(ty - 3)}" text-anchor="${anchor}" class="wl">${words[0]}</text><text x="${f(tx)}" y="${f(ty + 9)}" text-anchor="${anchor}" class="wl">${words[1]}</text>`;
+    }
+    for (const deg of [45, 135, 225, 315]) {
+        const [a, b] = at(deg, r - 5), [c, d] = at(deg, r + 5), [tx, ty] = at(deg, r + 16);
+        g += `<line x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}" stroke="rgba(36,32,27,0.6)" stroke-width="1.2"/>`;
+        if (north) g += `<text x="${f(tx)}" y="${f(ty + (ty > cy ? 9 : 0))}" text-anchor="${tx < cx ? 'end' : 'start'}" class="wl soft">${HALFWAY[deg]}</text>`;
+    }
+    // today, a red dot
+    const [sx, sy] = at(lam, r);
+    g += `<circle cx="${f(sx)}" cy="${f(sy)}" r="7" fill="#a8352a" opacity="0.85" filter="url(#wheelRough)"/>`;
+    g += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" class="wc">${s.now.toLocaleDateString([], { month: 'short', day: 'numeric' })}</text>`;
+    return `<svg class="wheel" viewBox="0 0 340 320" role="img" aria-label="Where today falls in the year">
+        <defs><filter id="wheelRough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>${g}</svg>`;
+}
+
+// ---------------------------------------------------------------------------
+// Japan's 72 microseasons (shichijūni kō), five-day seasons within the 24 solar terms.
+// Names as Japan's National Astronomical Observatory lists them (the 1755 Hōreki
+// calendar on); the English is a plain translation of each name. The first one
+// starts when the sun reaches 315 degrees, about February 4.
+// ---------------------------------------------------------------------------
+
+const KOU = [
+    ['東風解凍', 'Harukaze kōri o toku', 'East wind melts the ice'],
+    ['黄鶯睍睆', 'Uguisu naku', 'Bush warblers sing'],
+    ['魚上氷', 'Uo kōri o izuru', 'Fish come up through the ice'],
+    ['土脉潤起', 'Tsuchi no shō uruoi okoru', 'Rain moistens the soil'],
+    ['霞始靆', 'Kasumi hajimete tanabiku', 'Haze begins to linger'],
+    ['草木萌動', 'Sōmoku mebae izuru', 'Grass and trees sprout'],
+    ['蟄虫啓戸', 'Sugomori mushi to o hiraku', 'Hibernating insects open their doors'],
+    ['桃始笑', 'Momo hajimete saku', 'First peach blossoms'],
+    ['菜虫化蝶', 'Namushi chō to naru', 'Caterpillars become butterflies'],
+    ['雀始巣', 'Suzume hajimete sukū', 'Sparrows begin to nest'],
+    ['桜始開', 'Sakura hajimete hiraku', 'First cherry blossoms'],
+    ['雷乃発声', 'Kaminari sunawachi koe o hassu', 'Thunder raises its voice'],
+    ['玄鳥至', 'Tsubame kitaru', 'Swallows return'],
+    ['鴻雁北', 'Kōgan kaeru', 'Wild geese fly north'],
+    ['虹始見', 'Niji hajimete arawaru', 'First rainbows'],
+    ['葭始生', 'Ashi hajimete shōzu', 'First reeds sprout'],
+    ['霜止出苗', 'Shimo yande nae izuru', 'Frost ends, seedlings come up'],
+    ['牡丹華', 'Botan hana saku', 'Peonies bloom'],
+    ['蛙始鳴', 'Kawazu hajimete naku', 'Frogs begin to sing'],
+    ['蚯蚓出', 'Mimizu izuru', 'Earthworms come up'],
+    ['竹笋生', 'Takenoko shōzu', 'Bamboo shoots sprout'],
+    ['蚕起食桑', 'Kaiko okite kuwa o hamu', 'Silkworms wake and eat mulberry'],
+    ['紅花栄', 'Benibana sakau', 'Safflowers flourish'],
+    ['麦秋至', 'Mugi no toki itaru', 'Wheat harvest comes'],
+    ['蟷螂生', 'Kamakiri shōzu', 'Praying mantises hatch'],
+    ['腐草為蛍', 'Kusaretaru kusa hotaru to naru', 'Rotting grass becomes fireflies'],
+    ['梅子黄', 'Ume no mi kibamu', 'Plums turn yellow'],
+    ['乃東枯', 'Natsukarekusa karuru', 'Self-heal withers'],
+    ['菖蒲華', 'Ayame hana saku', 'Irises bloom'],
+    ['半夏生', 'Hange shōzu', 'Crow-dipper sprouts'],
+    ['温風至', 'Atsukaze itaru', 'Warm winds blow'],
+    ['蓮始開', 'Hasu hajimete hiraku', 'First lotus blossoms'],
+    ['鷹乃学習', 'Taka sunawachi waza o narau', 'Young hawks learn to fly'],
+    ['桐始結花', 'Kiri hajimete hana o musubu', 'Paulownia begins to set seed'],
+    ['土潤溽暑', 'Tsuchi uruōte mushiatsushi', 'Damp earth, sticky heat'],
+    ['大雨時行', 'Taiu tokidoki furu', 'Heavy rains now and then'],
+    ['涼風至', 'Suzukaze itaru', 'Cool winds blow'],
+    ['寒蝉鳴', 'Higurashi naku', 'Evening cicadas sing'],
+    ['蒙霧升降', 'Fukaki kiri matō', 'Thick fog settles'],
+    ['綿柎開', 'Wata no hana shibe hiraku', 'Cotton bolls open'],
+    ['天地始粛', 'Tenchi hajimete samushi', 'Heat begins to ease'],
+    ['禾乃登', 'Kokumono sunawachi minoru', 'Rice ripens'],
+    ['草露白', 'Kusa no tsuyu shiroshi', 'Dew shines white on the grass'],
+    ['鶺鴒鳴', 'Sekirei naku', 'Wagtails sing'],
+    ['玄鳥去', 'Tsubame saru', 'Swallows leave'],
+    ['雷乃収声', 'Kaminari sunawachi koe o osamu', 'Thunder goes quiet'],
+    ['蟄虫坏戸', 'Mushi kakurete to o fusagu', 'Insects close their doors'],
+    ['水始涸', 'Mizu hajimete karuru', 'Fields are drained'],
+    ['鴻雁来', 'Kōgan kitaru', 'Wild geese return'],
+    ['菊花開', 'Kiku no hana hiraku', 'Chrysanthemums bloom'],
+    ['蟋蟀在戸', 'Kirigirisu to ni ari', 'Crickets at the door'],
+    ['霜始降', 'Shimo hajimete furu', 'First frost'],
+    ['霎時施', 'Kosame tokidoki furu', 'Light rain now and then'],
+    ['楓蔦黄', 'Momiji tsuta kibamu', 'Maples and ivy turn'],
+    ['山茶始開', 'Tsubaki hajimete hiraku', 'Camellias begin to bloom'],
+    ['地始凍', 'Chi hajimete kōru', 'The ground begins to freeze'],
+    ['金盞香', 'Kinsenka saku', 'Daffodils bloom'],
+    ['虹蔵不見', 'Niji kakurete miezu', 'Rainbows hide'],
+    ['朔風払葉', 'Kitakaze konoha o harau', 'North wind strips the leaves'],
+    ['橘始黄', 'Tachibana hajimete kibamu', 'Tachibana oranges begin to yellow'],
+    ['閉塞成冬', 'Sora samuku fuyu to naru', 'The sky turns cold, winter comes'],
+    ['熊蟄穴', 'Kuma ana ni komoru', 'Bears hole up in their dens'],
+    ['鱖魚群', 'Sake no uo muragaru', 'Salmon gather'],
+    ['乃東生', 'Natsukarekusa shōzu', 'Self-heal sprouts'],
+    ['麋角解', 'Sawashika no tsuno otsuru', 'Deer shed their antlers'],
+    ['雪下出麦', 'Yuki kudarite mugi nobiru', 'Wheat grows under the snow'],
+    ['芹乃栄', 'Seri sunawachi sakau', 'Water parsley flourishes'],
+    ['水泉動', 'Shimizu atataka o fukumu', 'Springs stir under the ice'],
+    ['雉始雊', 'Kiji hajimete naku', 'Pheasants begin to call'],
+    ['款冬華', 'Fuki no hana saku', 'Butterbur buds'],
+    ['水沢腹堅', 'Sawamizu kōri tsumeru', 'Ice packs the streams'],
+    ['鶏始乳', 'Niwatori hajimete toya ni tsuku', 'Hens begin to sit on eggs']
+];
+
+function kouIndex(date) {
+    return Math.floor((((sunLongitude(date) - 315) % 360) + 360) % 360 / 5) % 72;
+}
+
+function microseason(now) {
+    const i = kouIndex(now);
+    const startDeg = (315 + i * 5) % 360, endDeg = (startDeg + 5) % 360;
+    return {
+        i, kou: KOU[i], next: KOU[(i + 1) % 72],
+        start: whenSunAt(new Date(now.valueOf() - 7 * DAY), startDeg),
+        end: whenSunAt(now, endDeg)
+    };
+}
+
+// ---------------------------------------------------------------------------
+// Frost and rain, from Open-Meteo's free weather models (the one part that needs
+// a connection). Kept on the phone, so it still shows offline, marked with its age.
+// ---------------------------------------------------------------------------
+
+const WEATHER_KEY = 'almanac-weather';
+let weather = null, weatherBusy = false;
+try { weather = JSON.parse(localStorage.getItem(WEATHER_KEY)); } catch (e) {}
+
+// Rain is counted from October 1, the start of the water year
+function waterYearStart(now) {
+    const y = now.getUTCMonth() >= 9 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
+    return new Date(Date.UTC(y, 9, 1));
+}
+
+const ymd = d => d.toISOString().slice(0, 10);
+
+async function fetchWeather(place, now) {
+    const q = `latitude=${place.lat.toFixed(3)}&longitude=${place.lon.toFixed(3)}&timezone=GMT&temperature_unit=fahrenheit&precipitation_unit=inch`;
+    const wy = waterYearStart(now);
+    const daysBack = Math.ceil((now - wy) / DAY) + 1;
+    const recentDays = Math.min(daysBack, 92);
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${q}&hourly=temperature_2m,precipitation&past_days=${recentDays}&forecast_days=2`);
+    if (!res.ok) throw new Error('forecast ' + res.status);
+    const j = await res.json();
+    const times = j.hourly.time.map(t => Date.parse(t + 'Z'));
+    const hours = times.map((t, k) => ({ t, temp: j.hourly.temperature_2m[k], rain: j.hourly.precipitation[k] }));
+    const cutoff = times[0];
+    let rain = 0, missing = 0;
+    for (const h of hours) {
+        if (h.t < wy.valueOf() || h.t > now.valueOf()) continue;
+        if (h.rain == null) missing++; else rain += h.rain;
+    }
+    // Further back than the forecast's 92 days: the archive of past forecasts
+    if (wy.valueOf() < cutoff) {
+        const end = new Date(cutoff - DAY);
+        const r2 = await fetch(`https://historical-forecast-api.open-meteo.com/v1/forecast?${q}&hourly=precipitation&start_date=${ymd(wy)}&end_date=${ymd(end)}`);
+        if (!r2.ok) throw new Error('history ' + r2.status);
+        const j2 = await r2.json();
+        j2.hourly.time.forEach((t, k) => {
+            const tt = Date.parse(t + 'Z');
+            if (tt >= wy.valueOf() && tt < cutoff) {
+                const v = j2.hourly.precipitation[k];
+                if (v == null) missing++; else rain += v;
+            }
+        });
+    }
+    return {
+        lat: place.lat, lon: place.lon, fetched: Date.now(),
+        rain, rainSince: wy.valueOf(), missing,
+        hours: hours.filter(h => h.t >= now.valueOf() - 3600000 && h.temp != null).map(h => [h.t, h.temp])
+    };
+}
+
+function weatherFor(place) {
+    return weather && Math.abs(weather.lat - place.lat) < 0.05 && Math.abs(weather.lon - place.lon) < 0.05 ? weather : null;
+}
+
+function refreshWeather(place, now) {
+    const w = weatherFor(place);
+    if (weatherBusy || (w && Date.now() - w.fetched < 30 * 60000) || navigator.onLine === false) return;
+    if (new URLSearchParams(location.search).has('t')) return; // a pretend time: leave the weather be
+    weatherBusy = true;
+    fetchWeather(place, now).then(w2 => {
+        weather = w2;
+        try { localStorage.setItem(WEATHER_KEY, JSON.stringify(w2)); } catch (e) {}
+        draw();
+        if (sheet.classList.contains('open')) fillDetails();
+    }).catch(() => {}).finally(() => { weatherBusy = false; });
+}
+
+// Tonight's low and the rain so far, worked out from what's kept
+function weatherNow(s) {
+    const w = weatherFor(s.place);
+    if (!w || Date.now() - w.fetched > 18 * 3600000) return null;
+    const t = s.today;
+    const beforeDawn = t.rise && s.now < t.rise;
+    const until = (beforeDawn ? t.rise : s.tomorrow.rise);
+    let low = null;
+    if (until) {
+        const temps = w.hours.filter(h => h[0] >= s.now.valueOf() - 3600000 && h[0] <= until.valueOf() + 3600000).map(h => h[1]);
+        if (temps.length) low = Math.round(Math.min(...temps));
+    }
+    const frost = low == null ? null : low <= 32 ? 'frost likely' : low <= 36 ? 'frost possible' : null;
+    return {
+        low, frost, lowWords: beforeDawn ? 'low by sunrise' : 'low tonight',
+        rain: w.rain, rainSince: new Date(w.rainSince), missing: w.missing, fetched: new Date(w.fetched)
+    };
+}
+
+const inches = x => (x < 10 ? x.toFixed(2) : x.toFixed(1)) + ' in';
 
 // ---------------------------------------------------------------------------
 // In season in the Rogue Valley, by half month. Edit freely: each line is one thing.
@@ -1047,11 +1469,13 @@ function compute(now, place) {
     const marks = nextSeasonMarks(addDays(startOfDay(now), 0));
     const solstice = marks.find(m => m.angle === 90 || m.angle === 270);
     const equinox = marks.find(m => m.angle === 0 || m.angle === 180);
+    const halfway = nextSeasonMarks(addDays(startOfDay(now), 0), [45, 135, 225, 315])[0];
     return {
         now, place, today, yesterday, tomorrow, moon,
         moonTimes: moonDay(now, place),
         sunAlt: sunAltitude(now, place.lat, place.lon),
-        solstice, equinox,
+        solstice, equinox, halfway,
+        kou: microseason(now),
         nextFull: nextPhase(now, 0.5),
         nextNew: nextPhase(now, 0),
         nextFirst: nextPhase(now, 0.25),
@@ -1062,6 +1486,7 @@ function compute(now, place) {
 function draw() {
     const now = getNow(), place = getPlace();
     const s = state = compute(now, place);
+    refreshWeather(place, now);
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const W = window.innerWidth, H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -1238,6 +1663,7 @@ function draw() {
 function placeMoonLabel(mx, my, R) {
     const label = document.getElementById('moonLabel');
     label.style.left = mx + 'px';
+    label.style.maxWidth = Math.max(140, 2 * Math.min(mx, innerWidth - mx) - 28) + 'px';
     label.style.top = (my + R + 10) + 'px';
 }
 
@@ -1247,6 +1673,18 @@ function writeWords(s) {
     // moon
     const label = document.getElementById('moonLabel');
     label.innerHTML = phaseName(s.moon.phase) + '<br>' + Math.round(s.moon.fraction * 100) + '% lit';
+    const up = planetsNow(s);
+    if (up.length) label.innerHTML += '<span class="planets">' + up.map(p => '<span>' + p.name + ' ' + compass(p.az) + '</span>').join('&emsp; ') + '</span>';
+
+    // microseason
+    document.getElementById('kouLine').textContent = s.kou.kou[2];
+
+    // frost and rain
+    const wx = weatherNow(s), wl = document.getElementById('weatherLine');
+    const bits = [];
+    if (wx && wx.low != null) bits.push((wx.frost ? wx.frost + ', ' : '') + wx.lowWords + ' ' + wx.low + '°');
+    if (wx && wx.rain != null) bits.push(wx.rain.toFixed(1) + ' in of rain since ' + wx.rainSince.toLocaleDateString([], { month: 'short', day: 'numeric', timeZone: 'UTC' }));
+    wl.innerHTML = bits.join('<br>');
 
     // seal: days to the solstice
     const sol = s.solstice;
@@ -1340,9 +1778,39 @@ function fillDetails() {
     html += row('Moonset', clock(s.moonTimes.set));
     for (const [name, d] of phases) html += row(name, dateWords(d));
 
+    const pl = planetsTonight(s);
+    html += '<h2>Planets tonight</h2>';
+    if (pl.length) html += '<ul>' + pl.map(p => '<li>' + p.name + '<em>' + p.words + '</em></li>').join('') + '</ul>';
+    else html += '<p class="note">No bright planets up in the dark tonight.</p>';
+
     html += '<h2>The turning year</h2>';
-    if (s.solstice) html += row(markName(s.solstice.angle, s.place.lat).replace(/^./, c => c.toUpperCase()), fullDate(s.solstice.t));
-    if (s.equinox) html += row(markName(s.equinox.angle, s.place.lat).replace(/^./, c => c.toUpperCase()), fullDate(s.equinox.t));
+    html += wheelSVG(s);
+    if (s.place.lat >= 0) html += '<p class="note">The small marks are the days halfway between, with their old Gaelic names. The dark half of the year is shaded.</p>';
+    const cap = x => x.replace(/^./, c => c.toUpperCase());
+    const marks = [];
+    if (s.solstice) marks.push([cap(markName(s.solstice.angle, s.place.lat)), s.solstice.t]);
+    if (s.equinox) marks.push([cap(markName(s.equinox.angle, s.place.lat)), s.equinox.t]);
+    if (s.halfway) marks.push([(s.place.lat >= 0 ? HALFWAY[s.halfway.angle] : 'Halfway day'), s.halfway.t]);
+    marks.sort((a, b) => a[1] - b[1]).forEach(m => { html += row(m[0], fullDate(m[1])); });
+
+    const k = s.kou;
+    html += '<h2>Microseason</h2>';
+    html += '<p class="kou-big">' + k.kou[2] + '</p>';
+    html += '<p class="kou-jp">' + k.kou[0] + ' · ' + k.kou[1] + '</p>';
+    if (k.start && k.end) html += row('Since', dateWords(k.start)) + row('Until', dateWords(k.end));
+    html += row('Next', k.next[2]);
+    html += '<p class="note">Season ' + (k.i + 1) + ' of the 72 in Japan\'s old calendar, five days or so each. Names as Japan\'s National Astronomical Observatory lists them, in a plain English translation. They describe Japan, so some will match the valley and some won\'t.</p>';
+
+    const wx = weatherNow(s);
+    html += '<h2>Frost and rain</h2>';
+    if (wx) {
+        if (wx.low != null) html += row(cap(wx.lowWords), wx.low + '°F');
+        if (wx.low != null) html += row('Frost', wx.frost ? wx.frost.replace('frost ', '') : 'not likely');
+        html += row('Rain since ' + wx.rainSince.toLocaleDateString([], { month: 'short', day: 'numeric', timeZone: 'UTC' }), inches(wx.rain));
+        html += '<p class="note">From Open-Meteo\'s weather models, checked ' + clock(wx.fetched) + (dayGap(wx.fetched, s.now) ? ' ' + dateWords(wx.fetched) : '') + '. The rain is the models\' estimate for this spot, not a rain gauge.</p>';
+    } else {
+        html += '<p class="note">Needs a connection. It shows once the phone has been online here.</p>';
+    }
 
     html += '<h2>In season, ' + half + '</h2>';
     html += '<ul>' + SEASON[idx].map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>';
