@@ -122,7 +122,7 @@
             white-space: nowrap;
             font-size: 11px;
             line-height: 1.35;
-            color: var(--text-soft);
+            color: var(--soft);
             letter-spacing: 0.02em;
         }
 
@@ -154,7 +154,7 @@
             text-align: center;
             font-size: 13px;
             line-height: 1.4;
-            color: var(--text-soft);
+            color: var(--soft);
             transform: translateX(-50%);
             white-space: nowrap;
         }
@@ -195,7 +195,7 @@
             text-wrap: balance;
             font-size: 12px;
             margin-top: 6px;
-            color: var(--text-soft);
+            color: var(--soft);
         }
 
         .light .weather {
@@ -440,7 +440,7 @@
             font-size: 12px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--text-soft);
+            color: var(--soft);
             padding: 16px 2px 4px;
         }
 
@@ -449,7 +449,141 @@
             opacity: 0.7;
         }
 
-        #details a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+        .place-top {
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(36, 32, 27, 0.18);
+        }
+
+        .place-top h1 {
+            font-family: 'Rug Pull', Georgia, serif;
+            font-weight: normal;
+            font-size: 28px;
+            line-height: 1.2;
+            margin: -30px 44px 4px 0;
+            color: #3a332a;
+        }
+
+        .here-sub {
+            font-size: 13px;
+            color: var(--soft);
+            margin-bottom: 4px;
+            text-wrap: pretty;
+        }
+
+        .picks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 16px;
+        }
+
+        .sheet-inner .picks button {
+            margin: 0;
+            font-size: 13px;
+            padding: 6px 11px;
+            border-color: rgba(36, 32, 27, 0.22);
+            border-radius: 16px;
+        }
+
+        .sheet-inner h2, .sheet-inner details.all summary {
+            font-family: 'Rug Pull', Georgia, serif;
+            font-weight: normal;
+            font-size: 22px;
+            color: #3a332a;
+        }
+
+        .sheet-inner #details h2 {
+            margin: 40px 0 0;
+        }
+
+        .sheet-inner #details h2:first-child {
+            margin-top: 26px;
+        }
+
+        .sheet-inner h3 {
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 20px 0 2px;
+        }
+
+        .sheet-inner h4 {
+            font-weight: normal;
+            font-size: 13px;
+            color: var(--soft);
+            margin: 12px 0 0;
+        }
+
+        .sheet-inner p.land {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .land-short {
+            font-size: 16px;
+            margin: 4px 0;
+        }
+
+        .row .soft {
+            color: var(--soft);
+            font-size: 12px;
+            margin-left: 4px;
+        }
+
+        .phases {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            padding: 8px 0 7px;
+            border-bottom: 1px solid rgba(36, 32, 27, 0.1);
+            font-size: 13px;
+        }
+
+        .phases span {
+            display: block;
+            font-size: 11px;
+            color: var(--soft);
+        }
+
+        details.about summary {
+            font-size: 13px;
+            color: var(--soft);
+            margin-top: 12px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        details summary::-webkit-details-marker { display: none; }
+        details.about summary::before { content: '+ '; }
+        details.about[open] summary::before { content: '− '; }
+
+        details.all {
+            margin-top: 44px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(36, 32, 27, 0.18);
+        }
+
+        details.all summary {
+            cursor: pointer;
+            list-style: none;
+        }
+
+        details.all summary::after { content: ' +'; color: var(--soft); }
+        details.all[open] summary::after { content: ' −'; }
+
+        #allCount {
+            font-family: 'Lumios Typewriter', Georgia, serif;
+            font-size: 13px;
+            color: var(--soft);
+            vertical-align: middle;
+        }
+
+        .try button.current {
+            opacity: 0.45;
+        }
+
+        #details a, #sheet details a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
         ol.tree {
             list-style: none;
             margin: 10px 0 2px;
@@ -475,7 +609,7 @@
             font-size: 11px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--text-soft);
+            color: var(--soft);
             margin: 0;
         }
 
@@ -490,7 +624,7 @@
 
         .season li.where {
             font-size: 13px;
-            color: var(--text-soft);
+            color: var(--soft);
         }
 
         .close {
@@ -555,17 +689,21 @@
     <div id="sheet" role="dialog" aria-label="Details">
         <div class="sheet-inner">
             <div class="close"><button id="closeSheet" aria-label="Close">×</button></div>
+            <div class="place-top">
+                <h1 id="hereTitle"></h1>
+                <p class="here-sub" id="hereSub"></p>
+                <form id="findForm" class="find" autocomplete="off">
+                    <input id="findBox" type="search" placeholder="Search for a town" aria-label="Search for a town" enterkeyhint="search">
+                </form>
+                <ul id="found" class="found"></ul>
+                <button id="useHere">Use my location</button>
+                <div class="picks" id="picks"></div>
+            </div>
             <div id="details"></div>
-            <h2>Place</h2>
-            <p class="note" id="placeNote"></p>
-            <form id="findForm" class="find" autocomplete="off">
-                <input id="findBox" type="search" placeholder="Search for a town" aria-label="Search for a town" enterkeyhint="search">
-            </form>
-            <ul id="found" class="found"></ul>
-            <button id="useHere">Use my location</button>
-            <button id="useValley">Back to the Rogue Valley</button>
-            <h3>Other landscapes</h3>
-            <ul id="tryList" class="found try"></ul>
+            <details class="all">
+                <summary>Every landscape <span id="allCount"></span></summary>
+                <ul id="tryList" class="found try"></ul>
+            </details>
         </div>
     </div>
 
@@ -5873,50 +6011,52 @@ function fillDetails() {
     ].filter(p => p[1]).sort((a, b) => a[1] - b[1]);
     const idx = seasonIndex(s.now);
     const half = (idx % 2 ? 'late ' : 'early ') + s.now.toLocaleDateString([], { month: 'long', timeZone: ZONE });
+    const cap = x => x.replace(/^./, c => c.toUpperCase());
+    const region = regionFor(s.place);
 
-    let html = landHTML(s.place);
-    html += '<h2>Sun</h2>';
-    html += row('First light', clock(t.dawn));
+    // Tonight's sky: the sun, the moon, the planets
+    let html = '<h2>Tonight\'s sky</h2>';
+    html += '<h3>Sun</h3>';
     html += row('Sunrise', clock(t.rise));
     html += row('Sunset', clock(t.set));
-    html += row('Last light', clock(t.dusk));
-    html += row('Length of day', len);
+    let since = '';
     if (t.rise && t.set && s.yesterday.rise && s.yesterday.set) {
         const d = (t.set - t.rise) - (s.yesterday.set - s.yesterday.rise);
-        html += row('Since yesterday', (d >= 0 ? '+' : '−') + secondsWords(d));
+        since = ' <span class="soft">' + (d >= 0 ? '+' : '−') + secondsWords(d) + '</span>';
     }
+    html += row('Length of day', len + since);
+    html += row('First and last light', clock(t.dawn) + ' · ' + clock(t.dusk));
 
-    html += '<h2>Moon</h2>';
+    html += '<h3>Moon</h3>';
     html += row('Tonight', phaseName(s.moon.phase) + ', ' + Math.round(s.moon.fraction * 100) + '% lit');
-    html += row('Moonrise', clock(s.moonTimes.rise));
-    html += row('Moonset', clock(s.moonTimes.set));
-    for (const [name, d] of phases) html += row(name, dateWords(d));
+    html += row('Rises and sets', clock(s.moonTimes.rise) + ' · ' + clock(s.moonTimes.set));
+    html += '<div class="phases">' + phases.map(([name, d]) => '<div><span>' + name + '</span>' + dateWords(d).replace(/^\w+, /, '') + '</div>').join('') + '</div>';
 
     const pl = planetsTonight(s);
-    html += '<h2>Planets tonight</h2>';
+    html += '<h3>Planets</h3>';
     if (pl.length) html += '<ul>' + pl.map(p => '<li>' + p.name + '<em>' + p.words + '</em></li>').join('') + '</ul>';
     else html += '<p class="note">No bright planets up in the dark tonight.</p>';
 
+    // The turning year: the wheel, the microseason, frost and rain
     html += '<h2>The turning year</h2>';
     html += wheelSVG(s);
-    if (s.place.lat >= 0) html += '<p class="note">The small marks are the days halfway between, with their old Gaelic names. The dark half of the year is shaded.</p>';
-    const cap = x => x.replace(/^./, c => c.toUpperCase());
     const marks = [];
     if (s.solstice) marks.push([cap(markName(s.solstice.angle, s.place.lat)), s.solstice.t]);
     if (s.equinox) marks.push([cap(markName(s.equinox.angle, s.place.lat)), s.equinox.t]);
     if (s.halfway) marks.push([(s.place.lat >= 0 ? HALFWAY[s.halfway.angle] : 'Halfway day'), s.halfway.t]);
     marks.sort((a, b) => a[1] - b[1]).forEach(m => { html += row(m[0], fullDate(m[1])); });
+    if (s.place.lat >= 0) html += '<p class="note">The small marks are the days halfway between, with their old Gaelic names. The dark half of the year is shaded.</p>';
 
     const k = s.kou;
-    html += '<h2>Microseason</h2>';
+    html += '<h3>Microseason</h3>';
     html += '<p class="kou-big">' + k.kou[2] + '</p>';
     html += '<p class="kou-jp">' + k.kou[0] + ' · ' + k.kou[1] + '</p>';
-    if (k.start && k.end) html += row('Since', dateWords(k.start)) + row('Until', dateWords(k.end));
+    if (k.start && k.end) html += row('Days', dateWords(k.start).replace(/^\w+, /, '') + ' to ' + dateWords(k.end).replace(/^\w+, /, ''));
     html += row('Next', k.next[2]);
-    html += '<p class="note">Season ' + (k.i + 1) + ' of the 72 in Japan\'s old calendar, five days or so each. Names as Japan\'s National Astronomical Observatory lists them, in a plain English translation. They describe Japan, so some will match the valley and some won\'t.</p>';
+    html += '<details class="about"><summary>About the microseasons</summary><p class="note">Season ' + (k.i + 1) + ' of the 72 in Japan\'s old calendar, five days or so each. Names as Japan\'s National Astronomical Observatory lists them, in a plain English translation. They describe Japan, so some will match where you are and some won\'t.</p></details>';
 
     const wx = weatherNow(s);
-    html += '<h2>Frost and rain</h2>';
+    html += '<h3>Frost and rain</h3>';
     if (wx) {
         if (wx.low != null) html += row(cap(wx.lowWords), wx.low + '°F');
         if (wx.low != null) html += row('Frost', wx.frost ? wx.frost.replace('frost ', '') : 'not likely');
@@ -5926,74 +6066,90 @@ function fillDetails() {
         html += '<p class="note">Needs a connection. It shows once the phone has been online here.</p>';
     }
 
-    const region = regionFor(s.place);
-    const guess = region.id === 'rogue' ? '' : ' These are my best guesses from field guides and seasonal calendars, not a local record.';
+    // On the land: what's moving through and what's in season, then whose land it is
+    html += '<h2>On the land</h2>';
+    const guess = region.id === 'rogue' ? '' : ' Best guesses from field guides and seasonal calendars, not a local record.';
     if (region.moves) {
         const mv = movesNow(region.moves, s.now);
-        html += '<h2>On the move</h2>';
+        html += '<h3>On the move</h3>';
         if (mv.now.length) html += '<ul>' + mv.now.map(x => '<li>' + escapeHtml(x.what) + '<em>' + x.until + '</em></li>').join('') + '</ul>';
         else html += '<p class="note">A quiet spell between migrations.</p>';
         html += '<h3>Coming up</h3>';
         html += '<ul>' + mv.next.map(x => '<li>' + escapeHtml(x.what) + '<em>' + x.from + '</em></li>').join('') + '</ul>';
-        html += '<p class="note">Birds, fish and animals arriving in, passing through or leaving ' + region.name + '. The timing is rough and moves a week or two with the weather.' + guess + '</p>';
     }
     if (region.season) {
         const monthly = region.season.length !== 24;
-        html += '<h2>In season, ' + (monthly ? s.now.toLocaleDateString([], { month: 'long', timeZone: ZONE }) : half) + '</h2>';
+        html += '<h3>In season, ' + (monthly ? s.now.toLocaleDateString([], { month: 'long', timeZone: ZONE }) : half) + '</h3>';
         html += '<ul>' + seasonList(region, s.now).map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>';
         html += '<p class="note">' + (region.general
-            ? 'These are the general lists for ' + region.groupName + '. ' + cap(region.name) + ' has none of its own yet, so this is a best guess for the wider region.'
-            : 'For ' + region.name + (guess ? ', and a best guess too.' : '.')) + '</p>';
+            ? 'The general lists for ' + region.groupName + ': ' + region.name + ' has none of its own yet.'
+            : 'For ' + region.name + '.') + (region.moves ? ' Migration timing is rough and moves a week or two with the weather.' : '') + guess + '</p>';
     } else {
-        html += '<h2>In season</h2>';
-        html += '<p class="note">No seasons or migrations written for here yet, so the land is plain hills. There are lists and landscapes for the places under Place below.</p>';
+        html += '<p class="note">No seasons or migrations written for here yet, so the land is plain hills.</p>';
     }
+    html += landHTML(s.place);
 
     document.getElementById('details').innerHTML = html;
-    const p = s.place;
-    document.getElementById('placeNote').textContent = isValley(p)
-        ? 'Sky worked out for the Rogue Valley.'
-        : p.name === 'here'
-        ? 'Sky worked out for where you were when you tapped "Use my location" (' + p.lat.toFixed(2) + ', ' + p.lon.toFixed(2) + ').'
-        : 'Sky worked out for ' + placeWords(p) + (p.tz && p.tz !== Intl.DateTimeFormat().resolvedOptions().timeZone ? ', with times on its own clock.' : '.');
-    if (!isValley(p)) document.getElementById('placeNote').textContent += region.general
-        ? ' The land and the lists are the general ones for ' + region.groupName + '.'
-        : region.season ? ' The land and the lists are for ' + region.name + '.' : ' No landscape for here yet.';
-    document.getElementById('useValley').style.display = isValley(p) ? 'none' : '';
-    // the other landscapes, to try
-    const tryOne = r => '<li><button type="button" data-try="' + r.id + '">' + (r.featured ? '<span class="star" aria-label="featured">✦</span> ' : '') + 'Try ' + escapeHtml(r.name)
-        + (r.name.includes(r.try.name) ? '' : '<em>' + escapeHtml(r.try.name) + '</em>') + '</button></li>';
-    document.getElementById('tryList').innerHTML = tryGroups().map(([title, regions]) => {
-        const rs = regions.filter(r => r !== region);
-        return rs.length ? '<li class="group">' + escapeHtml(title) + '</li>' + rs.map(tryOne).join('') : '';
-    }).join('');
+    fillPlace(region);
 }
 
-// Whose land this is: the bioregion, Native names, the peoples who lived here and the nations with ties here today
+// The top of the sheet: where this is, a search, the way back to where you are and a few landscapes to try
+const PICKS = ['canyon', 'everglades', 'insidepassage', 'chihuahuan', 'flinthills', 'islands', 'sonoran', 'chesapeake', 'appalachia', 'newmexico', 'rockies'];
+function fillPlace(region) {
+    const p = state.place;
+    const here = p.name === 'here';
+    const town = isValley(p) ? 'The Rogue Valley' : here ? (region.name ? capFirst(region.name) : 'Where you are') : (p.label || p.name || '').split(',')[0];
+    document.getElementById('hereTitle').textContent = town;
+    const land = landFor(p);
+    const sub = [region.name && !town.toLowerCase().includes(region.name.replace(/^the /, '').toLowerCase()) ? capFirst(region.name) : null,
+                 land ? land.here || land.short : null,
+                 !isValley(p) && !here && p.tz && p.tz !== Intl.DateTimeFormat().resolvedOptions().timeZone ? 'times on its own clock' : null,
+                 ].filter(Boolean);
+    if (here) sub.unshift('Your location (' + p.lat.toFixed(2) + ', ' + p.lon.toFixed(2) + ')');
+    document.getElementById('hereSub').textContent = sub.join(' · ');
+    const home = getHome();
+    const btn = document.getElementById('useHere');
+    if (!btn.dataset.busy) btn.textContent = here ? 'Update my location' : home ? 'Back to my location' : 'Use my location';
+    // a few landscapes to try, a different few each day, never the one you're in
+    const day = Math.floor(state.now / 864e5);
+    const picks = PICKS.map(id => REGIONS.find(r => r.id === id)).filter(r => r && r !== region);
+    const few = Array.from({ length: 4 }, (_, j) => picks[(day + j * 3) % picks.length]).filter((r, j, a) => a.indexOf(r) === j);
+    document.getElementById('picks').innerHTML = few.map(r => '<button type="button" data-try="' + r.id + '">Try ' + escapeHtml(r.name) + '</button>').join('');
+    // every landscape, folded away at the bottom
+    const one = r => '<li><button type="button" data-try="' + r.id + '"' + (r === region ? ' class="current"' : '') + '>' + escapeHtml(capFirst(r.name))
+        + (r.name.includes(r.try.name) ? '' : '<em>' + escapeHtml(r.try.name) + '</em>') + '</button></li>';
+    document.getElementById('tryList').innerHTML = tryGroups().map(([title, regions]) =>
+        '<li class="group">' + escapeHtml(title) + '</li>' + regions.map(one).join('')).join('');
+    document.getElementById('allCount').textContent = REGIONS.length;
+}
+
+// Whose land this is: Native names, the peoples who lived here, the nations with ties here today, then where it sits among the ecoregions
 function landHTML(p) {
     const land = landFor(p), region = regionFor(p);
-    const town = isValley(p) ? null : (p.label || p.name || '').split(',')[0];
-    let html = '<h2>The land</h2>';
-    if (region.name) html += row('Bioregion', escapeHtml(region.name.replace(/^the /, '').replace(/^./, c => c.toUpperCase())));
+    const town = isValley(p) ? null : p.name === 'here' ? null : (p.label || p.name || '').split(',')[0];
+    let html = '<h3>Whose land</h3>';
+    const nld = 'Native Land Digital (<a href="https://native-land.ca/" target="_blank" rel="noopener">native-land.ca</a>) maps whose land this is, nation by nation, with each nation\'s own names where it has them.';
+    if (!land) {
+        html += '<p class="note">No Native names written for here yet. ' + nld + '</p>';
+    } else {
+        if (land.names.length) html += '<ul class="names">' + land.names.map(([n, lang, what, unsure]) =>
+            '<li><b>' + escapeHtml(n) + '</b> ' + escapeHtml(what) + '<em>' + escapeHtml(lang) + (unsure ? ', not certain' : '') + '</em></li>').join('') + '</ul>';
+        else html += '<p class="land-short">' + escapeHtml(land.short) + '</p>';
+        if (land.people) html += '<h4>Who lived here</h4><p class="land">' + escapeHtml(land.people) + '.</p>';
+        if (land.today) html += '<h4>Nations here today</h4><p class="land">' + escapeHtml(land.today) + '.</p>';
+        if (land.note) html += '<p class="note">' + escapeHtml(land.note) + '</p>';
+        html += '<details class="about"><summary>Sources</summary><p class="note">' + escapeHtml(land.src) + '. Territories overlapped and moved, and nations name them in their own ways, so this is a start, not the last word. ' + nld + '</p></details>';
+    }
     const tree = ecoTree(p);
     if (tree) {
+        html += '<details class="about"><summary>Where ' + (town ? escapeHtml(town) : 'this') + ' sits among the ecoregions</summary>';
         html += '<ol class="tree">' + tree.map(([level, name]) => '<li><em>' + level + '</em>' + escapeHtml(name) + '</li>').join('') + '</ol>';
-        html += '<p class="note">Where ' + (town ? escapeHtml(town) : 'this place') + ' sits in the EPA\'s ecoregions, from the broadest to the most local. ' +
-            (region.general ? escapeHtml(capFirst(region.name)) + ' has no lists or Native names of its own here yet, so the land and lists are the general ones for ' + escapeHtml(region.groupName) + '.'
-                : 'There are 105 Level III regions in the US, Hawaii aside. <a href="https://github.com/mgilvryallen/almanac/blob/main/COVERAGE.md" target="_blank" rel="noopener">See which have lists of their own</a>.') + '</p>';
+        html += '<p class="note">The EPA\'s ecoregions, from the broadest to the most local. ' +
+            (region.general ? escapeHtml(capFirst(region.name)) + ' has no lists or Native names of its own yet, so these are the general ones for ' + escapeHtml(region.groupName) + '. '
+                : '') + 'There are 105 Level III regions in the US, Hawaii aside. <a href="https://github.com/mgilvryallen/almanac/blob/main/COVERAGE.md" target="_blank" rel="noopener">See which have lists of their own</a>.</p></details>';
     } else if (inHawaii(p)) {
-        html += '<p class="note">The EPA\'s ecoregion maps that the rest of the US comes from don\'t include Hawaii, so the islands share one set of general lists for now.</p>';
+        html += '<p class="note">The EPA\'s ecoregion maps don\'t include Hawaii, so the islands share one set of general lists for now.</p>';
     }
-    if (!land) {
-        return html + '<p class="note">No Native names written for here yet. Native Land Digital (native-land.ca) maps whose land this is, nation by nation, with each nation\'s own names where it has them.</p>';
-    }
-    if (land.names.length) html += '<ul class="names">' + land.names.map(([n, lang, what, unsure]) =>
-        '<li><b>' + escapeHtml(n) + '</b> ' + escapeHtml(what) + '<em>' + escapeHtml(lang) + (unsure ? ', not certain' : '') + '</em></li>').join('') + '</ul>';
-    if (land.people) html += '<h3>Who lived here</h3><p class="note land">' + escapeHtml(land.people) + '.</p>';
-    if (land.today) html += '<h3>Nations here today</h3><p class="note land">' + escapeHtml(land.today) + '.</p>';
-    if (land.note) html += '<p class="note">' + escapeHtml(land.note) + '</p>';
-    html += '<p class="note">' + (town ? escapeHtml(town) + ' is in ' + escapeHtml(region.name) + '. ' : '')
-        + 'Sources: ' + escapeHtml(land.src) + '. Territories overlapped and moved, and nations name them in their own ways, so this is a start, not the last word.</p>';
     return html;
 }
 
@@ -6005,22 +6161,34 @@ canvas.addEventListener('click', () => { if (!sheet.classList.contains('open')) 
 document.getElementById('closeSheet').addEventListener('click', e => { e.stopPropagation(); closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
+// Your own location: the first tap finds you, and after that the button takes you back there straight away while it checks again
+function getHome() {
+    try {
+        const h = JSON.parse(localStorage.getItem('almanac-home'));
+        return h && isFinite(h.lat) && isFinite(h.lon) ? h : null;
+    } catch (e) { return null; }
+}
 document.getElementById('useHere').addEventListener('click', () => {
     const btn = document.getElementById('useHere');
-    if (!navigator.geolocation) { btn.textContent = 'Location not available'; return; }
+    const home = getHome();
+    if (home && state.place.name !== 'here') {
+        localStorage.setItem('almanac-place', JSON.stringify(home));
+        draw(); fillDetails();
+    }
+    if (!navigator.geolocation) { if (!home) btn.textContent = 'Location not available'; return; }
+    btn.dataset.busy = '1';
     btn.textContent = 'Finding you…';
+    const done = () => { delete btn.dataset.busy; };
     navigator.geolocation.getCurrentPosition(pos => {
-        localStorage.setItem('almanac-place', JSON.stringify({ lat: pos.coords.latitude, lon: pos.coords.longitude, name: 'here' }));
-        btn.textContent = 'Use my location';
+        done();
+        const h = { lat: pos.coords.latitude, lon: pos.coords.longitude, name: 'here' };
+        localStorage.setItem('almanac-home', JSON.stringify(h));
+        localStorage.setItem('almanac-place', JSON.stringify(h));
         draw(); fillDetails();
     }, () => {
-        btn.textContent = "Couldn't get your location";
+        done();
+        if (home) fillDetails(); else btn.textContent = "Couldn't get your location";
     }, { maximumAge: 3600000, timeout: 15000 });
-});
-
-document.getElementById('useValley').addEventListener('click', () => {
-    localStorage.removeItem('almanac-place');
-    draw(); fillDetails();
 });
 
 // Search for a town, with Open-Meteo's free place finder (no key, no account)
@@ -6099,13 +6267,16 @@ document.getElementById('found').addEventListener('click', e => {
     document.getElementById('sheet').scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-document.getElementById('tryList').addEventListener('click', e => {
+// The landscapes to try, at the top and in the list at the bottom
+sheet.addEventListener('click', e => {
     const b = e.target.closest('button[data-try]');
     const r = b && REGIONS.find(x => x.id === b.dataset.try);
     if (!r) return;
     localStorage.setItem('almanac-place', JSON.stringify(r.try));
     draw(); fillDetails();
+    document.querySelector('details.all').open = false;
     closeSheet();
+    sheet.scrollTo({ top: 0 });
 });
 
 // ---------------------------------------------------------------------------
