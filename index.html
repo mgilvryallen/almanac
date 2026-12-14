@@ -837,6 +837,31 @@ function planetsTonight(s) {
     return out.sort((a, b) => a.first - b.first);
 }
 
+// Tonight's road for each planet across the dark, every 5 minutes, for painting
+const SYMBOL = { Mercury: '\u263F', Venus: '\u2640', Mars: '\u2642', Jupiter: '\u2643', Saturn: '\u2644' };
+function planetRoads(s) {
+    if (s.sunAlt > -6) return [];
+    const { now, place, today, yesterday, tomorrow } = s;
+    const beforeDawn = today.rise ? now < today.rise : parts(now).h < 12;
+    let from = beforeDawn ? (yesterday.dusk || yesterday.set) : (today.dusk || today.set);
+    let to = beforeDawn ? (today.dawn || today.rise) : (tomorrow.dawn || tomorrow.rise);
+    // the long nights near the poles: a day either side of now
+    if (!from || from > now) from = new Date(now.valueOf() - 12 * 3600000);
+    if (!to || to < now) to = new Date(now.valueOf() + 12 * 3600000);
+    const step = 5 * 60000, out = [];
+    for (const name of PLANETS) {
+        const pts = [];
+        for (let t = from.valueOf(); t <= to.valueOf(); t += step) {
+            const date = new Date(t);
+            pts.push({ t: date, ...planetAltAz(name, date, place.lat, place.lon) });
+        }
+        const here = { t: now, ...planetAltAz(name, now, place.lat, place.lon) };
+        if (!pts.some(p => p.alt > lowest(name)) && here.alt <= lowest(name)) continue;
+        out.push({ name, pts, now: here });
+    }
+    return out;
+}
+
 function roundTo(d, mins) {
     const m = mins * 60000;
     return new Date(Math.round(d.valueOf() / m) * m);
@@ -1554,6 +1579,32 @@ function paintSun(x, y, R) {
     }
 }
 
+// A planet as a small red seal with its old symbol, cut a little rough like the stamp in the corner
+function paintPlanetSeal(x, y, size, name, lit) {
+    const r = rng(name.length * 7 + name.charCodeAt(0));
+    const h = size / 2;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((r() - 0.5) * 0.12);
+    for (let p = 0; p < 3; p++) {
+        ctx.fillStyle = `rgba(168,53,42,${p === 0 ? (lit ? 0.92 : 0.85) : 0.22})`;
+        const j = () => (r() - 0.5) * (p ? 1.4 : 0.6);
+        ctx.beginPath();
+        ctx.moveTo(-h + j(), -h + j());
+        ctx.lineTo(h + j(), -h + j());
+        ctx.lineTo(h + j(), h + j());
+        ctx.lineTo(-h + j(), h + j());
+        ctx.closePath();
+        ctx.fill();
+    }
+    ctx.fillStyle = paper(0.92);
+    ctx.font = `${Math.round(size * 0.78)}px 'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', 'Noto Sans Symbols', serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(SYMBOL[name] + '\uFE0E', 0, size * 0.04);
+    ctx.restore();
+}
+
 let state = null;
 
 function compute(now, place) {
@@ -1744,6 +1795,77 @@ function draw() {
         ctx.fillRect(0, 0, W, H);
     }
 
+    // the planets: their roads across tonight, and each one as a small red seal where it is now
+    const roads = planetRoads(s);
+    if (roads.length) {
+        const north = place.lat >= 0;
+        // the top of the sky is the zenith, kept clear of the moon and its words
+        const mR = Math.max(22, Math.min(W * 0.12, HS * 0.065)), mY = Math.max(HS * 0.15, mR + 24);
+        const half = W * 0.43, yTop = Math.min(horizonY - HS * 0.2, mY + mR + 18 + document.getElementById('moonLabel').offsetHeight);
+        // facing south (east on the left) in the north, facing north in the south
+        const toX = az => W / 2 + ((((north ? az - 180 : az) % 360) + 540) % 360 - 180) / 90 * half;
+        const toY = alt => horizonY - Math.sin(Math.max(-5, alt) * RAD) * (horizonY - yTop);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        for (let x = 0; x <= W; x += 4) ctx.lineTo(x, ridgeTop(x) - 2);
+        ctx.lineTo(W, 0);
+        ctx.closePath();
+        ctx.clip();
+        const lit = night > 0.5;
+        const line = a => lit ? paper(a) : ink(a);
+        const r = rng(33);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        const seals = [];
+        for (const road of roads) {
+            const xy = road.pts.map(p => [toX(p.az), toY(p.alt), p.alt, p.t]);
+            // walked: a faint dry line; still to come: dotted
+            ctx.strokeStyle = line(0.2);
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            let pen = false;
+            for (let i = 0; i < xy.length; i++) {
+                const [x, y, alt, t] = xy[i];
+                if (alt < -1 || t > now) { pen = false; continue; }
+                const jump = i > 0 && Math.abs(x - xy[i - 1][0]) > W * 0.3;
+                ctx[pen && !jump ? 'lineTo' : 'moveTo'](x, y + (r() - 0.5) * 0.6);
+                pen = true;
+            }
+            ctx.stroke();
+            ctx.fillStyle = line(0.32);
+            for (let i = 0; i < xy.length; i += 2) {
+                const [x, y, alt, t] = xy[i];
+                if (alt < -1 || t < now) continue;
+                ctx.beginPath(); ctx.arc(x, y, 0.95, 0, 2 * PI); ctx.fill();
+            }
+            if (road.now.alt > 0) seals.push({ name: road.name, x: toX(road.now.az), y: toY(road.now.alt) });
+        }
+        const size = Math.max(15, Math.min(20, U * 0.04));
+        seals.sort((a, b) => a.x - b.x);
+        for (const seal of seals) paintPlanetSeal(seal.x, seal.y, size, seal.name, lit);
+        // each name beside its seal, on whichever side is clear of the others
+        const fs = Math.round(size * 0.6);
+        ctx.font = `${fs}px 'Lumios Typewriter', Georgia, serif`;
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = lit ? paper(0.62) : ink(0.55);
+        const taken = seals.map(q => [q.x - size * 0.6, q.y - size * 0.6, q.x + size * 0.6, q.y + size * 0.6]);
+        const clear = b => b[0] > 2 && b[2] < W - 2 && !taken.some(k => b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1]);
+        for (const seal of seals) {
+            const w = ctx.measureText(seal.name).width, g = size * 0.75;
+            const spots = [
+                [seal.x + g, seal.y, 'left'], [seal.x - g, seal.y, 'right'],
+                [seal.x, seal.y + size * 0.62 + fs * 0.6, 'center'], [seal.x, seal.y - size * 0.62 - fs * 0.6, 'center']
+            ];
+            const box = ([x, y, a]) => { const x0 = a === 'left' ? x : a === 'right' ? x - w : x - w / 2; return [x0 - 2, y - fs * 0.6, x0 + w + 2, y + fs * 0.6]; };
+            const spot = spots.find(sp => clear(box(sp))) || spots[0];
+            ctx.textAlign = spot[2];
+            ctx.fillText(seal.name, spot[0], spot[1]);
+            taken.push(box(spot));
+        }
+        ctx.restore();
+    }
+
     // the moon, painted last so it holds its light
     const R = Math.max(22, Math.min(W * 0.12, HS * 0.065));
     const mx = W * 0.7, my = Math.max(HS * 0.15, R + 24);
@@ -1769,8 +1891,6 @@ function writeWords(s) {
     // moon
     const label = document.getElementById('moonLabel');
     label.innerHTML = phaseName(s.moon.phase) + '<br>' + Math.round(s.moon.fraction * 100) + '% lit';
-    const up = planetsNow(s);
-    if (up.length) label.innerHTML += '<span class="planets">' + up.map(p => '<span>' + p.name + ' ' + compass(p.az) + '</span>').join('&emsp; ') + '</span>';
 
     // microseason
     document.getElementById('kouLine').textContent = s.kou.kou[2];
