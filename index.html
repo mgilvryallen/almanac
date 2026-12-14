@@ -837,26 +837,19 @@ function planetsTonight(s) {
     return out.sort((a, b) => a.first - b.first);
 }
 
-// Tonight's road for each planet across the dark, every 5 minutes, for painting
-const SYMBOL = { Mercury: '\u263F', Venus: '\u2640', Mars: '\u2642', Jupiter: '\u2643', Saturn: '\u2644' };
-function planetRoads(s) {
+// Each planet up now, with where it was over the last hour and a half, for a fading trail behind it
+const TRAIL_MIN = 90;
+function planetTrails(s) {
     if (s.sunAlt > -6) return [];
-    const { now, place, today, yesterday, tomorrow } = s;
-    const beforeDawn = today.rise ? now < today.rise : parts(now).h < 12;
-    let from = beforeDawn ? (yesterday.dusk || yesterday.set) : (today.dusk || today.set);
-    let to = beforeDawn ? (today.dawn || today.rise) : (tomorrow.dawn || tomorrow.rise);
-    // the long nights near the poles: a day either side of now
-    if (!from || from > now) from = new Date(now.valueOf() - 12 * 3600000);
-    if (!to || to < now) to = new Date(now.valueOf() + 12 * 3600000);
-    const step = 5 * 60000, out = [];
+    const { now, place } = s, out = [];
     for (const name of PLANETS) {
+        const here = planetAltAz(name, now, place.lat, place.lon);
+        if (here.alt <= Math.max(0, lowest(name))) continue;
         const pts = [];
-        for (let t = from.valueOf(); t <= to.valueOf(); t += step) {
-            const date = new Date(t);
-            pts.push({ t: date, ...planetAltAz(name, date, place.lat, place.lon) });
+        for (let m = TRAIL_MIN; m > 0; m -= 5) {
+            pts.push(planetAltAz(name, new Date(now.valueOf() - m * 60000), place.lat, place.lon));
         }
-        const here = { t: now, ...planetAltAz(name, now, place.lat, place.lon) };
-        if (!pts.some(p => p.alt > lowest(name)) && here.alt <= lowest(name)) continue;
+        pts.push(here);
         out.push({ name, pts, now: here });
     }
     return out;
@@ -1579,30 +1572,38 @@ function paintSun(x, y, R) {
     }
 }
 
-// A planet as a small red seal with its old symbol, cut a little rough like the stamp in the corner
-function paintPlanetSeal(x, y, size, name, lit) {
+// A planet as a small point of light, laid on like the moon: a soft glow and a few loose passes of paint
+const PLANET_LOOK = {
+    Venus:   { r: 1.0,  tint: [252, 248, 238], glow: 0.2 },
+    Jupiter: { r: 0.86, tint: [248, 242, 226], glow: 0.15 },
+    Mars:    { r: 0.66, tint: [238, 196, 168], glow: 0.11 },
+    Saturn:  { r: 0.66, tint: [242, 228, 196], glow: 0.1 },
+    Mercury: { r: 0.56, tint: [240, 234, 222], glow: 0.09 }
+};
+function paintPlanet(x, y, R, name, night) {
+    const look = PLANET_LOOK[name], rad = R * look.r;
     const r = rng(name.length * 7 + name.charCodeAt(0));
-    const h = size / 2;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate((r() - 0.5) * 0.12);
-    for (let p = 0; p < 3; p++) {
-        ctx.fillStyle = `rgba(168,53,42,${p === 0 ? (lit ? 0.92 : 0.85) : 0.22})`;
-        const j = () => (r() - 0.5) * (p ? 1.4 : 0.6);
-        ctx.beginPath();
-        ctx.moveTo(-h + j(), -h + j());
-        ctx.lineTo(h + j(), -h + j());
-        ctx.lineTo(h + j(), h + j());
-        ctx.lineTo(-h + j(), h + j());
-        ctx.closePath();
-        ctx.fill();
+    if (night > 0.5) {
+        const glow = ctx.createRadialGradient(x, y, rad * 0.6, x, y, rad * 5);
+        glow.addColorStop(0, `rgba(${look.tint},${look.glow * night})`);
+        glow.addColorStop(1, `rgba(${look.tint},0)`);
+        ctx.fillStyle = glow;
+        ctx.fillRect(x - rad * 5, y - rad * 5, rad * 10, rad * 10);
+        for (let p = 0; p < 4; p++) {
+            ctx.fillStyle = `rgba(${look.tint},${p === 0 ? 0.6 : 0.3})`;
+            ctx.beginPath();
+            ctx.arc(x + (r() - 0.5) * rad * 0.35, y + (r() - 0.5) * rad * 0.35, rad * (0.85 + r() * 0.2), 0, 2 * PI);
+            ctx.fill();
+        }
+    } else {
+        // in the last of the light, a dab of ink instead
+        for (let p = 0; p < 3; p++) {
+            ctx.fillStyle = ink(p === 0 ? 0.42 : 0.16);
+            ctx.beginPath();
+            ctx.arc(x + (r() - 0.5) * rad * 0.35, y + (r() - 0.5) * rad * 0.35, rad * (0.8 + r() * 0.2), 0, 2 * PI);
+            ctx.fill();
+        }
     }
-    ctx.fillStyle = paper(0.92);
-    ctx.font = `${Math.round(size * 0.78)}px 'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', 'Noto Sans Symbols', serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(SYMBOL[name] + '\uFE0E', 0, size * 0.04);
-    ctx.restore();
 }
 
 let state = null;
@@ -1795,9 +1796,9 @@ function draw() {
         ctx.fillRect(0, 0, W, H);
     }
 
-    // the planets: their roads across tonight, and each one as a small red seal where it is now
-    const roads = planetRoads(s);
-    if (roads.length) {
+    // the planets: each a small light where it is now, trailing a faint wake that fades behind it
+    const trails = planetTrails(s);
+    if (trails.length) {
         const north = place.lat >= 0;
         // the top of the sky is the zenith, kept clear of the moon and its words
         const mR = Math.max(22, Math.min(W * 0.12, HS * 0.065)), mY = Math.max(HS * 0.15, mR + 24);
@@ -1813,54 +1814,44 @@ function draw() {
         ctx.closePath();
         ctx.clip();
         const lit = night > 0.5;
-        const line = a => lit ? paper(a) : ink(a);
-        const r = rng(33);
+        const R = Math.max(2.6, Math.min(4.2, U * 0.0085));
         ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        const seals = [];
-        for (const road of roads) {
-            const xy = road.pts.map(p => [toX(p.az), toY(p.alt), p.alt, p.t]);
-            // walked: a faint dry line; still to come: dotted
-            ctx.strokeStyle = line(0.2);
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            let pen = false;
-            for (let i = 0; i < xy.length; i++) {
-                const [x, y, alt, t] = xy[i];
-                if (alt < -1 || t > now) { pen = false; continue; }
-                const jump = i > 0 && Math.abs(x - xy[i - 1][0]) > W * 0.3;
-                ctx[pen && !jump ? 'lineTo' : 'moveTo'](x, y + (r() - 0.5) * 0.6);
-                pen = true;
+        const lights = [];
+        for (const tr of trails) {
+            const xy = tr.pts.map(p => [toX(p.az), toY(p.alt)]);
+            const n = xy.length - 1;
+            // thinnest and faintest at the far end, fuller toward the planet
+            for (let i = 0; i < n; i++) {
+                const [x0, y0] = xy[i], [x1, y1] = xy[i + 1];
+                if (Math.abs(x1 - x0) > W * 0.3) continue;
+                const k = (i + 1) / n;
+                const a = 0.16 * k * k;
+                ctx.strokeStyle = lit ? `rgba(${PLANET_LOOK[tr.name].tint},${a})` : ink(a * 0.8);
+                ctx.lineWidth = R * PLANET_LOOK[tr.name].r * (0.25 + 0.9 * k);
+                ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
             }
-            ctx.stroke();
-            ctx.fillStyle = line(0.32);
-            for (let i = 0; i < xy.length; i += 2) {
-                const [x, y, alt, t] = xy[i];
-                if (alt < -1 || t < now) continue;
-                ctx.beginPath(); ctx.arc(x, y, 0.95, 0, 2 * PI); ctx.fill();
-            }
-            if (road.now.alt > 0) seals.push({ name: road.name, x: toX(road.now.az), y: toY(road.now.alt) });
+            lights.push({ name: tr.name, x: toX(tr.now.az), y: toY(tr.now.alt) });
         }
-        const size = Math.max(15, Math.min(20, U * 0.04));
-        seals.sort((a, b) => a.x - b.x);
-        for (const seal of seals) paintPlanetSeal(seal.x, seal.y, size, seal.name, lit);
-        // each name beside its seal, on whichever side is clear of the others
-        const fs = Math.round(size * 0.6);
+        lights.sort((a, b) => a.x - b.x);
+        for (const l of lights) paintPlanet(l.x, l.y, R, l.name, night);
+        // each name beside its light, quiet, on whichever side is clear of the others
+        const size = R * 2 + 6;
+        const fs = Math.round(Math.max(10, Math.min(12, U * 0.026)));
         ctx.font = `${fs}px 'Lumios Typewriter', Georgia, serif`;
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = lit ? paper(0.62) : ink(0.55);
-        const taken = seals.map(q => [q.x - size * 0.6, q.y - size * 0.6, q.x + size * 0.6, q.y + size * 0.6]);
+        ctx.fillStyle = lit ? paper(0.42) : ink(0.42);
+        const taken = lights.map(q => [q.x - size / 2, q.y - size / 2, q.x + size / 2, q.y + size / 2]);
         const clear = b => b[0] > 2 && b[2] < W - 2 && !taken.some(k => b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1]);
-        for (const seal of seals) {
-            const w = ctx.measureText(seal.name).width, g = size * 0.75;
+        for (const l of lights) {
+            const w = ctx.measureText(l.name).width, g = size * 0.7;
             const spots = [
-                [seal.x + g, seal.y, 'left'], [seal.x - g, seal.y, 'right'],
-                [seal.x, seal.y + size * 0.62 + fs * 0.6, 'center'], [seal.x, seal.y - size * 0.62 - fs * 0.6, 'center']
+                [l.x + g, l.y, 'left'], [l.x - g, l.y, 'right'],
+                [l.x, l.y + size * 0.5 + fs * 0.7, 'center'], [l.x, l.y - size * 0.5 - fs * 0.7, 'center']
             ];
             const box = ([x, y, a]) => { const x0 = a === 'left' ? x : a === 'right' ? x - w : x - w / 2; return [x0 - 2, y - fs * 0.6, x0 + w + 2, y + fs * 0.6]; };
             const spot = spots.find(sp => clear(box(sp))) || spots[0];
             ctx.textAlign = spot[2];
-            ctx.fillText(seal.name, spot[0], spot[1]);
+            ctx.fillText(l.name, spot[0], spot[1]);
             taken.push(box(spot));
         }
         ctx.restore();

@@ -8,7 +8,7 @@ A quiet almanac for the Rogue Valley, painted in ink: tonight's moon and planets
 - **The sun's road** across today: the part it's walked in ink, the part still to come dotted, and the sun itself as a red seal. The big number underneath is the light left (or the time until sunrise, or when it set), with how much longer or shorter the day is than yesterday.
 - **Days to the solstice** in the red stamp in the corner.
 - **Microseason:** under the stamp, which of Japan's 72 five-day seasons (the shichijūni kō) it is, in a plain English translation of the names Japan's National Astronomical Observatory lists.
-- **Planets:** after dark, each bright planet is a small red seal with its old symbol, painted where it is in the sky (east on the left, west on the right, higher up the higher it is), on a faint road of its path through the night: a line for where it's been, dots for where it's going.
+- **Planets:** after dark, each bright planet is a small point of painted light, like a tiny moon, where it is in the sky (east on the left, west on the right, higher up the higher it is), with a faint trail fading out behind it to show which way it's moving and its name beside it.
 - **Frost and rain:** tonight's low, whether frost is likely, and the rain since October 1, from Open-Meteo's free weather models. This is the one part that needs a connection; the last reading stays on the phone.
 - **In season:** three things happening in the Rogue Valley right now (wildflowers, birds, the river, the garden, meteor showers). A different three each day, from a list for each half of the month.
 - **Day and night:** the paper darkens with the real sky, so it's dim after dark.
