@@ -2991,7 +2991,7 @@ function fillDetails() {
         ? 'Sky worked out for where you were when you tapped "Use my location" (' + p.lat.toFixed(2) + ', ' + p.lon.toFixed(2) + ').'
         : 'Sky worked out for ' + placeWords(p) + (p.tz && p.tz !== Intl.DateTimeFormat().resolvedOptions().timeZone ? ', with times on its own clock.' : '.');
     if (!isValley(p)) document.getElementById('placeNote').textContent += region.season
-        ? ' The land and the lists are ' + region.name + '\'s.' : ' No landscape for here yet.';
+        ? ' The land and the lists are for ' + region.name + '.' : ' No landscape for here yet.';
     document.getElementById('useValley').style.display = isValley(p) ? 'none' : '';
     // the other landscapes, to try
     document.getElementById('tryList').innerHTML = REGIONS.filter(r => r.id !== 'rogue' && r !== region)
