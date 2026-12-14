@@ -23,10 +23,10 @@ Hawaii isn't in the EPA's Level III maps, so it has one general region of its ow
 
 ## Where things stand
 
-- 14 of 105 Level III regions have their own lists.
-- 37 more have local lists for part of their area.
-- 54 use only their Level II's general lists.
-- By area, about 26% of the US (Alaska included) gets its own or local lists; the rest gets general lists. Alaska is a fifth of that area and most of it is general.
+- 24 of 105 Level III regions have their own lists.
+- 43 more have local lists for part of their area.
+- 38 use only their Level II's general lists.
+- By area, about 37% of the US (Alaska included) gets its own or local lists; the rest gets general lists. Alaska is a fifth of that area and most of it is general.
 
 ## Special Level IV regions
 
@@ -38,16 +38,58 @@ These Level IV regions decide which local region a place falls in, because the l
 - **6s San Francisco Peninsula** and **1o San Mateo Coastal Hills**, plus the northern **1n Santa Cruz Mountains** → San Francisco and the Peninsula, apart from the East Bay.
 - **6w Monterey Bay Plains and Terraces** and the southern **1n Santa Cruz Mountains** → Monterey Bay and the Santa Cruz Mountains.
 
+## Library of land pieces
+
+Every landscape is built from the same kit of painted pieces, stacked far, middle and near. A new region usually needs one or two pieces the kit doesn't have yet; once drawn, any region can use them. Pieces marked (new) came in with the latest batch.
+
+### Land shapes
+
+- **Ridges and hills** (paintRange): the basic band of land, rough or smooth, with dotted trees on it if asked. Every scene uses it.
+- **Peaks** (rangeH): a jagged range from a list of summits, like the Cascades or the Sierra crest. Used by the lower Willamette and Columbia, the Eastern Sierra, the Colorado Rockies, the Sonoran Desert, the Illinois Valley and 18 more.
+- **Snow on the peaks** (snowCaps, paintSnow): snow lines that come and go with the season. Used by the lower Willamette and Columbia, the Eastern Sierra, the Colorado Rockies, the Sonoran Desert, the Illinois Valley and 16 more.
+- **Mesas and buttes** (mesaH, butteH): flat-topped tables and lone towers. Used by the Rogue Valley, Utah's canyon country, the upper Rio Grande, the Chihuahuan Desert; buttes by Utah's canyon country, the Texas Hill Country.
+- **Levee** (leveeH) (new): a long, ruler-straight bank on the horizon. Used by the Mississippi Delta.
+
+### Water
+
+- **Water** (paintSea): ocean, bay, river, creek or spring run, with shore, glints and the occasional fish or boat. Used by the Bay Area, the lower Willamette and Columbia, the Everglades, the Illinois Valley, the Puget Sound lowlands and 21 more.
+- **Marsh** (paintMarsh): a band of reeds and cordgrass. Used by the Everglades, the Chesapeake Bay, the Flint Hills, the Lowcountry, the bayous and coastal marsh, the Gulf coastal prairie.
+- **Fog** (paintFog): a bank of fog lying in the low ground. Used by west Sonoma County, the Bay Area, San Francisco and the Peninsula, Monterey Bay and the Santa Cruz Mountains, the Central Valley, the Inside Passage.
+
+### Trees
+
+- **Groves** (paintGrove): round broadleaf crowns; also pines and aspens. Used by west Sonoma County, the Bay Area, the Eastern Sierra, the Colorado Rockies, the Illinois Valley and 30 more. Pines in the Illinois Valley, the Oregon high desert, the Sierra foothills, the Chesapeake Bay, the Blue Mountains and Wallowas and 4 more; aspens in the Colorado Rockies, Cook Inlet, interior Alaska.
+- **Firs** (paintFirs): dark conifer spires. Used by the Pacific Northwest coast, west Sonoma County, the lower Willamette and Columbia, the Colorado Rockies, the Illinois Valley and 10 more.
+- **Palms** (paintPalms): cabbage and coconut palms. Used by the Everglades, the general hawaii scene, north and central Florida.
+- **Live oaks** (paintLiveOaks) (new): low, wide oaks with heavy sideways limbs, hung with Spanish moss (or not). Used by the Lowcountry, north and central Florida, the Gulf coastal prairie.
+- **Longleaf pines** (paintLongleaf) (new): tall bare trunks with a few tufted limbs at the top, open grass below. Used by the longleaf pine plains.
+- **Bald cypress** (paintCypress) (new): flared trunks standing in water, flat feathery crowns, knees around them. Used by the bayous and coastal marsh, the Mississippi Delta.
+- **Orchards** (paintOrchard): trees in rows. Used by west Sonoma County, the Central Valley.
+
+### Desert and ground plants
+
+- **Sagebrush** (paintSage). Used by the Eastern Sierra, the Sonoran Desert, the Oregon high desert, Utah's canyon country, the Wasatch Front and 4 more.
+- **Saguaros** (paintSaguaros). Used by the Sonoran Desert.
+- **Ocotillo and yucca** (paintOcotillo, paintYucca). Used by the Chihuahuan Desert.
+- **Palmetto** (paintPalmetto) (new): low fans of saw palmetto thick on the ground. Used by north and central Florida.
+- **Grass** (paintGrass): tall prairie or meadow grass. Used by the Pacific Northwest coast, the Bay Area, the Olympic rain shadow, the Connecticut River valley, the Sierra foothills and 17 more.
+
+### Farms and boats
+
+- **Farmstead** (paintFarm): house, barn and silo. Used by the general cornbelt scene, the Piedmont, the Mississippi Delta.
+- **Crop rows** (paintRows): field lines along the slope of the land. Used by the Columbia Plateau, the general cornbelt scene.
+- **Furrows** (paintFurrows) (new): straight rows running off to a point on the horizon, for ground that is dead flat. Used by the Mississippi Delta.
+- **Windmill** (paintWindmill). Used by the High Plains.
+- **Shrimp boat** (paintShrimpBoat) (new): a trawler at anchor, outriggers up. Used by the Lowcountry.
+
 ## The biggest gaps
 
 The Level III regions with the most land on general lists, largest first:
 
-1. **65 Southeastern Plains** (Southeastern USA Plains), about 310 thousand km² on general lists
 1. **13 Central Basin and Range** (Cold Deserts), about 270 thousand km² on general lists
 1. **27 Central Great Plains** (South Central Semi-Arid Prairies), about 270 thousand km² on general lists
 1. **50 Northern Lakes and Forests** (Mixed Wood Shield), about 250 thousand km² on general lists
 1. **47 Western Corn Belt Plains** (Temperate Prairies), about 230 thousand km² on general lists
-1. **75 Southern Coastal Plain** (Mississippi Alluvial and Southeast USA Coastal Plains), about 210 thousand km² on general lists
 1. **26 Southwestern Tablelands** (South Central Semi-Arid Prairies), about 210 thousand km² on general lists
 1. **109 Subarctic Coastal Plains** (Alaska Tundra), about 200 thousand km² on general lists
 1. **42 Northwestern Glaciated Plains** (West-Central Semi-Arid Prairies), about 180 thousand km² on general lists
@@ -55,20 +97,21 @@ The Level III regions with the most land on general lists, largest first:
 1. **119 Pacific Coastal Mountains** (Marine West Coast Forest), about 160 thousand km² on general lists
 1. **114 Aleutian Islands** (Alaska Tundra), about 160 thousand km² on general lists
 1. **17 Middle Rockies** (Western Cordillera), about 160 thousand km² on general lists
-1. **35 South Central Plains** (Southeastern USA Plains), about 150 thousand km² on general lists
-1. **45 Piedmont** (Southeastern USA Plains), about 150 thousand km² on general lists
+1. **46 Northern Glaciated Plains** (Temperate Prairies), about 140 thousand km² on general lists
+1. **103 Brooks Range** (Brooks Range Tundra), about 140 thousand km² on general lists
+1. **102 Arctic Foothills** (Alaska Tundra), about 140 thousand km² on general lists
+1. **72 Interior River Valleys and Hills** (Southeastern USA Plains), about 130 thousand km² on general lists
 
 In plainer terms, the big empty stretches are:
 
-- **The Deep South**: the pine plains, Piedmont and Gulf coast from the Carolinas to east Texas (Atlanta, Charlotte, Birmingham, Jackson, Houston).
 - **The Midwest and the northern plains**: corn belt, glaciated plains and the north woods (Chicago, Des Moines, Minneapolis, Fargo, Duluth).
 - **The Great Basin and Mojave** outside the Eastern Sierra and eastern Oregon (Reno, Las Vegas, Elko).
 - **The middle and northern Rockies** outside Missoula and Colorado (Yellowstone, Jackson Hole, Idaho).
 - **Most of Alaska**: the tundra, the Brooks Range, the Alaska Range and the Aleutians.
-- **New England's north woods** (Maine, Vermont, New Hampshire) and **Florida** outside the Everglades.
+- **New England's north woods** (Maine, Vermont, New Hampshire).
+- **What's left of the South**: the hills around Birmingham, Mississippi's interior around Jackson, Mobile Bay and the Panhandle, and the Carolina coast north of Myrtle Beach.
 
 ## Every Level III region
-
 ## 2. Tundra
 
 ### 2.2 Alaska Tundra
@@ -107,7 +150,7 @@ In plainer terms, the big empty stretches are:
 
 ### 5.3 Atlantic Highlands
 
-- **58 Northeastern Highlands**: local lists for part of it: the Hudson Valley (try Kingston); the Connecticut River valley (try Northampton). General lists elsewhere
+- **58 Northeastern Highlands**: local lists for part of it: the Connecticut River valley (try Northampton); the Hudson Valley (try Kingston). General lists elsewhere
 - **62 North Central Appalachians**: general lists only
 
 
@@ -122,27 +165,27 @@ In plainer terms, the big empty stretches are:
 
 ### 6.2 Western Cordillera
 
-- **4 Cascades**: local lists for part of it: the lower Willamette and Columbia (try Portland). General lists elsewhere
-- **5 Sierra Nevada**: local lists for part of it: the Sierra foothills (try Nevada City); the Eastern Sierra (try Bishop). General lists elsewhere
-- **9 Eastern Cascades Slopes and Foothills**: local lists for part of it: the Oregon high desert (try Bend). General lists elsewhere
+- **4 Cascades**: local lists for part of it: the lower Willamette and Columbia (try Portland); the Rogue Valley (try the Rogue Valley); the Oregon high desert (try Bend); the Puget Sound lowlands (try Seattle). General lists elsewhere
+- **5 Sierra Nevada**: local lists for part of it: the Eastern Sierra (try Bishop); the Sierra foothills (try Nevada City). General lists elsewhere
+- **9 Eastern Cascades Slopes and Foothills**: local lists for part of it: the Oregon high desert (try Bend); the Rogue Valley (try the Rogue Valley). General lists elsewhere
 - **11 Blue Mountains**: own lists: the Blue Mountains and Wallowas (try Joseph). Local lists inside it: the Oregon high desert
 - **15 Northern Rockies**: local lists for part of it: western Montana's valleys (try Missoula). General lists elsewhere
 - **16 Idaho Batholith**: local lists for part of it: western Montana's valleys (try Missoula). General lists elsewhere
 - **17 Middle Rockies**: local lists for part of it: western Montana's valleys (try Missoula). General lists elsewhere
 - **19 Wasatch and Uinta Mountains**: local lists for part of it: the Wasatch Front (try Salt Lake City). General lists elsewhere
-- **21 Southern Rockies**: local lists for part of it: the upper Rio Grande (try Santa Fe); the Colorado Rockies (try Estes Park). General lists elsewhere
+- **21 Southern Rockies**: local lists for part of it: the Colorado Rockies (try Estes Park); the upper Rio Grande (try Santa Fe); Utah's canyon country (try Moab). General lists elsewhere
 - **41 Canadian Rockies**: local lists for part of it: western Montana's valleys (try Missoula). General lists elsewhere
-- **77 North Cascades**: general lists only
-- **78 Klamath Mountains/California High North Coast Range**: local lists for part of it: the Pacific Northwest coast (try Cannon Beach); the Illinois Valley (try Cave Junction); the Rogue Valley (try the Rogue Valley). General lists elsewhere
+- **77 North Cascades**: local lists for part of it: the Pacific Northwest coast (try Cannon Beach); the Olympic rain shadow (try Port Townsend). General lists elsewhere
+- **78 Klamath Mountains/California High North Coast Range**: local lists for part of it: the Pacific Northwest coast (try Cannon Beach); the Rogue Valley (try the Rogue Valley); the Illinois Valley (try Cave Junction). General lists elsewhere
 
 
 ## 7. Marine West Coast Forest
 
 ### 7.1 Marine West Coast Forest
 
-- **1 Coast Range**: local lists for part of it: the Bay Area (try Oakland); the Pacific Northwest coast (try Cannon Beach). General lists elsewhere
-- **2 Puget Lowland**: local lists for part of it: the islands of the Salish Sea (try Eastsound, Orcas Island); the Olympic rain shadow (try Port Townsend); the Puget Sound lowlands (try Seattle). General lists elsewhere
-- **3 Willamette Valley**: local lists for part of it: the lower Willamette and Columbia (try Portland). General lists elsewhere
+- **1 Coast Range**: local lists for part of it: the Pacific Northwest coast (try Cannon Beach); the Bay Area (try Oakland); Monterey Bay and the Santa Cruz Mountains (try Santa Cruz). General lists elsewhere
+- **2 Puget Lowland**: local lists for part of it: the Puget Sound lowlands (try Seattle); the Olympic rain shadow (try Port Townsend); the islands of the Salish Sea (try Eastsound, Orcas Island). General lists elsewhere
+- **3 Willamette Valley**: local lists for part of it: the lower Willamette and Columbia (try Portland); the Pacific Northwest coast (try Cannon Beach). General lists elsewhere
 - **111 Ahklun and Kilbuck Mountains**: general lists only
 - **113 Alaska Peninsula Mountains**: general lists only
 - **115 Cook Inlet**: own lists: Cook Inlet (try Anchorage)
@@ -157,11 +200,11 @@ In plainer terms, the big empty stretches are:
 - **51 North Central Hardwood Forests**: general lists only
 - **52 Driftless Area**: general lists only
 - **56 Southern Michigan/Northern Indiana Drift Plains**: general lists only
-- **59 Northeastern Coastal Zone**: local lists for part of it: the Hudson Valley (try Kingston); the Connecticut River valley (try Northampton). General lists elsewhere
+- **59 Northeastern Coastal Zone**: local lists for part of it: the Hudson Valley (try Kingston); the Connecticut River valley (try Northampton); the lower Hudson estuary (try New York). General lists elsewhere
 - **60 Northern Allegheny Plateau**: local lists for part of it: the Hudson Valley (try Kingston). General lists elsewhere
 - **61 Erie Drift Plain**: general lists only
 - **82 Acadian Plains and Hills**: general lists only
-- **83 Eastern Great Lakes Lowlands**: general lists only
+- **83 Eastern Great Lakes Lowlands**: local lists for part of it: the Hudson Valley (try Kingston). General lists elsewhere
 
 ### 8.2 Central USA Plains
 
@@ -173,32 +216,32 @@ In plainer terms, the big empty stretches are:
 ### 8.3 Southeastern USA Plains
 
 - **33 East Central Texas Plains**: local lists for part of it: the Texas Hill Country (try Austin). General lists elsewhere
-- **35 South Central Plains**: general lists only
-- **45 Piedmont**: general lists only
+- **35 South Central Plains**: own lists: the longleaf pine plains (try Thomasville)
+- **45 Piedmont**: own lists: the Piedmont (try Atlanta)
 - **64 Northern Piedmont**: local lists for part of it: the Chesapeake Bay (try Annapolis); the lower Hudson estuary (try New York). General lists elsewhere
-- **65 Southeastern Plains**: local lists for part of it: the Chesapeake Bay (try Annapolis). General lists elsewhere
+- **65 Southeastern Plains**: own lists: the longleaf pine plains (try Thomasville). Local lists inside it: the Chesapeake Bay
 - **71 Interior Plateau**: general lists only
 - **72 Interior River Valleys and Hills**: general lists only
 - **74 Mississippi Valley Loess Plains**: general lists only
 
 ### 8.4 Ozark/Ouachita-Appalachian Forests
 
-- **36 Ouachita Mountains**: general lists only
-- **37 Arkansas Valley**: general lists only
-- **38 Boston Mountains**: general lists only
-- **39 Ozark Highlands**: general lists only
+- **36 Ouachita Mountains**: own lists: the Ozarks and Ouachitas (try Eureka Springs)
+- **37 Arkansas Valley**: own lists: the Ozarks and Ouachitas (try Eureka Springs)
+- **38 Boston Mountains**: own lists: the Ozarks and Ouachitas (try Eureka Springs)
+- **39 Ozark Highlands**: own lists: the Ozarks and Ouachitas (try Eureka Springs)
 - **66 Blue Ridge**: local lists for part of it: the southern Appalachians (try Asheville). General lists elsewhere
-- **67 Ridge and Valley**: local lists for part of it: the southern Appalachians (try Asheville). General lists elsewhere
+- **67 Ridge and Valley**: local lists for part of it: the southern Appalachians (try Asheville); the Hudson Valley (try Kingston). General lists elsewhere
 - **68 Southwestern Appalachians**: local lists for part of it: the southern Appalachians (try Asheville). General lists elsewhere
 - **69 Central Appalachians**: local lists for part of it: the southern Appalachians (try Asheville). General lists elsewhere
 - **70 Western Allegheny Plateau**: local lists for part of it: the southern Appalachians (try Asheville). General lists elsewhere
 
 ### 8.5 Mississippi Alluvial and Southeast USA Coastal Plains
 
-- **63 Middle Atlantic Coastal Plain**: local lists for part of it: the Chesapeake Bay (try Annapolis). General lists elsewhere
-- **73 Mississippi Alluvial Plain**: general lists only
-- **75 Southern Coastal Plain**: general lists only
-- **84 Atlantic Coastal Pine Barrens**: general lists only
+- **63 Middle Atlantic Coastal Plain**: local lists for part of it: the Chesapeake Bay (try Annapolis); the Lowcountry (try Charleston). General lists elsewhere
+- **73 Mississippi Alluvial Plain**: own lists: the Mississippi Delta (try Clarksdale). Local lists inside it: the bayous and coastal marsh
+- **75 Southern Coastal Plain**: local lists for part of it: north and central Florida (try Gainesville); the Lowcountry (try Charleston); the Everglades (try Homestead). General lists elsewhere
+- **84 Atlantic Coastal Pine Barrens**: local lists for part of it: the lower Hudson estuary (try New York). General lists elsewhere
 
 
 ## 9. Great Plains
@@ -218,21 +261,21 @@ In plainer terms, the big empty stretches are:
 
 ### 9.4 South Central Semi-Arid Prairies
 
-- **25 High Plains**: own lists: the High Plains (try Amarillo)
-- **26 Southwestern Tablelands**: general lists only
+- **25 High Plains**: own lists: the High Plains (try Amarillo). Local lists inside it: the Colorado Rockies
+- **26 Southwestern Tablelands**: local lists for part of it: the Colorado Rockies (try Estes Park); the upper Rio Grande (try Santa Fe). General lists elsewhere
 - **27 Central Great Plains**: general lists only
 - **28 Flint Hills**: own lists: the Flint Hills (try Cottonwood Falls)
-- **29 Cross Timbers**: general lists only
+- **29 Cross Timbers**: local lists for part of it: the Texas Hill Country (try Austin). General lists elsewhere
 - **30 Edwards Plateau**: local lists for part of it: the Texas Hill Country (try Austin). General lists elsewhere
 - **32 Texas Blackland Prairies**: local lists for part of it: the Texas Hill Country (try Austin). General lists elsewhere
 
 ### 9.5 Texas-Louisiana Coastal Plain
 
-- **34 Western Gulf Coastal Plain**: general lists only
+- **34 Western Gulf Coastal Plain**: own lists: the Gulf coastal prairie (try Houston). Local lists inside it: the bayous and coastal marsh
 
 ### 9.6 Tamaulipas-Texas Semiarid Plain
 
-- **31 Southern Texas Plains**: general lists only
+- **31 Southern Texas Plains**: local lists for part of it: the Texas Hill Country (try Austin). General lists elsewhere
 
 
 ## 10. North American Deserts
@@ -241,15 +284,15 @@ In plainer terms, the big empty stretches are:
 
 - **10 Columbia Plateau**: own lists: the Columbia Plateau (try Pendleton)
 - **12 Snake River Plain**: general lists only
-- **13 Central Basin and Range**: local lists for part of it: the Eastern Sierra (try Bishop). General lists elsewhere
+- **13 Central Basin and Range**: local lists for part of it: the Eastern Sierra (try Bishop); the Wasatch Front (try Salt Lake City). General lists elsewhere
 - **18 Wyoming Basin**: local lists for part of it: the Colorado Rockies (try Estes Park). General lists elsewhere
 - **20 Colorado Plateaus**: local lists for part of it: Utah's canyon country (try Moab); the Colorado Rockies (try Estes Park). General lists elsewhere
-- **22 Arizona/New Mexico Plateau**: local lists for part of it: the upper Rio Grande (try Santa Fe); the Colorado Rockies (try Estes Park). General lists elsewhere
-- **80 Northern Basin and Range**: own lists: the northern Great Basin (try Burns)
+- **22 Arizona/New Mexico Plateau**: local lists for part of it: the Colorado Rockies (try Estes Park); the upper Rio Grande (try Santa Fe). General lists elsewhere
+- **80 Northern Basin and Range**: own lists: the northern Great Basin (try Burns). Local lists inside it: the Oregon high desert
 
 ### 10.2 Warm Deserts
 
-- **14 Mojave Basin and Range**: general lists only
+- **14 Mojave Basin and Range**: local lists for part of it: the Eastern Sierra (try Bishop). General lists elsewhere
 - **24 Chihuahuan Deserts**: own lists: the Chihuahuan Desert (try Big Bend)
 - **81 Sonoran Basin and Range**: local lists for part of it: the Sonoran Desert (try Tucson). General lists elsewhere
 
@@ -258,7 +301,7 @@ In plainer terms, the big empty stretches are:
 
 ### 11.1 Mediterranean California
 
-- **6 Central California Foothills and Coastal Mountains**: local lists for part of it: the Bay Area (try Oakland); the oak and chaparral foothills (try Auburn); San Francisco and the Peninsula (try San Francisco); Monterey Bay and the Santa Cruz Mountains (try Santa Cruz); west Sonoma County (try Sebastopol). General lists elsewhere
+- **6 Central California Foothills and Coastal Mountains**: local lists for part of it: the oak and chaparral foothills (try Auburn); the Bay Area (try Oakland); Monterey Bay and the Santa Cruz Mountains (try Santa Cruz); west Sonoma County (try Sebastopol); San Francisco and the Peninsula (try San Francisco). General lists elsewhere
 - **7 Central California Valley**: own lists: the Central Valley (try Davis). Local lists inside it: the Bay Area, the oak and chaparral foothills
 - **8 Southern California Mountains**: general lists only
 - **85 Southern California/Northern Baja Coast**: local lists for part of it: the Santa Monica Mountains (try Topanga). General lists elsewhere
@@ -282,5 +325,4 @@ In plainer terms, the big empty stretches are:
 
 ### 15.4 Everglades
 
-- **76 Southern Florida Coastal Plain**: local lists for part of it: the Everglades (try Homestead). General lists elsewhere
-
+- **76 Southern Florida Coastal Plain**: own lists: the Everglades (try Homestead)

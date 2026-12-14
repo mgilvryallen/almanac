@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 40 other American bioregions, from Juneau and the Flint Hills to Big Bend and the Chesapeake. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 48 other American bioregions, from Juneau and the Flint Hills to Big Bend, the Lowcountry and the bayous. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -2695,6 +2695,209 @@ const REGIONS = [
             ['09-01', '11-15', 'Cranes and waterfowl passing south'],
             ['11-01', '03-31', 'Mule deer and pronghorn on the winter range']
         ]
+    },
+    {
+        id: 'lowcountry', name: 'the Lowcountry', scene: 'lowcountry', featured: true,
+        try: { lat: 32.7765, lon: -79.9311, name: 'Charleston', label: 'Charleston, South Carolina', tz: 'America/New_York' },
+        match: p => p.lat > 31.0 && p.lat < 33.6 && [63, 75].includes(ecoAt(p)) && p.lon > lowcountryCoast(p.lat) - 0.55,
+        season: [
+            ['Ducks on the old rice fields', 'Oyster roasts', 'Mild gray days', 'Live oaks green all winter'],
+            ['Camellias', 'Shad running up the rivers', 'Ospreys back', 'The first warm spells'],
+            ['Azaleas', 'Wisteria and Carolina jessamine', 'Ospreys nesting', 'Alligators out sunning'],
+            ['Painted buntings back', 'Warblers passing through', 'Pollen', 'Magnolias budding'],
+            ['Loggerheads nesting on the barrier islands', 'Shrimp boats out', 'Magnolias', 'Fireflies'],
+            ['Hot humid days', 'Wood storks in the marsh', 'Afternoon storms', 'Fireflies'],
+            ['Heat', 'Loggerhead nests on the beaches', 'No-see-ums at dusk', 'Blue crabs'],
+            ['The hottest weeks', 'Turtle hatchlings heading for the sea', 'Hurricane season', 'Afternoon storms'],
+            ['Hurricanes some years', 'King tides in the marsh', 'Spartina flowering', 'White shrimp'],
+            ['White shrimp at their best', 'Mullet running', 'Marsh going gold', 'Monarchs on the dunes'],
+            ['Oyster season', 'Marsh gold', 'Ducks arriving', 'Cool clear days'],
+            ['Oyster roasts', 'Ducks and wading birds', 'Mild days', 'Live oaks green']
+        ],
+        moves: [
+            ['05-01', '08-31', 'Loggerhead sea turtles nesting on the beaches'],
+            ['07-15', '10-31', 'Loggerhead hatchlings heading for the sea'],
+            ['04-15', '10-15', 'Painted buntings here for the summer'],
+            ['06-01', '10-31', 'Wood storks feeding in the marshes'],
+            ['10-01', '11-30', 'Mullet running down the coast'],
+            ['11-01', '03-15', 'Ducks wintering on the old rice fields']
+        ]
+    },
+    {
+        id: 'bayou', name: 'the bayous and coastal marsh', scene: 'bayou', featured: true,
+        try: { lat: 29.9511, lon: -90.0715, name: 'New Orleans', label: 'New Orleans, Louisiana', tz: 'America/Chicago' },
+        match: p => { if (p.lat > 30.6 || p.lon < -93.9 || p.lon > -89.0) return false; const c = ecoAt(p); return (c === 73 && p.lon > -92.2) || (c === 34 && p.lat < 29.85); },
+        season: [
+            ['Ducks and geese wintering in the marsh', 'Cypress bare', 'Mild damp days', 'Oysters'],
+            ['Crawfish season starting', 'Irises budding', 'Red maples flowering in the swamps', 'Carnival parades'],
+            ['Louisiana irises blooming', 'Cypress leafing out', 'Crawfish', 'Wisteria'],
+            ['Warblers and orioles dropping in after crossing the Gulf', 'Crawfish at their peak', 'Alligators out', 'Magnolias'],
+            ['Alligators nesting', 'Brown shrimp season', 'Magnolias', 'Heat starting'],
+            ['Hurricane season begins', 'Hot humid days', 'Afternoon storms', 'Fireflies'],
+            ['Heat', 'Storms', 'Blue crabs', 'American lotus blooming in the swamps'],
+            ['The hottest weeks', 'Hurricane season at its peak', 'White shrimp', 'Afternoon storms'],
+            ['Hurricanes some years', 'Hummingbirds and warblers passing south', 'Teal arriving', 'Cooler mornings at last'],
+            ['Cypress turning rust', 'Ducks arriving', 'The first cool fronts', 'Satsumas'],
+            ['Cypress needles dropping', 'Ducks and geese by the thousand', 'Oysters', 'Pecans'],
+            ['Ducks in the marsh', 'Cypress bare', 'Oysters', 'Mild gray days']
+        ],
+        moves: [
+            ['03-25', '05-10', 'Songbirds landing on the coast after crossing the Gulf in one night'],
+            ['08-15', '10-31', 'Hummingbirds and warblers gathering to cross the Gulf south'],
+            ['09-01', '10-31', 'Blue-winged teal arriving, first of the ducks'],
+            ['11-01', '02-28', 'Ducks and geese wintering in the coastal marsh']
+        ]
+    },
+    {
+        id: 'piedmont', name: 'the Piedmont', scene: 'piedmont', l3: [45],
+        try: { lat: 33.749, lon: -84.388, name: 'Atlanta', label: 'Atlanta, Georgia', tz: 'America/New_York' },
+        season: [
+            ['Bare oaks and green pines', 'Red clay showing', 'Juncos and white-throated sparrows', 'Cold snaps between mild days'],
+            ['Red maples flowering', 'Daffodils', 'Spring peepers', 'Bluebirds checking the nest boxes'],
+            ['Redbuds', 'Dogwoods starting', 'Purple martins back', 'Pear trees white along the roads'],
+            ['Dogwoods and azaleas', 'Pine pollen yellow on everything', 'Warblers passing', 'Hummingbirds back'],
+            ['Mountain laurel', 'Fireflies', 'Thunderstorms', 'Magnolias'],
+            ['Heat and humidity', 'Fireflies', 'Blackberries', 'Cicadas'],
+            ['Heat', 'Afternoon storms', 'Kudzu over everything', 'Peaches'],
+            ['The hottest weeks', 'Katydids at night', 'Muscadines', 'Tropical storm rain some years'],
+            ['Muscadines and scuppernongs', 'Monarchs passing', 'Hummingbirds leaving', 'Goldenrod'],
+            ['Sourwoods and dogwoods red', 'Maples and hickories turning', 'Cool clear days', 'Persimmons'],
+            ['Oaks turning', 'Leaves down', 'White-throated sparrows back', 'First frosts'],
+            ['Bare woods', 'Holly berries', 'Winter birds at the feeders', 'Short gray days']
+        ],
+        moves: [
+            ['03-15', '05-15', 'Warblers passing north'],
+            ['03-01', '09-15', 'Purple martins here for the summer, wintering in Brazil'],
+            ['04-01', '09-30', 'Ruby-throated hummingbirds here for the summer'],
+            ['09-15', '10-31', 'Monarchs passing south'],
+            ['10-15', '04-15', 'White-throated sparrows and juncos wintering']
+        ]
+    },
+    {
+        id: 'pineplains', name: 'the longleaf pine plains', scene: 'pineplains', l3: [65, 35],
+        try: { lat: 30.8366, lon: -83.9788, name: 'Thomasville', label: 'Thomasville, Georgia', tz: 'America/New_York' },
+        season: [
+            ['Quail season on the old plantations', 'Robins by the thousand', 'Mild days between cold fronts', 'Longleaf green over brown wiregrass'],
+            ['Prescribed burns across the pinelands', 'Red-cockaded woodpeckers at their cavity trees', 'Carolina jessamine', 'Sandhill cranes passing north'],
+            ['The burned ground greening', 'Dogwoods', 'Longleaf candles growing', 'Gopher tortoises out'],
+            ['Pitcher plants flowering in the bogs', 'Bobwhites calling', 'Warblers passing', 'Pine pollen'],
+            ['Red-cockaded woodpeckers raising young', 'Magnolias', 'Heat starting', 'Fireflies'],
+            ['Thunderstorms every afternoon', 'Lightning-season fires', 'Fireflies', 'Blackberries'],
+            ['Heat', 'Storms', 'Cicadas', 'Watermelons'],
+            ['The hottest weeks', 'Gopher tortoise eggs hatching', 'Muscadines', 'Hurricane season'],
+            ['Wiregrass flowering after summer fires', 'Longleaf cones ripening', 'Goldenrod', 'Hummingbirds leaving'],
+            ['Longleaf seed falling in a good year', 'Blazing star and asters', 'Pecans', 'Monarchs passing'],
+            ['Pecan harvest', 'Sandhill cranes arriving', 'Quail season opens', 'Sweetgums turning'],
+            ['Mild gray days', 'Robins and cedar waxwings', 'Camellias', 'Ducks on the ponds']
+        ],
+        moves: [
+            ['11-01', '02-28', 'Sandhill cranes passing and wintering in south Georgia and north Florida'],
+            ['12-01', '02-28', 'Robins and cedar waxwings by the flock'],
+            ['03-20', '05-10', 'Warblers passing north'],
+            ['09-20', '11-10', 'Monarchs passing south']
+        ]
+    },
+    {
+        id: 'florida', name: 'north and central Florida', scene: 'florida',
+        try: { lat: 29.6516, lon: -82.3248, name: 'Gainesville', label: 'Gainesville, Florida', tz: 'America/New_York' },
+        // the Florida end of the southern coastal plain, from the Apalachicola east; the Gulf coast west of it keeps the general lists
+        match: p => p.lat < 30.72 && p.lon > -84.95 && ecoAt(p) === 75,
+        season: [
+            ['Sandhill cranes wintering on the prairies', 'Manatees in the springs', 'Mild days, a few frosts', 'Robins'],
+            ['Red maples flowering', 'Azaleas', 'Ospreys back on their nests', 'Swallow-tailed kites back at the end of the month'],
+            ['Orange blossoms', 'Swallow-tailed kites over the pines', 'Ospreys nesting', 'Cranes leaving'],
+            ['Magnolias', 'Warblers passing', 'Gopher tortoises out', 'The dry season at its driest'],
+            ['Lovebugs', 'Sea turtles nesting on the beaches', 'Wildfires some years', 'Heat starting'],
+            ['The rains begin: storms every afternoon', 'Frogs chorusing after the rain', 'Blackberries', 'Heat'],
+            ['Afternoon storms', 'Heat', 'Sea turtles hatching', 'Springs crowded with swimmers'],
+            ['Hurricane season', 'Storms', 'Swallow-tailed kites gathering to leave', 'The hottest weeks'],
+            ['Lovebugs again', 'Hurricanes some years', 'Warblers and hummingbirds passing south', 'The rains easing'],
+            ['The dry season starts', 'The first cool fronts', 'Monarchs passing', 'Muscadines'],
+            ['Cranes coming down from the north', 'Manatees moving into the springs', 'Sweetgums and maples turning', 'Oranges'],
+            ['Manatees in the springs', 'Citrus harvest', 'Cranes on the prairies', 'Cool dry days']
+        ],
+        moves: [
+            ['11-15', '03-15', 'Manatees sheltering in the warm springs'],
+            ['11-01', '03-10', 'Sandhill cranes from the north wintering on the prairies'],
+            ['02-25', '08-31', 'Swallow-tailed kites here for the summer, back to South America after'],
+            ['05-01', '10-31', 'Sea turtles nesting on the beaches'],
+            ['04-20', '05-31', 'Lovebugs swarming'],
+            ['08-25', '09-30', 'Lovebugs swarming again']
+        ]
+    },
+    {
+        id: 'delta', name: 'the Mississippi Delta', scene: 'delta', l3: [73],
+        try: { lat: 34.2001, lon: -90.5709, name: 'Clarksdale', label: 'Clarksdale, Mississippi', tz: 'America/Chicago' },
+        season: [
+            ['Snow geese and ducks on the flooded fields', 'Bare cypress in the brakes', 'Gray cold days', 'Bald eagles'],
+            ['Geese leaving', 'Fields being turned', 'Red maples', 'Mud'],
+            ['Planting starts', 'Redbuds', 'Cypress greening', 'The river rising'],
+            ['Planting', 'The river high', 'Warblers passing', 'Swallows over the fields'],
+            ['Cotton and soybeans coming up', 'Mississippi kites back', 'Fireflies', 'Heat starting'],
+            ['Heat', 'Fields green to the horizon', 'Crop dusters at dawn', 'Thunderstorms'],
+            ['Cotton blooming white and pink', 'Heat and humidity', 'Cicadas', 'Storms'],
+            ['The hottest weeks', 'Cotton bolls filling', 'Kites gathering to leave', 'Dust on the roads'],
+            ['Cotton bolls opening', 'Harvest starting', 'Hummingbirds passing', 'The river low'],
+            ['Cotton harvest', 'Rice and soybeans in', 'Monarchs passing', 'Cypress turning'],
+            ['Fields bare', 'Ducks and geese arriving', 'Cypress rust', 'Pecans'],
+            ['Ducks and geese on the flooded fields', 'Bare cypress', 'Cold rain', 'Short gray days']
+        ],
+        moves: [
+            ['11-01', '02-28', 'Snow geese and ducks wintering on the flooded fields of the Mississippi Flyway'],
+            ['04-20', '09-15', 'Mississippi kites here for the summer'],
+            ['03-20', '05-10', 'Warblers passing north up the river'],
+            ['09-15', '10-31', 'Monarchs passing south']
+        ]
+    },
+    {
+        id: 'gulfprairie', name: 'the Gulf coastal prairie', scene: 'gulfprairie', l3: [34],
+        try: { lat: 29.7604, lon: -95.3698, name: 'Houston', label: 'Houston, Texas', tz: 'America/Chicago' },
+        season: [
+            ['Whooping cranes down the coast at Aransas', 'Snow geese on the rice fields', 'Mild days between fronts', 'Ducks'],
+            ['Geese leaving', 'Azaleas', 'Prairie-chickens starting to boom', 'The first warm days'],
+            ['Bluebonnets and paintbrush', 'Attwater\'s prairie-chickens booming', 'Purple martins back', 'Crawfish'],
+            ['Spring fallout: songbirds dropping onto the coast after crossing the Gulf', 'Wildflowers', 'Whooping cranes leaving', 'Alligators out'],
+            ['Heat starting', 'Shorebirds on the flats', 'Rice growing', 'Coreopsis and firewheel'],
+            ['Hurricane season begins', 'Heat', 'Afternoon storms', 'Mosquitoes'],
+            ['Heat', 'Storms', 'Rice heading out', 'Cicadas'],
+            ['The hottest weeks', 'Rice harvest', 'Hurricanes some years', 'Cicadas'],
+            ['Hawks and hummingbirds streaming south', 'Hurricanes some years', 'Cooler mornings late in the month', 'Second rice crop'],
+            ['Monarchs passing', 'The first cool fronts', 'Ducks arriving', 'Asters'],
+            ['Geese and ducks back', 'Whooping cranes arriving', 'Grass gone gold', 'Mild days'],
+            ['Geese on the rice fields', 'Whooping cranes', 'Fog off the Gulf', 'Mild days']
+        ],
+        moves: [
+            ['10-25', '04-15', 'Whooping cranes wintering at Aransas, down the coast'],
+            ['10-15', '02-28', 'Snow geese and ducks on the coastal rice fields'],
+            ['02-01', '04-30', 'Attwater\'s prairie-chickens booming on their leks'],
+            ['03-25', '05-10', 'Songbirds landing on the coast after crossing the Gulf'],
+            ['08-15', '10-31', 'Hawks, hummingbirds and kites streaming south along the coast'],
+            ['09-25', '11-10', 'Monarchs passing south']
+        ]
+    },
+    {
+        id: 'ozarks', name: 'the Ozarks and Ouachitas', scene: 'ozarks', l3: [39, 38, 36, 37], featured: true,
+        try: { lat: 36.4011, lon: -93.7379, name: 'Eureka Springs', label: 'Eureka Springs, Arkansas', tz: 'America/Chicago' },
+        season: [
+            ['Bald eagles on the lakes', 'Bare oaks and hickories', 'Cedars green on the glades', 'Ice storms some years'],
+            ['Ozark witch hazel flowering', 'Woodcock displaying at dusk', 'Spring peepers', 'Rivers rising'],
+            ['Redbuds and serviceberry', 'Morels', 'Rivers high', 'Bloodroot and trout lilies in the hollows'],
+            ['Dogwoods', 'Morels', 'Warblers back', 'Wildflowers in the hollows'],
+            ['Fireflies', 'Rivers clearing for floating', 'Glades flowering', 'Whip-poor-wills at night'],
+            ['Float trips', 'Blackberries', 'Fireflies', 'Heat'],
+            ['Heat', 'Cicadas', 'Chiggers', 'Afternoon storms'],
+            ['The hottest weeks', 'Katydids', 'Pawpaws starting', 'Hummingbirds feeding up'],
+            ['Pawpaws', 'Elk bugling along the Buffalo', 'Asters on the glades', 'Black walnuts falling'],
+            ['Maples, oaks and hickories turning', 'Elk bugling', 'Persimmons', 'Hawks passing'],
+            ['Leaves down', 'Eagles arriving', 'First hard frosts', 'Deer season'],
+            ['Eagles on the lakes', 'Bare woods', 'Cedars green', 'Short gray days']
+        ],
+        moves: [
+            ['11-15', '02-28', 'Bald eagles wintering on the lakes'],
+            ['09-10', '10-20', 'Elk bugling along the Buffalo River'],
+            ['04-01', '09-30', 'Ruby-throated hummingbirds here for the summer'],
+            ['04-10', '05-15', 'Warblers coming back up the hollows']
+        ]
     }
 ];
 const ELSEWHERE = { id: 'other', name: null, scene: 'rolling', season: null, moves: null };
@@ -3098,7 +3301,7 @@ const GENERAL = {
         ]
     },
     '9.5': {
-        name: 'the Texas and Louisiana coastal prairie', scene: 'chesapeake',
+        name: 'the Texas and Louisiana coastal prairie', scene: 'gulfprairie',
         season: [
             ['Whooping cranes on the coast', 'Geese and ducks on the rice fields', 'Mild days between fronts'],
             ['Ducks and geese', 'The first warm days', 'Azaleas blooming'],
@@ -3236,7 +3439,7 @@ const GENERAL = {
         ]
     },
     '8.5': {
-        name: 'the southern coastal plains', scene: 'chesapeake',
+        name: 'the southern coastal plains', scene: 'lowcountry',
         season: [
             ['Ducks and geese wintering on the sounds', 'Mild damp days', 'Live oaks and pines green'],
             ['Camellias', 'The first warm spells', 'Ducks and swans'],
@@ -3456,6 +3659,17 @@ function generalRegion(key, code) {
         };
     }
     return GENERAL_SEEN[id];
+}
+
+// The Lowcountry's coast runs on a slant from Georgia up to Cape Romain: the line of longitude it reaches at each latitude
+function lowcountryCoast(lat) {
+    const pts = [[30.7, -81.45], [31.6, -81.15], [32.05, -80.85], [32.5, -80.4], [32.8, -79.85], [33.4, -79.15], [33.8, -78.7]];
+    if (lat <= pts[0][0]) return pts[0][1];
+    for (let k = 1; k < pts.length; k++) if (lat <= pts[k][0]) {
+        const [a, b] = [pts[k - 1], pts[k]];
+        return a[1] + (b[1] - a[1]) * (lat - a[0]) / (b[0] - a[0]);
+    }
+    return pts[pts.length - 1][1];
 }
 
 function regionFor(p) {
@@ -3905,6 +4119,109 @@ const LAND = {
             { lat: 43.3, lon: -118.9, km: 110, short: 'Northern Paiute land', people: 'Northern Paiute bands, among them the Wadatika around Malheur Lake',
               today: 'Burns Paiute Tribe, descendants of the Wadatika, "named for the wada seeds collected near Malheur Lake"' }
         ]
+    },
+    piedmont: {
+        short: 'Muscogee, Cherokee and Catawba land',
+        people: 'Muscogee (Creek) towns in the Georgia and Alabama Piedmont, with the Cherokee to the north; Catawba, Cheraw, Wateree, Waxhaw and other Siouan-speaking peoples in the Carolinas; Saponi, Occaneechi and Tuscarora farther north',
+        today: 'Muscogee (Creek) Nation and Cherokee Nation, both moved west to Oklahoma in the 1830s; the Eastern Band of Cherokee Indians and the Catawba Indian Nation, still here; and in North Carolina the Haliwa-Saponi, Occaneechi Band of the Saponi Nation, Sappony, Coharie, Lumbee and Waccamaw Siouan',
+        note: 'The Piedmont runs from Alabama to Virginia, so the nations change a lot along it. Atlanta, Charlotte and Raleigh have their own lines.',
+        src: 'Emory University and Oglethorpe University land acknowledgments; Georgia Historical Society (Standing Peach Tree); UNC Charlotte; NC State University',
+        places: [
+            { lat: 33.75, lon: -84.39, km: 60, short: 'Muscogee (Creek) land',
+              names: [['Standing Peach Tree', 'Muscogee (Creek)', 'a Creek village on both banks of the Chattahoochee at the mouth of Peachtree Creek. Whether it was named for a pitch tree or a peach tree isn\'t known', true]],
+              people: 'Muscogee (Creek), with the Cherokee to the north and west',
+              today: 'Muscogee (Creek) Nation, in Oklahoma since removal in the 1830s; the Cherokee Nation and the Eastern Band of Cherokee Indians also have ties here' },
+            { lat: 35.23, lon: -80.84, km: 60, short: 'Catawba land',
+              people: 'Catawba, Cheraw, Sugeree, Wateree and Waxhaw peoples; the Catawba, Cherokee, Congaree and Saponi met and traded where Charlotte is now',
+              today: 'Catawba Indian Nation, near Rock Hill in South Carolina' },
+            { lat: 35.78, lon: -78.64, km: 70, short: 'Tuscarora, Saponi and Occaneechi land',
+              today: 'Haliwa-Saponi, Occaneechi Band of the Saponi Nation, Sappony, Coharie, Lumbee, Meherrin and Waccamaw Siouan, recognized by North Carolina, and the Eastern Band of Cherokee Indians' }
+        ]
+    },
+    pineplains: {
+        short: 'Muscogee, Choctaw and Caddo land',
+        people: 'Muscogee (Creek) towns across south Georgia and Alabama, and the Apalachee near the Florida line; Choctaw and Chickasaw in Mississippi; Caddo in the pinelands of Louisiana, east Texas and southern Arkansas; Siouan-speaking peoples in the Carolina sandhills',
+        today: 'Muscogee (Creek) Nation, the Choctaw Nation of Oklahoma, the Chickasaw Nation and the Caddo Nation, all made to move to Oklahoma; the Poarch Band of Creek Indians in Alabama, the Mississippi Band of Choctaw Indians and the Seminole Tribe of Florida, still here',
+        note: 'Most of these nations were forced west in the 1830s. Thomasville and Shreveport have their own lines.',
+        src: 'New Georgia Encyclopedia (Thomas County); Encyclopedia of Arkansas (Caddo Nation); Florida State University land acknowledgment',
+        places: [
+            { lat: 30.84, lon: -83.98, km: 70, short: 'Apalachee and Lower Muscogee land',
+              people: 'The Apalachee, and later the Lower Muscogee (Creek)',
+              today: 'Muscogee (Creek) Nation; the Seminole Tribe of Florida and the Miccosukee Tribe of Indians of Florida, whose people came partly from the Lower Creek towns' },
+            { lat: 32.52, lon: -93.75, km: 120, short: 'Caddo land',
+              names: [['Kadohadacho', 'Caddo', '"Caddo" is short for it. The second half means keen or sharp; the first may come from caddi, a community leader']],
+              people: 'Caddo towns all along both sides of the Red River, from near Fulton, Arkansas, down to Shreveport',
+              today: 'Caddo Nation, with its seat near Binger, Oklahoma' }
+        ]
+    },
+    lowcountry: {
+        short: 'Kiawah, Etiwan and Stono land',
+        people: 'Small coastal nations, each tied to its own river or island: the Kiawah on the Ashley, the Etiwan on the Cooper, the Stono on the Stono; the Wando and Sewee to the north; the Edisto, Escamacu and Yamasee toward Beaufort; and the Guale on the Georgia coast',
+        today: 'Most of these nations were broken up by war, disease and the Indian slave trade in the 1700s. Native communities near the coast today include the Edisto Natchez-Kusso and the Wassamasaw Tribe of Varnertown Indians, and the Catawba Indian Nation is upstate',
+        note: 'The Lowcountry was also home for generations to the Gullah Geechee people, descendants of enslaved West Africans on the rice and cotton plantations, who still live on the Sea Islands.',
+        src: 'Charleston County Public Library; South Carolina State Library (Native American communities); South Carolina Department of Archives and History',
+        places: [
+            { lat: 32.78, lon: -79.93, km: 40, names: [['Kiawah', 'Kiawah', 'the people on the Ashley River, the name now on Kiawah Island']],
+              people: 'The Kiawah on the Ashley River, the Etiwan on the Cooper and the Stono on the Stono River; the Wando and Sewee to the north' }
+        ]
+    },
+    florida: {
+        short: 'Timucua, Apalachee and Seminole land',
+        people: 'Timucua-speaking peoples across the north and center of the peninsula, among them the Potano around Gainesville; the Apalachee west of the Aucilla; the Tocobaga and Uzita on Tampa Bay; and from the 1700s the Seminole, who came partly from the Muscogee (Creek) towns',
+        today: 'Seminole Tribe of Florida and Miccosukee Tribe of Indians of Florida; the Seminole Nation of Oklahoma and the Muscogee (Creek) Nation, moved west',
+        src: 'University of Florida and Florida State University land acknowledgments; Visit Tallahassee (Apalachee Legacy)',
+        places: [
+            { lat: 30.44, lon: -84.28, km: 50, short: 'Apalachee and Muscogee land',
+              names: [['Talwa ahassi', 'Muscogee (Creek)', '"old town" or "old fields", the root of Tallahassee: the name the Creeks gave a town here after seeing the Apalachee\'s fields and mounds'],
+                      ['Anhaica', 'Apalachee', 'the Apalachee\'s main town, near downtown\'s Cascades Park, where de Soto\'s army spent the winter of 1539']],
+              people: 'The Apalachee, between the Aucilla and Ochlockonee Rivers, perhaps 25,000 of them before the Spanish came; later the Muscogee (Creek) and the Seminole' },
+            { lat: 29.65, lon: -82.32, km: 50, short: 'Potano and Seminole land',
+              people: 'The Potano, a Timucua people, and later the Alachua Seminole' },
+            { lat: 27.95, lon: -82.46, km: 60, short: 'Tocobaga and Uzita land',
+              people: 'The Tocobaga at the head of Tampa Bay and the Uzita on its southern shore; the Calusa farther south; later the Seminole' }
+        ]
+    },
+    bayou: {
+        here: true,
+        short: 'Chitimacha, Houma and Choctaw land',
+        names: [['Bulbancha', 'Choctaw', '"the place of other languages", the Choctaw name for where New Orleans is, for all the peoples who met and traded there']],
+        people: 'Chitimacha (Sitimaxa) on the Atchafalaya and the bayous west of the river; Houma (Uma), Bayogoula, Acolapissa and Quinipissa along the river and the coast; Choctaw, Biloxi, Tunica and Atakapa-Ishak nearby',
+        today: 'Chitimacha Tribe of Louisiana and Tunica-Biloxi Tribe, federally recognized; the United Houma Nation, the Grand Caillou/Dulac Band and the Pointe-au-Chien Tribe, recognized by Louisiana; and Choctaw people who still live here',
+        note: 'Many of the bayou tribes are losing their land to the Gulf as the marsh washes away.',
+        src: '64 Parishes (Bulbancha and the peoples who met there); National Park Service, Lower Mississippi Delta',
+        places: [
+            { lat: 29.6, lon: -90.72, km: 50, short: 'Houma land',
+              names: [['Uma', 'Houma', 'the Houma\'s own name for themselves']],
+              people: 'Houma, who moved down the bayous from upriver in the 1700s' }
+        ]
+    },
+    delta: {
+        short: 'Choctaw, Chickasaw and Tunica land',
+        people: 'Choctaw across the southern Delta and Chickasaw to the north; the Tunica, Yazoo and Koroa on the Yazoo River; the Quapaw across the Mississippi in Arkansas; and long before them, the mound builders whose mounds still stand in the fields',
+        today: 'Mississippi Band of Choctaw Indians, Jena Band of Choctaw Indians, Choctaw Nation of Oklahoma, Chickasaw Nation, Tunica-Biloxi Tribe and the Quapaw Nation',
+        note: 'The Choctaw gave up the last of their Mississippi land at Dancing Rabbit Creek in 1830, and most were forced west.',
+        src: 'National Park Service, Lower Mississippi Delta; Coahoma County\'s name via Wikipedia',
+        places: [
+            { lat: 34.2, lon: -90.57, km: 60, names: [['Coahoma', 'Choctaw', '"red panther", the county\'s name']] }
+        ]
+    },
+    gulfprairie: {
+        short: 'Atakapa-Ishak and Karankawa land',
+        people: 'Atakapa-speaking peoples on the upper coast, among them the Akokisa on Galveston Bay, from West Bay to the Sabine; the Bidai inland on the Trinity; the Karankawa down the coast from Galveston Island to Corpus Christi Bay; the Chitimacha and Atakapa on the Louisiana prairie',
+        today: 'The Atakapa-Ishak Nation of Texas and Louisiana, the Karankawa Kadla, and the Alabama-Coushatta Tribe of Texas and Coushatta Tribe of Louisiana, who came from Alabama in the 1700s',
+        note: 'The Atakapa-Ishak and the Karankawa today are working to be recognized.',
+        src: 'Texas Parks and Wildlife (Gulf Coast history); Armand Bayou Nature Center (the Akokisa); 64 Parishes',
+        places: [
+            { lat: 29.76, lon: -95.37, km: 80, short: 'Akokisa land',
+              people: 'The Akokisa, an Atakapa people on the bayous and the east side of Galveston Bay; the Karankawa on Galveston Island and down the coast' }
+        ]
+    },
+    ozarks: {
+        short: 'Osage, Caddo and Quapaw land',
+        people: 'Osage across the Ozark plateau, where they hunted from their towns to the north; Caddo in the Ouachitas and along the Arkansas and Red Rivers; Quapaw at the mouth of the Arkansas; later Cherokee and Shawnee who settled for a while before being moved on',
+        today: 'Osage Nation, Caddo Nation and Quapaw Nation, all in Oklahoma; the Cherokee Nation and the Shawnee nations also have ties here',
+        note: 'The Trail of Tears crossed the Ozarks: the Cherokee, Choctaw, Muscogee (Creek), Chickasaw and Seminole were all forced through on their way west.',
+        src: 'University of Arkansas Department of Anthropology; Carroll County, Arkansas; Encyclopedia of Arkansas'
     }
 };
 
@@ -4663,6 +4980,22 @@ function paintFarm(x, y, s, alpha, seed) {
 }
 
 // Furrows or wheat strips: long faint lines that follow the ground
+// Furrows: straight crop rows running away to a point on the horizon, the plainest way to show ground dead flat to the edge
+function paintFurrows(W, yf, alpha, vx, n, depth) {
+    const y0 = yf(vx) + 2;
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(-10, y0 + depth * 1.6);
+    for (let x = -10; x <= W + 10; x += 8) ctx.lineTo(x, yf(x) + 1);
+    ctx.lineTo(W + 10, y0 + depth * 1.6); ctx.closePath(); ctx.clip();
+    ctx.lineWidth = 0.6;
+    for (let k = 0; k <= n; k++) {
+        const u = k / n * 2 - 1;
+        ctx.strokeStyle = ink(alpha * (0.35 + 0.2 * (k % 2)));
+        ctx.beginPath(); ctx.moveTo(vx + u * W * 0.02, y0); ctx.lineTo(vx + u * W * 1.6, y0 + depth * 1.6); ctx.stroke();
+    }
+    ctx.restore();
+}
+
 function paintRows(W, yf, alpha, seed, from, to, n, spread) {
     const r = rng(seed);
     ctx.lineWidth = 0.6;
@@ -4677,6 +5010,154 @@ function paintRows(W, yf, alpha, seed, from, to, n, spread) {
         }
         ctx.stroke();
     }
+}
+
+const dir0 = r => (r() < 0.5 ? -1 : 1);
+
+// Live oaks: a short trunk, heavy limbs reaching out low and sideways, a broad, lumpy crown wider than tall, Spanish moss hanging under it
+function paintLiveOaks(W, yf, alpha, size, seed, xs, moss = true) {
+    const r = rng(seed);
+    ctx.lineCap = 'round';
+    for (const x of xs) {
+        const y = yf(x) + 1, s = size * (0.8 + r() * 0.35), wide = s * (0.75 + r() * 0.3);
+        ctx.fillStyle = ink(Math.min(1, alpha * 1.2));
+        ctx.beginPath();
+        ctx.moveTo(x - s * 0.04, y); ctx.lineTo(x - s * 0.025, y - s * 0.2); ctx.lineTo(x + s * 0.025, y - s * 0.2); ctx.lineTo(x + s * 0.045, y);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = ink(Math.min(1, alpha * 1.1));
+        for (const [dir, reach, rise] of [[-1, 0.6, 0.22], [1, 0.66, 0.2], [dir0(r), 0.25, 0.3]]) {
+            ctx.lineWidth = Math.max(0.8, s * (reach > 0.5 ? 0.04 : 0.03));
+            ctx.beginPath(); ctx.moveTo(x, y - s * 0.16);
+            ctx.quadraticCurveTo(x + dir * wide * reach * 0.4, y - s * (rise - 0.04), x + dir * wide * reach, y - s * (rise + r() * 0.04));
+            ctx.stroke();
+        }
+        for (let j = 0; j < 56; j++) {
+            const u = r() * 2 - 1, cx = x + u * wide * 1.05;
+            const top = y - s * (0.19 + 0.17 * (1 - u * u) + r() * 0.07);
+            const rx = s * (0.05 + r() * 0.07);
+            ctx.fillStyle = ink(alpha * (0.3 + r() * 0.4));
+            ctx.beginPath(); ctx.ellipse(cx, top, rx, rx * (0.5 + r() * 0.2), (r() - 0.5) * 0.4, 0, 2 * PI); ctx.fill();
+        }
+        if (!moss) continue;
+        ctx.strokeStyle = ink(alpha * 0.45); ctx.lineWidth = 0.6;
+        for (let j = 0; j < 14; j++) {
+            const u = r() * 2 - 1, mx = x + u * wide * 0.95, my = y - s * (0.3 + 0.12 * (1 - u * u)), len = s * (0.07 + r() * 0.12);
+            ctx.beginPath(); ctx.moveTo(mx, my); ctx.quadraticCurveTo(mx + (r() - 0.5) * 2, my + len * 0.6, mx + (r() - 0.5) * 1.5, my + len); ctx.stroke();
+        }
+    }
+}
+
+// Longleaf pines: tall straight trunks bare most of the way up, a few crooked limbs at the top ending in tufts of long needles, open grass under them
+function paintLongleaf(W, yf, alpha, size, seed, from, to, gap) {
+    const r = rng(seed);
+    ctx.lineCap = 'round';
+    for (let x = from + r() * gap; x < to; x += gap * (0.6 + r() * 1.1)) {
+        const y = yf(x) + 1, h = size * (0.75 + r() * 0.45), lean = (r() - 0.5) * h * 0.05;
+        const at = f => x + lean * f;
+        ctx.strokeStyle = ink(alpha * 0.8); ctx.lineWidth = Math.max(0.6, h * 0.016);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(at(1), y - h); ctx.stroke();
+        const limbs = 3 + Math.floor(r() * 3);
+        for (let j = 0; j < limbs; j++) {
+            const f = 0.76 + j / limbs * 0.22 + r() * 0.03, ty = y - h * f, tx = at(f);
+            const side = j % 2 ? 1 : -1, reach = h * (0.05 + r() * 0.09);
+            const ex = tx + side * reach, ey = ty - reach * (0.1 + r() * 0.4);
+            ctx.lineWidth = 0.6; ctx.strokeStyle = ink(alpha * 0.7);
+            ctx.beginPath(); ctx.moveTo(tx, ty); ctx.quadraticCurveTo(tx + side * reach * 0.5, ty + reach * 0.1, ex, ey); ctx.stroke();
+            for (let k = 0; k < 4; k++) {
+                ctx.fillStyle = ink(alpha * (0.4 + r() * 0.35));
+                ctx.beginPath(); ctx.ellipse(ex + (r() - 0.5) * h * 0.05, ey + (r() - 0.6) * h * 0.035, h * (0.012 + r() * 0.014), h * (0.01 + r() * 0.01), 0, 0, 2 * PI); ctx.fill();
+            }
+        }
+        for (let k = 0; k < 4; k++) {
+            ctx.fillStyle = ink(alpha * (0.45 + r() * 0.3));
+            ctx.beginPath(); ctx.ellipse(at(1) + (r() - 0.5) * h * 0.04, y - h * (0.99 + r() * 0.03), h * 0.016, h * 0.013, 0, 0, 2 * PI); ctx.fill();
+        }
+    }
+}
+
+// Bald cypress: a swollen, flared base, a tall straight trunk and a flat-topped, ragged crown, knees standing in the water around it
+function paintCypress(W, yf, alpha, size, seed, xs, moss = true) {
+    const r = rng(seed);
+    ctx.lineCap = 'round';
+    for (const x of xs) {
+        const y = yf(x) + 1, h = size * (0.75 + r() * 0.45), base = h * 0.08;
+        ctx.fillStyle = ink(alpha * 0.85);
+        ctx.beginPath();
+        ctx.moveTo(x - base, y); ctx.quadraticCurveTo(x - h * 0.018, y - h * 0.06, x - h * 0.016, y - h * 0.22);
+        ctx.lineTo(x - h * 0.008, y - h * 0.86); ctx.lineTo(x + h * 0.008, y - h * 0.86); ctx.lineTo(x + h * 0.016, y - h * 0.22);
+        ctx.quadraticCurveTo(x + h * 0.018, y - h * 0.06, x + base, y); ctx.closePath(); ctx.fill();
+        // a few crooked limbs out of the upper trunk, each ending in a feathery spray of needles hanging down; the top flat and ragged
+        const ends = [];
+        for (let j = 0; j < 5; j++) {
+            const ly = y - h * (0.6 + j * 0.06 + r() * 0.05), side = j % 2 ? 1 : -1, reach = h * (0.05 + r() * 0.12) * (j > 3 ? 1.3 : 1);
+            const ex = x + side * reach, ey = ly - reach * (0.2 + r() * 0.3);
+            ctx.strokeStyle = ink(alpha * 0.7); ctx.lineWidth = 0.7;
+            ctx.beginPath(); ctx.moveTo(x, ly); ctx.quadraticCurveTo(x + side * reach * 0.6, ly, ex, ey); ctx.stroke();
+            ends.push([ex, ey, reach]);
+        }
+        ends.push([x + (r() - 0.5) * h * 0.06, y - h * 0.9, h * 0.16]);
+        for (const [ex, ey, reach] of ends) {
+            const wdt = h * 0.05 + reach * 0.5;
+            for (let k = 0; k < 4; k++) {
+                ctx.fillStyle = ink(alpha * (0.22 + r() * 0.25));
+                ctx.beginPath(); ctx.ellipse(ex + (r() * 2 - 1) * wdt * 0.6, ey + h * (0.006 + r() * 0.012), wdt * (0.35 + r() * 0.3), h * (0.012 + r() * 0.01), 0, 0, 2 * PI); ctx.fill();
+            }
+            ctx.strokeStyle = ink(alpha * 0.55); ctx.lineWidth = 0.55;
+            for (let k = 0; k < 16; k++) {
+                const sx = ex + (r() * 2 - 1) * wdt, sy = ey + (r() - 0.6) * h * 0.02, len = h * (0.012 + r() * 0.02);
+                ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + (r() - 0.5) * len * 0.4, sy + len); ctx.stroke();
+            }
+        }
+        ctx.fillStyle = ink(alpha * 0.6);
+        for (let k = 0; k < 4; k++) {
+            const kx = x + (r() - 0.5) * h * 0.5, kh = h * (0.02 + r() * 0.03);
+            ctx.beginPath(); ctx.moveTo(kx - kh * 0.4, y + 1); ctx.lineTo(kx, y + 1 - kh); ctx.lineTo(kx + kh * 0.4, y + 1); ctx.fill();
+        }
+        if (!moss) continue;
+        ctx.strokeStyle = ink(alpha * 0.45); ctx.lineWidth = 0.6;
+        for (let j = 0; j < 9; j++) {
+            const mx = x + (r() - 0.5) * h * 0.32, my = y - h * (0.55 + r() * 0.25), len = h * (0.05 + r() * 0.08);
+            ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx + (r() - 0.5) * 1.5, my + len); ctx.stroke();
+        }
+    }
+}
+
+// Saw palmetto: low fans of stiff fronds crowding the ground
+function paintPalmetto(W, yf, alpha, size, seed, from, to, count) {
+    const r = rng(seed);
+    ctx.lineCap = 'round';
+    for (let k = 0; k < count; k++) {
+        const x = from + r() * (to - from), y = yf(x) + 1, s = size * (0.6 + r() * 0.6);
+        ctx.strokeStyle = ink(alpha * (0.55 + r() * 0.3)); ctx.lineWidth = 0.6;
+        for (let f = 0; f < 4; f++) {
+            const fx = x + (f - 1.5) * s * 0.35 + (r() - 0.5) * s * 0.2, fy = y - s * (0.35 + r() * 0.3);
+            ctx.beginPath(); ctx.moveTo(x + (f - 1.5) * s * 0.1, y); ctx.lineTo(fx, fy); ctx.stroke();
+            for (let j = 0; j < 9; j++) {
+                const a = -PI * (0.1 + 0.8 * j / 8) + (r() - 0.5) * 0.1, len = s * (0.22 + r() * 0.08);
+                ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + Math.cos(a) * len, fy + Math.sin(a) * len * 0.8); ctx.stroke();
+            }
+        }
+    }
+}
+
+// A shrimp boat at anchor: a low hull, a cabin, and its outrigger booms with the nets hanging
+function paintShrimpBoat(x, y, s, alpha) {
+    ctx.fillStyle = ink(alpha * 0.85);
+    ctx.beginPath(); ctx.moveTo(x - s * 0.5, y - s * 0.12); ctx.lineTo(x + s * 0.55, y - s * 0.16); ctx.lineTo(x + s * 0.42, y); ctx.lineTo(x - s * 0.44, y); ctx.closePath(); ctx.fill();
+    ctx.fillRect(x - s * 0.3, y - s * 0.3, s * 0.24, s * 0.18);
+    ctx.strokeStyle = ink(alpha * 0.8); ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.moveTo(x - s * 0.05, y - s * 0.14); ctx.lineTo(x - s * 0.05, y - s * 0.85);
+    ctx.moveTo(x - s * 0.05, y - s * 0.7); ctx.lineTo(x - s * 0.62, y - s * 0.38);
+    ctx.moveTo(x - s * 0.05, y - s * 0.7); ctx.lineTo(x + s * 0.52, y - s * 0.38);
+    ctx.moveTo(x - s * 0.62, y - s * 0.38); ctx.lineTo(x - s * 0.58, y - s * 0.12);
+    ctx.moveTo(x + s * 0.52, y - s * 0.38); ctx.lineTo(x + s * 0.48, y - s * 0.14);
+    ctx.stroke();
+}
+
+// A levee: a long, low, flat-topped bank of earth, ruler-straight
+function leveeH(x, from, to, h, slope) {
+    return h * smooth(from - slope, from, x) * (1 - smooth(to, to + slope, x));
 }
 
 function paintLayer(L, W, H, night) {
@@ -5679,6 +6160,170 @@ const SCENES = {
                     { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 1051, grass: { from: W * 0.3, to: W + 10 },
                       palms: { size: HS * 0.07, xs: [W * 0.08, W * 0.15, W * 0.21, W * 0.82] } }],
             ridgeTop: x => Math.min(seaY, nearY(x))
+        };
+    },
+
+    // The Piedmont: long red-clay ridges under pine and oak, a granite dome rising alone in the distance, a farm in a clearing
+    piedmont({ W, HS }) {
+        const far = noise1D(2001, 4), mid = noise1D(2002, 4), near = noise1D(2003, 4);
+        const dome = x => { const u = (x - W * 0.7) / (W * 0.08); return Math.abs(u) < 1 ? HS * 0.022 * Math.pow(1 - u * u, 0.6) : 0; };
+        const farY = x => HS * 0.598 + far(x / W * 2.5) * HS * 0.006 - dome(x);
+        const midY = x => HS * 0.622 + mid(x / W * 2.8) * HS * 0.012;
+        const nearY = x => HS * 0.664 + near(x / W * 2.2) * HS * 0.016;
+        return {
+            back: [{ y: farY, depth: HS * 0.05, alpha: [0.2, 0.16], seed: 2005, dots: true }],
+            front: [{ y: midY, depth: HS * 0.07, alpha: [0.28, 0.2], seed: 2007,
+                      grove: [{ size: HS * 0.03, from: -10, to: W * 0.45, kind: 'pine', gap: 9 }, { size: HS * 0.026, from: W * 0.45, to: W + 10, gap: 12 }] },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 2009, grass: { from: W * 0.22, to: W * 0.62 },
+                      grove: [{ size: HS * 0.06, from: -10, to: W * 0.2, kind: 'pine', gap: 13 }, { size: HS * 0.05, from: W * 0.66, to: W + 10, gap: 22 }],
+                      extra: (a) => paintFarm(W * 0.4, nearY(W * 0.4) + 1, HS * 0.022, a * 0.9, 2011) }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
+
+    // The pine plains: flat sandy ground under open longleaf pine, wiregrass between, a dark line of hardwoods along a creek
+    pineplains({ W, HS }) {
+        const far = noise1D(2021, 3), near = noise1D(2023, 3);
+        const farY = x => HS * 0.62 + far(x / W * 2) * HS * 0.003;
+        const nearY = x => HS * 0.672 + near(x / W * 1.6) * HS * 0.005;
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.18, 0.17], seed: 2025,
+                     grove: { size: HS * 0.026, from: -10, to: W + 10, gap: 7 } }],
+            front: [{ y: nearY, depth: HS * 0.08, alpha: [0.42, 0.22], seed: 2027, grass: { from: -10, to: W + 10 },
+                      extra: (a) => {
+                          paintLongleaf(W, farY, a * 0.55, HS * 0.065, 2029, -10, W + 10, 22);
+                          paintLongleaf(W, nearY, a, HS * 0.16, 2031, -10, W + 10, 70);
+                      } }],
+            ridgeTop: x => Math.min(farY(x) - HS * 0.07, nearY(x))
+        };
+    },
+
+    // The Lowcountry: a tidal creek through miles of salt marsh, a shrimp boat at anchor, live oaks hung with moss on the near bank
+    lowcountry({ W, HS }) {
+        const far = noise1D(2041, 4), near = noise1D(2043, 4);
+        const farY = x => HS * 0.612 + far(x / W * 3) * HS * 0.003;
+        const waterY = HS * 0.63;
+        const nearY = x => HS * 0.676 + near(x / W * 1.8) * HS * 0.006 - HS * 0.012 * smooth(W * 0.5, W * 0.62, x);
+        return {
+            back: [{ y: farY, depth: HS * 0.02, alpha: [0.2, 0.17], seed: 2045, marsh: { band: HS * 0.012, count: Math.round(W * 0.8) },
+                     grove: { size: HS * 0.022, from: W * 0.05, to: W * 0.4, gap: 10 } }],
+            front: [{ y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2047,
+                      water: { y: waterY, shore: nearY, from: -4, to: W + 4, clear: 0.5, foam: false, strokes: 45 },
+                      extra: (a) => paintShrimpBoat(W * 0.3, waterY + HS * 0.012, HS * 0.05, a * 1.1) },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.4, 0.22], seed: 2049, marsh: { band: HS * 0.04, count: Math.round(W * 1.2) },
+                      extra: (a) => paintLiveOaks(W, nearY, a, HS * 0.1, 2051, [W * 0.76, W * 0.97]) }],
+            ridgeTop: x => Math.min(waterY, nearY(x))
+        };
+    },
+
+    // North and central Florida: flat sand under live oaks and cabbage palms, palmetto thick on the ground, a clear spring run
+    florida({ W, HS }) {
+        const far = noise1D(2061, 4), near = noise1D(2063, 4);
+        const farY = x => HS * 0.616 + far(x / W * 2.5) * HS * 0.004;
+        const waterY = HS * 0.64;
+        const nearY = x => HS * 0.672 + near(x / W * 2) * HS * 0.006 - HS * 0.02 * (1 - smooth(W * 0.38, W * 0.5, x));
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.2, 0.17], seed: 2065,
+                     grove: { size: HS * 0.03, from: -10, to: W + 10, gap: 9 },
+                     extra: (a) => paintPalms(W, farY, a * 0.9, HS * 0.05, 2067, [W * 0.18, W * 0.23, W * 0.61, W * 0.8, W * 0.84]) }],
+            front: [{ y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2069,
+                      water: { y: waterY, shore: nearY, from: W * 0.3, to: W + 4, clear: 0.55, foam: false, strokes: 30 } },
+                    { y: nearY, depth: HS * 0.09, alpha: [0.42, 0.22], seed: 2071,
+                      extra: (a) => {
+                          paintPalmetto(W, nearY, a, HS * 0.03, 2073, -10, W + 10, Math.round(W / 14));
+                          paintLiveOaks(W, nearY, a, HS * 0.1, 2075, [W * 0.12]);
+                          paintPalms(W, nearY, a, HS * 0.13, 2077, [W * 0.3, W * 0.86, W * 0.92]);
+                      } }],
+            ridgeTop: x => Math.min(waterY, nearY(x))
+        };
+    },
+
+    // The bayou: still dark water, bald cypress standing in it hung with moss, marsh and a far line of trees
+    bayou({ W, HS }) {
+        const far = noise1D(2081, 4), near = noise1D(2083, 4);
+        const farY = x => HS * 0.618 + far(x / W * 3) * HS * 0.003;
+        const waterY = HS * 0.632;
+        const nearY = x => HS * 0.69 + near(x / W * 2) * HS * 0.005;
+        const standY = () => waterY + HS * 0.018;
+        return {
+            back: [{ y: farY, depth: HS * 0.02, alpha: [0.2, 0.17], seed: 2085,
+                     grove: { size: HS * 0.03, from: -10, to: W + 10, gap: 8 } }],
+            front: [{ y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2087,
+                      water: { y: waterY, shore: nearY, from: -4, to: W + 4, clear: 0.55, foam: false, strokes: 60 },
+                      extra: (a) => {
+                          paintCypress(W, () => waterY + HS * 0.004, a * 0.6, HS * 0.07, 2089, [W * 0.08, W * 0.5, W * 0.56]);
+                          paintCypress(W, standY, a * 1.1, HS * 0.15, 2091, [W * 0.2, W * 0.33, W * 0.8]);
+                      } },
+                    { y: nearY, depth: HS * 0.08, alpha: [0.42, 0.22], seed: 2093, marsh: { band: HS * 0.03, count: Math.round(W * 1.1) } }],
+            ridgeTop: x => Math.min(waterY, nearY(x))
+        };
+    },
+
+    // The Delta: dead flat cotton and soybean ground to the horizon, the levee drawn ruler-straight, a cypress brake, a farmstead
+    delta({ W, HS, now }) {
+        const far = noise1D(2101, 3), near = noise1D(2103, 3);
+        const m = parts(now).m, bare = m >= 10 || m <= 2;
+        const farY = x => HS * 0.622 + far(x / W * 2) * HS * 0.002 - leveeH(x, W * 0.5, W + 40, HS * 0.008, W * 0.05);
+        const nearY = x => HS * 0.67 + near(x / W * 1.4) * HS * 0.002;
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.18, 0.17], seed: 2105,
+                     grove: { size: HS * 0.024, from: -10, to: W * 0.3, gap: 7 },
+                     extra: (a) => paintCypress(W, farY, a, HS * 0.06, 2107, [W * 0.33, W * 0.36, W * 0.4, W * 0.43]) }],
+            front: [{ y: nearY, depth: HS * 0.1, alpha: [0.38, 0.22], seed: 2109,
+                      extra: (a) => {
+                          paintFurrows(W, nearY, a * (bare ? 1.5 : 1.9), W * 0.46, 30, HS * 0.1);
+                          paintFarm(W * 0.68, farY(W * 0.68) + 1, HS * 0.014, a * 0.8, 2113);
+                      } }],
+            ridgeTop: x => Math.min(farY(x), nearY(x))
+        };
+    },
+
+    // The coastal prairie: tall grass flat to the Gulf, islands of live oak (mottes), a slow bayou through it
+    gulfprairie({ W, HS }) {
+        const far = noise1D(2121, 3), near = noise1D(2123, 3);
+        const farY = x => HS * 0.622 + far(x / W * 2) * HS * 0.003;
+        const waterY = HS * 0.652;
+        const nearY = x => HS * 0.676 + near(x / W * 1.6) * HS * 0.005;
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.18, 0.17], seed: 2125, grass: { from: -10, to: W + 10 },
+                     extra: (a) => {
+                         paintLiveOaks(W, farY, a * 0.8, HS * 0.045, 2127, [W * 0.12, W * 0.16, W * 0.2]);
+                         paintLiveOaks(W, farY, a * 0.8, HS * 0.04, 2129, [W * 0.66, W * 0.7], false);
+                     } }],
+            front: [{ y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2131,
+                      water: { y: waterY, shore: nearY, from: W * 0.25, to: W * 0.8, clear: 0.5, foam: false, strokes: 18 } },
+                    { y: nearY, depth: HS * 0.08, alpha: [0.42, 0.22], seed: 2133, grass: { from: -10, to: W + 10 },
+                      marsh: { band: HS * 0.02, count: Math.round(W * 0.5) },
+                      extra: (a) => paintLiveOaks(W, nearY, a, HS * 0.09, 2135, [W * 0.88]) }],
+            ridgeTop: x => Math.min(farY(x), nearY(x))
+        };
+    },
+
+    // The Ozarks: an old worn plateau cut into ridge after hardwood ridge, all the same height, a river under a pale bluff
+    ozarks({ W, HS, now }) {
+        const n1 = noise1D(2141, 4), n2 = noise1D(2142, 4), n3 = noise1D(2143, 4), n4 = noise1D(2144, 4);
+        const m = parts(now).m, bare = m >= 11 || m <= 2;
+        const ridge = (n, base, amp, f) => x => HS * base + Math.max(-0.6, n(x / W * f)) * HS * amp;
+        const r1 = ridge(n1, 0.596, 0.006, 3), r2 = ridge(n2, 0.612, 0.01, 3.4), r3 = ridge(n3, 0.632, 0.014, 2.6);
+        const waterY = HS * 0.676;
+        const nearY = x => HS * 0.658 + n4(x / W * 2) * HS * 0.01 + HS * 0.045 * smooth(W * 0.3, W * 0.62, x);
+        const bluff = (a) => {
+            ctx.strokeStyle = ink(a * 0.35); ctx.lineWidth = 0.6;
+            for (let k = 0; k < 9; k++) {
+                const y = r3(W * 0.7) + HS * (0.006 + k * 0.0042);
+                ctx.beginPath(); ctx.moveTo(W * 0.56 + k * 2, y); ctx.lineTo(W * 0.98, y + (k % 2) * 0.8); ctx.stroke();
+            }
+        };
+        return {
+            back: [{ y: r1, depth: HS * 0.05, alpha: [0.13, 0.15], seed: 2145, dots: true },
+                   { y: r2, depth: HS * 0.05, alpha: [0.2, 0.17], seed: 2147, dots: true }],
+            front: [{ y: r3, depth: HS * 0.06, alpha: [0.3, 0.2], seed: 2149, extra: bluff,
+                      grove: { size: HS * 0.022, from: -10, to: W + 10, gap: bare ? 9 : 6 } },
+                    { y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2151,
+                      water: { y: waterY, shore: nearY, from: W * 0.3, to: W + 4, clear: 0.55, foam: false, strokes: 25 } },
+                    { y: nearY, depth: HS * 0.09, alpha: [0.42, 0.22], seed: 2153,
+                      grove: [{ size: HS * 0.042, from: -10, to: W * 0.4, gap: 13 }, { size: HS * 0.04, from: W * 0.04, to: W * 0.28, kind: 'pine', gap: 34 }] }],
+            ridgeTop: x => Math.min(r3(x), nearY(x), waterY)
         };
     },
 
