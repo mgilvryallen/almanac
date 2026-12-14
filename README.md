@@ -1,0 +1,26 @@
+# Almanac
+
+A quiet almanac for the Rogue Valley, painted in ink: tonight's moon, the light left in the day, and the days to the solstice, over Mount McLoughlin and the Table Rocks.
+
+**Use it:** https://mgilvryallen.github.io/almanac/
+
+- **The moon** in its phase tonight, with how much of it is lit.
+- **The sun's road** across today: the part it's walked in ink, the part still to come dotted, and the sun itself as a red seal. The big number underneath is the light left (or the time until sunrise, or when it set), with how much longer or shorter the day is than yesterday.
+- **Days to the solstice** in the red stamp in the corner.
+- **In season:** three things happening in the Rogue Valley right now (wildflowers, birds, the river, the garden, meteor showers). A different three each day, from a list for each half of the month.
+- **Day and night:** the paper darkens with the real sky, so it's dim after dark.
+- **Tap anywhere** for the details: first and last light, sunrise and sunset, moonrise and moonset, the next quarter, full and new moons, the exact time of the next solstice and equinox, and the whole in-season list.
+- **Your location:** it works out the sky for the Rogue Valley by default. In the details, **Use my location** works it out for wherever you are (the in-season list stays the Rogue Valley's).
+
+Everything is worked out on the phone, so it works offline and needs no account.
+
+## Put it on your phone
+
+- **iPhone:** open the link in Safari, tap Share, then **Add to Home Screen**.
+- **Android:** open it in Chrome, tap the menu, then **Install app** (or **Add to Home screen**).
+
+## Make your own copy
+
+Click **Use this template** on GitHub, then **Settings → Pages**, source `main`. The in-season list is `SEASON` in `index.html`: one line per thing, 24 half-months. Change `VALLEY` for your own default place. To see it at another moment, add `?t=2027-06-21T20:00` to the address.
+
+Made by [M'Gilvry Allen](https://mgilvryallen.com).

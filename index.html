@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Almanac</title>
+    <meta name="description" content="Tonight's moon, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills, with a few things in season here right now.">
+    <meta name="theme-color" content="#eee7d8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Almanac">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="manifest.webmanifest">
+    <!-- A PNG too: Safari's tabs don't show an SVG icon, and would show another app's instead -->
+    <link rel="icon" href="icons/icon-192.png?v=1" type="image/png" sizes="192x192">
+    <link rel="icon" href="icons/icon.svg?v=1" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/icon-180.png?v=1">
+    <style>
+        @font-face {
+            font-family: 'Rug Pull';
+            src: url('fonts/TAYRugPull.otf') format('opentype');
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Lumios Typewriter';
+            src: url('fonts/LumiosTypewriter-Old.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        :root {
+            --paper: #eee7d8;
+            --ink: #24201b;
+            --soft: rgba(36, 32, 27, 0.62);
+            --seal: #a8352a;
+            --text: var(--ink);
+            --text-soft: var(--soft);
+        }
+
+        body.night {
+            --text: #e6dfcf;
+            --text-soft: rgba(230, 223, 207, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background: var(--paper);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Lumios Typewriter', Georgia, serif;
+            color: var(--text);
+            transition: color 2s;
+        }
+
+        #scene {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        /* The seal: days to the solstice, stamped in the corner */
+        .seal {
+            position: absolute;
+            left: calc(22px + env(safe-area-inset-left));
+            top: calc(22px + env(safe-area-inset-top));
+        }
+
+        .seal .stamp {
+            position: relative;
+            width: 62px;
+            height: 62px;
+            transform: rotate(-3deg);
+        }
+
+        .seal svg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .seal .num {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Rug Pull', Georgia, serif;
+            font-size: 34px;
+            line-height: 1;
+            color: #f3ead8;
+            padding-top: 3px;
+        }
+
+        .seal .num.word {
+            font-size: 15px;
+        }
+
+        .seal .num.long {
+            font-size: 25px;
+        }
+
+        .seal .cap {
+            margin-top: 9px;
+            white-space: nowrap;
+            font-size: 11px;
+            line-height: 1.35;
+            color: var(--text-soft);
+            letter-spacing: 0.02em;
+        }
+
+        .moon-label {
+            position: absolute;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.4;
+            color: var(--text-soft);
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        .lower {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: calc(26px + env(safe-area-inset-bottom));
+            padding: 0 28px;
+            text-align: center;
+        }
+
+        .light .big {
+            font-family: 'Rug Pull', Georgia, serif;
+            font-size: 46px;
+            line-height: 1.05;
+            color: var(--text);
+        }
+
+        .light .big small {
+            font-family: 'Lumios Typewriter', Georgia, serif;
+            font-size: 22px;
+            margin: 0 0.45em 0 0.08em;
+        }
+
+        .light .big small:last-child {
+            margin-right: 0;
+        }
+
+        .light .what {
+            font-size: 15px;
+            margin-top: 4px;
+            color: var(--text);
+        }
+
+        .light .more {
+            font-size: 12px;
+            margin-top: 6px;
+            color: var(--text-soft);
+        }
+
+        .season {
+            list-style: none;
+            margin-top: 26px;
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--text);
+            text-wrap: balance;
+        }
+
+        @media (max-height: 700px) {
+            .light .big { font-size: 38px; }
+            .light .big small { font-size: 19px; }
+            .season { margin-top: 16px; font-size: 13px; line-height: 1.45; }
+            .lower { bottom: calc(18px + env(safe-area-inset-bottom)); }
+        }
+
+        .season li + li {
+            margin-top: 5px;
+        }
+
+        .season li::before {
+            content: '';
+            display: block;
+            width: 14px;
+            height: 1px;
+            margin: 0 auto 6px;
+            background: currentColor;
+            opacity: 0.3;
+        }
+
+        .season li:first-child::before {
+            display: none;
+        }
+
+        /* Details, on a tap */
+        #sheet {
+            position: fixed;
+            inset: 0;
+            background: var(--paper);
+            color: var(--ink);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s, visibility 0.35s;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        #sheet.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sheet-inner {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: calc(28px + env(safe-area-inset-top)) 26px calc(48px + env(safe-area-inset-bottom));
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+        .sheet-inner h2 {
+            font-family: 'Rug Pull', Georgia, serif;
+            font-weight: normal;
+            font-size: 22px;
+            margin: 30px 0 8px;
+            color: #3a332a;
+        }
+
+        .sheet-inner h2:first-of-type {
+            margin-top: 8px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(36, 32, 27, 0.1);
+        }
+
+        .row span:first-child {
+            color: var(--soft);
+        }
+
+        .row span:last-child {
+            text-align: right;
+        }
+
+        .sheet-inner ul {
+            list-style: none;
+        }
+
+        .sheet-inner li {
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(36, 32, 27, 0.1);
+            text-wrap: pretty;
+        }
+
+        .sheet-inner li em {
+            font-style: normal;
+            color: var(--soft);
+            font-size: 12px;
+            display: block;
+        }
+
+        .sheet-inner .note {
+            font-size: 13px;
+            color: var(--soft);
+            margin-top: 8px;
+            text-wrap: pretty;
+        }
+
+        .sheet-inner button {
+            font: inherit;
+            font-size: 14px;
+            color: var(--ink);
+            background: transparent;
+            border: 1px solid rgba(36, 32, 27, 0.35);
+            border-radius: 3px;
+            padding: 8px 14px;
+            margin: 10px 8px 0 0;
+            cursor: pointer;
+        }
+
+        .close {
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .close button {
+            border: none !important;
+            font-size: 26px !important;
+            line-height: 1;
+            padding: 4px 6px !important;
+            margin: 0 !important;
+            opacity: 0.55;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <div class="layer" id="overlay">
+        <div class="seal">
+            <div class="stamp">
+                <svg viewBox="0 0 62 62" aria-hidden="true">
+                    <defs>
+                        <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+                            <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+                        </filter>
+                        <filter id="worn" x="0" y="0" width="100%" height="100%">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="3" result="t"/>
+                            <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.1" result="m"/>
+                            <feComposite in="SourceGraphic" in2="m" operator="in"/>
+                        </filter>
+                    </defs>
+                    <g filter="url(#worn)">
+                        <rect x="3" y="3" width="56" height="56" rx="3" fill="#a8352a" filter="url(#rough)"/>
+                    </g>
+                    <rect x="7.5" y="7.5" width="47" height="47" rx="1.5" fill="none" stroke="#f3ead8" stroke-opacity="0.55" stroke-width="1" filter="url(#rough)"/>
+                </svg>
+                <div class="num" id="sealNum"></div>
+            </div>
+            <div class="cap" id="sealCap"></div>
+        </div>
+
+        <div class="moon-label" id="moonLabel"></div>
+
+        <div class="lower">
+            <div class="light">
+                <div class="big" id="lightBig"></div>
+                <div class="what" id="lightWhat"></div>
+                <div class="more" id="lightMore"></div>
+            </div>
+            <ul class="season" id="season"></ul>
+        </div>
+    </div>
+
+    <div id="sheet" role="dialog" aria-label="Details">
+        <div class="sheet-inner">
+            <div class="close"><button id="closeSheet" aria-label="Close">×</button></div>
+            <div id="details"></div>
+            <h2>Place</h2>
+            <p class="note" id="placeNote"></p>
+            <button id="useHere">Use my location</button>
+            <button id="useValley">Back to the Rogue Valley</button>
+        </div>
+    </div>
+
+<script>
+'use strict';
+
+// ---------------------------------------------------------------------------
+// Where. The Rogue Valley by default (between Talent and Jacksonville), or the phone's location.
+// ---------------------------------------------------------------------------
+
+const VALLEY = { lat: 42.26, lon: -122.81, name: 'the Rogue Valley' };
+
+function getPlace() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('almanac-place'));
+        if (saved && isFinite(saved.lat) && isFinite(saved.lon)) return saved;
+    } catch (e) {}
+    return VALLEY;
+}
+
+// ?t=2026-06-21T20:00 opens the page at another moment (handy for checking how it looks)
+function getNow() {
+    const t = new URLSearchParams(location.search).get('t');
+    const d = t ? new Date(t) : new Date();
+    return isNaN(d) ? new Date() : d;
+}
+
+// ---------------------------------------------------------------------------
+// Sky math, worked out on the phone: no network needed.
+// Sun and moon positions after Meeus / the formulas SunCalc popularised.
+// Good to a minute or two for rise and set, which is all an almanac needs.
+// ---------------------------------------------------------------------------
+
+const PI = Math.PI, RAD = PI / 180, DAY = 86400000;
+const J1970 = 2440588, J2000 = 2451545;
+const OBLIQ = RAD * 23.4397;
+const { sin, cos, tan, asin, acos, atan2 } = Math;
+
+const toDays = date => date.valueOf() / DAY - 0.5 + J1970 - J2000;
+const rightAscension = (l, b) => atan2(sin(l) * cos(OBLIQ) - tan(b) * sin(OBLIQ), cos(l));
+const declination = (l, b) => asin(sin(b) * cos(OBLIQ) + cos(b) * sin(OBLIQ) * sin(l));
+const altitudeOf = (H, phi, dec) => asin(sin(phi) * sin(dec) + cos(phi) * cos(dec) * cos(H));
+const siderealTime = (d, lw) => RAD * (280.46061837 + 360.98564736629 * d) - lw; // Greenwich mean sidereal time, less the longitude
+
+function sunCoords(d) {
+    const M = RAD * (357.5291 + 0.98560028 * d);
+    const C = RAD * (1.9148 * sin(M) + 0.02 * sin(2 * M) + 0.0003 * sin(3 * M));
+    const L0 = RAD * (280.46646 + 0.98564736 * d);          // mean longitude (the perihelion drifts, so not M + a constant)
+    const omega = RAD * (125.04 - 0.052954 * d);
+    const L = L0 + C - RAD * (0.00569 + 0.00478 * sin(omega)); // apparent ecliptic longitude
+    return { dec: declination(L, 0), ra: rightAscension(L, 0), L };
+}
+
+function moonCoords(d) {
+    const L = RAD * (218.316 + 13.176396 * d);
+    const M = RAD * (134.963 + 13.064993 * d);
+    const F = RAD * (93.272 + 13.229350 * d);
+    const l = L + RAD * 6.289 * sin(M);
+    const b = RAD * 5.128 * sin(F);
+    return { ra: rightAscension(l, b), dec: declination(l, b), dist: 385001 - 20905 * cos(M) };
+}
+
+// Degrees above the horizon
+function sunAltitude(date, lat, lon) {
+    const d = toDays(date), c = sunCoords(d);
+    const H = siderealTime(d, RAD * -lon) - c.ra;
+    return altitudeOf(H, RAD * lat, c.dec) / RAD;
+}
+
+function moonAltitude(date, lat, lon) {
+    const d = toDays(date), c = moonCoords(d);
+    const H = siderealTime(d, RAD * -lon) - c.ra;
+    return altitudeOf(H, RAD * lat, c.dec) / RAD;
+}
+
+// phase: 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter. fraction: share of the face lit.
+function moonIllumination(date) {
+    const d = toDays(date), s = sunCoords(d), m = moonCoords(d), sdist = 149598000;
+    const phi = acos(sin(s.dec) * sin(m.dec) + cos(s.dec) * cos(m.dec) * cos(s.ra - m.ra));
+    const inc = atan2(sdist * sin(phi), m.dist - sdist * cos(phi));
+    const angle = atan2(cos(s.dec) * sin(s.ra - m.ra), sin(s.dec) * cos(m.dec) - cos(s.dec) * sin(m.dec) * cos(s.ra - m.ra));
+    return { fraction: (1 + cos(inc)) / 2, phase: 0.5 + 0.5 * inc * (angle < 0 ? -1 : 1) / PI };
+}
+
+function sunLongitude(date) {
+    const L = sunCoords(toDays(date)).L / RAD;
+    return ((L % 360) + 360) % 360;
+}
+
+// Times between start and end when fn(t) crosses level, found by stepping then halving
+function crossings(fn, start, end, level, stepMin = 10) {
+    const out = [];
+    const step = stepMin * 60000;
+    let t0 = start.valueOf(), v0 = fn(new Date(t0)) - level;
+    for (let t1 = t0 + step; t1 <= end.valueOf() + 1; t1 += step) {
+        const v1 = fn(new Date(t1)) - level;
+        if ((v0 < 0) !== (v1 < 0)) {
+            let a = t0, b = t1, va = v0;
+            for (let i = 0; i < 22; i++) {
+                const m = (a + b) / 2, vm = fn(new Date(m)) - level;
+                if ((vm < 0) === (va < 0)) { a = m; va = vm; } else { b = m; }
+            }
+            out.push({ t: new Date((a + b) / 2), rising: v1 > v0 });
+        }
+        t0 = t1; v0 = v1;
+    }
+    return out;
+}
+
+function startOfDay(date) {
+    const d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    return d;
+}
+
+function addDays(date, n) {
+    const d = new Date(date);
+    d.setDate(d.getDate() + n);
+    return d;
+}
+
+// Calendar days from a to b, by the phone's own calendar (daylight saving can't nudge it)
+function dayGap(a, b) {
+    return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / DAY);
+}
+
+function sunDay(date, place) {
+    const from = startOfDay(date), to = addDays(from, 1);
+    const alt = t => sunAltitude(t, place.lat, place.lon);
+    const horizon = crossings(alt, from, to, -0.833);
+    const civil = crossings(alt, from, to, -6);
+    const rise = horizon.find(c => c.rising), set = horizon.find(c => !c.rising && (!rise || c.t > rise.t));
+    const dawn = civil.find(c => c.rising), dusk = civil.find(c => !c.rising && (!dawn || c.t > dawn.t));
+    return {
+        rise: rise && rise.t, set: set && set.t,
+        dawn: dawn && dawn.t, dusk: dusk && dusk.t,
+        noonAlt: alt(new Date((from.valueOf() + to.valueOf()) / 2)),
+        allDay: !horizon.length && alt(from) > -0.833,
+        allNight: !horizon.length && alt(from) <= -0.833
+    };
+}
+
+function moonDay(date, place) {
+    const from = startOfDay(date), to = addDays(from, 1);
+    const c = crossings(t => moonAltitude(t, place.lat, place.lon), from, to, 0.133);
+    const rise = c.find(x => x.rising), set = c.find(x => !x.rising);
+    return { rise: rise && rise.t, set: set && set.t };
+}
+
+// Next time the moon's phase reaches target (0 new, 0.25, 0.5 full, 0.75)
+function nextPhase(after, target) {
+    const off = t => (((moonIllumination(t).phase - target) % 1) + 1.5) % 1 - 0.5; // -0.5..0.5, rising through 0
+    const step = 3600000;
+    let t0 = after.valueOf() + 60000, v0 = off(new Date(t0));
+    for (let i = 0; i < 24 * 31; i++) {
+        const t1 = t0 + step, v1 = off(new Date(t1));
+        if (v0 < 0 && v1 >= 0) {
+            let a = t0, b = t1;
+            for (let k = 0; k < 20; k++) {
+                const m = (a + b) / 2;
+                if (off(new Date(m)) < 0) a = m; else b = m;
+            }
+            return new Date((a + b) / 2);
+        }
+        t0 = t1; v0 = v1;
+    }
+    return null;
+}
+
+// Next solstice and equinox, when the sun's longitude passes 0, 90, 180 or 270 degrees
+function nextSeasonMarks(after) {
+    const marks = [];
+    const step = DAY;
+    let t0 = after.valueOf(), l0 = sunLongitude(new Date(t0));
+    for (let i = 0; i < 380 && marks.length < 4; i++) {
+        const t1 = t0 + step, l1 = sunLongitude(new Date(t1));
+        const delta = ((l1 - l0) + 360) % 360;
+        for (const target of [0, 90, 180, 270]) {
+            const need = ((target - l0) + 360) % 360;
+            if (need > 0 && need <= delta) {
+                let a = t0, b = t1;
+                const gap = t => (((sunLongitude(new Date(t)) - l0) + 360) % 360) - need;
+                for (let k = 0; k < 24; k++) {
+                    const m = (a + b) / 2;
+                    if (gap(m) < 0) a = m; else b = m;
+                }
+                marks.push({ t: new Date((a + b) / 2), angle: target });
+            }
+        }
+        t0 = t1; l0 = l1;
+    }
+    return marks.sort((x, y) => x.t - y.t);
+}
+
+function markName(angle, lat) {
+    const north = lat >= 0;
+    if (angle === 90) return north ? 'summer solstice' : 'winter solstice';
+    if (angle === 270) return north ? 'winter solstice' : 'summer solstice';
+    if (angle === 0) return north ? 'spring equinox' : 'autumn equinox';
+    return north ? 'autumn equinox' : 'spring equinox';
+}
+
+function phaseName(p) {
+    const near = (x, c) => Math.abs(((x - c + 1.5) % 1) - 0.5) < 0.0175; // within about half a day
+    if (near(p, 0)) return 'new moon';
+    if (near(p, 0.25)) return 'first quarter';
+    if (near(p, 0.5)) return 'full moon';
+    if (near(p, 0.75)) return 'last quarter';
+    if (p < 0.25) return 'waxing crescent';
+    if (p < 0.5) return 'waxing gibbous';
+    if (p < 0.75) return 'waning gibbous';
+    return 'waning crescent';
+}
+
+// ---------------------------------------------------------------------------
+// In season in the Rogue Valley, by half month. Edit freely: each line is one thing.
+// ---------------------------------------------------------------------------
+
+const SEASON = [
+    // January 1-15
+    ['Quadrantid meteors peak around the 3rd, best before dawn',
+     'Winter steelhead running up the Rogue',
+     'Varied thrushes and juncos turning over the leaf litter',
+     'Bald eagles wintering at Agate and Emigrant lakes',
+     'Fog in the valley, sun up on the ridges',
+     'Prune the fruit trees while they sleep'],
+    // January 16-31
+    ['Whiteleaf manzanita opening its first pink bells',
+     "Anna's hummingbirds working the manzanita",
+     'Pacific chorus frogs singing on wet nights',
+     'Great horned owls calling, and nesting',
+     'Prune pears, apples and grapes while dormant',
+     'Seed catalogs on the table'],
+    // February 1-14
+    ['Nettle shoots and miner\'s lettuce for greens',
+     'Halfway from solstice to equinox, around the 3rd',
+     'Chorus frogs loud in every ditch',
+     'Red-tailed hawks courting over the fields',
+     'Start onions and leeks indoors',
+     'Manzanita in bloom on the dry slopes'],
+    // February 15-29
+    ['Grass widows and fawn lilies on the Table Rocks',
+     'Rufous hummingbirds arriving from the south',
+     'Tree swallows back over the ponds',
+     'Sow peas, favas and spinach when the soil allows',
+     'Nettles and miner\'s lettuce at their best',
+     'Snow still deep on Mount Ashland'],
+    // March 1-15
+    ['Turkey vultures back, tilting over the hills',
+     'Dwarf woolly meadowfoam in the Table Rocks pools',
+     'Buttercups and shooting stars in the oak savanna',
+     'Ospreys returning to the Rogue',
+     'Plant potatoes and onion sets',
+     'Plum blossom along the old fences'],
+    // March 16-31
+    ['Pear orchards in white bloom',
+     'The spring equinox, around the 20th',
+     'Violet-green swallows over the water',
+     'Lupine starting on the Table Rocks',
+     'Ospreys nesting on the river',
+     'Last frosts still likely: hold the tomatoes'],
+    // April 1-15
+    ['Pear bloom across the valley floor',
+     'Camas and lupine on the Table Rocks',
+     'Western bluebirds nesting',
+     'Asparagus up',
+     'White oaks breaking bud',
+     'Pot up the tomato starts'],
+    // April 16-30
+    ['Lyrid meteors peak around the 22nd',
+     'Black-headed grosbeaks back in the oaks',
+     'Oaks in their first pale green',
+     'Morels in the high country and old burns',
+     'Wild iris and paintbrush in bloom',
+     'Harden off the tomato starts'],
+    // May 1-15
+    ['Eta Aquariid meteors before dawn around the 5th',
+     'Western tanagers and lazuli buntings arriving',
+     'Deer brush blooming, smelling of honey',
+     'Spring Chinook in the Rogue',
+     'Poison oak in shiny new leaf',
+     'Plant tomatoes, peppers and squash once frost is done'],
+    // May 16-31
+    ['Blue elderberry and mock orange in flower',
+     'Strawberries',
+     'Common nighthawks back, booming at dusk',
+     'Hills starting to turn gold',
+     'Spring Chinook still running',
+     'Sow beans, corn and squash'],
+    // June 1-15
+    ['Cherries and strawberries',
+     'Wild roses blooming along the creeks',
+     'Garlic scapes',
+     'Swallowtails on the milkweed',
+     'Grass gold on the hills, fire season begins',
+     'Rivers warming toward swimming weather'],
+    // June 16-30
+    ['The summer solstice, around the 21st',
+     'Garlic ready to pull',
+     'Wild blackcaps ripening',
+     'Mount Ashland meadows waking up',
+     'Swimming holes on the Applegate',
+     'Long dusks, nighthawks overhead'],
+    // July 1-15
+    ['Apricots and the first peaches',
+     'Lupine and paintbrush in the Mount Ashland meadows',
+     'Blackberries turning red',
+     'Fire season: watch the smoke',
+     'Acorn woodpeckers busy in the oaks',
+     'Water deep and early in the heat'],
+    // July 16-31
+    ['Blackberries ripe along every ditch',
+     'Peaches and the first tomatoes',
+     'Delta Aquariid meteors late in the month',
+     'Squash more than anyone can eat',
+     'Hot dry afternoons, cool mornings',
+     'Hummingbirds fighting over the feeders'],
+    // August 1-15
+    ['Perseid meteors peak around the 12th',
+     'Bartlett pears coming off the trees',
+     'Tomatoes, melons and sweet corn',
+     'Sow fall greens and brassicas',
+     'Smoke some days, stars on others',
+     'Blackberries everywhere'],
+    // August 16-31
+    ['Blue elderberries ripe',
+     'Tomatoes and peppers at their peak',
+     'Fall Chinook starting up the Rogue',
+     'Rufous hummingbirds fattening for the trip south',
+     'Wild hazelnuts ripening',
+     'Seed-saving time'],
+    // September 1-15
+    ['Grape harvest starting in the vineyards',
+     'Comice pears',
+     'Poison oak turning red on the hillsides',
+     'Fall Chinook in the river',
+     'Apples coming in',
+     'Nights cooling at last'],
+    // September 16-30
+    ['The autumn equinox, around the 22nd',
+     'Acorns dropping, woodpeckers caching them',
+     'Crush in the valley\'s wineries',
+     'Poison oak red, maples starting',
+     'First rain, maybe',
+     'Dig potatoes, cure the squash'],
+    // October 1-15
+    ['First real rains, and the smell of them',
+     'Plant garlic',
+     'Bigleaf maples going gold along the creeks',
+     'Golden-crowned sparrows back for the winter',
+     'Coho and fall Chinook in the creeks',
+     'Apples and quince'],
+    // October 16-31
+    ['Orionid meteors peak around the 21st',
+     'First frost likely',
+     'Oaks and maples yellow',
+     'Mushrooms rising after the rain',
+     'Juncos back in the yard',
+     'Mulch the beds before the wet'],
+    // November 1-15
+    ['Chanterelles under the oaks and firs',
+     'Black oaks gold on the hills',
+     'Snow on Mount McLoughlin and Mount Ashland',
+     'Madrone berries going red',
+     'Coho in the creeks',
+     'Plant bulbs, put the garden to bed'],
+    // November 16-30
+    ['Leonid meteors peak around the 17th',
+     'Varied thrushes back in the valley',
+     'Madrone berries red',
+     'Chanterelle season',
+     'Bald eagles arriving at the lakes',
+     'Rain, and moss greening up'],
+    // December 1-15
+    ['Geminid meteors peak around the 13th',
+     'Fog sitting in the valley on still mornings',
+     'Winter steelhead entering the Rogue',
+     'Juncos and varied thrushes at the feeder',
+     'Rose hips and snowberries',
+     'Chanterelles winding down'],
+    // December 16-31
+    ['The winter solstice, around the 21st',
+     'Ursid meteors around the 22nd',
+     'Bald eagles at Agate Lake',
+     'Mosses and lichens green in the rain',
+     'Frost on the valley floor',
+     'Seed catalogs arriving']
+];
+
+function seasonIndex(date) {
+    return date.getMonth() * 2 + (date.getDate() >= 16 ? 1 : 0);
+}
+
+// Three for today, a different three tomorrow
+function seasonToday(date) {
+    const list = SEASON[seasonIndex(date)];
+    const dayOfYear = dayGap(new Date(date.getFullYear(), 0, 1), date);
+    const start = dayOfYear % list.length;
+    return [0, 2, 4].map(k => list[(start + k) % list.length]);
+}
+
+// ---------------------------------------------------------------------------
+// Words
+// ---------------------------------------------------------------------------
+
+const clock = d => d ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?([AP])M/i, (m, x) => ' ' + x.toLowerCase() + 'm') : '—';
+const dateWords = d => d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+
+// "4h 39m" with the units small, for the big number
+function spanBig(ms) {
+    const mins = Math.round(Math.abs(ms) / 60000);
+    const h = Math.floor(mins / 60), m = mins % 60;
+    if (h === 0) return m + '<small>min</small>';
+    return h + '<small>h</small>' + String(m).padStart(2, '0') + '<small>m</small>';
+}
+
+function span(ms) {
+    const mins = Math.round(Math.abs(ms) / 60000);
+    const h = Math.floor(mins / 60), m = mins % 60;
+    if (h === 0) return m + ' min';
+    return h + 'h ' + String(m).padStart(2, '0') + 'm';
+}
+
+function secondsWords(ms) {
+    const s = Math.round(Math.abs(ms) / 1000);
+    if (s < 90) return s + ' s';
+    return Math.floor(s / 60) + 'm ' + (s % 60) + 's';
+}
+
+// ---------------------------------------------------------------------------
+// Painting
+// ---------------------------------------------------------------------------
+
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+const INK = [27, 24, 20];
+const PAPER = [238, 231, 216];
+let paperTex = null, paperKey = '';
+
+function rng(seed) {
+    return function () {
+        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+        let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+}
+
+// Smooth 1-D noise, the same hills every time
+function noise1D(seed, octaves) {
+    const r = rng(seed);
+    const pts = Array.from({ length: 512 }, () => r() * 2 - 1);
+    return x => {
+        let sum = 0, amp = 1, freq = 1, norm = 0;
+        for (let o = 0; o < octaves; o++) {
+            const xx = x * freq + o * 37.1;
+            const i = Math.floor(xx), f = xx - i;
+            const a = pts[((i % 512) + 512) % 512], b = pts[(((i + 1) % 512) + 512) % 512];
+            const s = f * f * (3 - 2 * f);
+            sum += (a + (b - a) * s) * amp;
+            norm += amp; amp *= 0.5; freq *= 2.1;
+        }
+        return sum / norm;
+    };
+}
+
+const ink = a => `rgba(${INK[0]},${INK[1]},${INK[2]},${a})`;
+const paper = a => `rgba(${PAPER[0]},${PAPER[1]},${PAPER[2]},${a})`;
+
+function makePaper(w, h, scale) {
+    const c = document.createElement('canvas');
+    c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+    const g = c.getContext('2d');
+    g.fillStyle = `rgb(${PAPER})`;
+    g.fillRect(0, 0, c.width, c.height);
+    const r = rng(11);
+    // soft mottling, the way rice paper takes water unevenly
+    for (let i = 0; i < 46; i++) {
+        const x = r() * c.width, y = r() * c.height, rad = (0.08 + r() * 0.25) * Math.max(c.width, c.height);
+        const grad = g.createRadialGradient(x, y, 0, x, y, rad);
+        const dark = r() < 0.55;
+        grad.addColorStop(0, dark ? 'rgba(120,100,70,0.035)' : 'rgba(255,252,244,0.05)');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, c.width, c.height);
+    }
+    // fibers
+    g.lineCap = 'round';
+    for (let i = 0; i < 260; i++) {
+        const x = r() * c.width, y = r() * c.height, len = (8 + r() * 40) * scale, ang = r() * PI;
+        g.strokeStyle = r() < 0.5 ? 'rgba(90,75,50,0.05)' : 'rgba(255,255,250,0.10)';
+        g.lineWidth = (0.4 + r() * 0.6) * scale;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.quadraticCurveTo(x + cos(ang) * len * 0.5 + (r() - 0.5) * 6, y + sin(ang) * len * 0.5 + (r() - 0.5) * 6, x + cos(ang) * len, y + sin(ang) * len);
+        g.stroke();
+    }
+    // grain
+    const img = g.getImageData(0, 0, c.width, c.height), px = img.data;
+    for (let i = 0; i < px.length; i += 4) {
+        const n = (r() - 0.5) * 9;
+        px[i] += n; px[i + 1] += n; px[i + 2] += n;
+    }
+    g.putImageData(img, 0, 0);
+    return c;
+}
+
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+// A ridge, washed in ink: darkest along its top, fading down into mist
+function paintRange(W, H, ridgeY, depth, alpha, seed, dots) {
+    const r = rng(seed);
+    const xs = [];
+    for (let x = -4; x <= W + 4; x += 3) xs.push(x);
+    const ys = xs.map(ridgeY);
+    const top = Math.min(...ys);
+
+    // many faint washes, each nudged a little: the soft wet edge of the brush
+    const passes = 9;
+    for (let pass = 0; pass < passes; pass++) {
+        const drop = (r() - 0.3) * 3.2;
+        const a = alpha / passes * 1.7;
+        const grad = ctx.createLinearGradient(0, top + drop, 0, top + depth);
+        grad.addColorStop(0, ink(a));
+        grad.addColorStop(0.3, ink(a * 0.7));
+        grad.addColorStop(1, ink(0));
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(xs[0], H);
+        xs.forEach((x, i) => ctx.lineTo(x, ys[i] + drop + (r() - 0.5) * 0.8));
+        ctx.lineTo(xs[xs.length - 1], H);
+        ctx.closePath();
+        ctx.fill();
+    }
+    // ink pools darker just under the ridge
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(xs[0], H);
+    xs.forEach((x, i) => ctx.lineTo(x, ys[i]));
+    ctx.lineTo(xs[xs.length - 1], H);
+    ctx.closePath();
+    ctx.clip();
+    ctx.lineWidth = depth * 0.18;
+    ctx.strokeStyle = ink(alpha * 0.09);
+    ctx.beginPath();
+    xs.forEach((x, i) => ctx[i ? 'lineTo' : 'moveTo'](x, ys[i]));
+    ctx.stroke();
+    ctx.lineWidth = depth * 0.07;
+    ctx.strokeStyle = ink(alpha * 0.08);
+    ctx.stroke();
+    ctx.restore();
+
+    // the ridge line itself, a broken dry stroke
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    let i = 0;
+    while (i < xs.length - 1) {
+        const len = 6 + Math.floor(r() * 26);
+        const gap = r() < 0.35 ? 1 + Math.floor(r() * 5) : 0;
+        ctx.strokeStyle = ink(alpha * (0.35 + r() * 0.35));
+        ctx.lineWidth = 0.8 + r() * 1.8;
+        ctx.beginPath();
+        ctx.moveTo(xs[i], ys[i] + 0.5);
+        for (let k = i + 1; k <= Math.min(i + len, xs.length - 1); k++) ctx.lineTo(xs[k], ys[k] + 0.5 + (r() - 0.5) * 0.6);
+        ctx.stroke();
+        i += len + gap;
+    }
+
+    // moss dots along the ridge, as the old painters marked trees
+    if (dots) {
+        const n = Math.round(W / 26);
+        for (let k = 0; k < n; k++) {
+            const x = r() * W;
+            if (r() < 0.35) continue;
+            const y = ridgeY(x);
+            const count = 2 + Math.floor(r() * 4);
+            for (let j = 0; j < count; j++) {
+                const dx = x + (r() - 0.5) * 12, dy = ridgeY(dx) - 1 - r() * 5;
+                ctx.fillStyle = ink(alpha * (0.6 + r() * 0.4));
+                ctx.beginPath();
+                ctx.ellipse(dx, dy, 0.9 + r() * 1.4, 0.7 + r() * 1.0, r() * PI, 0, 2 * PI);
+                ctx.fill();
+            }
+        }
+    }
+}
+
+// The lit part of the moon as a path. phase 0..1, lit limb on the right while waxing.
+function moonPath(cx, cy, R, phase) {
+    const k = cos(2 * PI * phase);
+    const waxing = phase < 0.5;
+    const steps = 48;
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) {                 // the bright limb, top to bottom
+        const a = -PI / 2 + PI * i / steps;
+        const x = cx + (waxing ? 1 : -1) * R * cos(a);
+        ctx[i ? 'lineTo' : 'moveTo'](x, cy + R * sin(a));
+    }
+    for (let i = steps; i >= 0; i--) {                 // the terminator, bottom to top
+        const a = -PI / 2 + PI * i / steps;
+        const x = cx + (waxing ? 1 : -1) * k * R * cos(a);
+        ctx.lineTo(x, cy + R * sin(a));
+    }
+    ctx.closePath();
+}
+
+function paintMoon(cx, cy, R, phase, night) {
+    const r = rng(5);
+    // glow at night
+    if (night > 0.05) {
+        const glow = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 3.2);
+        glow.addColorStop(0, paper(0.16 * night));
+        glow.addColorStop(1, paper(0));
+        ctx.fillStyle = glow;
+        ctx.fillRect(cx - R * 4, cy - R * 4, R * 8, R * 8);
+    }
+    // the unlit disc, a whisper of ink
+    ctx.fillStyle = ink(0.045 + 0.12 * night);
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * PI); ctx.fill();
+
+    // the lit part, laid on in a few soft passes
+    const lit = night > 0.5 ? [243, 236, 220] : [250, 246, 236];
+    for (let p = 0; p < 3; p++) {
+        ctx.save();
+        ctx.translate((r() - 0.5) * 0.9, (r() - 0.5) * 0.9);
+        moonPath(cx, cy, R - p * 0.4, phase);
+        ctx.fillStyle = `rgba(${lit},${p === 0 ? 0.55 : 0.35})`;
+        ctx.fill();
+        ctx.restore();
+    }
+    // seas, faint, only where it's lit
+    ctx.save();
+    moonPath(cx, cy, R, phase);
+    ctx.clip();
+    // roughly where the dark seas sit on the face we see
+    const seas = [[-0.32, -0.36, 0.3], [0.12, -0.38, 0.17], [0.3, -0.08, 0.2], [0.64, -0.26, 0.11], [0.46, 0.18, 0.15], [-0.16, 0.38, 0.17], [-0.56, 0.02, 0.36]];
+    for (const [sx, sy, sr] of seas) {
+        const g = ctx.createRadialGradient(cx + sx * R, cy + sy * R, 0, cx + sx * R, cy + sy * R, sr * R);
+        g.addColorStop(0, ink(0.05 + 0.02 * (1 - night)));
+        g.addColorStop(0.5, ink(0.03 + 0.01 * (1 - night)));
+        g.addColorStop(1, ink(0));
+        ctx.fillStyle = g;
+        ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    }
+    ctx.restore();
+    // a thin dry outline in daylight, so the pale moon still reads on pale paper
+    if (night < 0.6) {
+        ctx.lineWidth = 1;
+        let a0 = r() * 2 * PI;
+        while (a0 < 4 * PI) {            // broken, like a quick brush outline
+            const len = 0.5 + r() * 1.4;
+            ctx.strokeStyle = ink((0.1 + r() * 0.12) * (1 - night));
+            ctx.beginPath(); ctx.arc(cx, cy, R, a0, a0 + len); ctx.stroke();
+            a0 += len + r() * 0.35;
+            if (a0 > 2 * PI + 6) break;
+        }
+    }
+}
+
+function paintSun(x, y, R) {
+    const r = rng(9);
+    for (let p = 0; p < 5; p++) {
+        ctx.fillStyle = `rgba(168,53,42,${p === 0 ? 0.75 : 0.18})`;
+        ctx.beginPath();
+        ctx.arc(x + (r() - 0.5) * 1.6, y + (r() - 0.5) * 1.6, R * (0.92 + r() * 0.14), 0, 2 * PI);
+        ctx.fill();
+    }
+}
+
+let state = null;
+
+function compute(now, place) {
+    const today = sunDay(now, place);
+    const yesterday = sunDay(addDays(now, -1), place);
+    const tomorrow = sunDay(addDays(now, 1), place);
+    const moon = moonIllumination(now);
+    const marks = nextSeasonMarks(addDays(startOfDay(now), 0));
+    const solstice = marks.find(m => m.angle === 90 || m.angle === 270);
+    const equinox = marks.find(m => m.angle === 0 || m.angle === 180);
+    return {
+        now, place, today, yesterday, tomorrow, moon,
+        moonTimes: moonDay(now, place),
+        sunAlt: sunAltitude(now, place.lat, place.lon),
+        solstice, equinox,
+        nextFull: nextPhase(now, 0.5),
+        nextNew: nextPhase(now, 0),
+        nextFirst: nextPhase(now, 0.25),
+        nextLast: nextPhase(now, 0.75)
+    };
+}
+
+function draw() {
+    const now = getNow(), place = getPlace();
+    const s = state = compute(now, place);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const W = window.innerWidth, H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // night: 0 in daylight, 1 once the sun is 12 degrees down
+    const night = 1 - smooth(-12, 5, s.sunAlt);
+    const dusk = Math.max(0, 1 - Math.abs(s.sunAlt - 0) / 9) * (s.today.rise ? 1 : 0);
+    document.body.classList.toggle('night', night > 0.55);
+
+    // write the words first, then fit the painting above them (short screens get a squatter valley)
+    writeWords(s);
+    const lowerTop = document.querySelector('.lower').getBoundingClientRect().top;
+    const S = Math.min(1, Math.max(0.6, (lowerTop - 24) / (H * 0.7)));
+    const HS = H * S;
+    const U = Math.min(W, H * 0.62); // sizes of things, so a wide screen doesn't flatten the mountain
+
+    const key = W + 'x' + H;
+    if (paperKey !== key) { paperTex = makePaper(W, H, Math.min(dpr, 2)); paperKey = key; }
+    ctx.drawImage(paperTex, 0, 0, W, H);
+
+    const horizonY = HS * 0.615;
+
+    // the sky's wash
+    const sky = ctx.createLinearGradient(0, 0, 0, HS * 0.8);
+    sky.addColorStop(0, ink(0.05 + night * 0.72));
+    sky.addColorStop(0.55, ink(0.02 + night * 0.5));
+    sky.addColorStop(0.78, ink(night * 0.36));
+    sky.addColorStop(1, ink(0));
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, HS * 0.8);
+
+    // a little warmth at sunrise and sunset, low on the hills
+    if (dusk > 0) {
+        const warm = ctx.createLinearGradient(0, horizonY - HS * 0.25, 0, horizonY);
+        warm.addColorStop(0, 'rgba(196,120,70,0)');
+        warm.addColorStop(1, `rgba(196,120,70,${0.16 * dusk})`);
+        ctx.fillStyle = warm;
+        ctx.fillRect(0, horizonY - HS * 0.25, W, HS * 0.25);
+    }
+
+    // the hills: Mount McLoughlin far off, the Table Rocks, then the near oak hills
+    const far = noise1D(101, 4), mid = noise1D(202, 4), near = noise1D(303, 5);
+    const snowy = [10, 11, 0, 1, 2, 3, 4, 5].includes(now.getMonth());
+    const coneX = W * 0.74, coneW = U * 0.24, coneH = HS * 0.13, farBase = HS * 0.545;
+    const coneTop = farBase - coneH;
+    const farY = x => {
+        const hill = farBase + far(x / W * 3.2) * HS * 0.035;
+        const d = Math.abs(x - coneX) / coneW;
+        const shape = Math.max(0, 1 - d);
+        const rounded = shape > 0.94 ? 0.94 + (shape - 0.94) * 0.45 : shape; // a blunt summit, not a point
+        const cone = farBase + HS * 0.01 - coneH * Math.pow(rounded, 1.35) / 0.973 + far(x / W * 14) * HS * 0.006 * (1 - shape * 0.6);
+        return Math.min(hill, cone);
+    };
+    // a flat top, a band of cliff, then a long skirt of talus down to the valley
+    const mesa = (x, cx, half, h) => {
+        const d = Math.abs(x - cx) / half;
+        return h * (0.55 * (1 - smooth(0.7, 1.7, d)) + 0.45 * (1 - smooth(0.6, 0.72, d)));
+    };
+    const midY = x => HS * 0.6 + mid(x / W * 3.4) * HS * 0.022 + mid(x / W * 22) * HS * 0.0025
+        - mesa(x, W * 0.15, U * 0.11, HS * 0.05) - mesa(x, W * 0.45, U * 0.08, HS * 0.038);
+    const nearY = x => HS * 0.648 + near(x / W * 2.6) * HS * 0.04;
+
+    const ridgeTop = x => Math.min(midY(x), nearY(x));
+
+    paintRange(W, H, farY, HS * 0.16, 0.2 + night * 0.18, 7, false);
+    if (snowy) {
+        // snow is the paper left bare at the top of the cone
+        const snowLine = coneTop + coneH * 0.3;
+        const r = rng(8);
+        ctx.save();
+        ctx.beginPath();
+        for (let x = coneX - coneW; x <= coneX + coneW; x += 2) {
+            const y = farY(x);
+            ctx[x === coneX - coneW ? 'moveTo' : 'lineTo'](x, y + 1.2);
+        }
+        ctx.lineTo(coneX + coneW, H);
+        ctx.lineTo(coneX - coneW, H);
+        ctx.closePath();
+        ctx.clip();
+        ctx.fillStyle = paper(0.72 - night * 0.3);
+        ctx.beginPath();
+        ctx.moveTo(coneX - coneW, snowLine);
+        for (let x = coneX - coneW; x <= coneX + coneW; x += 4) {
+            ctx.lineTo(x, snowLine + (r() - 0.2) * coneH * 0.16 * Math.max(0, 1 - Math.abs(x - coneX) / (coneW * 0.5)));
+        }
+        ctx.lineTo(coneX + coneW, coneTop - 10);
+        ctx.lineTo(coneX - coneW, coneTop - 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+    }
+    // the sun's road across today, and where it is now
+    const t = s.today;
+    if (t.rise && t.set) {
+        const x0 = W * 0.07, x1 = W * 0.93;
+        const span = t.set - t.rise;
+        // linear in altitude, so the road is a gentle arch; a high summer sun gets a taller one
+        const arch = HS * (0.17 + 0.07 * Math.min(1, Math.max(0, t.noonAlt) / 72));
+        const peak = Math.max(10, t.noonAlt);
+        const toY = alt => horizonY - Math.max(0, alt + 0.833) / (peak + 0.833) * arch;
+        const pts = [];
+        for (let i = 0; i <= 120; i++) {
+            const tt = new Date(t.rise.valueOf() + span * i / 120);
+            pts.push([x0 + (x1 - x0) * i / 120, toY(sunAltitude(tt, place.lat, place.lon))]);
+        }
+        // only above the hills
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        for (let x = 0; x <= W; x += 4) ctx.lineTo(x, ridgeTop(x) - 2);
+        ctx.lineTo(W, 0);
+        ctx.closePath();
+        ctx.clip();
+        const done = Math.max(0, Math.min(1, (now - t.rise) / span));
+        const cut = Math.round(done * 120);
+        const r = rng(21);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        // walked: a dry brush line
+        for (let pass = 0; pass < 3; pass++) {
+            ctx.strokeStyle = ink((0.32 - pass * 0.08) * (1 - night * 0.75));
+            ctx.lineWidth = 1.2 + pass * 0.7;
+            ctx.beginPath();
+            for (let i = 0; i <= cut; i++) {
+                const [x, y] = pts[i];
+                ctx[i ? 'lineTo' : 'moveTo'](x, y + (pass ? (r() - 0.5) * 1.1 : 0));
+            }
+            if (cut > 0) ctx.stroke();
+        }
+        // still to come: the light that's left, dotted
+        if (cut < 120) {
+            ctx.fillStyle = ink(0.32);
+            for (let i = cut; i <= 120; i += 3) {
+                const [x, y] = pts[i];
+                ctx.beginPath(); ctx.arc(x, y, 1.15, 0, 2 * PI); ctx.fill();
+            }
+        }
+        if (now >= t.rise && now <= t.set) {
+            const [sx, sy] = pts[cut];
+            paintSun(sx, sy, Math.max(8, Math.min(W, H) * 0.028));
+        }
+        ctx.restore();
+    }
+
+    paintRange(W, H, midY, HS * 0.13, 0.36 + night * 0.2, 17, false);
+    paintRange(W, H, nearY, HS * 0.11, 0.6 + night * 0.2, 27, true);
+
+    // mist between the hills and the words
+    const mist = ctx.createLinearGradient(0, HS * 0.66, 0, HS * 0.78);
+    mist.addColorStop(0, paper(0));
+    mist.addColorStop(1, paper(0.85));
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, HS * 0.66, W, H - HS * 0.66);
+
+    // night falls over everything, paper included
+    if (night > 0) {
+        ctx.fillStyle = `rgba(14,13,12,${night * 0.76})`;
+        ctx.fillRect(0, 0, W, H);
+    }
+
+    // the moon, painted last so it holds its light
+    const R = Math.max(22, Math.min(W * 0.12, HS * 0.065));
+    const mx = W * 0.7, my = Math.max(HS * 0.15, R + 24);
+    paintMoon(mx, my, R, s.moon.phase, night);
+
+    // theme color for the browser's bar
+    const top = night > 0.55 ? '#1e1c19' : '#e7e0d1';
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', top);
+
+    placeMoonLabel(mx, my, R);
+}
+
+function placeMoonLabel(mx, my, R) {
+    const label = document.getElementById('moonLabel');
+    label.style.left = mx + 'px';
+    label.style.top = (my + R + 10) + 'px';
+}
+
+function writeWords(s) {
+    const now = s.now, t = s.today;
+
+    // moon
+    const label = document.getElementById('moonLabel');
+    label.innerHTML = phaseName(s.moon.phase) + '<br>' + Math.round(s.moon.fraction * 100) + '% lit';
+
+    // seal: days to the solstice
+    const sol = s.solstice;
+    const days = sol ? dayGap(now, sol.t) : null;
+    const num = document.getElementById('sealNum'), cap = document.getElementById('sealCap');
+    const solName = sol ? markName(sol.angle, s.place.lat) : '';
+    if (days === 0) {
+        num.textContent = 'today'; num.classList.add('word');
+        cap.textContent = solName;
+    } else {
+        num.textContent = days; num.classList.remove('word');
+        num.classList.toggle('long', days >= 100);
+        cap.innerHTML = (days === 1 ? 'day' : 'days') + ' to the<br>' + solName;
+    }
+
+    // light
+    const big = document.getElementById('lightBig'), what = document.getElementById('lightWhat'), more = document.getElementById('lightMore');
+    const len = (t.rise && t.set) ? t.set - t.rise : null;
+    const lenY = (s.yesterday.rise && s.yesterday.set) ? s.yesterday.set - s.yesterday.rise : null;
+    let change = '';
+    if (len && lenY) {
+        const d = len - lenY;
+        change = Math.abs(d) < 1000 ? ', same as yesterday'
+            : ', ' + secondsWords(d) + (d > 0 ? ' longer' : ' shorter');
+    }
+    if (t.allDay) {
+        big.textContent = 'all day'; what.textContent = 'the sun stays up'; more.textContent = '';
+    } else if (t.allNight) {
+        big.textContent = 'no sun'; what.textContent = 'it stays below the horizon today'; more.textContent = '';
+    } else if (now < t.rise) {
+        big.innerHTML = spanBig(t.rise - now);
+        what.textContent = 'until sunrise';
+        more.textContent = 'up at ' + clock(t.rise) + ' · ' + span(len) + ' of day' + change;
+    } else if (now <= t.set) {
+        big.innerHTML = spanBig(t.set - now);
+        what.textContent = 'of light left';
+        more.textContent = 'sets at ' + clock(t.set) + ' · ' + span(len) + ' of day' + change;
+    } else {
+        const nt = s.tomorrow;
+        big.textContent = clock(t.set).replace(/ [ap]m$/, '');
+        what.textContent = 'the sun went down' ;
+        more.textContent = nt.rise ? 'up again at ' + clock(nt.rise) + ' · today was ' + span(len) + change : '';
+    }
+
+    // in season
+    document.getElementById('season').innerHTML = seasonToday(now).map(x => '<li>' + escapeHtml(x) + '</li>').join('');
+}
+
+function escapeHtml(x) {
+    return x.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+}
+
+// ---------------------------------------------------------------------------
+// Details sheet
+// ---------------------------------------------------------------------------
+
+function fullDate(d) {
+    return d ? d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ' + clock(d) : '—';
+}
+
+function row(a, b) {
+    return '<div class="row"><span>' + a + '</span><span>' + b + '</span></div>';
+}
+
+function fillDetails() {
+    const s = state;
+    if (!s) return;
+    const t = s.today;
+    const len = (t.rise && t.set) ? span(t.set - t.rise) : '—';
+    const phases = [
+        ['New moon', s.nextNew], ['First quarter', s.nextFirst], ['Full moon', s.nextFull], ['Last quarter', s.nextLast]
+    ].filter(p => p[1]).sort((a, b) => a[1] - b[1]);
+    const idx = seasonIndex(s.now);
+    const half = (idx % 2 ? 'late ' : 'early ') + s.now.toLocaleDateString([], { month: 'long' });
+
+    let html = '';
+    html += '<h2>Sun</h2>';
+    html += row('First light', clock(t.dawn));
+    html += row('Sunrise', clock(t.rise));
+    html += row('Sunset', clock(t.set));
+    html += row('Last light', clock(t.dusk));
+    html += row('Length of day', len);
+    if (t.rise && t.set && s.yesterday.rise && s.yesterday.set) {
+        const d = (t.set - t.rise) - (s.yesterday.set - s.yesterday.rise);
+        html += row('Since yesterday', (d >= 0 ? '+' : '−') + secondsWords(d));
+    }
+
+    html += '<h2>Moon</h2>';
+    html += row('Tonight', phaseName(s.moon.phase) + ', ' + Math.round(s.moon.fraction * 100) + '% lit');
+    html += row('Moonrise', clock(s.moonTimes.rise));
+    html += row('Moonset', clock(s.moonTimes.set));
+    for (const [name, d] of phases) html += row(name, dateWords(d));
+
+    html += '<h2>The turning year</h2>';
+    if (s.solstice) html += row(markName(s.solstice.angle, s.place.lat).replace(/^./, c => c.toUpperCase()), fullDate(s.solstice.t));
+    if (s.equinox) html += row(markName(s.equinox.angle, s.place.lat).replace(/^./, c => c.toUpperCase()), fullDate(s.equinox.t));
+
+    html += '<h2>In season, ' + half + '</h2>';
+    html += '<ul>' + SEASON[idx].map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>';
+    html += '<p class="note">For the Rogue Valley, wherever the sky is set.</p>';
+
+    document.getElementById('details').innerHTML = html;
+    const p = s.place;
+    document.getElementById('placeNote').textContent = p === VALLEY || p.name === VALLEY.name
+        ? 'Sky worked out for the Rogue Valley.'
+        : 'Sky worked out for where you were when you tapped "Use my location" (' + p.lat.toFixed(2) + ', ' + p.lon.toFixed(2) + ').';
+    document.getElementById('useValley').style.display = (p.name === VALLEY.name) ? 'none' : '';
+}
+
+const sheet = document.getElementById('sheet');
+function openSheet() { fillDetails(); sheet.classList.add('open'); }
+function closeSheet() { sheet.classList.remove('open'); }
+
+canvas.addEventListener('click', () => { if (!sheet.classList.contains('open')) openSheet(); });
+document.getElementById('closeSheet').addEventListener('click', e => { e.stopPropagation(); closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+document.getElementById('useHere').addEventListener('click', () => {
+    const btn = document.getElementById('useHere');
+    if (!navigator.geolocation) { btn.textContent = 'Location not available'; return; }
+    btn.textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(pos => {
+        localStorage.setItem('almanac-place', JSON.stringify({ lat: pos.coords.latitude, lon: pos.coords.longitude, name: 'here' }));
+        btn.textContent = 'Use my location';
+        draw(); fillDetails();
+    }, () => {
+        btn.textContent = "Couldn't get your location";
+    }, { maximumAge: 3600000, timeout: 15000 });
+});
+
+document.getElementById('useValley').addEventListener('click', () => {
+    localStorage.removeItem('almanac-place');
+    draw(); fillDetails();
+});
+
+// ---------------------------------------------------------------------------
+// Keep it current: once a minute, and whenever it comes back to the front
+// ---------------------------------------------------------------------------
+
+let timer = null;
+function schedule() {
+    clearTimeout(timer);
+    const wait = 60000 - (Date.now() % 60000) + 50;
+    timer = setTimeout(() => { draw(); schedule(); }, wait);
+}
+
+let resizeT = null;
+window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(draw, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(); schedule(); } });
+
+draw();
+schedule();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
