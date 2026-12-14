@@ -1398,7 +1398,7 @@ draw();
 schedule();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
