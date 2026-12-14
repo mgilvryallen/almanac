@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 48 other American bioregions, from Juneau and the Flint Hills to Big Bend, the Lowcountry and the bayous. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 60 other American bioregions, from Juneau and Lake Superior to Big Bend, the Chicago lakefront and the bayous. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -2898,6 +2898,296 @@ const REGIONS = [
             ['04-01', '09-30', 'Ruby-throated hummingbirds here for the summer'],
             ['04-10', '05-15', 'Warblers coming back up the hollows']
         ]
+    },
+    {
+        id: 'chicago', name: 'the Chicago lakeshore', scene: 'lakeshore', featured: true,
+        try: { lat: 41.8781, lon: -87.6298, name: 'Chicago', label: 'Chicago, Illinois', tz: 'America/Chicago' },
+        match: p => p.lat > 41.55 && p.lat < 42.35 && p.lon > -87.95 && p.lon < -87.2 && [54, 53, 56].includes(ecoAt(p)),
+        season: [
+            ['Ice along the lakefront', 'Long-tailed ducks and goldeneyes on the lake', 'Lake-effect snow', 'Snowy owls on the breakwaters'],
+            ['Shelf ice piling up on the beaches', 'Coyotes in the parks', 'Great horned owls nesting', 'Deep cold off the lake'],
+            ['Red-winged blackbirds back in the marshes', 'Ice going out', 'Woodcock at dusk in the forest preserves', 'Skunk cabbage'],
+            ['Warblers coming up the lakefront', 'Prairie burns in the preserves', 'Wild leeks in the woods', 'Lake fog on warm days'],
+            ['The big warbler days at Montrose Point', 'Magnolias and lilacs', 'Alewives and smelt runs close in', 'Cool air off the lake'],
+            ['Fireflies', 'Prairie flowers in the old savannas', 'Beaches opening', 'Lake breezes in the afternoon'],
+            ['Heat and storms', 'Monarchs on the milkweed', 'Cicadas', 'Swimming in the lake'],
+            ['Shorebirds on the beaches', 'Goldenrod starting', 'Night herons at the lagoons', 'The lake at its warmest'],
+            ['Monarchs and dragonflies passing south along the shore', 'Hawks over the lakefront', 'Asters', 'Salmon at the harbor mouths'],
+            ['Sparrows in the lakefront brush', 'Maples and oaks turning', 'Gales on the lake', 'Sandhill cranes passing over'],
+            ['Waterfowl on the lake', 'Leaves down', 'November gales', 'First snow'],
+            ['Ice forming along the shore', 'Snowy owls coming down', 'Gulls in the harbors', 'Short gray days']
+        ],
+        moves: [
+            ['04-20', '05-31', 'Warblers moving up the lakefront'],
+            ['08-20', '10-10', 'Monarchs moving south along the lake'],
+            ['11-15', '03-15', 'Snowy owls on the beaches and breakwaters, some years'],
+            ['10-15', '11-30', 'Sandhill cranes passing over high']
+        ]
+    },
+    {
+        id: 'cornwest', name: 'the western corn belt', scene: 'cornwest', l3: [47],
+        try: { lat: 41.5868, lon: -93.625, name: 'Des Moines', label: 'Des Moines, Iowa', tz: 'America/Chicago' },
+        season: [
+            ['Snow blowing across the stubble', 'Bald eagles along the rivers', 'Horned larks on the gravel roads', 'Pheasants in the windbreaks'],
+            ['Deep cold', 'Eagles below the dams', 'Great horned owls nesting', 'Ice on the ponds'],
+            ['Snow geese passing north by the thousands', 'Snow melting off the fields', 'Red-winged blackbirds back', 'Mud season'],
+            ['Planting starts', 'Pasqueflowers on the prairie remnants', 'Chorus frogs in the ditches', 'Morels'],
+            ['Corn and beans going in', 'Bobolinks and dickcissels back', 'Morels', 'Storms at night'],
+            ['Corn knee-high', 'Fireflies over the fields', 'Prairie flowers in the remnants', 'Big storms'],
+            ['Corn tasseling', 'Heat and humid nights', 'Monarchs on the milkweed', 'Cicadas'],
+            ['Corn sweet and ready', 'The state fair', 'Goldenrod', 'Katydids at night'],
+            ['Beans turning yellow', 'Monarchs heading south', 'Asters and big bluestem', 'Harvest starting'],
+            ['Combines running at night', 'Geese and ducks passing south', 'Cottonwoods gold on the rivers', 'Pheasant season'],
+            ['Snow geese passing south', 'Fields bare', 'Eagles arriving', 'First snow'],
+            ['Snow and wind', 'Eagles on the rivers', 'Short days', 'Pheasants in the windbreaks']
+        ],
+        moves: [
+            ['03-01', '04-10', 'Snow geese passing north'],
+            ['11-01', '12-10', 'Snow geese passing south'],
+            ['12-01', '03-01', 'Bald eagles wintering on the rivers'],
+            ['08-20', '09-30', 'Monarchs moving south']
+        ]
+    },
+    {
+        id: 'eastcorn', name: 'the eastern corn belt and lake plains', scene: 'cornflat', l3: [54, 55, 56, 57, 53],
+        try: { lat: 39.7684, lon: -86.1581, name: 'Indianapolis', label: 'Indianapolis, Indiana', tz: 'America/Indiana/Indianapolis' },
+        season: [
+            ['Snow on the flat fields', 'Bald eagles on the rivers and reservoirs', 'Woodlots bare', 'Gray skies'],
+            ['Cold', 'Great horned owls nesting', 'Sap starting in the maple woodlots', 'Ice on the ponds'],
+            ['Sandhill cranes passing north', 'Spring peepers', 'Red-winged blackbirds back', 'Mud season'],
+            ['Spring wildflowers in the woodlots', 'Redbuds', 'Planting starts', 'Morels'],
+            ['Warblers in the woodlots', 'Corn and beans going in', 'Dogwoods', 'Storms'],
+            ['Fireflies', 'Corn growing fast', 'Strawberries', 'Hot nights'],
+            ['Corn tasseling', 'Cicadas', 'Monarchs on the milkweed', 'Heat'],
+            ['Sweet corn', 'Goldenrod', 'Katydids', 'County fairs'],
+            ['Monarchs heading south', 'Beans turning', 'Asters', 'Pawpaws'],
+            ['Harvest', 'Maples and oaks turning', 'Sandhill cranes passing south', 'Geese on the fields'],
+            ['Leaves down', 'Cranes still passing', 'Deer season', 'First snow'],
+            ['Snow', 'Eagles on the open water', 'Short days', 'Juncos at the feeders']
+        ],
+        moves: [
+            ['02-20', '04-01', 'Sandhill cranes passing north'],
+            ['10-20', '12-15', 'Sandhill cranes passing south'],
+            ['04-25', '05-25', 'Warblers moving through the woodlots'],
+            ['08-20', '10-01', 'Monarchs moving south']
+        ]
+    },
+    {
+        id: 'driftless', name: 'the Driftless', scene: 'driftless', l3: [52], featured: true,
+        try: { lat: 43.3033, lon: -91.7857, name: 'Decorah', label: 'Decorah, Iowa', tz: 'America/Chicago' },
+        season: [
+            ['Bald eagles along the Mississippi', 'Snow on the ridges', 'Bare oaks', 'Trout streams open and steaming'],
+            ['Eagles nesting', 'Deep cold', 'Great horned owls', 'Spring-fed creeks still running'],
+            ['Tundra swans on the river', 'Maple sugaring', 'Snow going off the south slopes', 'Red-winged blackbirds back'],
+            ['Pasqueflowers on the goat prairies', 'Wild leeks', 'Trout season', 'Spring peepers'],
+            ['Morels', 'Warblers in the hollows', 'Bluebells', 'Apple blossoms'],
+            ['Fireflies', 'Strawberries', 'Trout rising at dusk', 'Hay making'],
+            ['Wild bergamot on the goat prairies', 'Heat', 'Cicadas', 'Raspberries'],
+            ['Sweet corn', 'Goldenrod', 'Katydids', 'Fog in the valleys at dawn'],
+            ['Apples', 'Asters on the bluffs', 'Hawks along the river', 'Monarchs heading south'],
+            ['Oaks and maples turning on the ridges', 'Tundra swans arriving', 'Apples', 'Sandhill cranes passing'],
+            ['Tundra swans and canvasbacks on the river', 'Leaves down', 'Deer season', 'First snow'],
+            ['Eagles on the open water', 'Snow', 'Short days', 'Bare woods']
+        ],
+        moves: [
+            ['11-01', '12-10', 'Tundra swans resting on the Mississippi'],
+            ['03-10', '04-10', 'Tundra swans passing north'],
+            ['12-01', '03-10', 'Bald eagles wintering along the river'],
+            ['09-01', '10-20', 'Hawks moving down the river bluffs']
+        ]
+    },
+    {
+        id: 'bigwoods', name: 'the north-central hardwoods', scene: 'confluence', l3: [51],
+        try: { lat: 44.9778, lon: -93.265, name: 'Minneapolis', label: 'Minneapolis, Minnesota', tz: 'America/Chicago' },
+        season: [
+            ['Deep snow', 'Lakes frozen hard', 'Ice fishing houses out', 'Bald eagles at the open water'],
+            ['The coldest nights', 'Great horned owls nesting', 'Chickadees singing', 'Snow'],
+            ['Maple sugaring', 'Ice going out late in the month', 'Red-winged blackbirds back', 'Swans passing'],
+            ['Ice out on the lakes', 'Pasqueflowers on the bluff prairies', 'Loons back', 'Wood ducks'],
+            ['Warblers in the river woods', 'Morels', 'Lilacs', 'Fishing opener'],
+            ['Fireflies', 'Long evenings', 'Strawberries', 'Lakes warming'],
+            ['Swimming in the lakes', 'Heat and storms', 'Monarchs', 'Wild rice heading out'],
+            ['Wild rice ripening', 'The state fair', 'Goldenrod', 'Katydids'],
+            ['Hawks over the bluffs', 'Monarchs heading south', 'Asters', 'Apples'],
+            ['Maples turning', 'Geese and ducks heading south', 'Tamaracks gold', 'First frosts'],
+            ['Leaves down', 'Deer season', 'First snow', 'Lakes starting to freeze'],
+            ['Lakes frozen', 'Snow', 'Short days', 'Eagles on the open river']
+        ],
+        moves: [
+            ['04-01', '05-01', 'Loons coming back as the ice goes out'],
+            ['12-01', '03-01', 'Bald eagles wintering where the rivers stay open'],
+            ['04-25', '05-31', 'Warblers moving up the river woods'],
+            ['09-10', '10-31', 'Ducks and geese moving down the Mississippi flyway']
+        ]
+    },
+    {
+        id: 'superior', name: 'the Lake Superior shore', scene: 'superior', featured: true,
+        try: { lat: 46.7867, lon: -92.1005, name: 'Duluth', label: 'Duluth, Minnesota', tz: 'America/Chicago' },
+        match: p => SUPERIOR_SHORE.some(([la, lo]) => kmBetween(p.lat, p.lon, la, lo) < 22) && [50, 49].includes(ecoAt(p)),
+        season: [
+            ['Sea smoke over the open lake', 'Ice building along the shore', 'Pine grosbeaks and redpolls', 'Deep snow'],
+            ['Ice caves some years', 'Ravens and wolves in the snow', 'The coldest nights', 'Boreal owls calling'],
+            ['Ice breaking up in the harbors', 'Owls moving north along the shore', 'Snow still deep in the woods', 'Days lengthening fast'],
+            ['Hawks streaming north along the shore', 'Ice out on the harbors', 'Steelhead running up the rivers', 'Waterfalls loud with snowmelt'],
+            ['Warblers back', 'Marsh marigolds', 'The first ore boats of spring', 'Cold fog off the lake'],
+            ['Lupines', 'Thimbleberries flowering', 'Loons nesting on the inland lakes', 'Cold lake, warm land'],
+            ['Thimbleberries and blueberries', 'Lake still cold', 'Northern lights some nights', 'Ore boats in and out'],
+            ['Blueberries', 'Wild rice ready on the inland lakes', 'Fog', 'Late summer storms'],
+            ['Hawks streaming south along the ridge, thousands a day', 'Birches and aspens yellowing', 'Gales starting', 'Northern lights'],
+            ['Maples red on the hills', 'Tamaracks gold', 'November gales coming', 'Ducks on the lake'],
+            ['The gales of November', 'First snow', 'Leaves down', 'Last ore boats running'],
+            ['Shipping season over', 'Snow', 'Sea smoke on cold mornings', 'Long nights']
+        ],
+        moves: [
+            ['08-25', '11-15', 'Hawks passing over Hawk Ridge'],
+            ['03-15', '05-15', 'Hawks passing north along the shore'],
+            ['04-01', '05-20', 'Steelhead running up the north shore rivers'],
+            ['03-25', '01-15', 'Lake freighters running, until the locks close']
+        ]
+    },
+    {
+        id: 'northlakes', name: 'the northern lakes and forests', scene: 'lakecountry', l3: [50, 49],
+        try: { lat: 47.9032, lon: -91.8671, name: 'Ely', label: 'Ely, Minnesota', tz: 'America/Chicago' },
+        season: [
+            ['Deep snow', 'Wolves', 'Lakes frozen', 'Pine grosbeaks and redpolls'],
+            ['The coldest nights', 'Ravens', 'Snowshoe hares white', 'Ice fishing'],
+            ['Maple sugaring', 'Days lengthening', 'Snow crusting in the sun', 'Owls calling'],
+            ['Ice out', 'Loons back', 'Walleyes spawning', 'Wood frogs'],
+            ['Warblers', 'Marsh marigolds', 'Blackflies', 'Trilliums'],
+            ['Loons nesting', 'Lady\'s slippers', 'Mosquitoes', 'Long dusk'],
+            ['Blueberries', 'Loon chicks', 'Paddling season', 'Northern lights some nights'],
+            ['Wild rice ripening', 'Blueberries', 'Lakes at their warmest', 'Loons gathering'],
+            ['Wild rice harvest', 'Aspens and birches yellowing', 'Loons flocking up', 'First frosts'],
+            ['Tamaracks gold', 'Loons leaving', 'Grouse drumming', 'First snow'],
+            ['Lakes freezing', 'Deer season', 'Snow', 'Last open water'],
+            ['Deep snow', 'Wolves', 'Long nights', 'Ice fishing']
+        ],
+        moves: [
+            ['04-15', '10-25', 'Loons on the lakes'],
+            ['08-20', '09-25', 'Wild rice ready on the lakes and rivers'],
+            ['05-01', '05-31', 'Warblers coming back'],
+            ['11-15', '03-31', 'Snowshoe hares in their white coats']
+        ]
+    },
+    {
+        id: 'redriver', name: 'the Red River Valley and the pothole prairie', scene: 'redriver', l3: [48, 46],
+        try: { lat: 46.8772, lon: -96.7898, name: 'Fargo', label: 'Fargo, North Dakota', tz: 'America/Chicago' },
+        season: [
+            ['Ground blizzards across the flat', 'Snow buntings on the roads', 'The coldest weeks', 'Sundogs'],
+            ['Deep cold', 'Gray partridge in the shelterbelts', 'Snow', 'Long nights'],
+            ['Snow geese passing north', 'Snowmelt filling the potholes', 'Horned larks singing', 'River rising'],
+            ['The Red River at flood some years', 'Ducks pairing on every pothole', 'Prairie chickens dancing', 'Tundra swans'],
+            ['Wheat and sugar beets going in', 'Ducks nesting', 'Marbled godwits and avocets', 'Pasqueflowers'],
+            ['Long days', 'Ducklings on the potholes', 'Bobolinks', 'Storms rolling over'],
+            ['Wheat heading', 'Sunflowers blooming', 'Heat', 'Mosquitoes'],
+            ['Wheat harvest', 'Sunflowers facing east', 'Shorebirds on the mudflats', 'Late storms'],
+            ['Sugar beet harvest', 'Ducks flocking up', 'Sandhill cranes passing', 'First frosts'],
+            ['Snow geese by the hundred thousand', 'Beets piled at the factories', 'Duck season', 'Cottonwoods gold'],
+            ['Last geese passing', 'First snow', 'Fields bare', 'Wind'],
+            ['Ground blizzards', 'Snow buntings', 'Short days', 'Deep cold']
+        ],
+        moves: [
+            ['03-25', '05-05', 'Snow geese passing north'],
+            ['09-25', '11-10', 'Snow geese passing south'],
+            ['04-01', '07-31', 'Ducks nesting on the potholes'],
+            ['04-01', '05-15', 'Prairie chickens dancing on their leks']
+        ]
+    },
+    {
+        id: 'wheat', name: 'the central Great Plains', scene: 'wheat', l3: [27],
+        try: { lat: 37.6872, lon: -97.3301, name: 'Wichita', label: 'Wichita, Kansas', tz: 'America/Chicago' },
+        season: [
+            ['Winter wheat green under the snow', 'Bald eagles at the reservoirs', 'Harriers over the fields', 'Wind'],
+            ['Cold and wind', 'Great horned owls nesting', 'Wheat still green', 'Dust some years'],
+            ['Sandhill cranes passing north', 'Prairie burns in the pastures', 'Wheat greening up', 'First storms'],
+            ['Prairie chickens booming', 'Wheat jointing', 'Redbuds in the creeks', 'Shorebirds at Cheyenne Bottoms'],
+            ['Supercells and tornado season', 'Wheat heading out', 'Scissor-tailed flycatchers', 'Wildflowers'],
+            ['Wheat harvest', 'Custom cutters moving north', 'Fireflies', 'Heat'],
+            ['Heat', 'Sunflowers', 'Cicadas', 'Milo growing'],
+            ['The hottest days', 'Sunflowers', 'Monarchs starting south', 'Katydids'],
+            ['Monarchs passing south', 'Wheat planting', 'Asters', 'Big bluestem turning red'],
+            ['Sandhill cranes passing south', 'Milo harvest', 'Cottonwoods gold', 'Ducks at the marshes'],
+            ['Geese and cranes passing', 'Wheat up green', 'First freeze', 'Wind'],
+            ['Eagles at the reservoirs', 'Winter wheat green', 'Short days', 'Wind']
+        ],
+        moves: [
+            ['02-20', '04-10', 'Sandhill cranes passing north'],
+            ['10-10', '11-30', 'Sandhill cranes passing south'],
+            ['04-10', '05-20', 'Shorebirds at the great marshes'],
+            ['09-01', '10-10', 'Monarchs passing south']
+        ]
+    },
+    {
+        id: 'tablelands', name: 'the southwestern tablelands', scene: 'tablelands', l3: [26],
+        try: { lat: 34.3673, lon: -101.0571, name: 'Quitaque', label: 'Quitaque, Texas', tz: 'America/Chicago' },
+        season: [
+            ['Wind', 'Sandhill cranes on the playas', 'Bare mesquite', 'Bison in the canyon pastures'],
+            ['Wind', 'Cold snaps', 'Golden eagles', 'Dust'],
+            ['Wind and dust', 'Mesquite still bare', 'Cranes leaving', 'First wildflowers'],
+            ['Wildflowers on the canyon floors', 'Mesquite leafing out at last', 'Scissor-tailed flycatchers', 'Storms'],
+            ['Thunderstorms', 'Indian blanket and paintbrush', 'Prickly pear flowering', 'Painted buntings'],
+            ['Heat', 'Yucca flowering', 'Storms', 'Nighthawks'],
+            ['Heat', 'Afternoon storms', 'Prickly pear fruit coloring', 'Cicadas'],
+            ['Heat', 'Storms', 'Monarchs starting south', 'Sunflowers'],
+            ['Monarchs passing south', 'Asters', 'Cooler nights', 'Tarantulas wandering'],
+            ['Sandhill cranes arriving', 'Cottonwoods gold in the canyons', 'Clear cool days', 'Hawks passing'],
+            ['Cranes on the playas', 'First freeze', 'Wind', 'Grasses red and gold'],
+            ['Wind', 'Cranes', 'Short days', 'Bison in the canyons']
+        ],
+        moves: [
+            ['10-15', '03-01', 'Sandhill cranes wintering on the playas'],
+            ['09-10', '10-20', 'Monarchs passing south'],
+            ['04-15', '09-15', 'Scissor-tailed flycatchers here for the summer'],
+            ['09-01', '10-31', 'Tarantulas out wandering']
+        ]
+    },
+    {
+        id: 'crosstimbers', name: 'the Cross Timbers and Osage Plains', scene: 'crosstimbers', l3: [29, 40],
+        try: { lat: 36.154, lon: -95.9928, name: 'Tulsa', label: 'Tulsa, Oklahoma', tz: 'America/Chicago' },
+        season: [
+            ['Post oaks holding brown leaves', 'Bald eagles at the lakes', 'Ice storms some years', 'Wind'],
+            ['Ice storms', 'Great horned owls nesting', 'Winter rain', 'Bare blackjacks'],
+            ['Redbuds', 'Prairie burns', 'Purple martins back', 'First storms'],
+            ['Storm season', 'Wildflowers in the prairie openings', 'Oaks leafing out', 'Scissor-tailed flycatchers'],
+            ['Tornado season', 'Indian blanket and coneflowers', 'Fireflies', 'Painted buntings'],
+            ['Heat', 'Fireflies', 'Blackberries', 'Chiggers'],
+            ['Heat', 'Cicadas', 'Afternoon storms', 'Dry creeks'],
+            ['The hottest weeks', 'Katydids', 'Sunflowers', 'Monarchs starting south'],
+            ['Monarchs passing south', 'Big bluestem turning', 'Asters', 'Pecans dropping'],
+            ['Oaks turning rust', 'Pecan harvest', 'Ducks arriving', 'Clear cool days'],
+            ['First freeze', 'Geese passing', 'Deer season', 'Post oaks brown'],
+            ['Eagles at the lakes', 'Bare woods', 'Short days', 'Wind']
+        ],
+        moves: [
+            ['12-01', '02-28', 'Bald eagles wintering on the lakes'],
+            ['09-15', '10-25', 'Monarchs passing south'],
+            ['02-15', '08-31', 'Purple martins here for the summer'],
+            ['04-01', '06-15', 'Storm season']
+        ]
+    },
+    {
+        id: 'rivervalleys', name: 'the great river bottoms', scene: 'bottoms', l3: [72],
+        try: { lat: 38.627, lon: -90.1994, name: 'St. Louis', label: 'St. Louis, Missouri', tz: 'America/Chicago' },
+        season: [
+            ['Bald eagles along the rivers', 'Ice on the backwaters', 'Snow geese in the bottoms', 'Gray days'],
+            ['Eagles at the locks and dams', 'Great horned owls nesting', 'River rising', 'Cold'],
+            ['Pelicans passing north', 'Spring peepers', 'Snow geese leaving', 'Rivers high'],
+            ['Redbuds and dogwoods', 'Warblers', 'Morels', 'Floods some years'],
+            ['Warblers in the bottomland woods', 'Planting in the bottoms', 'Storms', 'Fireflies'],
+            ['Fireflies', 'Heat', 'Blackberries', 'Rivers dropping'],
+            ['Heat', 'Cicadas', 'Afternoon storms', 'Corn tasseling'],
+            ['The hottest weeks', 'Katydids', 'Low water and sandbars', 'Pawpaws starting'],
+            ['Pelicans coming south', 'Pawpaws', 'Monarchs passing', 'Equinox at Woodhenge'],
+            ['Oaks and hickories turning on the bluffs', 'Pelicans on the river', 'Harvest', 'Ducks arriving'],
+            ['Snow geese and ducks in the bottoms', 'Leaves down', 'Eagles arriving', 'First frosts'],
+            ['Eagles along the rivers', 'Solstice sunrise at Woodhenge', 'Short days', 'Snow some years']
+        ],
+        moves: [
+            ['12-15', '02-28', 'Bald eagles wintering along the rivers'],
+            ['03-01', '04-20', 'White pelicans passing north'],
+            ['09-01', '11-15', 'White pelicans passing south'],
+            ['04-20', '05-25', 'Warblers moving up the river woods']
+        ]
     }
 ];
 const ELSEWHERE = { id: 'other', name: null, scene: 'rolling', season: null, moves: null };
@@ -3672,6 +3962,11 @@ function lowcountryCoast(lat) {
     return pts[pts.length - 1][1];
 }
 
+// Points along Lake Superior's shore, to tell the shore towns from the inland lakes
+const SUPERIOR_SHORE = [[46.78, -92.1], [47.02, -91.67], [47.29, -91.26], [47.75, -90.33], [47.96, -89.68], [46.72, -92.07], [46.79, -91.39],
+    [46.86, -91.1], [46.81, -90.82], [46.59, -90.88], [46.87, -89.31], [47.12, -88.57], [47.47, -87.89], [46.55, -87.4], [46.41, -86.65],
+    [46.67, -85.98], [46.77, -84.96], [46.5, -84.35]];
+
 function regionFor(p) {
     const local = REGIONS.find(r => r.match && r.match(p));
     if (local) return local;
@@ -4214,6 +4509,143 @@ const LAND = {
         places: [
             { lat: 29.76, lon: -95.37, km: 80, short: 'Akokisa land',
               people: 'The Akokisa, an Atakapa people on the bayous and the east side of Galveston Bay; the Karankawa on Galveston Island and down the coast' }
+        ]
+    },
+    chicago: {
+        here: true,
+        short: 'Potawatomi, Odawa and Ojibwe land',
+        names: [['Šikaakonki', 'Myaamia', '"the wild leek place", from šikaakwa, the wild leek, for where the river meets the lake']],
+        people: 'Potawatomi, Odawa and Ojibwe, the Council of Three Fires, who were made to give up the last of it in the 1833 Treaty of Chicago; before and beside them Myaamia, the Illinois Confederation, Ho-Chunk, Sauk, Meskwaki and Kickapoo',
+        today: 'Prairie Band, Citizen, Pokagon, Forest County and the other Potawatomi nations; the Peoria Tribe (the Illinois Confederation); the Miami Tribe of Oklahoma; the Ho-Chunk Nation; and a large Native community in the city',
+        note: 'After the 1833 treaty most of the Potawatomi were forced west, to Iowa, Kansas and later Oklahoma.',
+        src: 'Myaamia Center, Aacimotaatiiyankwi (George Ironstrack, on Šikaakonki)'
+    },
+    cornwest: {
+        short: 'Ioway, Meskwaki and Sauk land',
+        names: [['Baxoje', 'Ioway', '"people of the grey snow", the Ioway\'s own name for themselves']],
+        people: 'Ioway (Baxoje) across most of what is now Iowa, with lands into Wisconsin, Minnesota, Missouri, Kansas and Nebraska; Meskwaki and Sauk along the Mississippi and up its rivers; Otoe-Missouria and Omaha along the Missouri; Dakota to the northwest',
+        today: 'Iowa Tribe of Kansas and Nebraska and Iowa Tribe of Oklahoma; the Meskwaki Nation, on its own land near Tama; Sac and Fox Nation of Oklahoma and of Missouri; Otoe-Missouria Tribe; Omaha Tribe of Nebraska',
+        note: 'The Meskwaki and Sauk are two peoples, lumped together as the "Sac and Fox" after 1832.',
+        src: 'Iowa Tribe of Kansas and Nebraska; Meskwaki Nation',
+        places: [
+            { lat: 41.97, lon: -92.58, km: 40, short: 'Meskwaki land',
+              names: [['Meskwaki', 'Meskwaki', '"people of the red earth"']],
+              people: 'Meskwaki, who bought back their first 80 acres here in 1857 rather than leave Iowa; the Settlement is about 3,000 acres now',
+              today: 'Meskwaki Nation (Sac and Fox Tribe of the Mississippi in Iowa)' }
+        ]
+    },
+    eastcorn: {
+        short: 'Myaamia, Potawatomi and Shawnee land',
+        names: [['Myaamionki', 'Myaamia', '"the place of the Miami"'], ['waapaahšiki siipiiwi', 'Myaamia', 'the Wabash River']],
+        people: 'Myaamia (Miami) along the Wabash and the Maumee; Potawatomi across the north; Kickapoo on the Wabash; Lenape (Delaware) and Shawnee, who came west in the 1700s; Wyandot, Odawa and Ojibwe toward Lake Erie',
+        today: 'Miami Tribe of Oklahoma and the Miami Nation of Indians of Indiana; the Pokagon Band and the other Potawatomi nations; the Kickapoo tribes; Delaware Tribe and Delaware Nation; the Shawnee Tribe, Absentee Shawnee and Eastern Shawnee; Wyandotte Nation',
+        note: 'Most of the Myaamia were removed west in 1846, but some families stayed in Indiana, and the Miami Nation of Indians of Indiana is still at Peru, on the Wabash.',
+        src: 'Myaamia Center, Miami University ("Myaamionki: the places of the Miami"); State of Indiana; University of Wisconsin–Madison; Wayne State University Law School',
+        places: [
+            { lat: 41.08, lon: -85.14, km: 30, short: 'Myaamia land',
+              names: [['kiihkayonki', 'Myaamia', 'the Myaamia name for where Fort Wayne is, where three rivers meet']],
+              people: 'Myaamia, whose main town stood here where the St. Joseph and St. Marys make the Maumee' },
+            { lat: 43.07, lon: -89.4, km: 35, short: 'Ho-Chunk land',
+              names: [['Teejop', 'Hoocąk', '"four lakes"']],
+              people: 'Ho-Chunk (Hoocąk), whose homeland this is; the Menominee are also rooted in what is now Wisconsin',
+              today: 'Ho-Chunk Nation of Wisconsin and Winnebago Tribe of Nebraska; Menominee Indian Tribe of Wisconsin' },
+            { lat: 42.33, lon: -83.05, km: 40, short: 'Anishinaabe and Wyandot land',
+              names: [['Waawiyaataanong', 'Anishinaabe', 'the Anishinaabe name for where Detroit is']],
+              people: 'Ojibwe, Odawa and Potawatomi, the Council of Three Fires, and Wyandot; much of this land was given up in the 1807 Treaty of Detroit',
+              today: 'the Anishinaabe nations of Michigan and Ontario, and the Wyandotte Nation' }
+        ]
+    },
+    driftless: {
+        short: 'Ho-Chunk land',
+        people: 'Ho-Chunk (Hoocąk) through the Driftless; Ioway, Meskwaki and Sauk along the Mississippi; Dakota to the north; and the Effigy Moundbuilders, who raised the bear and bird mounds on the bluffs about 1,400 to 750 years ago',
+        today: 'Ho-Chunk Nation of Wisconsin and Winnebago Tribe of Nebraska; the Iowa tribes; and the twenty tribes tied to the mounds, among them the Omaha, Ponca and Standing Rock Sioux',
+        note: 'The mounds are graves and sacred places, and the tribes tied to them still ask that they be left alone.',
+        src: 'National Park Service, Effigy Mounds National Monument; University of Wisconsin–Madison (Ho-Chunk homeland)'
+    },
+    bigwoods: {
+        short: 'Dakota and Ojibwe land',
+        people: 'Dakota, of the Oceti Ṡakowiŋ (the Seven Council Fires), through the hardwoods and along the Minnesota and Mississippi; Ojibwe to the north and east; Ho-Chunk and Menominee in the Wisconsin part',
+        today: 'Shakopee Mdewakanton Sioux Community, Prairie Island Indian Community, and the Lower Sioux and Upper Sioux Communities; Mille Lacs Band of Ojibwe; Ho-Chunk Nation; Menominee',
+        note: 'After the US–Dakota War of 1862 most Dakota were driven out of Minnesota; some came back, and there are four Dakota communities in the state today.',
+        src: 'Minnesota Historical Society, Historic Fort Snelling',
+        places: [
+            { lat: 44.95, lon: -93.2, km: 30, short: 'Dakota land',
+              names: [['Bdote', 'Dakota', '"where two waters come together", where the Minnesota River meets the Mississippi, a place of creation for many Dakota'],
+                      ['Oheyawahi', 'Dakota', 'Pilot Knob, above Bdote'], ['Mni Owe Sni', 'Dakota', 'Coldwater Spring']],
+              people: 'Dakota, for whom Bdote is the center of the world; Fort Snelling was built on it, and Dakota families were held below it in the winter of 1862–63' }
+        ]
+    },
+    superior: {
+        here: true,
+        short: 'Ojibwe land',
+        names: [['Gichi-gami', 'Ojibwe', '"great water", Lake Superior']],
+        people: 'Ojibwe (Anishinaabe) all around the lake; Dakota to the west',
+        today: 'Fond du Lac, Grand Portage and Bois Forte Bands; Red Cliff and Bad River Bands; Keweenaw Bay Indian Community; Bay Mills Indian Community; Sault Ste. Marie Tribe of Chippewa Indians',
+        note: 'In the treaties of 1837 and 1842 the Ojibwe gave up land but kept the right to hunt, fish and gather on it, and they still do.',
+        src: 'City of Duluth (Ojibwe place names); National Park Service, Grand Portage National Monument; Great Lakes Indian Fish and Wildlife Commission',
+        places: [
+            { lat: 46.78, lon: -92.1, km: 25, short: 'Ojibwe land',
+              names: [['Onigamiinsing', 'Ojibwe', '"the place of the little portage"'], ['Gichi-ode\' Akiing', 'Ojibwe', '"a grand heart place"']],
+              people: 'Ojibwe, at the head of the lake',
+              today: 'Fond du Lac Band of Lake Superior Chippewa' }
+        ]
+    },
+    northlakes: {
+        short: 'Ojibwe and Menominee land',
+        people: 'Ojibwe (Anishinaabe) across the north woods and lakes; Menominee in northeastern Wisconsin, where they have always lived; Dakota in the Minnesota lakes before the Ojibwe; Potawatomi in northern Wisconsin later',
+        today: 'Red Lake, White Earth, Leech Lake, Mille Lacs and the other Minnesota Ojibwe; Lac du Flambeau, Lac Courte Oreilles, St. Croix, Sokaogon and the other Wisconsin Ojibwe; Menominee Indian Tribe of Wisconsin; Forest County Potawatomi',
+        note: 'The Menominee have logged their forest carefully since the 1850s, and it holds more standing timber now than when they started. Ojibwe treaty rights to hunt, fish and gather run across much of this country.',
+        src: 'Yale Environment 360 (Menominee forest); Great Lakes Indian Fish and Wildlife Commission'
+    },
+    redriver: {
+        short: 'Dakota and Ojibwe land',
+        people: 'Dakota (Oceti Ṡakowiŋ: Dakota, Lakota and Nakoda) on the prairie and along the Red River; Anishinaabe (Ojibwe) and Métis toward the north',
+        today: 'Sisseton Wahpeton Oyate; Spirit Lake Nation; White Earth and Red Lake Nations; Turtle Mountain Band of Chippewa',
+        src: 'North Dakota State University land acknowledgment'
+    },
+    wheat: {
+        short: 'Kaw, Wichita, Osage and Pawnee land',
+        people: 'Kaw (Kanza), "people of the south wind", across most of northern and eastern Kansas; Wichita and their relatives along the Arkansas, where Coronado came looking for Quivira; Pawnee to the north; Osage in the south and east; Cheyenne, Arapaho, Kiowa and Comanche hunting the western plains',
+        today: 'Kaw Nation; Wichita and Affiliated Tribes (Wichita, Keechi, Waco and Tawakonie); Pawnee Nation; Osage Nation; Cheyenne and Arapaho Tribes; Kiowa Tribe; Comanche Nation',
+        note: 'The Kaw were moved out of Kansas, the state named for them, to Oklahoma in the early 1870s.',
+        src: 'Kaw Nation; Oklahoma Historical Society (Wichita)',
+        places: [
+            { lat: 37.69, lon: -97.34, km: 30, short: 'Wichita land',
+              names: [['Kitikiti\'sh', 'Wichita', 'the Wichita\'s own name for themselves']],
+              people: 'Wichita, many of whom took refuge here during the Civil War and went back to Oklahoma in 1867; the city is named for them',
+              today: 'Wichita and Affiliated Tribes, at Anadarko, Oklahoma' }
+        ]
+    },
+    tablelands: {
+        short: 'Comanche and Plains Apache land',
+        names: [['Numunuu', 'Comanche', 'the Comanche\'s own name for themselves']],
+        people: 'Folsom hunters more than 10,000 years ago; Plains Apache when Coronado crossed in 1541; Comanche from the early 1700s, who held these plains until the 1870s, with Kiowa, Southern Cheyenne and Arapaho',
+        today: 'Comanche Nation; Kiowa Tribe; Apache Tribe of Oklahoma; Cheyenne and Arapaho Tribes',
+        note: 'The Red River War of 1874 ended in these canyons, when the army took the Comanche, Kiowa and Cheyenne camps and their horse herds, and the last free bands went onto reservations.',
+        src: 'Texas Parks and Wildlife (Caprock Canyons); Texas Historical Commission (Comanche)'
+    },
+    crosstimbers: {
+        short: 'Osage, Wichita and Caddo land',
+        people: 'Osage north of the Arkansas; Wichita and Caddo to the south; Comanche and Kiowa on the western edge; then, in the 1830s, the Muscogee (Creek), Cherokee and others forced here from the Southeast',
+        today: 'Osage Nation; Wichita and Affiliated Tribes; Caddo Nation; Muscogee (Creek) Nation; Cherokee Nation; Comanche Nation; Kiowa Tribe',
+        note: 'In 2020 the Supreme Court held that the Muscogee reservation, which takes in much of Tulsa, was never ended.',
+        src: 'Muscogee (Creek) Nation (the Council Oak)',
+        places: [
+            { lat: 36.15, lon: -95.99, km: 25, short: 'Muscogee, Cherokee and Osage land',
+              names: [['Tvlvhasse', 'Mvskoke', '"old town", where the name Tulsa comes from']],
+              people: 'Muscogee of the Locvpokv town, who carried coals from their fires in Alabama and lit them again under the Council Oak in 1836',
+              today: 'Muscogee (Creek) Nation, Cherokee Nation and Osage Nation, whose reservations all take in part of the city' }
+        ]
+    },
+    rivervalleys: {
+        short: 'Osage, Illinois and Missouria land',
+        people: 'the Mississippian city at Cahokia, at its height around 1050 to 1350; later the Illinois Confederation east of the river and the Osage and Missouria west of it',
+        today: 'Peoria Tribe of Indians of Oklahoma (the Illinois Confederation); Osage Nation; Otoe-Missouria Tribe; the Ponca, whose stories tie them to Cahokia',
+        note: 'No one knows what Cahokia\'s builders called it; the name comes from the Cahokia, an Illinois people who lived nearby centuries later.',
+        src: 'National Park Service (Cahokia Mounds World Heritage Site); Wikipedia (Cahokia)',
+        places: [
+            { lat: 38.66, lon: -90.06, km: 15, short: 'Cahokia',
+              people: 'the people of Cahokia, the biggest city north of Mexico in its time, 10,000 to 20,000 people, with Monks Mound at its center' }
         ]
     },
     ozarks: {
@@ -5158,6 +5590,146 @@ function paintShrimpBoat(x, y, s, alpha) {
 // A levee: a long, low, flat-topped bank of earth, ruler-straight
 function leveeH(x, from, to, h, slope) {
     return h * smooth(from - slope, from, x) * (1 - smooth(to, to + slope, x));
+}
+
+// A grain elevator: the tall concrete or wooden tower every plains town has, with its headhouse and a row of round bins beside it
+function paintElevator(x, y, s, alpha, bins = 3) {
+    ctx.fillStyle = ink(alpha * 0.8);
+    ctx.fillRect(x, y - s, s * 0.32, s);                                   // the tall house
+    ctx.beginPath(); ctx.moveTo(x - s * 0.02, y - s); ctx.lineTo(x + s * 0.16, y - s * 1.1); ctx.lineTo(x + s * 0.34, y - s); ctx.fill();
+    ctx.fillRect(x + s * 0.08, y - s * 1.22, s * 0.14, s * 0.14);          // the headhouse on top
+    ctx.fillStyle = ink(alpha * 0.6);
+    for (let k = 0; k < bins; k++) {                                       // round bins
+        const bx = x + s * (0.36 + k * 0.2), bh = s * (0.62 - k * 0.04);
+        ctx.fillRect(bx, y - bh, s * 0.18, bh);
+        ctx.beginPath(); ctx.ellipse(bx + s * 0.09, y - bh, s * 0.09, s * 0.03, 0, PI, 2 * PI); ctx.fill();
+    }
+    ctx.strokeStyle = ink(alpha * 0.5); ctx.lineWidth = 0.6;                // the leg down to the bins
+    ctx.beginPath(); ctx.moveTo(x + s * 0.32, y - s * 0.9); ctx.lineTo(x + s * (0.36 + bins * 0.2), y - s * 0.6); ctx.stroke();
+}
+
+// A city skyline: towers along a shore, taller toward the given peaks, a few with spires; returns its top line
+function paintSkyline(base, x0, x1, HS, U, alpha, seed, peaks) {
+    const r = rng(seed);
+    for (let x = x0; x < x1;) {
+        const w = U * (0.01 + r() * 0.018);
+        let tall = 0.2;
+        for (const [px, pw, ph] of peaks) tall = Math.max(tall, bump(x, px, pw) * ph);
+        const h = HS * (0.008 + r() * 0.02 + tall * (0.3 + r() * 0.7) * 0.07);
+        ctx.fillStyle = ink(alpha * (0.45 + r() * 0.45));
+        ctx.fillRect(x, base - h, w, h);
+        if (r() < 0.07) { ctx.fillRect(x + w * 0.45, base - h - HS * 0.012, Math.max(0.8, w * 0.1), HS * 0.012); }
+        x += w * (0.55 + r() * 0.55);
+    }
+}
+
+// A bluff: a pale limestone face where a wooded slope breaks off, drawn as a few long ledges
+function paintBluff(x0, x1, top, h, alpha, seed) {
+    const r = rng(seed);
+    ctx.lineWidth = 0.6;
+    for (let k = 0; k < 8; k++) {
+        const y = top + h * (0.08 + k * 0.11), a = x0 + (r() * 0.12) * (x1 - x0), b = x1 - (r() * 0.15) * (x1 - x0);
+        ctx.strokeStyle = ink(alpha * (0.25 + r() * 0.2));
+        ctx.beginPath(); ctx.moveTo(a, y);
+        for (let x = a; x < b; x += 6) ctx.lineTo(x, y + (r() - 0.5) * 0.8);
+        ctx.stroke();
+    }
+}
+
+// A loon on still water: low in the water, a dark back, the head up, and a soft ripple
+function paintLoon(x, y, s, alpha) {
+    ctx.fillStyle = ink(alpha * 0.9);
+    ctx.beginPath();
+    ctx.moveTo(x - s * 0.5, y); ctx.quadraticCurveTo(x - s * 0.1, y - s * 0.32, x + s * 0.32, y - s * 0.14);
+    ctx.quadraticCurveTo(x + s * 0.34, y - s * 0.4, x + s * 0.46, y - s * 0.42);
+    ctx.lineTo(x + s * 0.68, y - s * 0.36); ctx.lineTo(x + s * 0.5, y - s * 0.32);
+    ctx.quadraticCurveTo(x + s * 0.44, y - s * 0.12, x + s * 0.4, y); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = ink(alpha * 0.35); ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.moveTo(x - s * 0.8, y + s * 0.06); ctx.lineTo(x + s * 0.8, y + s * 0.06); ctx.stroke();
+}
+
+// Paper birches: slim pale trunks drawn as an outline with dark marks across them, a light crown
+function paintBirches(W, yf, alpha, size, seed, xs) {
+    const r = rng(seed);
+    for (const x0 of xs) {
+        for (let k = 0; k < 2 + Math.floor(r() * 2); k++) {
+            const x = x0 + (r() - 0.5) * size * 0.3, y = yf(x) + 1, h = size * (0.7 + r() * 0.4), lean = (r() - 0.5) * h * 0.1;
+            ctx.strokeStyle = ink(alpha * 1.1); ctx.lineWidth = 0.8;
+            ctx.beginPath(); ctx.moveTo(x - h * 0.012, y); ctx.lineTo(x - h * 0.006 + lean, y - h * 0.8);
+            ctx.moveTo(x + h * 0.012, y); ctx.lineTo(x + h * 0.006 + lean, y - h * 0.8); ctx.stroke();
+            ctx.fillStyle = ink(alpha * 0.85);
+            for (let j = 0; j < 7; j++) {
+                const f = 0.08 + j * 0.1 + r() * 0.04, mx = x + lean * f;
+                ctx.fillRect(mx - h * 0.012, y - h * f, h * 0.024 * (0.4 + r() * 0.6), Math.max(0.8, h * 0.008));
+            }
+            for (let j = 0; j < 26; j++) {
+                const u = r();
+                ctx.fillStyle = ink(alpha * (0.22 + r() * 0.3));
+                ctx.beginPath(); ctx.ellipse(x + lean * 0.9 + (r() - 0.5) * h * (0.14 + u * 0.22), y - h * (0.55 + u * 0.45), h * (0.03 + r() * 0.03), h * (0.02 + r() * 0.02), r(), 0, 2 * PI); ctx.fill();
+            }
+        }
+    }
+}
+
+// A lake freighter: long and low, the pilothouse at the bow, the engine house at the stern
+function paintFreighter(x, y, s, alpha) {
+    ctx.fillStyle = ink(alpha * 0.85);
+    ctx.beginPath(); ctx.moveTo(x, y - s * 0.06); ctx.lineTo(x + s * 2, y - s * 0.06); ctx.lineTo(x + s * 1.94, y + s * 0.04); ctx.lineTo(x + s * 0.04, y + s * 0.04); ctx.fill();
+    ctx.fillRect(x + s * 0.04, y - s * 0.2, s * 0.14, s * 0.15);
+    ctx.fillRect(x + s * 1.72, y - s * 0.22, s * 0.22, s * 0.17);
+    ctx.fillRect(x + s * 1.8, y - s * 0.32, s * 0.04, s * 0.1);
+}
+
+// Prairie potholes: small round ponds left by the glacier, scattered over flat ground
+function paintPotholes(W, yf, alpha, seed, from, to, count, depth) {
+    const r = rng(seed);
+    for (let k = 0; k < count; k++) {
+        const x = from + r() * (to - from), f = Math.pow(r(), 1.5), y = yf(x) + depth * (0.1 + f * 0.8), w = (3 + f * 22) * (0.6 + r() * 0.8);
+        ctx.fillStyle = paper(0.85);
+        ctx.beginPath(); ctx.ellipse(x, y, w, w * 0.12, 0, 0, 2 * PI); ctx.fill();
+        ctx.strokeStyle = ink(alpha * 0.4); ctx.lineWidth = 0.6;
+        ctx.beginPath(); ctx.ellipse(x, y, w, w * 0.12, 0, 0, PI); ctx.stroke();
+        ctx.strokeStyle = ink(alpha * 0.5);
+        for (let j = 0; j < 5; j++) { const rx = x + (r() * 2 - 1) * w; ctx.beginPath(); ctx.moveTo(rx, y); ctx.lineTo(rx + (r() - 0.5), y - (2 + r() * 3)); ctx.stroke(); }
+    }
+}
+
+// Junipers: small dark, scraggly trees dotting a slope
+function paintJuniper(W, yf, alpha, size, seed, from, to, gap) {
+    const r = rng(seed);
+    for (let x = from + r() * gap; x < to; x += gap * (0.4 + r() * 1.3)) {
+        const y = yf(x) + 1, s = size * (0.5 + r() * 0.6);
+        for (let j = 0; j < 5; j++) {
+            ctx.fillStyle = ink(alpha * (0.4 + r() * 0.4));
+            ctx.beginPath(); ctx.ellipse(x + (r() - 0.5) * s * 0.5, y - s * (0.3 + r() * 0.5), s * (0.18 + r() * 0.14), s * (0.15 + r() * 0.1), r(), 0, 2 * PI); ctx.fill();
+        }
+    }
+}
+
+// A pumpjack: the nodding oil pump of the southern plains, its head down or up by the minute
+function paintPumpjack(x, y, s, alpha, now) {
+    const tilt = Math.sin((now ? now.getTime() / 4000 : 0)) * 0.15;
+    ctx.strokeStyle = ink(alpha * 0.85); ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(x - s * 0.2, y); ctx.lineTo(x, y - s * 0.55); ctx.lineTo(x + s * 0.2, y); ctx.stroke();
+    const ax = Math.cos(tilt) * s * 0.55, ay = Math.sin(tilt) * s * 0.55;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(x - ax, y - s * 0.55 + ay); ctx.lineTo(x + ax, y - s * 0.55 - ay); ctx.stroke();
+    ctx.fillStyle = ink(alpha * 0.85);
+    ctx.beginPath(); ctx.moveTo(x - ax, y - s * 0.55 + ay - s * 0.08); ctx.quadraticCurveTo(x - ax - s * 0.16, y - s * 0.55 + ay + s * 0.06, x - ax, y - s * 0.55 + ay + s * 0.16); ctx.fill();
+    ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.moveTo(x - ax - s * 0.1, y - s * 0.55 + ay + s * 0.12); ctx.lineTo(x - ax - s * 0.1, y); ctx.stroke();
+    ctx.fillRect(x + s * 0.3, y - s * 0.16, s * 0.18, s * 0.16);
+}
+
+// A platform mound: a flat-topped earthen pyramid, terraced, grass on it
+function paintMound(x, y, w, h, alpha) {
+    ctx.fillStyle = ink(alpha * 0.55);
+    ctx.beginPath();
+    ctx.moveTo(x - w / 2, y); ctx.lineTo(x - w * 0.3, y - h * 0.62); ctx.lineTo(x - w * 0.08, y - h * 0.66);
+    ctx.lineTo(x - w * 0.05, y - h); ctx.lineTo(x + w * 0.22, y - h); ctx.lineTo(x + w * 0.3, y - h * 0.6); ctx.lineTo(x + w / 2, y);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = ink(alpha * 0.35); ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.moveTo(x - w * 0.3, y - h * 0.62); ctx.lineTo(x + w * 0.3, y - h * 0.6); ctx.stroke();
 }
 
 function paintLayer(L, W, H, night) {
@@ -6324,6 +6896,239 @@ const SCENES = {
                     { y: nearY, depth: HS * 0.09, alpha: [0.42, 0.22], seed: 2153,
                       grove: [{ size: HS * 0.042, from: -10, to: W * 0.4, gap: 13 }, { size: HS * 0.04, from: W * 0.04, to: W * 0.28, kind: 'pine', gap: 34 }] }],
             ridgeTop: x => Math.min(r3(x), nearY(x), waterY)
+        };
+    },
+
+    // The western corn belt: loess hills rolling off in long swells, a farmstead in its windbreak, an elevator on the rise, corn rows close
+    cornwest({ W, HS, now }) {
+        const far = noise1D(2201, 3), mid = noise1D(2202, 3), near = noise1D(2203, 3);
+        const m = parts(now).m, bare = m >= 10 || m <= 3;
+        const farY = x => HS * 0.6 + far(x / W * 2.2) * HS * 0.01;
+        const midY = x => HS * 0.628 + mid(x / W * 2.4) * HS * 0.016;
+        const nearY = x => HS * 0.67 + near(x / W * 1.4) * HS * 0.012;
+        return {
+            back: [{ y: farY, depth: HS * 0.05, alpha: [0.14, 0.16], seed: 2205,
+                     extra: (a) => paintElevator(W * 0.22, farY(W * 0.22) + 1, HS * 0.05, a * 1.5, 3) }],
+            front: [{ y: midY, depth: HS * 0.08, alpha: [0.26, 0.2], seed: 2207,
+                      grove: { size: HS * 0.022, from: W * 0.6, to: W * 0.74, gap: 4 },
+                      extra: (a) => paintFarm(W * 0.66, midY(W * 0.66) + 1, HS * 0.022, a, 2209) },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.4, 0.22], seed: 2211,
+                      extra: (a) => paintFurrows(W, nearY, a * (bare ? 1.0 : 1.3), W * 0.36, 22, HS * 0.1) }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
+
+    // The eastern corn belt: flat to the edge of the world, woodlots squared off between the fields, a town's elevator
+    cornflat({ W, HS, now }) {
+        const far = noise1D(2221, 3), near = noise1D(2223, 3);
+        const m = parts(now).m, bare = m >= 10 || m <= 3;
+        const farY = x => HS * 0.616 + far(x / W * 2) * HS * 0.002;
+        const nearY = x => HS * 0.668 + near(x / W * 1.2) * HS * 0.003;
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.16, 0.16], seed: 2225,
+                     grove: [{ size: HS * 0.016, from: W * 0.04, to: W * 0.2, gap: 3 }, { size: HS * 0.018, from: W * 0.5, to: W * 0.62, gap: 3 }, { size: HS * 0.014, from: W * 0.84, to: W * 0.96, gap: 3 }],
+                     extra: (a) => { paintElevator(W * 0.3, farY(W * 0.3) + 1, HS * 0.05, a * 1.6, 4); paintFarm(W * 0.74, farY(W * 0.74) + 1, HS * 0.014, a, 2227); } }],
+            front: [{ y: nearY, depth: HS * 0.1, alpha: [0.38, 0.22], seed: 2229,
+                      extra: (a) => paintFurrows(W, nearY, a * (bare ? 1.0 : 1.4), W * 0.62, 26, HS * 0.1) }],
+            ridgeTop: x => Math.min(farY(x), nearY(x))
+        };
+    },
+
+    // Chicago from the lakefront: the towers along the shore to the south, Lake Michigan out to the horizon, dune grass on the beach
+    lakeshore({ W, HS, U, now }) {
+        const near = noise1D(2243, 3);
+        const lakeY = HS * 0.62;
+        const shoreY = x => x < W * 0.48 ? lakeY - 0.5 : OFF;
+        const beachY = x => HS * 0.674 + near(x / W * 2) * HS * 0.004 - HS * 0.03 * (1 - smooth(0, W * 0.5, x));
+        const city = (a, night) => {
+            paintSkyline(lakeY, W * 0.02, W * 0.46, HS, U, a, 2245, [[W * 0.26, W * 0.08, 1], [W * 0.38, W * 0.05, 0.85], [W * 0.12, W * 0.06, 0.5]]);
+            ctx.fillStyle = ink(a * 0.9);   // the tallest tower, with its two masts
+            const tx = W * 0.3, th = HS * 0.1;
+            ctx.fillRect(tx, lakeY - th, U * 0.03, th);
+            ctx.fillRect(tx + U * 0.006, lakeY - th - HS * 0.018, 0.9, HS * 0.018);
+            ctx.fillRect(tx + U * 0.022, lakeY - th - HS * 0.018, 0.9, HS * 0.018);
+            if (night > 0.3) {
+                const r = rng(2247); ctx.fillStyle = paper(0.5 * night);
+                for (let k = 0; k < 90; k++) ctx.fillRect(W * 0.03 + r() * W * 0.42, lakeY - 2 - r() * HS * 0.05 * r(), 0.9, 0.9);
+            }
+        };
+        return {
+            back: [{ y: shoreY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2249, extra: city }],
+            front: [{ y: () => OFF, bare: true, depth: 1, alpha: [0, 0], seed: 2251, sea: { y: lakeY, shore: beachY, from: W * 0.44 } },
+                    { y: beachY, depth: HS * 0.09, alpha: [0.3, 0.24], seed: 2253, grass: { from: -10, to: W * 0.55 } }],
+            ridgeTop: x => Math.min(lakeY, beachY(x))
+        };
+    },
+
+    // The Driftless: steep wooded ridges the glaciers never flattened, a farm down in the coulee, limestone bluffs over the river
+    driftless({ W, HS, U, now }) {
+        const n1 = noise1D(2261, 4), n2 = noise1D(2262, 4), n3 = noise1D(2263, 4);
+        const m = parts(now).m, bare = m >= 11 || m <= 3;
+        const r1 = x => HS * 0.59 + n1(x / W * 2.4) * HS * 0.012;
+        const r2 = x => HS * 0.618 + n2(x / W * 3) * HS * 0.016 - HS * 0.03 * smooth(W * 0.5, W * 0.64, x);
+        const waterY = HS * 0.664;
+        const nearY = x => HS * 0.654 + n3(x / W * 2) * HS * 0.012 + HS * 0.05 * smooth(W * 0.36, W * 0.58, x);
+        return {
+            back: [{ y: r1, depth: HS * 0.05, alpha: [0.14, 0.16], seed: 2265, dots: true }],
+            front: [{ y: r2, depth: HS * 0.06, alpha: [0.28, 0.2], seed: 2267,
+                      grove: { size: HS * 0.02, from: W * 0.42, to: W + 10, gap: bare ? 8 : 5 },
+                      extra: (a) => paintBluff(W * 0.58, W * 0.96, r2(W * 0.75) + HS * 0.004, HS * 0.03, a * 2.2, 2269) },
+                    { y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2271,
+                      water: { y: waterY, shore: nearY, from: W * 0.36, to: W + 4, clear: 0.55, foam: false, strokes: 24 } },
+                    { y: nearY, depth: HS * 0.09, alpha: [0.42, 0.22], seed: 2273,
+                      grove: { size: HS * 0.04, from: -10, to: W * 0.12, gap: 12 },
+                      extra: (a) => paintFarm(W * 0.2, nearY(W * 0.2) + 1, HS * 0.03, a, 2275) }],
+            ridgeTop: x => Math.min(r2(x), nearY(x), waterY)
+        };
+    },
+
+    // Bdote: the two rivers meeting under pale limestone bluffs, oak savanna on the high ground
+    confluence({ W, HS, U, now }) {
+        const far = noise1D(2281, 3), mid = noise1D(2282, 3), near = noise1D(2283, 3);
+        const farY = x => HS * 0.604 + far(x / W * 2.2) * HS * 0.006;
+        const bluffTop = x => HS * 0.626 + mid(x / W * 3) * HS * 0.004 - HS * 0.012 * smooth(W * 0.46, W * 0.52, x);
+        const waterY = HS * 0.66;
+        const nearY = x => HS * 0.656 + near(x / W * 2) * HS * 0.008 + HS * 0.04 * smooth(W * 0.22, W * 0.44, x) - HS * 0.03 * smooth(W * 0.76, W * 0.96, x);
+        return {
+            back: [{ y: farY, depth: HS * 0.04, alpha: [0.15, 0.16], seed: 2285, grove: { size: HS * 0.016, from: -10, to: W + 10, gap: 6 } }],
+            front: [{ y: bluffTop, depth: HS * 0.05, alpha: [0.28, 0.2], seed: 2287,
+                      grove: { size: HS * 0.022, from: W * 0.48, to: W + 10, gap: 7 },
+                      extra: (a) => paintBluff(W * 0.52, W * 0.98, bluffTop(W * 0.7) + HS * 0.004, HS * 0.026, a * 2.2, 2289) },
+                    { y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2291,
+                      water: { y: waterY, shore: nearY, from: W * 0.22, to: W * 0.96, clear: 0.55, foam: false, strokes: 26 } },
+                    { y: nearY, depth: HS * 0.09, alpha: [0.42, 0.22], seed: 2293, grass: { from: -10, to: W * 0.25 },
+                      grove: [{ size: HS * 0.06, from: W * 0.02, to: W * 0.2, gap: 40 }, { size: HS * 0.05, from: W * 0.86, to: W + 10, gap: 30 }] }],
+            ridgeTop: x => Math.min(bluffTop(x), nearY(x), waterY)
+        };
+    },
+
+    // Lake Superior: dark spruce on the far headland, an ore boat on the horizon, birches and a loon close in
+    superior({ W, HS, U, now }) {
+        const far = noise1D(2301, 4), near = noise1D(2303, 4);
+        const m = parts(now).m, ships = m >= 2 && m <= 11, loons = m >= 4 && m <= 9;
+        const lakeY = HS * 0.62;
+        const capeY = x => x > W * 0.42 ? OFF : lakeY - HS * 0.028 + far(x / W * 4) * HS * 0.006 + HS * 0.03 * smooth(W * 0.28, W * 0.42, x);
+        const nearY = x => HS * 0.678 + near(x / W * 2) * HS * 0.008 - HS * 0.03 * smooth(W * 0.6, W, x);
+        return {
+            back: [{ y: capeY, depth: HS * 0.04, alpha: [0.2, 0.17], seed: 2305, firs: { size: HS * 0.042, gap: 5, from: -10, to: W * 0.38 } }],
+            front: [{ y: () => OFF, bare: true, depth: 1, alpha: [0, 0], seed: 2307, sea: { y: lakeY, shore: nearY, from: W * 0.38 },
+                      extra: (a) => {
+                          if (ships) paintFreighter(W * 0.45, lakeY - 0.5, W * 0.07, 0.42);
+                          if (loons) paintLoon(W * 0.4, HS * 0.664, U * 0.018, 0.5);
+                      } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 2309,
+                      firs: { size: HS * 0.06, gap: 8, from: W * 0.8, to: W + 10 },
+                      extra: (a) => paintBirches(W, nearY, a, HS * 0.09, 2311, [W * 0.66, W * 0.72]) }],
+            ridgeTop: x => Math.min(lakeY, capeY(x), nearY(x))
+        };
+    },
+
+    // The Red River Valley: the old lake bed dead flat, a shelterbelt, an elevator, the potholes of the glaciated plains
+    redriver({ W, HS, now }) {
+        const far = noise1D(2321, 3), near = noise1D(2323, 3);
+        const farY = x => HS * 0.62 + far(x / W * 2) * HS * 0.0015;
+        const nearY = x => HS * 0.668 + near(x / W * 1.4) * HS * 0.002;
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.16, 0.16], seed: 2325,
+                     grove: { size: HS * 0.014, from: W * 0.46, to: W * 0.8, gap: 2.2 },
+                     extra: (a) => paintElevator(W * 0.18, farY(W * 0.18) + 1, HS * 0.045, a * 1.6, 3) }],
+            front: [{ y: nearY, depth: HS * 0.1, alpha: [0.38, 0.22], seed: 2327, grass: { from: -10, to: W + 10 },
+                      extra: (a) => paintPotholes(W, farY, a, 2329, W * 0.02, W * 0.98, 9, HS * 0.045) }],
+            ridgeTop: x => Math.min(farY(x), nearY(x))
+        };
+    },
+
+    // The wheat country: long swells of wheat to the sky, a town's elevator, a windmill and a pumpjack nodding
+    wheat({ W, HS, now }) {
+        const far = noise1D(2341, 3), near = noise1D(2343, 3);
+        const farY = x => HS * 0.612 + far(x / W * 1.6) * HS * 0.006;
+        const nearY = x => HS * 0.662 + near(x / W * 1.3) * HS * 0.012;
+        return {
+            back: [{ y: farY, depth: HS * 0.04, alpha: [0.15, 0.16], seed: 2345,
+                     extra: (a) => paintElevator(W * 0.7, farY(W * 0.7) + 1, HS * 0.045, a * 1.6, 4) }],
+            front: [{ y: nearY, depth: HS * 0.1, alpha: [0.4, 0.22], seed: 2347, grass: { from: -10, to: W + 10 },
+                      extra: (a) => { paintPumpjack(W * 0.2, nearY(W * 0.2) + 1, HS * 0.05, a, now); paintWindmill(W * 0.86, nearY(W * 0.86) + 1, HS * 0.06, a * 0.9); } }],
+            ridgeTop: x => nearY(x)
+        };
+    },
+
+    // The tablelands: the caprock breaking off into red canyons, junipers and mesquite on the slopes
+    tablelands({ W, HS, U }) {
+        const far = noise1D(2361, 3), mid = noise1D(2362, 5), near = noise1D(2363, 3);
+        const farY = x => HS * 0.6 + far(x / W * 2) * HS * 0.002;
+        const midY = x => HS * 0.626 - mesaH(x, W * 0.2, U * 0.14, HS * 0.026) - butteH(x, W * 0.5, U * 0.04, HS * 0.02)
+            - mesaH(x, W * 0.82, U * 0.18, HS * 0.03) + mid(x / W * 8) * HS * 0.003;
+        const nearY = x => HS * 0.67 + near(x / W * 2) * HS * 0.01;
+        const bands = (a) => {
+            ctx.strokeStyle = ink(a * 0.3); ctx.lineWidth = 0.6;
+            for (const [cx, w] of [[0.2, 0.14], [0.82, 0.18]]) for (let k = 0; k < 4; k++) {
+                const y = HS * (0.604 + k * 0.006);
+                ctx.beginPath(); ctx.moveTo(W * cx - U * w * (0.85 + k * 0.04), y); ctx.lineTo(W * cx + U * w * (0.85 + k * 0.04), y); ctx.stroke();
+            }
+        };
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.14, 0.16], seed: 2365 }],
+            front: [{ y: midY, depth: HS * 0.06, alpha: [0.3, 0.2], seed: 2367, extra: bands },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.42, 0.22], seed: 2369, grass: { from: -10, to: W + 10 },
+                      extra: (a) => paintJuniper(W, nearY, a, HS * 0.03, 2371, -10, W + 10, 40) }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
+
+    // The Cross Timbers: low hills thick with post oak and blackjack, prairie between, a pumpjack in the grass
+    crosstimbers({ W, HS, now }) {
+        const far = noise1D(2381, 4), mid = noise1D(2382, 4), near = noise1D(2383, 3);
+        const farY = x => HS * 0.6 + far(x / W * 2.4) * HS * 0.01;
+        const midY = x => HS * 0.628 + mid(x / W * 2.8) * HS * 0.012;
+        const nearY = x => HS * 0.67 + near(x / W * 1.6) * HS * 0.008;
+        return {
+            back: [{ y: farY, depth: HS * 0.05, alpha: [0.15, 0.16], seed: 2385, dots: true }],
+            front: [{ y: midY, depth: HS * 0.08, alpha: [0.28, 0.2], seed: 2387,
+                      grove: [{ size: HS * 0.018, from: -10, to: W * 0.46, gap: 3.5 }, { size: HS * 0.018, from: W * 0.7, to: W + 10, gap: 3.5 }] },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.42, 0.22], seed: 2389, grass: { from: -10, to: W + 10 },
+                      grove: { size: HS * 0.05, from: W * 0.78, to: W + 10, gap: 18 },
+                      extra: (a) => paintPumpjack(W * 0.34, nearY(W * 0.34) + 1, HS * 0.045, a, now) }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
+
+    // The great river bottoms: bluffs across the river, cottonwoods on the bars, a platform mound on the bottomland
+    bottoms({ W, HS, U, now }) {
+        const far = noise1D(2401, 3), near = noise1D(2403, 3);
+        const m = parts(now).m, bare = m >= 11 || m <= 3;
+        const bluffTop = x => HS * 0.6 + far(x / W * 2.4) * HS * 0.004;
+        const waterY = HS * 0.636;
+        const bankY = x => HS * 0.632 + near(x / W * 5) * HS * 0.002;
+        const nearY = x => HS * 0.672 + near(x / W * 1.6) * HS * 0.004;
+        return {
+            back: [{ y: bluffTop, depth: HS * 0.04, alpha: [0.18, 0.17], seed: 2405, dots: true,
+                     grove: { size: HS * 0.016, from: -10, to: W + 10, gap: bare ? 7 : 4 },
+                     extra: (a) => paintBluff(W * 0.08, W * 0.5, bluffTop(W * 0.3) + HS * 0.004, HS * 0.026, a * 2.4, 2407) },
+                   { y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2409,
+                     water: { y: waterY, shore: x => waterY + HS * 0.012, from: -4, to: W + 4, clear: 0.55, foam: false, strokes: 26 } }],
+            front: [{ y: nearY, depth: HS * 0.1, alpha: [0.4, 0.22], seed: 2411, grass: { from: -10, to: W + 10 },
+                      grove: { size: HS * 0.06, from: W * 0.82, to: W + 10, gap: 22 },
+                      extra: (a) => paintMound(W * 0.42, nearY(W * 0.42) + 1, U * 0.3, HS * 0.03, a * 1.4) }],
+            ridgeTop: x => Math.min(bluffTop(x), nearY(x))
+        };
+    },
+
+    // The northern lakes: still water, the far shore dark with spruce and pine, a loon, paper birches on the near point
+    lakecountry({ W, HS, U, now }) {
+        const far = noise1D(2421, 4), near = noise1D(2423, 4);
+        const m = parts(now).m, open = m >= 4 && m <= 9;
+        const farY = x => HS * 0.602 + far(x / W * 2.5) * HS * 0.008;
+        const waterY = HS * 0.62;
+        const nearY = x => HS * 0.676 + near(x / W * 2) * HS * 0.008 - HS * 0.036 * (1 - smooth(0, W * 0.36, x));
+        return {
+            back: [{ y: farY, depth: HS * 0.05, alpha: [0.18, 0.17], seed: 2425, firs: { size: HS * 0.038, gap: 4.4, from: -10, to: W + 10 } }],
+            front: [{ y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2427,
+                      water: { y: waterY, shore: nearY, from: -4, to: W + 4, clear: 0.55, foam: false, strokes: 30 },
+                      extra: (a) => { if (open) paintLoon(W * 0.6, HS * 0.648, U * 0.02, 0.55); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.48, 0.22], seed: 2429,
+                      firs: { size: HS * 0.055, gap: 9, from: -10, to: W * 0.12 },
+                      extra: (a) => paintBirches(W, nearY, a, HS * 0.1, 2431, [W * 0.2, W * 0.27]) }],
+            ridgeTop: x => Math.min(waterY, nearY(x))
         };
     },
 
