@@ -11,17 +11,20 @@ A quiet almanac for the Rogue Valley, painted in ink: tonight's moon and planets
 - **Planets:** after dark, each bright planet is a small point of painted light, like a tiny moon, where it is in the sky (east on the left, west on the right, higher up the higher it is), with a faint trail fading out behind it to show which way it's moving and its name beside it.
 - **Frost and rain:** tonight's low, whether frost is likely, and the rain since October 1, from Open-Meteo's free weather models. This is the one part that needs a connection; the last reading stays on the phone.
 - **In season:** three things happening in the Rogue Valley right now (wildflowers, birds, the river, the garden, meteor showers). A different three each day, from a list for each half of the month.
-- **Other bioregions:** the land is put together from parts (far, middle and near layers of volcanoes, jagged ranges, mesas, buttes, a sandstone arch, sea stacks, a city skyline, fog banks, rivers, bays and the Sound, with firs, ponderosa pines, redwoods, oaks, madrones, aspens, cottonwoods, sycamores, sage, chaparral, saguaros, palms or sawgrass marked on them), picked for the bioregion of the place you choose. There are landscapes, in-season lists and migrations for 22 bioregions:
+- **Bioregions:** every place in the United States is sorted into the EPA's ecoregions, a tree that runs from 12 broad Level I regions (the Great Plains, the North American Deserts) through 25 Level II regions down to 105 Level III regions like the Flint Hills or the Willamette Valley. The details show the place's whole branch of the tree. The land is put together from parts (far, middle and near layers of volcanoes, jagged ranges, mesas, buttes, fjords, badlands, a sandstone arch, sea stacks, a city skyline, fog banks, rivers, bays and marshes, with firs, pines, redwoods, oaks, madrones, aspens, cottonwoods, sage, chaparral, saguaros, ocotillo, yucca, prairie grass, wheat, orchards, windmills, palms or sawgrass marked on them), picked for the bioregion of the place you choose. 41 bioregions have their own landscapes, in-season lists and migrations:
   - **Pacific Northwest:** the Rogue Valley, the Illinois Valley (Cave Junction), Portland and the lower Willamette, the Oregon high desert (Bend), the coast, the Puget Sound lowlands (Seattle, Tacoma), the islands of the Salish Sea (Vashon, Whidbey, Orcas, San Juan, Lopez) and the Olympic rain shadow (Port Townsend, Sequim).
-  - **California:** west Sonoma County (Sebastopol), the Bay Area, the Sierra foothills (Nevada City, Grass Valley), the Eastern Sierra (Bishop) and the Santa Monica Mountains (Topanga).
-  - **Southwest and mountains:** the Sonoran Desert (Tucson), Utah's canyon country (Moab), the Wasatch Front (Salt Lake City), the Colorado Rockies (Estes Park).
-  - **East:** New York City, the Hudson Valley, the Connecticut River valley and the Berkshires (Northampton, Pittsfield), the southern Appalachians (Asheville) and the Everglades.
+  - **Eastern Oregon:** the Blue Mountains and Wallowas (Joseph, La Grande), the Columbia Plateau (Pendleton) and the northern Great Basin (Burns, the Steens).
+  - **California:** west Sonoma County (Sebastopol), San Francisco and the Peninsula, the rest of the Bay Area (Oakland, San Jose, Marin), Monterey Bay and the Santa Cruz Mountains, the Central Valley (Davis, Sacramento, Chico), the oak and chaparral foothills between the valley and the Sierra (Auburn, Placerville, Mariposa), the Sierra foothills (Nevada City, Grass Valley), the Eastern Sierra (Bishop) and the Santa Monica Mountains (Topanga).
+  - **Southwest and mountains:** the Sonoran Desert (Tucson), the Chihuahuan Desert (Big Bend, El Paso, Marfa), the upper Rio Grande (Santa Fe, Taos), Utah's canyon country (Moab), the Wasatch Front (Salt Lake City), the Colorado Rockies (Estes Park) and western Montana's valleys (Missoula).
+  - **Great Plains and Texas:** the Flint Hills, the Nebraska Sand Hills, the High Plains (Amarillo), the northwestern Great Plains (the Badlands) and the Texas Hill Country (Austin).
+  - **East:** New York City, the Hudson Valley, the Connecticut River valley and the Berkshires (Northampton, Pittsfield), the Chesapeake Bay (Annapolis, Baltimore), the southern Appalachians (Asheville) and the Everglades.
+  - **Alaska:** Cook Inlet (Anchorage), interior Alaska (Fairbanks) and the Inside Passage (Juneau, Sitka).
 
-  Outside the Rogue Valley the lists are best guesses from field guides and seasonal calendars, one a month. Anywhere else gets plain rolling hills.
+  A few EPA Level IV regions draw the lines where they matter: the serpentine Siskiyous for the Illinois Valley, the oak savanna foothills for the Rogue Valley, the Sierran foothill belt, the San Francisco Peninsula and the Monterey Bay terraces. Anywhere else in the US gets a landscape and general lists for its Level II region, and the details say so; Hawaii gets one general region of its own. [COVERAGE.md](COVERAGE.md) lists every Level III region, which have lists of their own, and the biggest gaps. Outside the Rogue Valley the lists are best guesses from field guides and seasonal calendars, one a month.
 - **The land:** for every place it knows, the main screen names the town, its bioregion and a Native name for the place where there's a well-sourced one (or whose land it is). The details open with the bioregion, Native names with their language and meaning, the peoples who lived there and the nations with ties there today, noting where a name is uncertain or where groups disagree. Elsewhere it points to [Native Land Digital](https://native-land.ca).
 - **Day and night:** the paper darkens with the real sky, so it's dim after dark.
 - **Tap anywhere** for the details: first and last light, sunrise and sunset, moonrise and moonset, the next quarter, full and new moons, each planet's evening (when it's up, where, and when it's highest), the wheel of the year with the solstices, equinoxes and the halfway days between them, the microseason in Japanese with its dates and the next one, tonight's low and the rain so far, what's on the move (birds, salmon and steelhead runs, monarchs, deer and elk arriving, passing through or leaving, with the next few coming up), and the whole in-season list.
-- **Any place:** it works out the sky for the Rogue Valley by default. In the details, search for a town (add its state or country after a comma to narrow it, like `Ashland, OR`) to see its moon, light, planets and weather, with times on that town's own clock, or tap **Use my location** for wherever you are. The main screen names the place, its bioregion and whose land it is above the in-season list. Under **Other landscapes** there's a button to try each bioregion, grouped by part of the country, with the featured ones marked.
+- **Any place:** it works out the sky for the Rogue Valley by default. In the details, search for a town (add its state or country after a comma to narrow it, like `Ashland, OR`) to see its moon, light, planets and weather, with times on that town's own clock, or tap **Use my location** for wherever you are. The main screen names the place, its bioregion and whose land it is above the in-season list. Under **Other landscapes** there's a button to try each bioregion, grouped by Level I region, with the featured ones marked.
 
 Everything but the weather and the town search is worked out on the phone (planets from JPL's approximate orbital elements), so it works offline and needs no account.
 
@@ -32,7 +35,11 @@ Everything but the weather and the town search is worked out on the phone (plane
 
 ## Make your own copy
 
-Click **Use this template** on GitHub, then **Settings → Pages**, source `main`. The Rogue Valley's in-season list is `SEASON` in `index.html`: one line per thing, 24 half-months. The other places are in `REGIONS`, whose land and names are in `LAND`, (each with a test for which places belong, a town to try, and its lists) and their landscapes in `SCENES`. Change `VALLEY` (and its time zone) for your own default place. To see it at another moment, add `?t=2027-06-21T20:00` to the address.
+Click **Use this template** on GitHub, then **Settings → Pages**, source `main`. The Rogue Valley's in-season list is `SEASON` in `index.html`: one line per thing, 24 half-months. The other places are in `REGIONS` (each with a test for which places belong or a list of the EPA Level III codes it covers in `l3`, a town to try, and its lists), their land and names in `LAND` and their landscapes in `SCENES`. The general lists for each Level II region are in `GENERAL`. The ecoregion maps are packed into `ECO_GRIDS` (Level III, lower 48 and Alaska) and `ECO_L4_GRID` (a few Level IV regions in Oregon and California), with the names in `ECO_L1`, `ECO_L2`, `ECO_L3` and `ECO_L4_LIST`. Change `VALLEY` (and its time zone) for your own default place. To see it at another moment, add `?t=2027-06-21T20:00` to the address.
+
+## Sources for the regions
+
+The ecoregions are the US EPA's: Level III for the conterminous US (2013) and Alaska, and Level IV for Oregon and California, from the EPA's ecoregion downloads, simplified to a grid.
 
 ## Sources for the land and names
 
@@ -59,5 +66,20 @@ Native names, peoples and nations come from the nations' own sites where I could
 - **New York:** the Whitney Museum's land acknowledgment.
 - **Hudson Valley:** Stockbridge-Munsee Community (mohican.com), Riverkeeper.
 - **Connecticut River valley:** Historic Northampton, Stockbridge-Munsee Community.
+- **San Francisco and the Peninsula:** Association of Ramaytush Ohlone, Muwekma Ohlone Tribe.
+- **Santa Cruz and Monterey Bay:** UC Santa Cruz land acknowledgment, Amah Mutsun Tribal Band.
+- **Santa Fe and Taos:** El Palacio (Museum of New Mexico) on Ogapogeh; Taos Pueblo and Tiwa place names via Wikipedia.
+- **Missoula:** Missoula Public Library, Confederated Salish and Kootenai Tribes.
+- **Austin:** UT Austin Faculty Council land acknowledgment.
+- **Chesapeake:** Chesapeake Bay Foundation, Chesapeake Bay Program.
+- **Central Valley:** UC Davis, City of Sacramento, Chico State (Mechoopda).
+- **Oak foothills:** United Auburn Indian Community, Shingle Springs Band of Miwok Indians.
+- **Big Bend:** National Park Service.
+- **High Plains:** Texas Parks and Wildlife (Palo Duro Canyon).
+- **Flint Hills, Sand Hills and the Badlands:** National Park Service (Tallgrass Prairie, Niobrara, Badlands).
+- **Anchorage:** Anchorage Park Foundation, Visit Anchorage (Dena'ina).
+- **Fairbanks:** University of Alaska Fairbanks, Alaska Native Language Center.
+- **Juneau:** Sealaska Heritage Institute.
+- **Eastern Oregon:** Nez Perce Tribe, Confederated Tribes of the Umatilla Indian Reservation, Burns Paiute Tribe, Oregon Blue Book.
 
 Made by [M'Gilvry Allen](https://mgilvryallen.com).
