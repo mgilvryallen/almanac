@@ -1,7 +1,7 @@
 {
   "name": "Almanac",
   "short_name": "Almanac",
-  "description": "Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills. Also the wheel of the year, frost and rain, Japan's 72 microseasons and a few things in season here right now. Search for any town to see its sky on its own clock.",
+  "description": "Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season here right now. Search for any town to see its sky on its own clock.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

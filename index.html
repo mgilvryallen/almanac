@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills. Also the wheel of the year, frost and rain, Japan's 72 microseasons and a few things in season here right now. Search for any town to see its sky on its own clock.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season here right now. Search for any town to see its sky on its own clock.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -296,6 +296,13 @@
         .row span:last-child {
             white-space: nowrap;
             text-align: right;
+        }
+
+        .sheet-inner h3 {
+            font-weight: normal;
+            font-size: 13px;
+            color: var(--soft);
+            margin: 14px 0 2px;
         }
 
         .sheet-inner ul {
@@ -1291,6 +1298,73 @@ const SEASON = [
      'Seed catalogs arriving']
 ];
 
+// ---------------------------------------------------------------------------
+// On the move: what's arriving, passing through or leaving the Rogue Valley.
+// Windows are month-day, from-to, and may wrap past the new year. Timing is
+// rough and shifts with the year's weather.
+// ---------------------------------------------------------------------------
+const MOVES = [
+    ['02-15', '04-15', 'Swallows back over the ponds and fields'],
+    ['02-15', '04-15', 'Snow and white-fronted geese gathering in the Klamath Basin on their way north'],
+    ['02-20', '03-31', 'Turkey vultures back, riding the thermals'],
+    ['03-01', '04-30', 'Rufous hummingbirds passing north'],
+    ['03-10', '04-30', 'Ospreys back on the river'],
+    ['04-01', '04-30', 'Ducks leaving the valley ponds for the north'],
+    ['04-01', '05-31', 'Deer and elk following the snowmelt back up the mountains'],
+    ['04-15', '05-10', 'Golden-crowned sparrows leaving for the north'],
+    ['04-15', '05-15', 'Warblers moving through, at their peak'],
+    ['04-15', '06-30', 'Spring Chinook coming up the Rogue'],
+    ['04-20', '05-31', 'Western tanagers and black-headed grosbeaks back'],
+    ['05-01', '05-31', 'Swainson\'s thrushes arriving'],
+    ['06-21', '09-30', 'Western monarchs about, the last of the year heading back to California'],
+    ['07-01', '08-31', 'Spring Chinook holding in the deep pools upriver'],
+    ['07-01', '08-31', 'Rufous hummingbirds heading south'],
+    ['07-15', '09-15', 'Shorebirds passing south along muddy lake edges'],
+    ['08-25', '10-31', 'Fall Chinook running up the Rogue'],
+    ['09-01', '09-30', 'Swainson\'s thrushes calling overhead at night, heading south'],
+    ['09-01', '10-15', 'Hawks moving south along the ridges'],
+    ['09-01', '10-15', 'Spring Chinook spawning in the upper Rogue'],
+    ['09-01', '12-15', 'Half-pounders and summer steelhead in the river'],
+    ['09-10', '10-15', 'Ospreys and turkey vultures leaving'],
+    ['10-01', '10-31', 'Golden-crowned sparrows, kinglets and fox sparrows arriving for the winter'],
+    ['10-01', '11-30', 'Geese high overhead, headed south'],
+    ['10-15', '11-30', 'Fall Chinook spawning in the main river'],
+    ['10-20', '12-31', 'Coho pushing up to the upper Rogue'],
+    ['11-01', '12-31', 'Deer and elk moving down off the high country ahead of the snow'],
+    ['11-01', '12-15', 'Ducks coming back to the valley ponds'],
+    ['12-01', '03-15', 'Varied thrushes down from the mountains after snow'],
+    ['12-01', '03-31', 'Winter steelhead coming up the Rogue'],
+    ['12-15', '02-28', 'Bald eagles gathered in the Klamath Basin, the most anywhere in the lower 48']
+];
+
+const md = str => { const [m, d] = str.split('-').map(Number); return m * 100 + d; };
+const inWindow = (k, a, b) => a <= b ? k >= a && k <= b : k >= a || k <= b;
+// early, mid or late in a month, for a month-day like '03-10'
+function partOfMonth(str) {
+    const [m, d] = str.split('-').map(Number);
+    const name = new Date(Date.UTC(2001, m - 1, 15)).toLocaleDateString([], { month: 'long', timeZone: 'UTC' });
+    return (d <= 10 ? 'early ' : d <= 20 ? 'mid-' : 'late ') + name;
+}
+const shortMonth = str => new Date(Date.UTC(2001, +str.slice(0, 2) - 1, 15)).toLocaleDateString([], { month: 'short', timeZone: 'UTC' });
+
+// What's moving now, and the next few to start
+function movesNow(date) {
+    const p = parts(date), k = (p.m + 1) * 100 + p.d;
+    const now = MOVES.filter(([a, b]) => inWindow(k, md(a), md(b)))
+        .map(([a, b, what]) => ({ what, until: 'until ' + partOfMonth(b) }));
+    // days ahead until each one starts, counting round the year
+    const ahead = ([a]) => {
+        const [m, d] = a.split('-').map(Number);
+        let t = Date.UTC(p.y, m - 1, d) - Date.UTC(p.y, p.m, p.d);
+        if (t <= 0) t += 365 * 86400000;
+        return t;
+    };
+    const next = MOVES.filter(([a, b]) => !inWindow(k, md(a), md(b)))
+        .sort((x, y) => ahead(x) - ahead(y)).slice(0, 3)
+        .map(([a, b, what]) => ({ what, from: 'from ' + partOfMonth(a) }));
+    return { now, next };
+}
+
 function seasonIndex(date) {
     const p = parts(date);
     return p.m * 2 + (p.d >= 16 ? 1 : 0);
@@ -2020,6 +2094,14 @@ function fillDetails() {
     } else {
         html += '<p class="note">Needs a connection. It shows once the phone has been online here.</p>';
     }
+
+    const mv = movesNow(s.now);
+    html += '<h2>On the move</h2>';
+    if (mv.now.length) html += '<ul>' + mv.now.map(x => '<li>' + escapeHtml(x.what) + '<em>' + x.until + '</em></li>').join('') + '</ul>';
+    else html += '<p class="note">A quiet spell between migrations.</p>';
+    html += '<h3>Coming up</h3>';
+    html += '<ul>' + mv.next.map(x => '<li>' + escapeHtml(x.what) + '<em>' + x.from + '</em></li>').join('') + '</ul>';
+    html += '<p class="note">' + (isValley(s.place) ? 'Birds, fish and animals arriving in, passing through or leaving the Rogue Valley. The timing is rough and moves a week or two with the weather.' : 'These are the Rogue Valley\'s, wherever the sky is set. The timing is rough and moves a week or two with the weather.') + '</p>';
 
     html += '<h2>In season, ' + half + '</h2>';
     html += '<ul>' + SEASON[idx].map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>';
