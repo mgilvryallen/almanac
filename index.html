@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills. Also the wheel of the year, frost and rain, Japan's 72 microseasons and a few things in season here right now.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills. Also the wheel of the year, frost and rain, Japan's 72 microseasons and a few things in season here right now. Search for any town to see its sky on its own clock.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -370,6 +370,62 @@
             cursor: pointer;
         }
 
+        .find input {
+            font: inherit;
+            font-size: 16px;
+            color: var(--ink);
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(36, 32, 27, 0.35);
+            border-radius: 0;
+            padding: 8px 2px;
+            margin-top: 6px;
+            width: 100%;
+            max-width: 320px;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .find input::-webkit-search-cancel-button {
+            filter: grayscale(1);
+            opacity: 0.5;
+        }
+
+        .find input:focus {
+            border-bottom-color: var(--ink);
+        }
+
+        .found {
+            list-style: none;
+            margin: 4px 0 6px;
+            padding: 0;
+        }
+
+        .found li {
+            padding: 0;
+            border: none;
+        }
+
+        .found li.note {
+            margin-top: 8px;
+        }
+
+        .sheet-inner .found button {
+            border: none;
+            padding: 9px 2px;
+            margin: 0;
+            text-align: left;
+            width: 100%;
+            border-bottom: 1px dotted rgba(36, 32, 27, 0.25);
+            border-radius: 0;
+        }
+
+        .season li.where {
+            font-size: 13px;
+            color: var(--text-soft);
+        }
+
         .close {
             position: sticky;
             top: 0;
@@ -435,6 +491,10 @@
             <div id="details"></div>
             <h2>Place</h2>
             <p class="note" id="placeNote"></p>
+            <form id="findForm" class="find" autocomplete="off">
+                <input id="findBox" type="search" placeholder="Search for a town" aria-label="Search for a town" enterkeyhint="search">
+            </form>
+            <ul id="found" class="found"></ul>
             <button id="useHere">Use my location</button>
             <button id="useValley">Back to the Rogue Valley</button>
         </div>
@@ -447,12 +507,13 @@
 // Where. The Rogue Valley by default (between Talent and Jacksonville), or the phone's location.
 // ---------------------------------------------------------------------------
 
-const VALLEY = { lat: 42.26, lon: -122.81, name: 'the Rogue Valley' };
+const VALLEY = { lat: 42.26, lon: -122.81, name: 'the Rogue Valley', tz: 'America/Los_Angeles' };
+const isValley = p => p === VALLEY || p.name === VALLEY.name;
 
 function getPlace() {
     try {
         const saved = JSON.parse(localStorage.getItem('almanac-place'));
-        if (saved && isFinite(saved.lat) && isFinite(saved.lon)) return saved;
+        if (saved && isFinite(saved.lat) && isFinite(saved.lon)) return saved.name === VALLEY.name ? VALLEY : saved;
     } catch (e) {}
     return VALLEY;
 }
@@ -546,21 +607,54 @@ function crossings(fn, start, end, level, stepMin = 10) {
     return out;
 }
 
+// Days, dates and clock times are the place's own: its time zone when it has one,
+// otherwise the phone's.
+let ZONE; // an IANA zone like 'America/Los_Angeles', or undefined for the phone's own
+const zoneFormats = {};
+function parts(date) {
+    const key = ZONE || '';
+    const f = zoneFormats[key] || (zoneFormats[key] = new Intl.DateTimeFormat('en-US', {
+        timeZone: ZONE, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', minute: 'numeric', second: 'numeric'
+    }));
+    const o = {};
+    for (const x of f.formatToParts(date)) o[x.type] = +x.value;
+    return { y: o.year, m: o.month - 1, d: o.day, h: o.hour % 24, mi: o.minute, s: o.second };
+}
+
+function zoneOffset(t) {
+    const p = parts(new Date(t));
+    return Date.UTC(p.y, p.m, p.d, p.h, p.mi, p.s) - Math.floor(t / 1000) * 1000;
+}
+
+// The moment a wall-clock time in the place's zone happens
+function wallTime(y, m, d, h = 0, mi = 0, sec = 0) {
+    const w = Date.UTC(y, m, d, h, mi, sec);
+    let t = w - zoneOffset(w);
+    t = w - zoneOffset(t);
+    return new Date(t);
+}
+
+function useZone(tz) {
+    ZONE = undefined;
+    if (!tz) return;
+    try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); ZONE = tz; } catch (e) {}
+}
+
 function startOfDay(date) {
-    const d = new Date(date);
-    d.setHours(0, 0, 0, 0);
-    return d;
+    const p = parts(date);
+    return wallTime(p.y, p.m, p.d);
 }
 
 function addDays(date, n) {
-    const d = new Date(date);
-    d.setDate(d.getDate() + n);
-    return d;
+    const p = parts(date);
+    return new Date(wallTime(p.y, p.m, p.d + n, p.h, p.mi, p.s).valueOf() + (date.valueOf() % 1000 + 1000) % 1000);
 }
 
-// Calendar days from a to b, by the phone's own calendar (daylight saving can't nudge it)
+// Calendar days from a to b, by the place's calendar (daylight saving can't nudge it)
 function dayGap(a, b) {
-    return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / DAY);
+    const pa = parts(a), pb = parts(b);
+    return Math.round((Date.UTC(pb.y, pb.m, pb.d) - Date.UTC(pa.y, pa.m, pa.d)) / DAY);
 }
 
 function sunDay(date, place) {
@@ -811,7 +905,7 @@ function wheelSVG(s) {
     // today, a red dot
     const [sx, sy] = at(lam, r);
     g += `<circle cx="${f(sx)}" cy="${f(sy)}" r="7" fill="#a8352a" opacity="0.85" filter="url(#wheelRough)"/>`;
-    g += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" class="wc">${s.now.toLocaleDateString([], { month: 'short', day: 'numeric' })}</text>`;
+    g += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" class="wc">${s.now.toLocaleDateString([], { month: 'short', day: 'numeric', timeZone: ZONE })}</text>`;
     return `<svg class="wheel" viewBox="0 0 340 320" role="img" aria-label="Where today falls in the year">
         <defs><filter id="wheelRough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>${g}</svg>`;
 }
@@ -1180,13 +1274,14 @@ const SEASON = [
 ];
 
 function seasonIndex(date) {
-    return date.getMonth() * 2 + (date.getDate() >= 16 ? 1 : 0);
+    const p = parts(date);
+    return p.m * 2 + (p.d >= 16 ? 1 : 0);
 }
 
 // Three for today, a different three tomorrow
 function seasonToday(date) {
     const list = SEASON[seasonIndex(date)];
-    const dayOfYear = dayGap(new Date(date.getFullYear(), 0, 1), date);
+    const dayOfYear = dayGap(wallTime(parts(date).y, 0, 1), date);
     const start = dayOfYear % list.length;
     return [0, 2, 4].map(k => list[(start + k) % list.length]);
 }
@@ -1195,8 +1290,8 @@ function seasonToday(date) {
 // Words
 // ---------------------------------------------------------------------------
 
-const clock = d => d ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?([AP])M/i, (m, x) => ' ' + x.toLowerCase() + 'm') : '—';
-const dateWords = d => d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+const clock = d => d ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone: ZONE }).replace(/\s?([AP])M/i, (m, x) => ' ' + x.toLowerCase() + 'm') : '—';
+const dateWords = d => d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', timeZone: ZONE });
 
 // "4h 39m" with the units small, for the big number
 function spanBig(ms) {
@@ -1485,6 +1580,7 @@ function compute(now, place) {
 
 function draw() {
     const now = getNow(), place = getPlace();
+    useZone(place.tz);
     const s = state = compute(now, place);
     refreshWeather(place, now);
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -1530,7 +1626,7 @@ function draw() {
 
     // the hills: Mount McLoughlin far off, the Table Rocks, then the near oak hills
     const far = noise1D(101, 4), mid = noise1D(202, 4), near = noise1D(303, 5);
-    const snowy = [10, 11, 0, 1, 2, 3, 4, 5].includes(now.getMonth());
+    const snowy = [10, 11, 0, 1, 2, 3, 4, 5].includes(parts(now).m);
     const coneX = W * 0.74, coneW = U * 0.24, coneH = HS * 0.13, farBase = HS * 0.545;
     const coneTop = farBase - coneH;
     const farY = x => {
@@ -1730,7 +1826,9 @@ function writeWords(s) {
     }
 
     // in season
-    document.getElementById('season').innerHTML = seasonToday(now).map(x => '<li>' + escapeHtml(x) + '</li>').join('');
+    document.getElementById('season').innerHTML = isValley(s.place)
+        ? seasonToday(now).map(x => '<li>' + escapeHtml(x) + '</li>').join('')
+        : '<li class="where">' + escapeHtml(placeWords(s.place)) + '</li>';
 }
 
 function escapeHtml(x) {
@@ -1742,7 +1840,7 @@ function escapeHtml(x) {
 // ---------------------------------------------------------------------------
 
 function fullDate(d) {
-    return d ? d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ' + clock(d) : '—';
+    return d ? d.toLocaleDateString([], { month: 'short', day: 'numeric', timeZone: ZONE }) + ', ' + clock(d) : '—';
 }
 
 function row(a, b) {
@@ -1758,7 +1856,7 @@ function fillDetails() {
         ['New moon', s.nextNew], ['First quarter', s.nextFirst], ['Full moon', s.nextFull], ['Last quarter', s.nextLast]
     ].filter(p => p[1]).sort((a, b) => a[1] - b[1]);
     const idx = seasonIndex(s.now);
-    const half = (idx % 2 ? 'late ' : 'early ') + s.now.toLocaleDateString([], { month: 'long' });
+    const half = (idx % 2 ? 'late ' : 'early ') + s.now.toLocaleDateString([], { month: 'long', timeZone: ZONE });
 
     let html = '';
     html += '<h2>Sun</h2>';
@@ -1814,14 +1912,16 @@ function fillDetails() {
 
     html += '<h2>In season, ' + half + '</h2>';
     html += '<ul>' + SEASON[idx].map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>';
-    html += '<p class="note">For the Rogue Valley, wherever the sky is set.</p>';
+    html += '<p class="note">' + (isValley(s.place) ? 'For the Rogue Valley.' : 'These are the Rogue Valley\'s, wherever the sky is set.') + '</p>';
 
     document.getElementById('details').innerHTML = html;
     const p = s.place;
-    document.getElementById('placeNote').textContent = p === VALLEY || p.name === VALLEY.name
+    document.getElementById('placeNote').textContent = isValley(p)
         ? 'Sky worked out for the Rogue Valley.'
-        : 'Sky worked out for where you were when you tapped "Use my location" (' + p.lat.toFixed(2) + ', ' + p.lon.toFixed(2) + ').';
-    document.getElementById('useValley').style.display = (p.name === VALLEY.name) ? 'none' : '';
+        : p.name === 'here'
+        ? 'Sky worked out for where you were when you tapped "Use my location" (' + p.lat.toFixed(2) + ', ' + p.lon.toFixed(2) + ').'
+        : 'Sky worked out for ' + placeWords(p) + (p.tz && p.tz !== Intl.DateTimeFormat().resolvedOptions().timeZone ? ', with times on its own clock.' : '.');
+    document.getElementById('useValley').style.display = isValley(p) ? 'none' : '';
 }
 
 const sheet = document.getElementById('sheet');
@@ -1848,6 +1948,74 @@ document.getElementById('useHere').addEventListener('click', () => {
 document.getElementById('useValley').addEventListener('click', () => {
     localStorage.removeItem('almanac-place');
     draw(); fillDetails();
+});
+
+// Search for a town, with Open-Meteo's free place finder (no key, no account)
+const US_STATES = { al: 'alabama', ak: 'alaska', az: 'arizona', ar: 'arkansas', ca: 'california', co: 'colorado', ct: 'connecticut', de: 'delaware', fl: 'florida', ga: 'georgia', hi: 'hawaii', id: 'idaho', il: 'illinois', in: 'indiana', ia: 'iowa', ks: 'kansas', ky: 'kentucky', la: 'louisiana', me: 'maine', md: 'maryland', ma: 'massachusetts', mi: 'michigan', mn: 'minnesota', ms: 'mississippi', mo: 'missouri', mt: 'montana', ne: 'nebraska', nv: 'nevada', nh: 'new hampshire', nj: 'new jersey', nm: 'new mexico', ny: 'new york', nc: 'north carolina', nd: 'north dakota', oh: 'ohio', ok: 'oklahoma', or: 'oregon', pa: 'pennsylvania', ri: 'rhode island', sc: 'south carolina', sd: 'south dakota', tn: 'tennessee', tx: 'texas', ut: 'utah', vt: 'vermont', va: 'virginia', wa: 'washington', wv: 'west virginia', wi: 'wisconsin', wy: 'wyoming', dc: 'district of columbia' };
+
+function placeWords(p) {
+    return p.label || p.name || (p.lat.toFixed(2) + ', ' + p.lon.toFixed(2));
+}
+
+let findSeq = 0, findTimer = null, foundList = [];
+async function findPlaces(text) {
+    const bits = text.split(',').map(x => x.trim()).filter(Boolean);
+    if (!bits.length || bits[0].length < 2) return [];
+    const rest = bits.slice(1).map(x => x.toLowerCase());
+    const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=' + (rest.length ? 40 : 8) + '&language=en&format=json&name=' + encodeURIComponent(bits[0]));
+    if (!res.ok) throw new Error('find ' + res.status);
+    const j = await res.json();
+    let list = (j.results || []).filter(r => isFinite(r.latitude) && isFinite(r.longitude));
+    if (rest.length) {
+        list = list.filter(r => rest.every(w => {
+            const words = [r.admin1, r.admin2, r.country, r.country_code].filter(Boolean).map(x => x.toLowerCase());
+            const full = US_STATES[w] && r.country_code === 'US' ? US_STATES[w] : null;
+            return words.some(x => x.startsWith(w) || x === full) || (w === 'usa' && r.country_code === 'US') || (w === 'uk' && r.country_code === 'GB');
+        }));
+    }
+    return list.slice(0, 8).map(r => {
+        const label = [r.name, r.admin1 && r.admin1 !== r.name ? r.admin1 : null, r.country].filter(Boolean).join(', ');
+        return { lat: r.latitude, lon: r.longitude, name: r.name, label, tz: r.timezone };
+    });
+}
+
+function showFound(list, words) {
+    foundList = list;
+    const ul = document.getElementById('found');
+    if (words) { ul.innerHTML = '<li class="note">' + escapeHtml(words) + '</li>'; return; }
+    ul.innerHTML = list.map((p, k) => '<li><button type="button" data-k="' + k + '">' + escapeHtml(p.label) + '</button></li>').join('');
+}
+
+function runFind(now) {
+    const box = document.getElementById('findBox');
+    const text = box.value.trim();
+    clearTimeout(findTimer);
+    if (text.length < 2) { showFound([]); return; }
+    const go = () => {
+        const seq = ++findSeq;
+        findPlaces(text).then(list => {
+            if (seq !== findSeq) return;
+            showFound(list, list.length ? null : 'No town by that name. Try just the town, or add its state or country after a comma.');
+        }).catch(() => {
+            if (seq === findSeq) showFound([], navigator.onLine === false ? 'Searching needs a connection.' : "Couldn't search just now.");
+        });
+    };
+    if (now) go(); else findTimer = setTimeout(go, 350);
+}
+
+document.getElementById('findBox').addEventListener('input', () => runFind(false));
+document.getElementById('findForm').addEventListener('submit', e => { e.preventDefault(); runFind(true); });
+document.getElementById('found').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]');
+    if (!b) return;
+    const p = foundList[+b.dataset.k];
+    if (!p) return;
+    localStorage.setItem('almanac-place', JSON.stringify(p));
+    document.getElementById('findBox').value = '';
+    document.getElementById('findBox').blur();
+    showFound([]);
+    draw(); fillDetails();
+    document.getElementById('sheet').scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 // ---------------------------------------------------------------------------

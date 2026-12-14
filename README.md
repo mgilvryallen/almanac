@@ -13,9 +13,9 @@ A quiet almanac for the Rogue Valley, painted in ink: tonight's moon and planets
 - **In season:** three things happening in the Rogue Valley right now (wildflowers, birds, the river, the garden, meteor showers). A different three each day, from a list for each half of the month.
 - **Day and night:** the paper darkens with the real sky, so it's dim after dark.
 - **Tap anywhere** for the details: first and last light, sunrise and sunset, moonrise and moonset, the next quarter, full and new moons, each planet's evening (when it's up, where, and when it's highest), the wheel of the year with the solstices, equinoxes and the halfway days between them, the microseason in Japanese with its dates and the next one, tonight's low and the rain so far, and the whole in-season list.
-- **Your location:** it works out the sky for the Rogue Valley by default. In the details, **Use my location** works it out for wherever you are (the in-season list stays the Rogue Valley's).
+- **Any place:** it works out the sky for the Rogue Valley by default. In the details, search for a town (add its state or country after a comma to narrow it, like `Ashland, OR`) to see its moon, light, planets and weather, with times on that town's own clock, or tap **Use my location** for wherever you are. Away from the valley the main screen names the place instead of the in-season list, which stays the Rogue Valley's.
 
-Everything but the weather is worked out on the phone (planets from JPL's approximate orbital elements), so it works offline and needs no account.
+Everything but the weather and the town search is worked out on the phone (planets from JPL's approximate orbital elements), so it works offline and needs no account.
 
 ## Put it on your phone
 
@@ -24,6 +24,6 @@ Everything but the weather is worked out on the phone (planets from JPL's approx
 
 ## Make your own copy
 
-Click **Use this template** on GitHub, then **Settings → Pages**, source `main`. The in-season list is `SEASON` in `index.html`: one line per thing, 24 half-months. Change `VALLEY` for your own default place. To see it at another moment, add `?t=2027-06-21T20:00` to the address.
+Click **Use this template** on GitHub, then **Settings → Pages**, source `main`. The in-season list is `SEASON` in `index.html`: one line per thing, 24 half-months. Change `VALLEY` (and its time zone) for your own default place. To see it at another moment, add `?t=2027-06-21T20:00` to the address.
 
 Made by [M'Gilvry Allen](https://mgilvryallen.com).
