@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 67 other American bioregions, from Juneau and Lake Superior to Jackson Hole, the Mojave, the Chicago lakefront and the bayous. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 81 other American bioregions, from Utqiaġvik and Honolulu to Bar Harbor, Jackson Hole, the Mojave and the bayous. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -3358,6 +3358,357 @@ const REGIONS = [
             ['03-15', '05-15', 'Hummingbirds and swallows coming back up the mountains'],
             ['09-01', '10-31', 'Hawks moving south along the ridges']
         ]
+    },
+    {
+        id: 'nehighlands', name: 'the northern Appalachians', scene: 'nehighlands', l3: [58],
+        try: { lat: 44.4654, lon: -72.6874, name: 'Stowe', label: 'Stowe, Vermont', tz: 'America/New_York' },
+        season: [
+            ['Deep snow in the hardwoods', 'Chickadees at the feeders', 'Snowshoe hares white', 'Long nights'],
+            ['The coldest nights of the year', 'Barred owls calling', 'Snow on the summits for months yet', 'Bobcat tracks along the brooks'],
+            ['Sugaring: sap running on warm days after freezing nights', 'Red-winged blackbirds back', 'Snow melting off the south slopes', 'Steam from the sugarhouses'],
+            ['Mud season on the back roads', 'Woodcock dancing at dusk', 'Ice out on the lakes', 'Spring peepers in the wet places'],
+            ['Black flies', 'Warblers in the new leaves', 'Trilliums and hobblebush in flower', 'Loons back on the lakes'],
+            ['Lady\'s slippers in the pine woods', 'Bicknell\'s thrushes singing on the summits', 'Moose at the roadside salt licks', 'The longest evenings'],
+            ['Wild blueberries on the ledges', 'Thunderstorms over the ridges', 'Swimming holes on the rivers', 'Fireflies in the hayfields'],
+            ['Blackberries along the old stone walls', 'Joe-pye weed and goldenrod', 'The first red in the swamp maples', 'Cool nights coming back'],
+            ['Color starting up high', 'Broad-winged hawks passing south', 'Moose in the rut', 'Apples ready'],
+            ['Peak foliage in the hills', 'Geese passing south', 'The first snow on the summits', 'Tamaracks gold in the bogs'],
+            ['Leaves down, the hills gray', 'Deer season', 'Ice forming on the ponds', 'Snow buntings on the summits'],
+            ['Snow settling in', 'Evening grosbeaks and redpolls some winters', 'The shortest days', 'Woodsmoke in the valleys']
+        ],
+        moves: [
+            ['04-15', '05-15', 'Loons coming back to the lakes as the ice goes out'],
+            ['05-01', '05-31', 'Warblers, thrushes and flycatchers back from the tropics'],
+            ['06-01', '07-15', 'Bicknell\'s thrushes nesting in the stunted firs on the summits, after wintering in the Caribbean'],
+            ['09-05', '10-15', 'Broad-winged hawks passing south along the ridges'],
+            ['09-20', '11-15', 'Geese passing south over the valleys']
+        ]
+    },
+    {
+        id: 'necoast', name: 'the New England coast', scene: 'necoast', l3: [59],
+        try: { lat: 42.3601, lon: -71.0589, name: 'Boston', label: 'Boston, Massachusetts', tz: 'America/New_York' },
+        season: [
+            ['Harbor seals hauled out on the ledges', 'Snowy owls on the salt marshes some winters', 'Nor\'easters', 'Sea ducks on the bays'],
+            ['Deep cold and snow', 'Eiders and long-tailed ducks offshore', 'Skunk cabbage pushing up in the swamps', 'Light coming back'],
+            ['The first warm days', 'Red-winged blackbirds back in the marshes', 'Maple sap running', 'Ospreys back'],
+            ['Alewives running up the brooks to spawn', 'Spring peepers', 'Shadbush in flower', 'Forsythia and magnolias in town'],
+            ['Striped bass back in the bays', 'Warblers in the oaks', 'Lilacs', 'Horseshoe crabs spawning on the beaches'],
+            ['Fireflies', 'Strawberries', 'Roses on the dunes', 'Long evenings'],
+            ['Hot humid days', 'Thunderstorms', 'Blueberries', 'Terns diving in the harbor'],
+            ['Late summer haze', 'Corn and tomatoes', 'Shorebirds coming back south', 'Hurricane season starting'],
+            ['Monarchs heading south', 'Hawks passing over', 'Apples', 'Warm water, cool nights'],
+            ['Foliage in the oaks and maples', 'Striped bass leaving for the south', 'Cranberry harvest in the bogs', 'Geese passing'],
+            ['Leaves down', 'Sea ducks arriving', 'Gray days', 'The first nor\'easter'],
+            ['Snow and rain off the ocean', 'Harbor seals back for the winter', 'The shortest days', 'Dark early']
+        ],
+        moves: [
+            ['04-01', '05-31', 'Alewives and blueback herring running up the brooks to spawn in the ponds'],
+            ['05-01', '06-30', 'Horseshoe crabs spawning on the beaches at high tide'],
+            ['05-01', '06-15', 'Striped bass arriving from the Chesapeake and the Hudson'],
+            ['09-01', '10-15', 'Monarchs and hawks heading south along the coast'],
+            ['11-01', '04-15', 'Harbor seals wintering on the ledges and in the harbors']
+        ]
+    },
+    {
+        id: 'outerlands', name: 'the outer lands', scene: 'outerlands', l3: [84],
+        try: { lat: 41.9304, lon: -70.0311, name: 'Wellfleet', label: 'Wellfleet, Massachusetts', tz: 'America/New_York' },
+        season: [
+            ['Gray seals on the outer beaches', 'Eiders and scoters by the thousands', 'Winter storms cutting the dunes', 'Quiet towns'],
+            ['Right whales feeding in Cape Cod Bay', 'Long-tailed ducks calling', 'Ice in the salt ponds some years', 'Light coming back'],
+            ['Right whales still in the bay', 'Ospreys back on their poles', 'Peepers in the kettle ponds', 'The first warm days'],
+            ['Piping plovers back on the beaches', 'Alewives in the herring runs', 'Shadbush in the pitch pines', 'Fog'],
+            ['Humpbacks back on the banks', 'Terns nesting', 'Beach plum in flower', 'Horseshoe crabs on the flats'],
+            ['Fireflies', 'Wild roses on the dunes', 'Plover chicks on the sand', 'Long evenings'],
+            ['Warm ponds, cold ocean', 'Fog in the mornings', 'Blueberries in the pine barrens', 'Sharks hunting seals off the outer beach'],
+            ['Shorebirds heading south', 'Beach plums ripening', 'Bluefish running', 'Hurricane season'],
+            ['Monarchs gathering on the goldenrod', 'Warm water, empty beaches', 'Hawks passing', 'Cranberries reddening'],
+            ['Cranberry harvest', 'Humpbacks leaving', 'Sea ducks arriving', 'Scallop season opening'],
+            ['Gray seals and storms', 'Eiders back', 'Bare oaks in the pine barrens', 'Short days'],
+            ['Winter storms', 'Quiet beaches', 'Seals on the bars', 'The shortest days']
+        ],
+        moves: [
+            ['02-01', '04-30', 'North Atlantic right whales feeding in Cape Cod Bay'],
+            ['04-15', '10-31', 'Humpback whales feeding on the banks offshore'],
+            ['04-01', '08-31', 'Piping plovers and terns nesting on the beaches'],
+            ['09-01', '10-15', 'Monarchs and hawks gathering on the outer lands before crossing south'],
+            ['11-01', '03-31', 'Eiders, scoters and long-tailed ducks wintering offshore']
+        ]
+    },
+    {
+        id: 'champlain', name: 'the Champlain Valley', scene: 'champlain',
+        try: { lat: 44.4759, lon: -73.2121, name: 'Burlington', label: 'Burlington, Vermont', tz: 'America/New_York' },
+        match: p => ecoAt(p) === 83 && (p.lon > -73.7 || (p.lat > 44.4 && p.lon > -76)),
+        season: [
+            ['Snow on the Adirondacks across the lake', 'Ice fishing shanties in the bays', 'Bald eagles at open water', 'Long nights'],
+            ['The lake freezing over in cold years', 'Snowshoe tracks in the woods', 'Sugaring starting at the end of the month', 'Light coming back'],
+            ['Sugaring', 'Red-winged blackbirds back', 'Ice going out of the bays', 'Mud'],
+            ['Walleye spawning in the rivers', 'Spring peepers', 'Ice out on the lake', 'Shadbush in flower'],
+            ['Lake sturgeon spawning below the falls', 'Warblers in the new leaves', 'Apple blossom', 'Lilacs'],
+            ['First cut of hay', 'Strawberries', 'Fireflies', 'Long evenings on the lake'],
+            ['Swimming in the lake', 'Thunderstorms over the Adirondacks', 'Raspberries', 'Sailboats'],
+            ['Corn high', 'Blackberries', 'Sunsets behind the Adirondacks', 'The first cool nights'],
+            ['Apple picking', 'Hawks passing', 'The first color', 'Hay in the barns'],
+            ['Snow geese stopping in the valley by the thousands', 'Peak foliage', 'The first snow on the high peaks', 'Geese passing'],
+            ['Leaves down', 'Deer season', 'Gray days on the lake', 'Snow geese moving on'],
+            ['Snow', 'Steam off the open lake on the coldest mornings', 'Eagles', 'The shortest days']
+        ],
+        moves: [
+            ['04-01', '05-10', 'Walleye spawning in the rivers that run into the lake'],
+            ['05-01', '06-10', 'Lake sturgeon gathering below the falls to spawn'],
+            ['05-01', '05-31', 'Warblers back in the valley woods'],
+            ['10-01', '11-15', 'Snow geese stopping over on their way south'],
+            ['12-01', '03-15', 'Bald eagles wintering along the open water']
+        ]
+    },
+    {
+        id: 'maine', name: 'Downeast and the Maine woods', scene: 'maine', l3: [82],
+        try: { lat: 44.3876, lon: -68.2039, name: 'Bar Harbor', label: 'Bar Harbor, Maine', tz: 'America/New_York' },
+        season: [
+            ['Sea smoke over the bays on the coldest mornings', 'Common eiders rafted offshore', 'Deep snow in the woods', 'Short days'],
+            ['Ice on the coves', 'Purple sandpipers on the ledges', 'Snowshoe hares white', 'Light coming back'],
+            ['Sap running', 'Ice going out of the rivers', 'Harbor seals pupping soon', 'Mud season'],
+            ['Alewives crowding up the fish ladders', 'Peepers', 'Ospreys back', 'Fiddleheads on the riverbanks'],
+            ['Puffins back on the outer islands', 'Black flies', 'Warblers in the spruce', 'Lupines starting'],
+            ['Lupines along the roads', 'Fog rolling in', 'Atlantic salmon in the rivers', 'Long evenings'],
+            ['Fog and bright days', 'Lobster boats out at dawn', 'Wild blueberries ripening', 'Swimming in the cold sea'],
+            ['Blueberry harvest on the barrens', 'Whales in the bay', 'Shorebirds heading south', 'Cool nights'],
+            ['Hawks over Cadillac Mountain', 'Moose in the rut', 'Puffins gone to sea', 'Apples'],
+            ['Peak color', 'Ducks back on the bays', 'The first frost hard', 'Clear cold nights'],
+            ['Leaves down', 'Deer season', 'Eiders gathering', 'The first snow'],
+            ['Snow', 'Sea smoke', 'The year\'s first sunrise in the US lands here, on Cadillac in winter', 'Long nights']
+        ],
+        moves: [
+            ['05-01', '06-15', 'Alewives climbing the fish ladders into the lakes'],
+            ['05-01', '08-15', 'Atlantic puffins nesting on the outer islands'],
+            ['06-01', '07-31', 'Atlantic salmon running up the Penobscot'],
+            ['09-01', '10-15', 'Hawks passing south over the coast mountains'],
+            ['11-01', '04-15', 'Common eiders and other sea ducks wintering in the bays']
+        ]
+    },
+    {
+        id: 'arctic', name: 'the Arctic slope', scene: 'arctic', l3: [101, 102, 103],
+        try: { lat: 71.2906, lon: -156.7887, name: 'Utqiaġvik', label: 'Utqiaġvik, Alaska', tz: 'America/Anchorage' },
+        season: [
+            ['Polar night: the sun under the horizon all day until late in the month', 'Northern lights', 'Sea ice fast to the shore', 'Arctic foxes along the coast'],
+            ['The sun back for a few hours', 'Deep cold', 'Wind and ground blizzards', 'Ptarmigan in the willows'],
+            ['Long bright days on the snow', 'Polar bears on the sea ice', 'Seals keeping their breathing holes open', 'Snow buntings back'],
+            ['Whaling season: bowheads passing up the open leads', 'Days longer than nights', 'King eiders flying past the point', 'Still winter on land'],
+            ['Midnight sun from the middle of the month', 'Snow melting, the tundra wet', 'Geese and shorebirds arriving', 'Nalukataq after a good whaling season'],
+            ['Caribou calving and gathering on the coastal plain', 'Tundra flowers', 'Mosquitoes', 'Ice breaking up offshore'],
+            ['Open water', 'Caribou herds on the move', 'Birds raising young', 'Cotton grass white'],
+            ['The sun setting again at night', 'Berries on the tundra', 'Birds leaving', 'Storms off the open sea'],
+            ['Bowheads passing west on their way south', 'Polar bears coming ashore', 'Snow', 'Freeze-up starting'],
+            ['Sea ice forming', 'Snow on the tundra to stay', 'Days shortening fast', 'Northern lights'],
+            ['The last sunset of the year, in the middle of the month', 'Polar night', 'Deep cold', 'Foxes white'],
+            ['Polar night', 'Northern lights', 'Stars at noon', 'The cold settling in']
+        ],
+        moves: [
+            ['04-01', '06-05', 'Bowhead whales passing up the leads in the ice, eastward into the Beaufort Sea'],
+            ['05-01', '06-15', 'King eiders and common eiders streaming past Point Barrow to their nesting grounds'],
+            ['05-20', '06-30', 'Caribou calving on the coastal plain'],
+            ['09-01', '10-31', 'Bowheads passing west on their way south to the Bering Sea'],
+            ['08-15', '10-15', 'Geese, swans and shorebirds leaving for the south']
+        ]
+    },
+    {
+        id: 'bering', name: 'the Bering Sea coast', scene: 'bering', l3: [109, 110],
+        try: { lat: 64.5011, lon: -165.4064, name: 'Nome', label: 'Nome, Alaska', tz: 'America/Anchorage' },
+        season: [
+            ['Sea ice on the Bering Sea', 'Short dim days', 'Northern lights', 'Musk oxen on the hills'],
+            ['Ice fishing for tomcod and crab through the ice', 'Deep cold', 'Ptarmigan in the willows', 'Days lengthening'],
+            ['The Iditarod mushers reaching Nome', 'Long bright days on the snow', 'Seals pupping on the ice', 'Wind'],
+            ['Walrus and bearded seals riding north on the ice', 'Snow buntings back', 'Days long', 'Caribou turning north'],
+            ['Breakup on the rivers', 'Geese, swans and cranes arriving', 'Shorebirds by the hundreds of thousands on the delta', 'Ice leaving the coast'],
+            ['Midnight light', 'King salmon running up the Kuskokwim and the Yukon', 'Birds from Asia nesting, bluethroats and wheatears', 'Tundra flowers'],
+            ['Salmon at the fish camps', 'Salmonberries (cloudberries) ripe', 'Mosquitoes', 'Birds raising young'],
+            ['Blueberries and crowberries', 'Caribou starting south', 'Bar-tailed godwits leaving for New Zealand', 'Fall storms'],
+            ['Caribou crossing the rivers', 'Cranes and geese leaving', 'Tundra red and gold', 'Silver salmon'],
+            ['Freeze-up', 'Snow', 'Dark nights again', 'Northern lights'],
+            ['Shore ice forming', 'Long nights', 'Foxes white', 'Snow on the hills'],
+            ['Darkness most of the day', 'Sea ice', 'Northern lights', 'Cold']
+        ],
+        moves: [
+            ['04-01', '06-15', 'Walrus and seals moving north with the edge of the ice'],
+            ['05-01', '06-15', 'Geese, swans, cranes and shorebirds arriving on the delta to nest'],
+            ['06-01', '07-31', 'King, chum and red salmon running up the rivers'],
+            ['08-15', '10-15', 'Bar-tailed godwits leaving on a nonstop flight to New Zealand'],
+            ['08-15', '10-31', 'Western Arctic caribou moving south across the rivers']
+        ]
+    },
+    {
+        id: 'bristolbay', name: 'Bristol Bay', scene: 'bristolbay', l3: [111, 112],
+        try: { lat: 59.0397, lon: -158.4575, name: 'Dillingham', label: 'Dillingham, Alaska', tz: 'America/Anchorage' },
+        season: [
+            ['Ice on the rivers and the bay\'s edges', 'Short days', 'Ptarmigan and hares', 'Northern lights'],
+            ['Deep cold', 'Snowmachines on the river ice', 'Days lengthening', 'Moose browsing the willows'],
+            ['Long bright days', 'Wind', 'Snow still deep', 'Ravens courting'],
+            ['Breakup', 'Swans and geese arriving', 'Herring gathering off Togiak', 'Walrus hauling out on Round Island'],
+            ['Herring spawning along the shore', 'Shorebirds on the flats', 'King salmon entering the rivers', 'Fiddleheads'],
+            ['The red salmon run starting', 'Midnight light', 'Beluga whales following the salmon', 'Nets and boats everywhere'],
+            ['The red salmon run at its peak, tens of millions of fish', 'Bears at every stream', 'Salmonberries ripe', 'Smoke from the fish camps'],
+            ['Silver salmon', 'Blueberries and crowberries', 'Fall color in the willows', 'Bears fattening'],
+            ['Moose season', 'Cranes and geese leaving', 'Tundra red and gold', 'Storms'],
+            ['Freeze-up starting', 'Caribou on the move', 'Snow on the Ahklun Mountains', 'Dark nights'],
+            ['River ice', 'Long nights', 'Snow', 'Northern lights'],
+            ['Darkness', 'Cold', 'Snow', 'Northern lights']
+        ],
+        moves: [
+            ['04-15', '05-31', 'Pacific herring gathering to spawn along the Togiak coast'],
+            ['05-01', '10-31', 'Walrus hauling out on Round Island'],
+            ['06-15', '08-05', 'Red (sockeye) salmon running up the Nushagak and Kvichak to the lakes, the biggest run on earth'],
+            ['06-15', '08-15', 'Beluga whales following the salmon into the river mouths'],
+            ['08-20', '10-10', 'Cranes, geese and swans leaving for the south']
+        ]
+    },
+    {
+        id: 'aleutians', name: 'the Aleutians and the Alaska Peninsula', scene: 'aleutians', l3: [113, 114],
+        try: { lat: 53.8739, lon: -166.5367, name: 'Unalaska', label: 'Unalaska, Alaska', tz: 'America/Anchorage' },
+        season: [
+            ['Storms one after another', 'Bald eagles everywhere in town', 'Snow on the volcanoes', 'Emperor geese on the beaches'],
+            ['Wind and sleet', 'Sea otters in the kelp', 'Short gray days', 'Crabbing season'],
+            ['Days lengthening', 'Steller sea lions on the rocks', 'Snow at sea level some days', 'Harlequin ducks in the surf'],
+            ['Gray whales passing through Unimak Pass', 'Snow melting off the lower slopes', 'Song sparrows singing', 'Fog'],
+            ['Wildflowers on the green slopes', 'Fur seals coming back to the Pribilofs', 'Puffins and auklets at the cliffs', 'Long days'],
+            ['Shearwaters by the millions from the southern ocean', 'Humpbacks and orcas', 'Fog', 'Lupines and chocolate lilies'],
+            ['Salmonberries', 'Salmon in the streams', 'Fur seal pups on the Pribilofs', 'Brown bears on Kodiak at the salmon'],
+            ['Blueberries on the hills', 'Silver salmon', 'Shearwaters still offshore', 'Storms starting'],
+            ['Brant and emperor geese gathering at Izembek Lagoon', 'Storms', 'Bears fattening', 'Days shortening'],
+            ['Brant leaving on a nonstop flight south', 'Snow on the volcanoes again', 'Fall storms', 'Fur seals leaving'],
+            ['Gray whales passing south', 'Snow squalls', 'Short days', 'Eagles'],
+            ['Storms', 'Snow on the peaks', 'Darkness at teatime', 'Sea lions in the harbor']
+        ],
+        moves: [
+            ['04-01', '05-31', 'Gray whales passing through Unimak Pass to the Bering Sea'],
+            ['05-01', '11-15', 'Northern fur seals on the Pribilof Islands to breed'],
+            ['05-15', '09-30', 'Short-tailed shearwaters from the far south, millions of them'],
+            ['09-01', '11-10', 'Pacific brant and emperor geese gathering at Izembek Lagoon'],
+            ['11-01', '12-31', 'Gray whales passing south through the passes']
+        ]
+    },
+    {
+        id: 'alaskarange', name: 'the Alaska Range and the Wrangells', scene: 'alaskarange', l3: [116, 117, 118],
+        try: { lat: 63.7316, lon: -148.9145, name: 'Denali Park', label: 'Denali Park, Alaska', tz: 'America/Anchorage' },
+        season: [
+            ['Deep cold in the valleys, warmer up high', 'Short days, the sun low over the range', 'Northern lights', 'Moose in the willows'],
+            ['Cold', 'Days lengthening fast', 'Snowshoe hares and lynx', 'Ptarmigan flocks'],
+            ['Long bright days on the snow', 'Wolves denning soon', 'Snow deepest', 'Ravens courting'],
+            ['Snow melting off the south slopes', 'The first migrant birds', 'Bears waking', 'Rivers still frozen'],
+            ['Breakup on the rivers', 'Caribou calving', 'Swans and cranes passing north', 'Pasqueflowers'],
+            ['Midnight light', 'Copper River salmon running', 'Dall sheep lambs on the cliffs', 'Wildflowers on the tundra'],
+            ['Glacial rivers high and gray with silt', 'Blueberries starting', 'Grizzlies digging for roots', 'Thunderstorms'],
+            ['Blueberries ripe', 'Tundra turning red', 'Sandhill cranes passing south overhead', 'The first frost'],
+            ['Fall color in the aspens and birches', 'Moose in the rut', 'The first snow on the tundra', 'Dark nights again'],
+            ['Snow settling in', 'Freeze-up', 'Northern lights', 'Rivers dropping'],
+            ['Short days', 'Deep cold', 'Snow', 'Wolves on the move'],
+            ['The sun barely clearing the range', 'Cold', 'Northern lights', 'Long nights']
+        ],
+        moves: [
+            ['05-01', '05-31', 'Sandhill cranes and swans passing north over the range'],
+            ['05-10', '06-10', 'Caribou calving in the high country'],
+            ['05-15', '07-15', 'Copper River salmon running up into the Copper Basin'],
+            ['08-20', '09-20', 'Sandhill cranes passing south overhead by the thousands'],
+            ['09-01', '10-10', 'Caribou drifting toward their winter range']
+        ]
+    },
+    {
+        id: 'hawaiiisland', name: 'Hawaiʻi Island', scene: 'hawaiiisland',
+        try: { lat: 19.7241, lon: -155.0868, name: 'Hilo', label: 'Hilo, Hawaiʻi', tz: 'Pacific/Honolulu' },
+        match: p => inHawaii(p) && p.lat < 20.32 && p.lon > -156.1,
+        season: [
+            ['Snow on Maunakea and Mauna Loa', 'Humpbacks off the Kohala coast', 'Rain on the Hilo side', 'Nēnē nesting'],
+            ['Humpbacks and calves', 'Snow on the summits some years', 'Rain on the windward side', 'Kōlea on the lawns'],
+            ['Whales still here', 'Merrie Monarch hula festival in Hilo near Easter', 'Kōlea in breeding colors', 'Rain'],
+            ['Kōlea leaving for Alaska', 'Whales leaving', 'Trade winds settling in', 'ʻŌhiʻa flowering'],
+            ['Trade winds', 'Dry season starting in Kona', 'Long days', 'ʻŌhiʻa red on the lava'],
+            ['Mangoes', 'Calm south swells', 'Clear nights on Maunakea', 'Dry Kona afternoons'],
+            ['Lychee and mangoes', 'Wedge-tailed shearwaters nesting', 'Trade winds', 'Clouds over Kona in the afternoon'],
+            ['Hot dry weeks', 'Hurricane season', 'Breadfruit', 'Coffee cherries reddening in Kona'],
+            ['Kōlea back from Alaska', 'Coffee harvest in Kona', 'Calm seas', 'Hurricane season'],
+            ['Makahiki season near as Makaliʻi rises at dusk', 'The first north swells', 'Coffee picking', 'Nēnē pairing up'],
+            ['Makahiki starting', 'Rain coming back', 'The first whales', 'Snow on the summits'],
+            ['Whales back', 'Snow on Maunakea', 'Big surf on the north shores', 'Rain on the windward side']
+        ],
+        moves: [
+            ['11-15', '04-15', 'Humpback whales in the island waters to calve'],
+            ['08-15', '04-30', 'Kōlea, Pacific golden plovers, wintering after flying from Alaska'],
+            ['10-01', '03-31', 'Nēnē nesting on the lava and the high slopes'],
+            ['03-15', '11-15', 'Wedge-tailed shearwaters nesting on the shores']
+        ]
+    },
+    {
+        id: 'mauinui', name: 'Maui Nui', scene: 'mauinui',
+        try: { lat: 20.8893, lon: -156.4729, name: 'Kahului', label: 'Kahului, Maui', tz: 'Pacific/Honolulu' },
+        match: p => inHawaii(p) && p.lon > -157.4 && !(p.lat < 20.32 && p.lon > -156.1),
+        season: [
+            ['Humpbacks in the ʻAuʻau Channel, the most in the islands', 'Big surf on the north shore', 'Rain on the windward side', 'Cold nights on Haleakalā'],
+            ['Humpbacks and calves', 'Whales breaching off Lahaina', 'Kōlea on the lawns', 'Rain'],
+            ['Whales still here', 'ʻUaʻu, Hawaiian petrels, back at their burrows on Haleakalā', 'Kōlea in breeding colors', 'Wind'],
+            ['Kōlea leaving for Alaska', 'Whales leaving', 'Trade winds settling in', 'Jacaranda starting upcountry'],
+            ['Jacaranda purple in Kula', 'Trade winds', 'Long days', 'Plumeria'],
+            ['Mangoes', 'Dry season on the leeward side', 'Calm south swells', 'Silverswords sending up flower stalks on Haleakalā'],
+            ['Silverswords in flower', 'Lychee', 'Trade winds', 'Shearwaters nesting'],
+            ['Hot dry weeks', 'Hurricane season', 'Breadfruit', 'Clear nights on the summit'],
+            ['Kōlea back from Alaska', 'Calm seas', 'Hurricane season', 'Dry leeward slopes'],
+            ['Makahiki season near', 'The first north swells', 'Petrel chicks leaving their burrows', 'Shorebirds back'],
+            ['Makahiki starting', 'Rain coming back', 'The first whales', 'Winter swells'],
+            ['Whales back', 'Big surf', 'Rain on the windward side', 'Cold on the summit']
+        ],
+        moves: [
+            ['11-15', '04-15', 'Humpback whales in the channels to calve'],
+            ['08-15', '04-30', 'Kōlea, Pacific golden plovers, wintering after flying from Alaska'],
+            ['02-15', '11-15', 'ʻUaʻu, Hawaiian petrels, nesting in burrows near Haleakalā\'s summit'],
+            ['03-15', '11-15', 'Wedge-tailed shearwaters nesting on the shores']
+        ]
+    },
+    {
+        id: 'oahu', name: 'Oʻahu', scene: 'oahu',
+        try: { lat: 21.3069, lon: -157.8583, name: 'Honolulu', label: 'Honolulu, Oʻahu', tz: 'Pacific/Honolulu' },
+        match: p => inHawaii(p) && p.lon <= -157.4 && p.lon > -158.4,
+        season: [
+            ['Big waves on the North Shore', 'Humpbacks off the south shore', 'Rain on the Koʻolau side', 'Kōlea on the lawns'],
+            ['Humpbacks and calves', 'Big surf', 'Rain over the Koʻolau', 'Cool nights'],
+            ['Whales still here', 'Kōlea in breeding colors', 'Rainbows over Mānoa', 'Swells easing'],
+            ['Kōlea leaving for Alaska', 'Whales leaving', 'Trade winds settling in', 'Shower trees starting'],
+            ['Shower trees pink and gold along the streets', 'Trade winds', 'Plumeria', 'Long days'],
+            ['Mangoes', 'South swells at Waikīkī', 'Dry season on the leeward side', 'Calm North Shore'],
+            ['Lychee and mangoes', 'South swells', 'Shearwaters nesting at Kaʻena', 'Trade winds'],
+            ['Hot still weeks', 'Hurricane season', 'Breadfruit', 'Warm water'],
+            ['Kōlea back from Alaska', 'Calm seas', 'Hurricane season', 'Dry hills on the Waiʻanae side'],
+            ['Makahiki season near', 'The first north swells', 'Shorebirds back', 'Rain coming back'],
+            ['Makahiki starting', 'Winter swells', 'The first whales', 'Rain'],
+            ['Whales back', 'Big waves on the North Shore', 'Rain on the Koʻolau side', 'Cool nights']
+        ],
+        moves: [
+            ['11-15', '04-15', 'Humpback whales in the island waters to calve'],
+            ['08-15', '04-30', 'Kōlea, Pacific golden plovers, wintering after flying from Alaska'],
+            ['11-01', '07-31', 'Mōlī, Laysan albatrosses, nesting at Kaʻena Point'],
+            ['03-15', '11-15', 'Wedge-tailed shearwaters nesting on the shores']
+        ]
+    },
+    {
+        id: 'kauai', name: 'Kauaʻi and Niʻihau', scene: 'kauai',
+        try: { lat: 22.2047, lon: -159.5013, name: 'Hanalei', label: 'Hanalei, Kauaʻi', tz: 'Pacific/Honolulu' },
+        match: p => inHawaii(p) && p.lon <= -158.4,
+        season: [
+            ['Big surf on the north shore, the Nā Pali trail closed by streams some days', 'Humpbacks offshore', 'Rain', 'Mōlī, Laysan albatrosses, on their nests'],
+            ['Humpbacks and calves', 'Albatross chicks hatching', 'Rain on Waiʻaleʻale', 'Kōlea on the lawns'],
+            ['Whales still here', 'Kōlea in breeding colors', 'Waterfalls full', 'Albatrosses courting and dancing'],
+            ['Kōlea leaving for Alaska', 'Whales leaving', 'Trade winds settling in', 'Taro growing in Hanalei'],
+            ['Trade winds', 'Calmer seas on the north shore', 'Long days', 'Plumeria'],
+            ['Mangoes', 'The Nā Pali coast calm enough for boats', 'Albatross chicks leaving', 'Dry season on the west side'],
+            ['Lychee and mangoes', 'Shearwaters nesting', 'Trade winds', 'Calm north shore'],
+            ['Hot dry weeks', 'Hurricane season', 'Breadfruit', 'Warm water'],
+            ['Kōlea back from Alaska', 'Calm seas', 'Hurricane season', 'Red dirt dry in Waimea Canyon'],
+            ['Makahiki season near', 'The first north swells', 'Shorebirds back', 'Rain coming back'],
+            ['Mōlī coming back to nest', 'Makahiki starting', 'Winter swells', 'The first whales'],
+            ['Whales back', 'Big surf on the north shore', 'Albatrosses on their nests', 'Rain']
+        ],
+        moves: [
+            ['11-15', '04-15', 'Humpback whales in the island waters to calve'],
+            ['08-15', '04-30', 'Kōlea, Pacific golden plovers, wintering after flying from Alaska'],
+            ['11-01', '07-31', 'Mōlī, Laysan albatrosses, nesting on the north shore'],
+            ['03-15', '11-15', 'Wedge-tailed shearwaters nesting on the shores']
+        ]
     }
 ];
 const ELSEWHERE = { id: 'other', name: null, scene: 'rolling', season: null, moves: null };
@@ -4150,18 +4501,18 @@ function regionFor(p) {
 }
 
 // The other landscapes to try, grouped by their Level I ecoregion, west to east and then north
-const TRY_ORDER = [['7', '7'], ['6', '6'], ['11', '11'], ['10', '10'], ['12', '13'], ['13', '13'], ['9', '9'], ['8', '8'], ['5', '5'], ['15', '15'], ['2', '3'], ['3', '3']];
+const TRY_ORDER = [['7', '7'], ['6', '6'], ['11', '11'], ['10', '10'], ['12', '13'], ['13', '13'], ['9', '9'], ['8', '8'], ['5', '5'], ['15', '15'], ['2', '3'], ['3', '3'], ['hi', 'hi']];
 function tryGroups() {
     const groups = new Map();
     for (const r of REGIONS) {
         const code = ecoAt(r.try);
-        const l1 = code ? ECO_L2[ECO_L3[code][1]][1] : '7';
+        const l1 = inHawaii(r.try) ? 'hi' : code ? ECO_L2[ECO_L3[code][1]][1] : '7';
         const key = (TRY_ORDER.find(([a]) => a === l1) || [l1, l1])[1];
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(r);
     }
     const order = [...new Set(TRY_ORDER.map(([, b]) => b))];
-    return order.filter(k => groups.has(k)).map(k => [k === '3' ? 'Taiga and tundra' : ECO_L1[k].replace(/^North American /, ''), groups.get(k)]);
+    return order.filter(k => groups.has(k)).map(k => [k === '3' ? 'Taiga and tundra' : k === 'hi' ? 'Hawaiian Islands' : ECO_L1[k].replace(/^North American /, ''), groups.get(k)]);
 }
 
 const capFirst = x => x.replace(/^./, c => c.toUpperCase());
@@ -4916,6 +5267,187 @@ const LAND = {
               names: [['Yuhaac', 'Serrano', 'a place of pine trees near what is now Baldwin Lake'], ['Yuhaaviatam', 'Serrano', '"people of the pines"']],
               people: 'Serrano of the Yuhaaviatam clan, who lived high in these mountains at Yuhaaviat, among the pines near Big Bear Lake',
               today: 'Yuhaaviatam of San Manuel Nation' }
+        ]
+    },
+    nehighlands: {
+        short: 'Wabanaki land, Wôbanakik',
+        names: [['Wôbanakik', 'Abenaki', '"the land of the dawn"'],
+                ['N\'dakinna', 'Abenaki', '"our homeland"']],
+        people: 'Western Abenaki on the Vermont and New Hampshire side, other Wabanaki peoples to the east',
+        today: 'In Vermont, four state-recognized Abenaki bands: Elnu, Koasek, Nulhegan and Missisquoi. The Abenaki First Nations at Odanak and Wôlinak in Quebec dispute their standing',
+        note: 'Who speaks for the Abenaki in Vermont is contested, so the bands and the Quebec First Nations are both named here.',
+        src: 'University of Vermont; State of Vermont Commission on Native American Affairs; Grand Conseil de la Nation Waban-Aki',
+        places: [
+            { lat: 44.55, lon: -72.6, km: 35, short: 'Western Abenaki land', names: [['Wintegok', 'Abenaki', '"marrow river": the Lamoille']] },
+            { lat: 45.05, lon: -72.2, km: 25, short: 'Western Abenaki land', names: [['Mamhlawbagok', 'Abenaki', '"wide water": Lake Memphremagog']] },
+            { lat: 44.27, lon: -71.3, km: 30, short: 'Abenaki land', names: [['G8dagwjo', 'Abenaki', '"hidden mountain": Mount Washington', true]] },
+            { lat: 45.9, lon: -68.92, km: 40, short: 'Penobscot land', names: [['Katahdin', 'Penobscot', '"the greatest mountain"']],
+              people: 'Penobscot', today: 'Penobscot Nation' }
+        ]
+    },
+    necoast: {
+        short: 'Wampanoag, Massachusett, Nipmuc and Narragansett land',
+        people: 'Massachusett around Boston harbor, Wampanoag to the south, Nipmuc inland, Narragansett and Pequot and Mohegan toward Long Island Sound, Pennacook and Abenaki to the north',
+        today: 'Massachusett Tribe at Ponkapoag, Mashpee Wampanoag Tribe, Narragansett Indian Tribe, Mashantucket Pequot and Mohegan, among others',
+        src: 'Massachusetts Commonwealth Museum; Wampanoag Tribe of Gay Head (Aquinnah)',
+        places: [
+            { lat: 42.33, lon: -71.05, km: 30, short: 'Massachusett land', names: [['Massachusett', 'Massachusett', '"near the great hill", the Blue Hills', true]],
+              people: 'Massachusett, Chickataubut\'s people at Neponset', today: 'Massachusett Tribe at Ponkapoag' },
+            { lat: 41.82, lon: -71.4, km: 30, short: 'Narragansett land', people: 'Narragansett', today: 'Narragansett Indian Tribe' },
+            { lat: 41.45, lon: -72.1, km: 30, short: 'Pequot and Mohegan land', people: 'Pequot and Mohegan', today: 'Mashantucket Pequot Tribal Nation, Mohegan Tribe' },
+            { lat: 43.85, lon: -70.57, km: 12, short: 'Wabanaki land', names: [['Sebago', 'Wabanaki', '"big still water"']], people: 'Abenaki and other Wabanaki peoples' },
+            { lat: 43.6, lon: -70.4, km: 60, short: 'Wabanaki land', people: 'Abenaki and other Wabanaki peoples' }
+        ]
+    },
+    outerlands: {
+        short: 'Wampanoag land',
+        names: [['Wampanoag', 'Wampanoag', '"people of the first light"']],
+        people: 'Wampanoag on the Cape and islands, Shinnecock, Montaukett and Unkechaug on Long Island, Lenape in the pine barrens',
+        today: 'Mashpee Wampanoag Tribe, Wampanoag Tribe of Gay Head (Aquinnah), Shinnecock Indian Nation, Unkechaug Nation',
+        src: 'Wampanoag Tribe of Gay Head (Aquinnah); Mashpee Wampanoag Tribe; Shinnecock Indian Nation',
+        places: [
+            { lat: 41.4, lon: -70.65, km: 20, short: 'Wampanoag land',
+              names: [['Noepe', 'Wampanoag', '"dry land": Martha\'s Vineyard'], ['Aquinnah', 'Wampanoag', '"the shore or end of the island"']],
+              today: 'Wampanoag Tribe of Gay Head (Aquinnah)', note: 'Wampanoag people have lived at Aquinnah for at least 10,000 years.' },
+            { lat: 41.65, lon: -70.48, km: 20, short: 'Mashpee Wampanoag land', today: 'Mashpee Wampanoag Tribe' },
+            { lat: 40.9, lon: -72.45, km: 30, short: 'Shinnecock land', people: 'Shinnecock', today: 'Shinnecock Indian Nation' },
+            { lat: 39.85, lon: -74.55, km: 50, short: 'Lenape land', people: 'Lenape', today: 'Delaware Tribe of Indians, Delaware Nation, Nanticoke Lenni-Lenape Tribal Nation' }
+        ]
+    },
+    champlain: {
+        short: 'Abenaki and Mohawk land',
+        names: [['Bitawbagok', 'Abenaki', '"the lake between": Lake Champlain'],
+                ['Wôbanakik', 'Abenaki', '"the land of the dawn"']],
+        people: 'Western Abenaki on the Vermont shore; Mohawk (Kanien\'kehá:ka, "people of the flint") and Mahican hunted the Adirondack side',
+        today: 'Missisquoi and the other Vermont Abenaki bands; Saint Regis Mohawk Tribe at Akwesasne',
+        note: 'The Abenaki First Nations at Odanak and Wôlinak in Quebec dispute the Vermont bands\' standing.',
+        src: 'University of Vermont; Mohawk Council of Akwesasne; National Park Service',
+        places: [
+            { lat: 44.98, lon: -74.65, km: 35, short: 'Mohawk land', names: [['Akwesasne', 'Mohawk', '"land where the partridge drums"']],
+              people: 'Kanien\'kehá:ka (Mohawk)', today: 'Saint Regis Mohawk Tribe, Mohawk Council of Akwesasne' }
+        ]
+    },
+    maine: {
+        short: 'Wabanaki land, the Dawnland',
+        names: [['Wabanaki', 'Wabanaki', '"people of the dawnland"']],
+        people: 'Penobscot, Passamaquoddy (Peskotomuhkati), Maliseet (Wolastoqiyik) and Mi\'kmaq, together the Wabanaki',
+        today: 'Penobscot Nation, Passamaquoddy Tribe at Motahkomikuk and at Sipayik, Houlton Band of Maliseet Indians, Mi\'kmaq Nation',
+        src: 'Abbe Museum; National Park Service, Acadia; Maine Secretary of State; Carol Dana in the Bangor Daily News',
+        places: [
+            { lat: 44.35, lon: -68.25, km: 25, short: 'Wabanaki land',
+              names: [['Pemetic', 'Wabanaki', '"range of mountains": Mount Desert Island'], ['Moneskatik', 'Wabanaki', '"the clam digging place": Bar Harbor']] },
+            { lat: 44.95, lon: -68.65, km: 40, short: 'Penobscot land', names: [['Panawahpskek', 'Penobscot', '"where the rocks widen", the source of "Penobscot"']],
+              people: 'Penobscot', today: 'Penobscot Nation at Indian Island' },
+            { lat: 44.9, lon: -67.1, km: 40, short: 'Passamaquoddy land',
+              names: [['Peskotomuhkati', 'Passamaquoddy', '"people of the pollock-spearing place"'], ['Skutik', 'Passamaquoddy-Wolastoqey', '"the place of the fire": the St. Croix']],
+              people: 'Passamaquoddy', today: 'Passamaquoddy Tribe at Sipayik and at Motahkomikuk' },
+            { lat: 46.4, lon: -68.0, km: 70, short: 'Maliseet and Mi\'kmaq land',
+              names: [['Wolastoqiyik', 'Wolastoqey', '"people of the beautiful river", the St. John'], ['Aroostook', 'Wabanaki', '"beautiful river"']],
+              people: 'Wolastoqiyik (Maliseet) and Mi\'kmaq', today: 'Houlton Band of Maliseet Indians, Mi\'kmaq Nation' }
+        ]
+    },
+    arctic: {
+        short: 'Iñupiat land',
+        people: 'Iñupiat along the coast; Nunamiut, the inland people, at Anaktuvuk Pass',
+        today: 'Iñupiat Community of the Arctic Slope, Native Village of Barrow, Native Village of Kaktovik, Arctic Slope Regional Corporation, among others',
+        src: 'North Slope Borough',
+        places: [
+            { lat: 71.29, lon: -156.79, km: 30, short: 'Iñupiat land', names: [['Utqiaġvik', 'Iñupiaq', 'the town\'s own name, also given as Ukpeaġvik, "place where snowy owls are hunted"']],
+              today: 'Native Village of Barrow, Iñupiat Community of the Arctic Slope' },
+            { lat: 68.14, lon: -151.74, km: 40, short: 'Nunamiut land', people: 'Nunamiut Iñupiat', today: 'Village of Anaktuvuk Pass' }
+        ]
+    },
+    bering: {
+        short: 'Iñupiat and Yup\'ik land',
+        people: 'Iñupiat on the Seward Peninsula and Kotzebue Sound, Central Yup\'ik on the Yukon-Kuskokwim delta, St. Lawrence Island Yupik out in the sea',
+        today: 'The 20 federally recognized tribes of the Bering Strait region (Kawerak), the Association of Village Council Presidents on the delta, among others',
+        src: 'Kawerak; Native Village of Kotzebue; Orutsararmiut Native Council',
+        places: [
+            { lat: 64.5, lon: -165.4, km: 40, short: 'Iñupiat land', people: 'Iñupiat', today: 'Nome Eskimo Community, King Island Native Community, among others' },
+            { lat: 66.9, lon: -162.6, km: 40, short: 'Qikiqtaġruŋmiut land', names: [['Qikiqtaġruk', 'Iñupiaq', 'Kotzebue']],
+              people: 'Qikiqtaġruŋmiut Iñupiat', today: 'Native Village of Kotzebue' },
+            { lat: 60.79, lon: -161.76, km: 40, short: 'Yup\'ik land', names: [['Mamterilleq', 'Yup\'ik', 'Bethel']],
+              people: 'Central Yup\'ik', today: 'Orutsararmiut Native Council' }
+        ]
+    },
+    bristolbay: {
+        short: 'Yup\'ik, Dena\'ina and Sugpiaq land',
+        people: 'Yup\'ik around the bay and up the Nushagak, Dena\'ina at Iliamna and the lakes, Alutiiq (Sugpiaq) on the upper peninsula',
+        today: 'Curyung Tribal Council at Dillingham and the other tribes of the Bristol Bay Native Association',
+        src: 'Curyung Tribal Council; Bristol Bay Native Association',
+        places: [
+            { lat: 59.04, lon: -158.46, km: 30, short: 'Yup\'ik land', people: 'Yup\'ik', today: 'Curyung Tribal Council' }
+        ]
+    },
+    aleutians: {
+        short: 'Unangax̂ and Sugpiaq land',
+        names: [['Unangax̂', 'Unangam Tunuu', '"the original people", or "seasiders"']],
+        people: 'Unangax̂ (Aleut) along the chain and the Pribilofs; Alutiiq (Sugpiaq, "real person") on Kodiak and the upper peninsula',
+        today: 'Qawalangin Tribe of Unalaska, the Aleut Community of St. Paul Island, the Kodiak tribes, among others',
+        note: 'Unangax̂ people have been at Anangula, near Unalaska, for about 9,000 years.',
+        src: 'Qawalangin Tribe of Unalaska; National Park Service; Alutiiq Museum',
+        places: [
+            { lat: 57.6, lon: -153.4, km: 120, short: 'Sugpiaq land',
+              names: [['Qik\'rtaq', 'Alutiiq', '"island", the likely root of "Kodiak"'], ['Qik\'rtarmiut', 'Alutiiq', '"people of the island"']],
+              people: 'Alutiiq (Sugpiaq)', today: 'Sun\'aq Tribe of Kodiak, Native Village of Afognak, among others',
+              note: 'People have lived on the Kodiak archipelago for more than 7,500 years.' }
+        ]
+    },
+    alaskarange: {
+        short: 'Dene (Athabascan) land',
+        names: [['Deenaalee', 'Koyukon', 'the mountain\'s Koyukon name, the root of "Denali", and in the languages to the north, "the tall one"'],
+                ['Tenada', 'Deg Hit\'an', '"the great mountain"']],
+        people: 'Koyukon, Lower Tanana, Dena\'ina, Ahtna and other Dene peoples; at least nine Alaska Native groups have names for the mountain',
+        today: 'Tanana Chiefs Conference villages to the north, Ahtna villages in the Copper Basin, among others',
+        note: 'The name Denali was restored in 2015. A 2025 order renamed the mountain McKinley again.',
+        src: 'National Park Service, Denali',
+        places: [
+            { lat: 62.1, lon: -145.5, km: 80, short: 'Ahtna land', people: 'Ahtna', today: 'Ahtna villages, among them Gulkana, Gakona, Chitina and Tazlina' }
+        ]
+    },
+    hawaiiisland: {
+        short: 'Kanaka Maoli land, the island of Hawaiʻi',
+        people: 'Kanaka Maoli (Native Hawaiians)',
+        today: 'Kanaka Maoli communities, the Office of Hawaiian Affairs and the Department of Hawaiian Home Lands; the Hawaiian Kingdom was overthrown in 1893',
+        src: 'National Park Service, Hawaiʻi Volcanoes; University of Hawaiʻi at Hilo; Hawaiʻi Place Names (Pukui, Elbert and Mookini)',
+        places: [
+            { lat: 19.82, lon: -155.47, km: 30, short: 'Maunakea',
+              names: [['Maunakea', 'Hawaiian', '"white mountain"'], ['Mauna a Wākea', 'Hawaiian', '"the mountain of Wākea", the first-born mountain, the piko of the island']],
+              note: 'Poliʻahu, the snow goddess, lives on the summit.' },
+            { lat: 19.4, lon: -155.28, km: 20, short: 'Kīlauea',
+              names: [['Kaluapele', 'Hawaiian', 'a traditional name for the caldera'], ['Halemaʻumaʻu', 'Hawaiian', '"the house of ferns", the crater of Pele']] },
+            { lat: 20.11, lon: -155.6, km: 15, short: 'Waipiʻo', names: [['Waipiʻo', 'Hawaiian', '"curved water"']] }
+        ]
+    },
+    mauinui: {
+        short: 'Kanaka Maoli land, Maui Nui',
+        names: [['Haleakalā', 'Hawaiian', '"house used by the sun"']],
+        people: 'Kanaka Maoli (Native Hawaiians)',
+        today: 'Kanaka Maoli communities, the Office of Hawaiian Affairs and the Department of Hawaiian Home Lands',
+        src: 'Ka Wai Hāpai, University of Hawaiʻi; Hawaiʻi Place Names (Pukui, Elbert and Mookini)',
+        places: [
+            { lat: 20.88, lon: -156.55, km: 12, short: 'ʻĪao', names: [['ʻĪao', 'Hawaiian', '"cloud supreme"']] },
+            { lat: 20.88, lon: -156.68, km: 10, short: 'Lahaina', names: [['Lahaina', 'Hawaiian', '"cruel sun"']] }
+        ]
+    },
+    oahu: {
+        short: 'Kanaka Maoli land, Oʻahu',
+        people: 'Kanaka Maoli (Native Hawaiians), in the six moku of Oʻahu: Kona, ʻEwa, Waiʻanae, Waialua, Koʻolauloa and Koʻolaupoko',
+        today: 'Kanaka Maoli communities, the Office of Hawaiian Affairs and the Department of Hawaiian Home Lands',
+        src: 'Hawaiʻi Place Names (Pukui, Elbert and Mookini)',
+        places: [
+            { lat: 21.31, lon: -157.8, km: 3, short: 'Mānoa', names: [['Mānoa', 'Hawaiian', '"vast, wide"']] },
+            { lat: 21.33, lon: -157.7, km: 8, short: 'Waimānalo', names: [['Waimānalo', 'Hawaiian', '"potable water"']] }
+        ]
+    },
+    kauai: {
+        short: 'Kanaka Maoli land, Kauaʻi',
+        names: [['Waiʻaleʻale', 'Hawaiian', '"rippling or overflowing water", the mountain at the center']],
+        people: 'Kanaka Maoli (Native Hawaiians); on Niʻihau, the last community where Hawaiian is everyone\'s first language',
+        today: 'Kanaka Maoli communities, the Office of Hawaiian Affairs and the Department of Hawaiian Home Lands',
+        src: 'Hawaiʻi Place Names (Pukui, Elbert and Mookini)',
+        places: [
+            { lat: 22.04, lon: -159.77, km: 10, short: 'Polihale', names: [['Polihale', 'Hawaiian', '"house bosom"']] }
         ]
     },
     ozarks: {
@@ -6165,6 +6697,251 @@ function paintStrata(x0, x1, top, h, n, alpha, seed) {
 
 // a granite spire or horn peak: a steep, narrow tooth, sharper than peakH
 const spireH = (x, cx, w, h) => h * Math.pow(bump(x, cx, w), 2.6) * (1 + 0.12 * Math.sin((x - cx) / w * 9));
+
+// A pali: a steep green wall of fluted cliffs, as on the Koʻolau or the Nā Pali coast. Its height between x0 and x1, scalloped along the top
+function paliH(x, x0, x1, h, seed) {
+    if (x < x0 - 40 || x > x1 + 40) return 0;
+    const edge = Math.min(smooth(x0 - 40, x0 + 10, x), smooth(x1 + 40, x1 - 10, x));
+    const n = noise1D(seed, 3);
+    return h * edge * (0.86 + 0.1 * n(x / 30) + 0.05 * Math.abs(Math.sin(x * 0.21 + seed)));
+}
+
+// The flutes down a pali: long dark grooves from the ridge to the foot, close together, with pale ribs between
+function paintFlutes(yf, x0, x1, base, alpha, seed) {
+    const r = rng(seed);
+    for (let x = x0 + r() * 5; x < x1; x += 4 + r() * 5) {
+        const top = yf(x) + 1, len = base - top;
+        if (len < 4) continue;
+        ctx.strokeStyle = ink(alpha * (0.3 + r() * 0.35)); ctx.lineWidth = 0.6 + r() * 0.9;
+        const sway = (r() - 0.5) * 3;
+        ctx.beginPath(); ctx.moveTo(x, top + r() * 2);
+        ctx.quadraticCurveTo(x + sway, top + len * 0.5, x + sway * 0.4, base - len * (0.05 + r() * 0.2));
+        ctx.stroke();
+    }
+}
+
+// A broad shield volcano: a long gentle dome, far wider than it is tall
+const shieldH = (x, cx, w, h) => { const u = Math.abs(x - cx) / w; return u < 1 ? h * Math.pow(1 - u * u, 1.4) : 0; };
+
+// Loʻi kalo: flooded taro patches in terraces, each a sheet of water edged by a bank, heart-shaped leaves standing in rows
+function paintLoi(W, yf, alpha, seed, from, to, rows, depth) {
+    const r = rng(seed), wob = noise1D(seed + 1, 3);
+    let y0 = 0;
+    for (let j = 0; j < rows; j++) {
+        const f = (j + 1) / rows, h = depth * (j + 1) / (rows * (rows + 1) / 2) * 0.85;
+        const yr = x => yf(x) + y0 + h + wob(x / 70 + j * 3) * h * 0.15;
+        y0 += h * 1.15;
+        for (let x = from + r() * 12 - 6; x < to;) {
+            const w = (30 + r() * 40) * (0.6 + f * 0.6), xa = x, xb = Math.min(to, x + w), e = Math.min(6, w * 0.2);
+            const tp = xx => yr(xx) - h * 0.85;
+            ctx.fillStyle = paper(0.42);                                      // one flooded patch, holding the sky
+            ctx.beginPath(); ctx.moveTo(xa, yr(xa) - h * 0.4);
+            ctx.quadraticCurveTo(xa, tp(xa), xa + e, tp(xa));
+            for (let xx = xa + e; xx <= xb - e; xx += 4) ctx.lineTo(xx, tp(xx));
+            ctx.quadraticCurveTo(xb, tp(xb), xb, yr(xb) - h * 0.4);
+            ctx.quadraticCurveTo(xb, yr(xb), xb - e, yr(xb));
+            for (let xx = xb - e; xx >= xa + e; xx -= 4) ctx.lineTo(xx, yr(xx));
+            ctx.quadraticCurveTo(xa, yr(xa), xa, yr(xa) - h * 0.4);
+            ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = ink(alpha * 0.4); ctx.lineWidth = 0.6; ctx.stroke();
+            if (r() < 0.75) {                                                 // taro, broad heart-shaped leaves on stems
+                const s = 1.5 + f * 2.6, x1 = xa + (xb - xa) * (0.7 + r() * 0.3);
+                for (let lx = xa + e; lx < x1; lx += s * 2.2 + r() * s) {
+                    const ly = yr(lx) - h * 0.3;
+                    ctx.strokeStyle = ink(alpha * 0.45); ctx.lineWidth = 0.45;
+                    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + (r() - 0.5), ly - s * 1.4); ctx.stroke();
+                    ctx.fillStyle = ink(alpha * (0.5 + r() * 0.25));
+                    const tilt = (r() - 0.5) * 0.8;
+                    ctx.beginPath(); ctx.ellipse(lx - s * 0.3, ly - s * 1.7, s * 0.55, s * 0.42, tilt - 0.4, 0, 2 * PI); ctx.ellipse(lx + s * 0.3, ly - s * 1.7, s * 0.55, s * 0.42, tilt + 0.4, 0, 2 * PI); ctx.fill();
+                }
+            }
+            x = xb + 3 + r() * 4;
+        }
+    }
+}
+
+// Sea ice: a white shelf on the sea, pressure ridges heaped along it in broken blocks, leads of dark water between floes
+function paintSeaIce(y, x0, x1, depth, alpha, seed) {
+    const r = rng(seed), edge = noise1D(seed + 1, 4);
+    ctx.fillStyle = paper(0.9);                                             // the ice, its far edge ragged
+    ctx.beginPath(); ctx.moveTo(x0, y + depth);
+    for (let x = x0; x <= x1; x += 3) ctx.lineTo(x, y - 0.4 + edge(x / 25) * 1.2);
+    ctx.lineTo(x1, y + depth); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = ink(alpha * 0.3); ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    for (let x = x0; x <= x1; x += 3) ctx.lineTo(x, y - 0.4 + edge(x / 25) * 1.2);
+    ctx.stroke();
+    for (let k = 0; k < 7; k++) {                                           // leads of open water, thin and dark
+        const ly = y + depth * (0.2 + r() * 0.7), lx = x0 + r() * (x1 - x0), w = 14 + r() * 50;
+        ctx.fillStyle = ink(alpha * (0.35 + r() * 0.25));
+        ctx.beginPath(); ctx.ellipse(lx, ly, w / 2, 0.5 + r() * 0.7, (r() - 0.5) * 0.04, 0, 2 * PI); ctx.fill();
+    }
+    for (let x = x0 + r() * 10; x < x1;) {                                  // pressure ridges: heaps of broken blocks
+        if (r() < 0.65) {
+            const by = y + depth * (0.15 + r() * 0.55), n = 3 + Math.floor(r() * 5);
+            for (let b = 0; b < n; b++) {
+                const bx = x + b * (2 + r() * 3), s = 1.5 + r() * 3.5 * (by - y + depth) / (depth * 1.5), lean = (r() - 0.5) * s;
+                ctx.fillStyle = paper(0.97); ctx.strokeStyle = ink(alpha * 0.6); ctx.lineWidth = 0.5;
+                ctx.beginPath(); ctx.moveTo(bx - s * 0.6, by); ctx.lineTo(bx + lean, by - s); ctx.lineTo(bx + s * 0.7, by); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = ink(alpha * 0.32);
+                ctx.beginPath(); ctx.moveTo(bx + lean, by - s); ctx.lineTo(bx + s * 0.7, by); ctx.lineTo(bx + lean * 0.5 + s * 0.1, by); ctx.closePath(); ctx.fill();
+            }
+        }
+        x += 16 + r() * 34;
+    }
+}
+
+// Tundra polygons: the ground split into a net of low ridges and wet troughs by the frost, seen in perspective
+function paintPolygons(W, yf, alpha, seed, from, to, depth) {
+    const r = rng(seed);
+    ctx.strokeStyle = ink(alpha * 0.3); ctx.lineWidth = 0.5;
+    for (let j = 1; j < 7; j++) {
+        const f = Math.pow(j / 7, 1.6);
+        ctx.beginPath();
+        for (let x = from; x <= to; x += 6) {
+            const y = yf(x) + depth * f + (r() - 0.5) * 0.8;
+            x === from ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        const step = 10 + f * 40;
+        ctx.beginPath();
+        for (let x = from + r() * step; x < to; x += step * (0.7 + r() * 0.6)) {
+            const y0 = yf(x) + depth * f, y1 = yf(x) + depth * Math.pow((j + 1) / 7, 1.6);
+            ctx.moveTo(x, y0); ctx.lineTo(x + (x - W / 2) * 0.03 * (1 + f), Math.min(y1, y0 + 3 + f * 14));
+        }
+        ctx.stroke();
+    }
+}
+
+// A braided river: a wide gravel bed with shallow channels splitting and joining across it
+function paintBraided(W, yf, alpha, seed, from, to, depth) {
+    const r = rng(seed), n = noise1D(seed, 4);
+    ctx.fillStyle = paper(0.55);                                         // the pale gravel bar
+    ctx.beginPath(); ctx.moveTo(from, yf(from));
+    for (let x = from; x <= to; x += 4) ctx.lineTo(x, yf(x) + depth * 0.05);
+    for (let x = to; x >= from; x -= 4) ctx.lineTo(x, yf(x) + depth * (0.75 + 0.15 * n(x / 60)));
+    ctx.closePath(); ctx.fill();
+    for (let k = 0; k < 7; k++) {                                        // the channels
+        const off = 0.12 + k * 0.1 + r() * 0.04, ph = r() * 10, amp = 0.05 + r() * 0.05;
+        ctx.strokeStyle = paper(0.95); ctx.lineWidth = 1 + r() * 1.6;
+        ctx.beginPath(); let pen = false;
+        for (let x = from + 4; x <= to - 4; x += 4) {
+            if (Math.sin(x * 0.02 + ph) < -0.55) { pen = false; continue; }
+            const y = yf(x) + depth * (off + amp * Math.sin(x * 0.03 + ph));
+            ctx[pen ? 'lineTo' : 'moveTo'](x, y); pen = true;
+        }
+        ctx.stroke();
+        ctx.strokeStyle = ink(alpha * 0.18); ctx.lineWidth = 0.4; ctx.stroke();
+    }
+}
+
+// A caribou: big-bodied, the pale neck and the sweep of antlers
+function paintCaribou(x, y, s, alpha, flip = false) {
+    ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1);
+    const c = ink(alpha * 0.85);
+    ctx.fillStyle = c; ctx.strokeStyle = c;
+    ctx.beginPath();                                                     // body: a deep chest, a dipping back, a lighter rump
+    ctx.moveTo(-s * 0.34, -s * 0.52);
+    ctx.quadraticCurveTo(-s * 0.1, -s * 0.6, s * 0.2, -s * 0.62);
+    ctx.quadraticCurveTo(s * 0.3, -s * 0.6, s * 0.3, -s * 0.48);
+    ctx.quadraticCurveTo(s * 0.26, -s * 0.36, s * 0.14, -s * 0.38);
+    ctx.quadraticCurveTo(-s * 0.08, -s * 0.36, -s * 0.28, -s * 0.4);
+    ctx.quadraticCurveTo(-s * 0.38, -s * 0.44, -s * 0.34, -s * 0.52);
+    ctx.fill();
+    ctx.lineWidth = Math.max(0.6, s * 0.035); ctx.lineCap = 'round';   // legs, slightly bent
+    ctx.beginPath();
+    for (const [lx, d] of [[-s * 0.26, -0.03], [-s * 0.18, 0.04], [s * 0.14, -0.02], [s * 0.22, 0.05]]) {
+        ctx.moveTo(lx, -s * 0.42); ctx.lineTo(lx + s * d, -s * 0.2); ctx.lineTo(lx + s * d * 0.3, 0);
+    }
+    ctx.stroke();
+    ctx.lineWidth = s * 0.1;                                             // neck reaching forward and up
+    ctx.beginPath(); ctx.moveTo(s * 0.22, -s * 0.54); ctx.lineTo(s * 0.4, -s * 0.72); ctx.stroke();
+    ctx.fillStyle = paper(0.8);                                          // the pale mane under the throat
+    ctx.beginPath(); ctx.ellipse(s * 0.31, -s * 0.56, s * 0.06, s * 0.035, -0.8, 0, 2 * PI); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-s * 0.33, -s * 0.47, s * 0.035, s * 0.05, 0, 0, 2 * PI); ctx.fill();
+    ctx.fillStyle = c;                                                   // the long head, nose down
+    ctx.beginPath(); ctx.ellipse(s * 0.47, -s * 0.71, s * 0.1, s * 0.04, 0.45, 0, 2 * PI); ctx.fill();
+    ctx.lineWidth = Math.max(0.5, s * 0.025);                           // antlers: long beams swept back, then forward
+    ctx.beginPath();
+    ctx.moveTo(s * 0.41, -s * 0.76); ctx.quadraticCurveTo(s * 0.22, -s * 0.98, s * 0.38, -s * 1.2);
+    ctx.moveTo(s * 0.33, -s * 0.94); ctx.lineTo(s * 0.45, -s * 1.0);
+    ctx.moveTo(s * 0.29, -s * 1.06); ctx.lineTo(s * 0.4, -s * 1.12);
+    ctx.moveTo(s * 0.43, -s * 0.77); ctx.lineTo(s * 0.54, -s * 0.84);
+    ctx.stroke();
+    ctx.restore();
+}
+
+// A stone wall: a low dry-laid wall of field stones running across a field and up into the woods
+function paintStoneWall(W, yf, alpha, seed, from, to, drop) {
+    const r = rng(seed);
+    for (let x = from; x < to;) {
+        const f = (x - from) / (to - from), w = 2 + r() * 3.5, h = 1.4 + r() * 1.6;
+        const y = yf(x) + drop * (1 - f);
+        ctx.fillStyle = ink(alpha * (0.35 + r() * 0.3));
+        ctx.beginPath(); ctx.ellipse(x + w / 2, y - h / 2, w / 2, h / 2, 0, 0, 2 * PI); ctx.fill();
+        if (r() < 0.6) { ctx.fillStyle = ink(alpha * (0.25 + r() * 0.3)); ctx.beginPath(); ctx.ellipse(x + w * (0.3 + r() * 0.5), y - h * 1.2, w * 0.35, h * 0.4, 0, 0, 2 * PI); ctx.fill(); }
+        x += w * (0.75 + r() * 0.3);
+    }
+}
+
+// Bare hardwoods: leafless maples, oaks and ash in the winter woods, a fine tangle of branches
+function paintBare(W, yf, alpha, size, seed, from, to, gap) {
+    const r = rng(seed);
+    const limb = (x, y, len, ang, d) => {
+        const x2 = x + Math.cos(ang) * len, y2 = y - Math.sin(ang) * len;
+        ctx.lineWidth = Math.max(0.3, d * 0.35);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
+        if (d > 0.6) for (let k = 0; k < 2 + (r() < 0.4 ? 1 : 0); k++) limb(x2, y2, len * (0.6 + r() * 0.2), ang + (r() - 0.5) * 1.1, d * 0.62);
+    };
+    for (let x = from + r() * gap; x < to; x += gap * (0.6 + r() * 0.8)) {
+        const y = yf(x) + 1, s = size * (0.7 + r() * 0.5);
+        ctx.strokeStyle = ink(alpha * (0.6 + r() * 0.3));
+        ctx.lineWidth = Math.max(0.6, s * 0.04);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - s * 0.4); ctx.stroke();
+        for (let k = 0; k < 3; k++) limb(x, y - s * 0.38, s * 0.3, PI / 2 + (k - 1) * 0.55 + (r() - 0.5) * 0.3, 2.2);
+    }
+}
+
+// Granite ledges: pale slabs of rock sloping into the sea, cracked across, with dark weed at the tide line
+function paintLedges(W, yf, alpha, seed, from, to, count, hgt) {
+    const r = rng(seed), span = (to - from) / count;
+    for (let k = 0; k < count; k++) {
+        const w = span * (0.6 + r() * 0.7), x0 = from + span * k + r() * span * 0.3, x1 = x0 + w, ht = hgt * (0.5 + r() * 0.6);
+        const crest = x0 + w * (0.2 + r() * 0.25);
+        const top = x => { const u = x < crest ? (x - x0) / (crest - x0) : 1 - 0.85 * (x - crest) / (x1 - crest); return yf(x) - ht * Math.sin(Math.min(1, Math.max(0, u)) * PI / 2); };
+        ctx.fillStyle = paper(0.82);                                         // a granite slab sloping into the sea
+        ctx.beginPath(); ctx.moveTo(x0, yf(x0) + 1);
+        for (let x = x0; x <= x1; x += 2) ctx.lineTo(x, top(x));
+        ctx.lineTo(x1, yf(x1) + 1); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = ink(alpha * 0.5); ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.moveTo(x0, yf(x0));
+        for (let x = x0; x <= x1; x += 2) ctx.lineTo(x, top(x));
+        ctx.stroke();
+        ctx.strokeStyle = ink(alpha * 0.28); ctx.lineWidth = 0.5;           // joints in the rock
+        for (let j = 0; j < 2; j++) { const cx = x0 + w * (0.3 + r() * 0.5); ctx.beginPath(); ctx.moveTo(cx, top(cx) + 0.5); ctx.lineTo(cx - 2 - r() * 3, yf(cx)); ctx.stroke(); }
+        ctx.fillStyle = ink(alpha * 0.6);                                    // the dark band of rockweed at the tide line
+        ctx.beginPath(); ctx.moveTo(x0, yf(x0) + 1);
+        for (let x = x0; x <= x1; x += 3) ctx.lineTo(x, yf(x) - 1 - r() * 0.8);
+        ctx.lineTo(x1, yf(x1) + 1); ctx.closePath(); ctx.fill();
+    }
+}
+
+// A whale's flukes lifting out of the sea as it dives, with a ring of slick water around them
+function paintFluke(x, y, s, alpha) {
+    ctx.fillStyle = ink(alpha * 0.9);
+    ctx.beginPath();
+    ctx.moveTo(x - s * 0.06, y);
+    ctx.quadraticCurveTo(x - s * 0.05, y - s * 0.35, x - s * 0.02, y - s * 0.45);
+    ctx.quadraticCurveTo(x - s * 0.3, y - s * 0.55, x - s * 0.55, y - s * 0.78);
+    ctx.quadraticCurveTo(x - s * 0.3, y - s * 0.6, x, y - s * 0.6);
+    ctx.quadraticCurveTo(x + s * 0.3, y - s * 0.6, x + s * 0.55, y - s * 0.78);
+    ctx.quadraticCurveTo(x + s * 0.3, y - s * 0.55, x + s * 0.02, y - s * 0.45);
+    ctx.quadraticCurveTo(x + s * 0.05, y - s * 0.35, x + s * 0.06, y);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = paper(0.7); ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.ellipse(x, y + 0.5, s * 0.5, s * 0.05, 0, 0, 2 * PI); ctx.stroke();
+}
+
 
 function paintLayer(L, W, H, night) {
     const a = L.alpha[0] + night * L.alpha[1];
@@ -7725,6 +8502,330 @@ const SCENES = {
         };
     },
 
+    // The northern Appalachians: old rounded mountains, hardwoods up the slopes with spruce on top, a stone wall and birches by a hill farm
+    nehighlands({ W, HS, U, now }) {
+        const far = noise1D(2701, 5), mid = noise1D(2702, 4), near = noise1D(2703, 3);
+        const m = parts(now).m;
+        const peaks = [[0.12, 0.22, 0.03], [0.36, 0.26, 0.05], [0.6, 0.2, 0.036], [0.86, 0.24, 0.042]];
+        const farY = x => HS * 0.596 + far(x / W * 3) * HS * 0.004 - rangeH(x, peaks, W, U, HS, far, 0.6);
+        const line = [11, 0, 1, 2].includes(m) ? 0.75 : [3, 10].includes(m) ? 0.3 : 0;
+        const snow = line ? snowCaps(farY, peaks, W, U, HS, line, 2705) : [];
+        const midY = x => HS * 0.622 + mid(x / W * 3) * HS * 0.012 - HS * 0.014 * bump(x, W * 0.7, W * 0.3);
+        const nearY = x => HS * 0.668 + near(x / W * 2) * HS * 0.008;
+        const leafless = [10, 11, 0, 1, 2, 3].includes(m);
+        return {
+            back: [{ y: farY, depth: HS * 0.1, alpha: [0.17, 0.17], seed: 2707, snow, firs: { size: HS * 0.012, gap: 2.4, from: W * 0.28, to: W * 0.44 } }],
+            front: [{ y: midY, depth: HS * 0.07, alpha: [0.28, 0.2], seed: 2709,
+                      grove: leafless ? null : { size: HS * 0.026, from: -10, to: W * 0.62, gap: 7 },
+                      firs: { size: HS * 0.02, gap: 3, from: W * 0.62, to: W + 10 },
+                      extra: (a) => { if (leafless) paintBare(W, midY, a, HS * 0.026, 2711, -10, W * 0.62, 5); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 2713, grass: { from: W * 0.2, to: W * 0.78 },
+                      extra: (a) => {
+                          paintStoneWall(W, nearY, a, 2715, W * 0.18, W * 0.8, HS * 0.02);
+                          paintBirches(W, nearY, a, HS * 0.07, 2717, [W * 0.08, W * 0.86]);
+                          if (leafless) paintBare(W, nearY, a, HS * 0.08, 2719, W * 0.9, W + 10, 30);
+                          else paintGrove(W, nearY, a, HS * 0.07, 2719, W * 0.9, W + 10, 'round', 30);
+                      } }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
+
+    // The New England coast: low wooded hills, a salt-marsh bay, a stone wall across an old field, white pines and oaks
+    necoast({ W, HS, U, now }) {
+        const far = noise1D(2721, 4), mid = noise1D(2722, 3), near = noise1D(2723, 3);
+        const m = parts(now).m;
+        const leafless = [10, 11, 0, 1, 2, 3].includes(m);
+        const farY = x => HS * 0.604 + far(x / W * 2.5) * HS * 0.008 - HS * 0.01 * bump(x, W * 0.25, W * 0.25);
+        const bayY = HS * 0.624;
+        const shoreY = x => HS * 0.64 + mid(x / W * 3) * HS * 0.004 - HS * 0.03 * smooth(W * 0.35, 0, x);
+        const nearY = x => HS * 0.672 + near(x / W * 2) * HS * 0.008;
+        return {
+            back: [{ y: farY, depth: HS * 0.05, alpha: [0.18, 0.16], seed: 2725, dots: true }],
+            front: [{ y: () => bayY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2727,
+                      water: { y: bayY, shore: shoreY, from: -4, to: W + 4, clear: 0.5, foam: false, strokes: 40 } },
+                    { y: shoreY, depth: HS * 0.04, alpha: [0.3, 0.2], seed: 2729, marsh: { band: HS * 0.012, count: 140 },
+                      grove: { size: HS * 0.03, from: -10, to: W * 0.3, kind: 'pine', gap: 8 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 2731, grass: { from: W * 0.25, to: W + 10 },
+                      extra: (a) => {
+                          paintStoneWall(W, nearY, a, 2733, W * 0.26, W * 0.95, HS * 0.012);
+                          if (leafless) paintBare(W, nearY, a, HS * 0.08, 2735, -10, W * 0.24, 14);
+                          else paintGrove(W, nearY, a, HS * 0.07, 2735, -10, W * 0.24, 'round', 14);
+                          paintGrove(W, nearY, a, HS * 0.09, 2737, W * 0.86, W + 10, 'pine', 20);
+                      } }],
+            ridgeTop: x => Math.min(shoreY(x), nearY(x))
+        };
+    },
+
+    // The outer lands: open sea, a whale's flukes in season, sand dunes with beach grass, pitch pines bent by the wind
+    outerlands({ W, HS, U, now }) {
+        const near = noise1D(2743, 3);
+        const m = parts(now).m;
+        const seaY = HS * 0.606;
+        const nearY = x => HS * 0.662 + near(x / W * 2) * HS * 0.006 - HS * 0.016 * bump(x, W * 0.18, W * 0.1) - HS * 0.022 * bump(x, W * 0.38, W * 0.12) - HS * 0.012 * bump(x, W * 0.55, W * 0.08) - HS * 0.014 * bump(x, W * 0.78, W * 0.14);
+        const whales = m >= 3 && m <= 9;
+        return {
+            back: [],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2745,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.2, foam: true, strokes: 80 },
+                      extra: (a) => { if (whales) paintFluke(W * 0.72, seaY + HS * 0.012, HS * 0.02, a); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.42, 0.22], seed: 2747, grass: { from: W * 0.1, to: W * 0.62 },
+                      grove: { size: HS * 0.05, from: W * 0.64, to: W + 10, kind: 'pine', gap: 18 } }],
+            ridgeTop: x => Math.min(seaY, nearY(x))
+        };
+    },
+
+    // The Champlain Valley: the Adirondacks across the lake, white in winter, dairy farms and hedgerows on the Vermont shore
+    champlain({ W, HS, U, now }) {
+        const far = noise1D(2761, 5), near = noise1D(2763, 3);
+        const m = parts(now).m;
+        const peaks = [[0.1, 0.16, 0.03], [0.3, 0.2, 0.046], [0.48, 0.14, 0.036], [0.7, 0.2, 0.04], [0.92, 0.16, 0.028]];
+        const farY = x => HS * 0.6 + far(x / W * 3) * HS * 0.004 - rangeH(x, peaks, W, U, HS, far, 0.9);
+        const line = [11, 0, 1, 2].includes(m) ? 0.8 : [3, 10].includes(m) ? 0.35 : 0;
+        const snow = line ? snowCaps(farY, peaks, W, U, HS, line, 2765) : [];
+        const lakeY = HS * 0.614;
+        const nearY = x => HS * 0.664 + near(x / W * 2) * HS * 0.01 - HS * 0.02 * smooth(W * 0.6, W, x);
+        const frozen = [0, 1, 2].includes(m), leafless = [10, 11, 0, 1, 2, 3].includes(m);
+        return {
+            back: [{ y: farY, depth: HS * 0.06, alpha: [0.17, 0.17], seed: 2767, snow }],
+            front: [{ y: () => lakeY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2769,
+                      water: { y: lakeY, shore: nearY, from: -4, to: W + 4, clear: frozen ? 0.8 : 0.5, foam: false, strokes: frozen ? 6 : 40 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 2771, grass: { from: -10, to: W * 0.55 },
+                      extra: (a) => {
+                          paintFarm(W * 0.38, nearY(W * 0.38) + 1, HS * 0.024, a * 0.9, 2773);
+                          if (leafless) paintBare(W, nearY, a, HS * 0.07, 2775, W * 0.56, W + 10, 12);
+                          else paintGrove(W, nearY, a, HS * 0.06, 2775, W * 0.56, W + 10, 'round', 12);
+                      } }],
+            ridgeTop: x => Math.min(lakeY, nearY(x))
+        };
+    },
+
+    // Downeast Maine: a round granite mountain over the bay, spruce islands, fog in summer, pink ledges and dark spruce at the shore
+    maine({ W, HS, U, now }) {
+        const far = noise1D(2781, 4), isl = noise1D(2782, 3), near = noise1D(2783, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.6 + far(x / W * 2.5) * HS * 0.004 - HS * 0.034 * Math.pow(bump(x, W * 0.3, W * 0.22), 1.3) - HS * 0.02 * bump(x, W * 0.52, W * 0.12);
+        const seaY = HS * 0.616;
+        const islY = x => seaY - HS * 0.012 * Math.max(bump(x, W * 0.66, W * 0.08), 0.7 * bump(x, W * 0.82, W * 0.05)) + isl(x / 20) * 0.6;
+        const nearY = x => HS * 0.67 + near(x / W * 2) * HS * 0.008 - HS * 0.036 * smooth(W * 0.42, 0, x);
+        const foggy = [5, 6, 7].includes(m);
+        return {
+            back: [{ y: farY, depth: HS * 0.06, alpha: [0.18, 0.17], seed: 2785, firs: { size: HS * 0.012, gap: 2.6, from: W * 0.44, to: W * 0.62 },
+                     extra: (a) => { if (foggy) paintFog(W, HS * 0.606, HS * 0.02, a, W * 0.36, W + 10, 2786); } }],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2787,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.35, foam: true, strokes: 70 },
+                      extra: (a) => paintFirs(W, x => islY(x) <= seaY - 1 ? islY(x) : seaY + 40, a * 0.7, HS * 0.014, 2.4, 2789, W * 0.58, W * 0.88) },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.48, 0.22], seed: 2791,
+                      firs: { size: HS * 0.07, gap: 6, from: -10, to: W * 0.36 },
+                      extra: (a) => paintLedges(W, nearY, a, 2793, W * 0.4, W + 10, 4, HS * 0.014) }],
+            ridgeTop: x => Math.min(seaY, nearY(x))
+        };
+    },
+
+    // The Arctic coast: the far line of the Brooks Range, sea ice for most of the year, flat tundra cracked into polygons, caribou
+    arctic({ W, HS, U, now }) {
+        const far = noise1D(2801, 5), near = noise1D(2803, 3);
+        const m = parts(now).m;
+        const peaks = [[0.08, 0.14, 0.012], [0.2, 0.12, 0.016], [0.32, 0.14, 0.01]];
+        const farY = x => HS * 0.614 + far(x / W * 3) * HS * 0.002 - rangeH(x, peaks, W, U, HS, far, 1.2) * smooth(W * 0.5, W * 0.3, x);
+        const snow = snowCaps(farY, peaks, W, U, HS, [6, 7].includes(m) ? 0.3 : 1, 2805);
+        const seaY = HS * 0.63;
+        const nearY = x => HS * 0.672 + near(x / W * 2) * HS * 0.004;
+        const shoreY = x => nearY(x) - HS * 0.02 * smooth(W * 0.55, 0, x);
+        const ice = ![7, 8].includes(m), open = [7, 8, 9].includes(m);
+        const caribou = m >= 5 && m <= 8;
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.12, 0.14], seed: 2807, snow }],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2809,
+                      water: { y: seaY, shore: shoreY, from: -4, to: W + 4, clear: 0.4, foam: open, strokes: open ? 50 : 0 },
+                      extra: (a) => { if (ice) paintSeaIce(seaY, m === 9 ? W * 0.6 : -4, W + 4, HS * 0.03, a, 2811); } },
+                    { y: shoreY, depth: HS * 0.1, alpha: [0.36, 0.22], seed: 2813,
+                      grass: [5, 6, 7, 8].includes(m) ? { from: -10, to: W + 10 } : null,
+                      extra: (a) => {
+                          paintPolygons(W, shoreY, a, 2815, -10, W * 0.5, HS * 0.05);
+                          if (caribou) { paintCaribou(W * 0.18, shoreY(W * 0.18) - HS * 0.002, HS * 0.034, a); paintCaribou(W * 0.26, shoreY(W * 0.26) - HS * 0.006, HS * 0.026, a, true); }
+                      } }],
+            ridgeTop: x => Math.min(seaY, shoreY(x))
+        };
+    },
+
+    // The Bering Sea coast: worn hills far off, tundra full of small lakes, the sea frozen half the year, caribou crossing
+    bering({ W, HS, U, now }) {
+        const far = noise1D(2821, 5), near = noise1D(2823, 3);
+        const m = parts(now).m;
+        const hills = [[0.12, 0.22, 0.026], [0.36, 0.26, 0.034], [0.6, 0.2, 0.022]];
+        const farY = x => HS * 0.606 + far(x / W * 3) * HS * 0.003 - rangeH(x, hills, W, U, HS, far, 0.7);
+        const snow = snowCaps(farY, hills, W, U, HS, [6, 7, 8].includes(m) ? 0.2 : [5, 9].includes(m) ? 0.6 : 1, 2825);
+        const seaY = HS * 0.626;
+        const shoreY = x => HS * 0.664 + near(x / W * 2) * HS * 0.006 - HS * 0.016 * smooth(W * 0.5, 0, x);
+        const ice = [11, 0, 1, 2, 3, 4].includes(m), thaw = m >= 5 && m <= 9;
+        return {
+            back: [{ y: farY, depth: HS * 0.05, alpha: [0.14, 0.15], seed: 2827, snow }],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2829,
+                      water: { y: seaY, shore: shoreY, from: -4, to: W + 4, clear: 0.4, foam: !ice, strokes: ice ? 0 : 50 },
+                      extra: (a) => { if (ice) paintSeaIce(seaY, -4, W + 4, HS * 0.03, a, 2831); } },
+                    { y: shoreY, depth: HS * 0.1, alpha: [0.38, 0.22], seed: 2837, grass: thaw ? { from: -10, to: W + 10 } : null,
+                      extra: (a) => {
+                          if (thaw) paintPotholes(W, x => shoreY(x) + HS * 0.004, a, 2835, W * 0.4, W + 10, 16, HS * 0.04);
+                          if (m >= 7 && m <= 9 || m === 3 || m === 4) paintCaribou(W * 0.22, shoreY(W * 0.22) - HS * 0.004, HS * 0.032, a);
+                      } }],
+            ridgeTop: x => Math.min(seaY, shoreY(x))
+        };
+    },
+
+    // Bristol Bay: the Ahklun Mountains white most of the year, a wide salmon river winding to the bay, tundra lakes and willows
+    bristolbay({ W, HS, U, now }) {
+        const far = noise1D(2841, 5), mid = noise1D(2842, 3), near = noise1D(2843, 3);
+        const m = parts(now).m;
+        const peaks = [[0.14, 0.14, 0.03], [0.3, 0.16, 0.04], [0.48, 0.12, 0.028], [0.82, 0.18, 0.024]];
+        const farY = x => HS * 0.6 + far(x / W * 3) * HS * 0.004 - rangeH(x, peaks, W, U, HS, far, 1.1);
+        const snow = snowCaps(farY, peaks, W, U, HS, [6, 7, 8].includes(m) ? 0.25 : [5, 9].includes(m) ? 0.55 : 0.9, 2845);
+        const riverY = HS * 0.636;
+        const bankY = x => HS * 0.646 + mid(x / W * 3) * HS * 0.003 - HS * 0.014 * smooth(W * 0.4, 0, x);
+        const nearY = x => HS * 0.672 + near(x / W * 2) * HS * 0.006;
+        const frozen = [11, 0, 1, 2, 3].includes(m), thaw = m >= 5 && m <= 9;
+        return {
+            back: [{ y: farY, depth: HS * 0.06, alpha: [0.17, 0.17], seed: 2847, snow },
+                   { y: x => HS * 0.626 + mid(x / W * 4) * HS * 0.002, depth: HS * 0.02, alpha: [0.22, 0.18], seed: 2849,
+                     extra: (a) => { if (thaw) paintPotholes(W, x => HS * 0.626, a, 2851, W * 0.5, W + 10, 12, HS * 0.01); } }],
+            front: [{ y: () => riverY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2853,
+                      water: { y: riverY, shore: bankY, from: -4, to: W + 4, clear: frozen ? 0.8 : 0.45, foam: false, strokes: frozen ? 4 : 36 } },
+                    { y: bankY, depth: HS * 0.05, alpha: [0.32, 0.2], seed: 2855,
+                      grove: thaw ? { size: HS * 0.016, from: W * 0.5, to: W + 10, gap: 6 } : null,
+                      extra: (a) => { if (!thaw) paintBare(W, bankY, a, HS * 0.018, 2857, W * 0.5, W + 10, 6); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.42, 0.22], seed: 2859, grass: thaw ? { from: -10, to: W + 10 } : null }],
+            ridgeTop: x => Math.min(riverY, bankY(x), nearY(x))
+        };
+    },
+
+    // The Aleutians: green treeless volcanoes rising from the sea, one steaming, snow on the cones, surf on a black beach
+    aleutians({ W, HS, U, now }) {
+        const far = noise1D(2861, 5), mid = noise1D(2862, 4), near = noise1D(2863, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.608 + far(x / W * 4) * HS * 0.002 - Math.max(coneH(x, W * 0.3, U * 0.2, HS * 0.07), coneH(x, W * 0.74, U * 0.14, HS * 0.04));
+        const line = [6, 7, 8].includes(m) ? 0.22 : [5, 9].includes(m) ? 0.45 : 0.75;
+        const snow = [{ cx: W * 0.3, w: U * 0.2, top: highest(farY, W * 0.2, W * 0.4), h: HS * 0.07, line, seed: 2865 },
+                      { cx: W * 0.74, w: U * 0.14, top: highest(farY, W * 0.66, W * 0.82), h: HS * 0.04, line: line * 0.8, seed: 2866 }];
+        const seaY = HS * 0.616;
+        const midY = x => seaY - HS * 0.014 * bump(x, W * 0.08, W * 0.14) + mid(x / 30) * 0.5;
+        const nearY = x => HS * 0.668 + near(x / W * 2) * HS * 0.01 - HS * 0.03 * smooth(W * 0.55, W, x);
+        return {
+            back: [{ y: farY, depth: HS * 0.04, alpha: [0.17, 0.17], seed: 2867, snow,
+                     extra: (a) => { paintSteam(W * 0.3, highest(farY, W * 0.25, W * 0.35), HS * 0.04, a, 2869, now); if (m >= 5 && m <= 8) paintFog(W, HS * 0.6, HS * 0.014, a, W * 0.5, W + 10, 2870); } }],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2871,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.3, foam: true, strokes: 80 },
+                      extra: (a) => { if (m >= 4 && m <= 9) paintFluke(W * 0.5, seaY + HS * 0.014, HS * 0.018, a); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.42, 0.22], seed: 2873, grass: { from: W * 0.5, to: W + 10 } }],
+            ridgeTop: x => Math.min(seaY, nearY(x))
+        };
+    },
+
+    // The Alaska Range: a huge white massif over the taiga, a braided glacial river across its gravel, black spruce, caribou
+    alaskarange({ W, HS, U, now }) {
+        const far = noise1D(2881, 5), mid = noise1D(2882, 4), near = noise1D(2883, 3);
+        const m = parts(now).m;
+        const peaks = [[0.14, 0.14, 0.05], [0.3, 0.12, 0.07], [0.46, 0.18, 0.12], [0.56, 0.12, 0.1], [0.72, 0.14, 0.066], [0.9, 0.12, 0.05]];
+        const farY = x => HS * 0.594 + far(x / W * 3) * HS * 0.004 - rangeH(x, peaks, W, U, HS, far, 1.3);
+        const snow = snowCaps(farY, peaks, W, U, HS, [6, 7].includes(m) ? 0.55 : [5, 8].includes(m) ? 0.7 : 0.95, 2885);
+        const flatY = x => HS * 0.628 + mid(x / W * 3) * HS * 0.002;
+        const nearY = x => HS * 0.668 + near(x / W * 2) * HS * 0.008;
+        return {
+            back: [{ y: farY, depth: HS * 0.12, alpha: [0.18, 0.17], seed: 2887, snow }],
+            front: [{ y: flatY, depth: HS * 0.04, alpha: [0.28, 0.2], seed: 2889, firs: { size: HS * 0.018, gap: 2.8, from: W * 0.66, to: W + 10 },
+                      extra: (a) => { if (m >= 4 && m <= 9) paintBraided(W, flatY, a, 2891, -10, W * 0.64, HS * 0.03); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 2893, grass: { from: W * 0.2, to: W * 0.7 },
+                      firs: [{ size: HS * 0.05, gap: 7, from: -10, to: W * 0.2 }, { size: HS * 0.06, gap: 8, from: W * 0.74, to: W + 10 }],
+                      extra: (a) => { paintCaribou(W * 0.42, nearY(W * 0.42) - HS * 0.004, HS * 0.034, a); paintCaribou(W * 0.5, nearY(W * 0.5) - HS * 0.008, HS * 0.028, a); } }],
+            ridgeTop: x => Math.min(flatY(x), nearY(x))
+        };
+    },
+
+    // Hawaiʻi Island: the great shield of Maunakea, snow on its top in winter, Kīlauea's plume and a black lava flow, palms on the shore
+    hawaiiisland({ W, HS, U, now }) {
+        const far = noise1D(2901, 4), mid = noise1D(2902, 3), near = noise1D(2903, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.604 - Math.max(shieldH(x, W * 0.36, W * 0.6, HS * 0.07), shieldH(x, W * 0.86, W * 0.5, HS * 0.05)) + far(x / W * 6) * HS * 0.002;
+        const snow = [11, 0, 1, 2].includes(m) ? [{ cx: W * 0.36, w: W * 0.12, top: highest(farY, W * 0.26, W * 0.46), h: HS * 0.07, line: 0.1, seed: 2905 }] : [];
+        const midY = x => HS * 0.63 + mid(x / W * 3) * HS * 0.003;
+        const seaY = HS * 0.646;
+        const nearY = x => HS * 0.674 + near(x / W * 2) * HS * 0.008 - HS * 0.04 * smooth(W * 0.36, 0, x);
+        return {
+            back: [{ y: farY, depth: HS * 0.1, alpha: [0.17, 0.17], seed: 2907, snow,
+                     extra: (a) => paintSteam(W * 0.72, HS * 0.6, HS * 0.05, a, 2909, now) }],
+            front: [{ y: midY, depth: HS * 0.03, alpha: [0.38, 0.22], seed: 2911,
+                      extra: (a) => paintLava(midY, a * 0.6, 2913, W * 0.42, W + 10, HS * 0.02) },
+                    { y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2915,
+                      water: { y: seaY, shore: nearY, from: W * 0.3, to: W + 4, clear: 0.3, foam: true, strokes: 50 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 2917, grass: { from: -10, to: W * 0.3 },
+                      palms: { size: HS * 0.07, xs: [W * 0.08, W * 0.17, W * 0.26] } }],
+            ridgeTop: x => Math.min(midY(x), seaY, nearY(x))
+        };
+    },
+
+    // Maui Nui: Haleakalā's long slope across the channel, the fluted West Maui mountains, whales in winter, taro and palms close by
+    mauinui({ W, HS, U, now }) {
+        const far = noise1D(2921, 4), near = noise1D(2923, 3);
+        const m = parts(now).m;
+        const paliY = x => HS * 0.62 - paliH(x, -40, W * 0.3, HS * 0.06, 2925) - HS * 0.02 * bump(x, W * 0.1, W * 0.1);
+        const farY = x => Math.min(paliY(x), HS * 0.618 - shieldH(x, W * 0.72, W * 0.5, HS * 0.06) + far(x / W * 8) * HS * 0.002);
+        const seaY = HS * 0.624;
+        const nearY = x => HS * 0.674 + near(x / W * 2) * HS * 0.008 - HS * 0.02 * smooth(W * 0.7, W, x);
+        const whales = [11, 0, 1, 2, 3].includes(m);
+        return {
+            back: [{ y: farY, depth: HS * 0.06, alpha: [0.2, 0.17], seed: 2927,
+                     extra: (a) => paintFlutes(paliY, 0, W * 0.3, HS * 0.62, a, 2929) }],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2931,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.3, foam: true, strokes: 60 },
+                      extra: (a) => { if (whales) paintFluke(W * 0.46, seaY + HS * 0.014, HS * 0.018, a); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 2933, grass: { from: W * 0.4, to: W * 0.74 },
+                      palms: { size: HS * 0.07, xs: [W * 0.78, W * 0.88, W * 0.95] },
+                      extra: (a) => paintLoi(W, nearY, a, 2935, -10, W * 0.38, 3, HS * 0.05) }],
+            ridgeTop: x => Math.min(seaY, nearY(x))
+        };
+    },
+
+    // Oʻahu: the fluted wall of the Koʻolau behind the city, Lēʻahi's crater by the sea, towers along the beach, surf and palms
+    oahu({ W, HS, U, now }) {
+        const near = noise1D(2943, 3), mid = noise1D(2942, 3);
+        const paliY = x => HS * 0.612 - paliH(x, -40, W + 40, HS * 0.05, 2945) * (0.75 + 0.25 * bump(x, W * 0.3, W * 0.5));
+        const crater = x => coneH(x, W * 0.8, U * 0.22, HS * 0.05) * (1 - 0.3 * bump(x, W * 0.8, U * 0.07));
+        const cityY = x => HS * 0.634 + mid(x / 30) * 0.4 - crater(x);
+        const seaY = HS * 0.644;
+        const nearY = x => HS * 0.676 + near(x / W * 2) * HS * 0.006;
+        return {
+            back: [{ y: paliY, depth: HS * 0.06, alpha: [0.18, 0.16], seed: 2947,
+                     extra: (a) => paintFlutes(paliY, 0, W, HS * 0.63, a, 2949) }],
+            front: [{ y: cityY, depth: HS * 0.02, alpha: [0.3, 0.2], seed: 2951,
+                      extra: (a) => paintSkyline(HS * 0.636, W * 0.3, W * 0.62, HS, U, a * 0.55, 2953, [[W * 0.46, W * 0.07, 0.6]]) },
+                    { y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2955,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.3, foam: true, strokes: 70 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 2957,
+                      palms: { size: HS * 0.08, xs: [W * 0.06, W * 0.14, W * 0.9] } }],
+            ridgeTop: x => Math.min(cityY(x), seaY, nearY(x))
+        };
+    },
+
+    // Kauaʻi: the Nā Pali cliffs dropping straight into the sea, waterfalls of cloud on the peaks, taro patches in a wet valley
+    kauai({ W, HS, U, now }) {
+        const far = noise1D(2961, 4), near = noise1D(2963, 3);
+        const m = parts(now).m;
+        const paliY = x => HS * 0.636 - paliH(x, -40, W * 0.62, HS * 0.075, 2965) * (0.6 + 0.4 * smooth(W * 0.62, 0, x)) + far(x / 12) * 0.6;
+        const seaY = HS * 0.636;
+        const valleyY = x => HS * 0.652 + near(x / W * 3) * HS * 0.002;
+        const nearY = x => HS * 0.678 + near(x / W * 2) * HS * 0.006 - HS * 0.03 * smooth(W * 0.7, W, x);
+        const whales = [11, 0, 1, 2, 3].includes(m);
+        return {
+            back: [{ y: paliY, depth: HS * 0.08, alpha: [0.2, 0.17], seed: 2967,
+                     extra: (a) => { paintFlutes(paliY, 0, W * 0.62, seaY, a, 2969); paintFog(W, HS * 0.565, HS * 0.012, a, W * 0.05, W * 0.5, 2970); } }],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2971,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.3, foam: true, strokes: 40 },
+                      extra: (a) => { if (whales) paintFluke(W * 0.8, seaY + HS * 0.008, HS * 0.016, a); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 2975,
+                      palms: { size: HS * 0.07, xs: [W * 0.86, W * 0.94] },
+                      extra: (a) => paintLoi(W, nearY, a, 2977, -10, W * 0.78, 3, HS * 0.05) }],
+            ridgeTop: x => Math.min(seaY, nearY(x))
+        };
+    },
+
     rolling({ W, HS }) {
         const far = noise1D(151, 4), mid = noise1D(252, 4), near = noise1D(353, 5);
         const farY = x => HS * 0.552 + far(x / W * 3) * HS * 0.04;
@@ -8137,7 +9238,7 @@ function fillDetails() {
 }
 
 // The top of the sheet: where this is, a search, the way back to where you are and a few landscapes to try
-const PICKS = ['canyon', 'everglades', 'insidepassage', 'chihuahuan', 'flinthills', 'islands', 'sonoran', 'chesapeake', 'appalachia', 'newmexico', 'rockies'];
+const PICKS = ['canyon', 'everglades', 'insidepassage', 'chihuahuan', 'flinthills', 'islands', 'sonoran', 'chesapeake', 'appalachia', 'newmexico', 'rockies', 'maine', 'arctic', 'kauai'];
 function fillPlace(region) {
     const p = state.place;
     const here = p.name === 'here';
