@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or the land of nine other American bioregions, from the Bay Area and the Eastern Sierra to the Everglades. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season there right now. Search for any town to see its sky on its own clock.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 21 other American bioregions, from Seattle and the San Juan Islands to Moab, New York and the Everglades. For each place: its bioregion, Native names, and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -434,6 +434,28 @@
             width: 100%;
             border-bottom: 1px dotted rgba(36, 32, 27, 0.25);
             border-radius: 0;
+        }
+
+        .try li.group {
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            padding: 16px 2px 4px;
+        }
+
+        .try .star {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        ul.names li b {
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        p.note.land {
+            margin-top: 2px;
         }
 
         .season li.where {
@@ -1389,6 +1411,34 @@ const near = (p, lat, lon, km) => kmBetween(p.lat, p.lon, lat, lon) <= km;
 
 const REGIONS = [
     {
+        id: 'illinois', name: 'the Illinois Valley', scene: 'siskiyou',
+        try: { lat: 42.163, lon: -123.648, name: 'Cave Junction', label: 'Cave Junction, Oregon', tz: 'America/Los_Angeles' },
+        match: p => p.lat > 41.98 && p.lat < 42.42 && p.lon > -123.85 && p.lon < -123.45,
+        season: [
+            ['Rain and high water in the Illinois River', 'Snow on the Siskiyou ridges', 'Winter steelhead in the river', 'Moss bright on the oaks'],
+            ['Indian plum the first to leaf out', 'Steelhead in the river', 'Frogs calling in the wet meadows', 'Hazel catkins'],
+            ['Fawn lilies on the serpentine', 'Swallows back over the river', 'Snowmelt raising the river', 'Dogwoods budding'],
+            ['Wildflowers on the serpentine barrens', 'Cobra lilies starting in the fens', 'Dogwoods blooming under the firs', 'Western azalea in bud'],
+            ['Western azalea blooming, sweet on the air', 'Cobra lilies flowering in the seeps', 'Lupine and paintbrush', 'Oregon Caves open for the season'],
+            ['The river warming', 'Swimming holes clear and green', 'Madrone bark peeling', 'Strawberries at the farm stands'],
+            ['Hot dry days in the valley', 'Swimming in the Illinois', 'Blackberries starting', 'Smoke some years'],
+            ['Blackberries everywhere', 'Huckleberries up high', 'Dry gold grass', 'Perseids in a dark sky'],
+            ['Fall Chinook nosing up from the Rogue', 'Bigleaf maples turning', 'Cool nights', 'Madrone berries reddening'],
+            ['Black oaks and maples gold', 'The first rain', 'Chanterelles in the tanoak woods', 'Madrone berries red'],
+            ['Rain settling in', 'Fall Chinook spawning in the river', 'Mushrooms everywhere', 'Leaves down'],
+            ['High water after storms', 'Snow on the ridges', 'Winter steelhead starting', 'Short dark days']
+        ],
+        moves: [
+            ['09-15', '12-15', 'Fall Chinook coming up the Illinois from the Rogue'],
+            ['12-01', '03-31', 'Winter steelhead in the Illinois River'],
+            ['03-01', '04-15', 'Rufous hummingbirds back'],
+            ['04-15', '05-31', 'Warblers, tanagers and grosbeaks back in the woods'],
+            ['08-15', '10-15', 'Band-tailed pigeons gathering on the madrones and elderberries'],
+            ['09-15', '11-15', 'Hawks moving south along the ridges'],
+            ['11-01', '03-15', 'Varied thrushes down from the mountains']
+        ]
+    },
+    {
         id: 'rogue', name: 'the Rogue Valley', scene: 'rogue',
         try: VALLEY,
         match: p => isValley(p) || (p.lat > 41.9 && p.lat < 42.8 && p.lon > -123.75 && p.lon < -122.35),
@@ -1457,7 +1507,7 @@ const REGIONS = [
         ]
     },
     {
-        id: 'portland', name: 'Portland', scene: 'portland',
+        id: 'portland', name: 'the lower Willamette and Columbia', scene: 'portland',
         try: { lat: 45.515, lon: -122.679, name: 'Portland', label: 'Portland, Oregon', tz: 'America/Los_Angeles' },
         match: p => near(p, 45.52, -122.68, 45),
         season: [
@@ -1514,6 +1564,92 @@ const REGIONS = [
             ['09-15', '11-15', 'Ducks and geese passing south'],
             ['10-15', '12-15', 'Mule deer coming down to winter in Round Valley'],
             ['11-15', '03-15', 'Bald eagles wintering at Crowley Lake and the reservoirs']
+        ]
+    },
+    {
+        id: 'salish', name: 'the Olympic rain shadow', scene: 'salish',
+        try: { lat: 48.117, lon: -122.76, name: 'Port Townsend', label: 'Port Townsend, Washington', tz: 'America/Los_Angeles' },
+        match: p => p.lat > 47.85 && p.lat < 48.2 && p.lon > -123.6 && p.lon < -122.6,
+        season: [
+            ['Sunnier than the rest of the Sound, in the rain shadow', 'Snow on the Olympics', 'Harlequin ducks and loons off the point', 'Winter storms through the strait'],
+            ['Indian plum and the first currant', 'Brant on Dungeness Bay', 'Herring spawning', 'Snow building on Hurricane Ridge'],
+            ['Lavender fields being pruned', 'Fawn lilies', 'Rufous hummingbirds back', 'Gray whales passing in the strait'],
+            ['Camas on the prairies and bluffs', 'Brant passing north', 'Spring tides', 'Showers, but drier than Seattle'],
+            ['Madrones in bloom', 'Rhinoceros auklets back', 'Wild roses starting', 'Low morning tides'],
+            ['Long dry days', 'Lavender starting', 'Salmonberries ripe', 'Harbor seal pups'],
+            ['Lavender in full bloom around Sequim', 'Dry golden bluffs', 'Rhinoceros auklets feeding chicks', 'Wildflowers on Hurricane Ridge'],
+            ['Blackberries', 'Pink salmon in odd years', 'Shorebirds on Dungeness Spit', 'Warm calm evenings'],
+            ['Coho in the strait and the rivers', 'Clear days', 'Apples', 'Elk bugling on the peninsula'],
+            ['The first storms', 'Ducks and loons back', 'Bigleaf maples turning', 'Chanterelles in the woods'],
+            ['Storm-watching on the strait', 'Chum salmon in the creeks', 'Rain, less of it than elsewhere', 'Brant arriving'],
+            ['King tides', 'Snow on the Olympics', 'Long nights', 'Winter ducks off the point']
+        ],
+        moves: [
+            ['11-01', '05-15', 'Brant wintering on Dungeness Bay'],
+            ['03-01', '04-15', 'Rufous hummingbirds back'],
+            ['03-15', '04-30', 'Gray whales passing in the strait'],
+            ['04-15', '08-31', 'Rhinoceros auklets nesting on Protection Island'],
+            ['07-15', '09-30', 'Shorebirds stopping on Dungeness Spit'],
+            ['08-15', '10-31', 'Coho and pink salmon coming through the strait'],
+            ['10-01', '04-15', 'Loons, grebes and harlequin ducks wintering']
+        ]
+    },
+    {
+        id: 'islands', name: 'the islands of the Salish Sea', scene: 'islands', featured: true,
+        try: { lat: 48.697, lon: -122.906, name: 'Eastsound, Orcas Island', label: 'Eastsound, Orcas Island, Washington', tz: 'America/Los_Angeles' },
+        match: p => [[47.41, -122.47, 11], [48.0, -122.42, 10], [48.2, -122.66, 10], [48.3, -122.64, 9], [48.66, -122.9, 12], [48.53, -123.05, 10], [48.48, -122.88, 8]].some(([a, b, km]) => near(p, a, b, km)),
+        season: [
+            ['Winter storms across the water', 'Harlequin ducks and loons in the coves', 'Bald eagles on the snags', 'Snow on Mount Baker'],
+            ['Herring spawn turning some bays milky', 'Indian plum leafing out', 'Black oystercatchers on the rocks', 'Bright days between storms'],
+            ['Gray whales arriving to feed on ghost shrimp', 'Red-flowering currant and hummingbirds', 'Fawn lilies on the mossy balds', 'Spring tides'],
+            ['Camas blooming blue on the meadows', 'Chocolate lilies and sea blush', 'Gray whales off Whidbey and Camano', 'Brant passing north'],
+            ['Madrones blooming', 'Orcas in the channels some days', 'Low tides in the mornings', 'Pigeon guillemots courting under the bluffs'],
+            ['Long dry days', 'Salmonberries and strawberries', 'Harbor seal pups on the rocks', 'The ferries crowded'],
+            ['Rhinoceros auklets feeding chicks', 'Wild roses', 'Low tides for tidepooling', 'Dry golden meadows'],
+            ['Blackberries', 'Orcas following the salmon', 'Shorebirds passing south', 'Late summer haze'],
+            ['Clear calm days', 'Salmon passing through the channels', 'Apples in the old island orchards', 'Madrone berries ripening'],
+            ['The first storms', 'Ducks and loons back in the coves', 'Chanterelles in the island woods', 'Bigleaf maples turning'],
+            ['Storm season', 'Madrone berries red', 'Rain and wind on the water', 'Bald eagles'],
+            ['King tides', 'Snow on Mount Baker and the Olympics', 'Long nights, ferry lights on the water', 'Holly berries red']
+        ],
+        moves: [
+            ['03-01', '05-31', 'Gray whales feeding around Whidbey and Camano'],
+            ['03-01', '04-15', 'Rufous hummingbirds back'],
+            ['03-15', '05-15', 'Brant passing north'],
+            ['04-15', '05-15', 'Shorebirds passing north'],
+            ['05-01', '09-30', 'Orcas in the channels following the salmon'],
+            ['07-15', '09-30', 'Shorebirds passing south'],
+            ['08-01', '10-31', 'Salmon passing through the channels'],
+            ['10-01', '04-15', 'Harlequin ducks, loons and scoters wintering in the coves']
+        ]
+    },
+    {
+        id: 'seattle', name: 'the Puget Sound lowlands', scene: 'puget',
+        try: { lat: 47.606, lon: -122.332, name: 'Seattle', label: 'Seattle, Washington', tz: 'America/Los_Angeles' },
+        match: p => p.lat > 46.95 && p.lat < 48.1 && p.lon > -122.75 && p.lon < -121.85,
+        season: [
+            ['Short gray days and steady rain', 'Snow on the Cascades and Olympics', 'Ducks, loons and grebes on the Sound', 'Bald eagles along the rivers'],
+            ['Indian plum leafing out', 'Snowdrops and crocuses', 'Red-flowering currant budding', 'Herring spawning in the bays'],
+            ['Cherry blossoms', 'Skunk cabbage in the wet woods', 'Rufous hummingbirds back at the currants', 'Trilliums'],
+            ['Salmonberry blooming pink', 'Tulips in the Skagit Valley', 'Gray whales feeding near Whidbey', 'Showers and sun breaks'],
+            ['Rhododendrons blooming', 'Madrones in flower', 'Lilacs', 'Long evenings starting'],
+            ['Salmonberries ripe', 'Strawberries', 'The gray start of summer', 'Foxgloves everywhere'],
+            ['Dry warm days, the reliable summer', 'Rainier out most days', 'Raspberries and blueberries', 'Wildflowers in Rainier\'s meadows'],
+            ['Blackberries along every trail', 'Huckleberries in the mountains', 'Pink salmon in odd years', 'Smoke some years'],
+            ['Coho and Chinook coming in to the rivers', 'Bigleaf maples starting to turn', 'The first rain at the end of the month', 'Spider webs in the morning dew'],
+            ['Salmon spawning in the creeks', 'Bigleaf maples gold', 'Chanterelles in the woods', 'The rain settling in'],
+            ['Chum salmon in the creeks', 'Atmospheric river storms', 'Ducks back on the Sound', 'Leaves down, moss shining'],
+            ['The shortest days', 'Snow in the mountains', 'Bald eagles gathering on the Skagit', 'Holly berries red']
+        ],
+        moves: [
+            ['03-01', '04-15', 'Rufous hummingbirds back'],
+            ['03-01', '05-31', 'Gray whales feeding off Whidbey and Camano'],
+            ['04-15', '05-31', 'Warblers, swifts and swallows back'],
+            ['08-01', '10-15', 'Pink, coho and Chinook salmon coming in to the rivers'],
+            ['09-01', '10-15', 'Vaux\'s swifts roosting in chimneys before heading south'],
+            ['10-15', '12-31', 'Chum salmon spawning in the creeks'],
+            ['10-01', '04-15', 'Ducks, loons, grebes and scoters wintering on the Sound'],
+            ['12-01', '02-28', 'Bald eagles gathered on the Skagit for the chum']
         ]
     },
     {
@@ -1673,12 +1809,502 @@ const REGIONS = [
             ['09-01', '10-31', 'Warblers and thrushes passing south'],
             ['10-15', '11-30', 'Juncos and white-throated sparrows settling in for the winter']
         ]
+    },
+    {
+        id: 'bend', name: 'the Oregon high desert', scene: 'highdesert',
+        try: { lat: 44.058, lon: -121.315, name: 'Bend', label: 'Bend, Oregon', tz: 'America/Los_Angeles' },
+        match: p => p.lat > 43.4 && p.lat < 44.6 && p.lon > -121.8 && p.lon < -120.6,
+        season: [
+            ['Snow on the Three Sisters and Bachelor', 'Ski season on Mount Bachelor', 'Mule deer wintering in the junipers', 'Cold clear nights'],
+            ['Bald eagles along the rivers', 'Snow on the mountains, little in town', 'Juniper pollen starting', 'Cold sunny days'],
+            ['Sage-grouse starting to dance on the leks east of town', 'Bluebirds back', 'Snowmelt in the rivers', 'Spring skiing'],
+            ['Early desert flowers on the flats', 'Sage-grouse on the leks', 'Osprey back on the Deschutes', 'Wind and spring snow showers'],
+            ['Balsamroot and bitterroot on the hills', 'Bitterbrush blooming', 'Osprey nesting', 'Frost still possible any night'],
+            ['Wildflowers in the meadows', 'Long dry days', 'Floating the Deschutes', 'Frost on some mornings still'],
+            ['Hot dry days, cold nights', 'Wildflowers on the high trails', 'Thunderstorms over the Cascades', 'Fire season'],
+            ['Huckleberries in the high Cascades', 'Smoke some years', 'Perseids in a dark high desert sky', 'Lakes warm enough to swim'],
+            ['Rabbitbrush blooming yellow', 'Vine maple and aspens turning up high', 'Kokanee turning red in the lakes', 'Cool nights'],
+            ['Cottonwoods and aspens gold along the rivers', 'First snow on the Sisters', 'Clear cool days', 'Frost every morning'],
+            ['Snow on the mountains', 'Bald eagles arriving', 'Mule deer down from the high country', 'Short cold days'],
+            ['Ski season starting', 'Snow on the junipers some years', 'Bald eagles on the rivers', 'Long cold nights']
+        ],
+        moves: [
+            ['03-01', '04-15', 'Mountain bluebirds back'],
+            ['03-15', '04-30', 'Osprey back on the Deschutes and the lakes'],
+            ['04-01', '05-15', 'Sandhill cranes passing north'],
+            ['04-15', '06-15', 'Mule deer heading up into the Cascades'],
+            ['09-01', '10-15', 'Kokanee spawning in the lake inlets'],
+            ['09-01', '10-31', 'Hawks moving south along the Cascades'],
+            ['10-15', '12-15', 'Mule deer coming down to winter in the junipers'],
+            ['11-15', '03-15', 'Bald eagles wintering along the rivers']
+        ]
+    },
+    {
+        id: 'foothills', name: 'the Sierra foothills', scene: 'foothills',
+        try: { lat: 39.262, lon: -121.016, name: 'Nevada City', label: 'Nevada City, California', tz: 'America/Los_Angeles' },
+        match: p => p.lat > 38.75 && p.lat < 39.6 && p.lon > -121.25 && p.lon < -120.6,
+        season: [
+            ['Rain, and sometimes snow in town', 'Full creeks', 'Snow on the high Sierra', 'Moss bright on the oaks'],
+            ['Manzanita blooming pink', 'Daffodils', 'Frogs calling', 'Snow up high'],
+            ['Redbud blooming magenta in the canyons', 'Wildflowers starting on the canyon slopes', 'Dogwood buds swelling', 'Hummingbirds passing north'],
+            ['Dogwoods blooming white under the pines', 'Wildflowers in the river canyons', 'The Yuba high and green', 'Black oaks leafing out'],
+            ['Wildflowers at their peak', 'Mountain misery blooming under the pines', 'Warblers in the oaks', 'The river still cold'],
+            ['Swimming holes on the South Yuba', 'Cherries', 'Hills turning gold', 'Long warm evenings'],
+            ['Hot dry days', 'The Yuba warm and clear', 'Blackberries', 'Fire season'],
+            ['Blackberries', 'Smoke some years', 'Perseids', 'Warm nights'],
+            ['Apples and pears', 'Black oaks dropping acorns', 'Cooler nights', 'Bigleaf maples starting to turn'],
+            ['Maples, black oaks and dogwoods turning', 'The first rain', 'Apples and cider', 'Chinook salmon in the lower Yuba'],
+            ['The rain settling in', 'Black oaks gold', 'Mushrooms in the pine woods', 'Snow on the high Sierra'],
+            ['Rain, and snow some years', 'Toyon berries red', 'Full creeks', 'Snow up high']
+        ],
+        moves: [
+            ['03-01', '04-15', 'Rufous hummingbirds passing north'],
+            ['04-01', '05-15', 'Warblers and tanagers passing up the canyons'],
+            ['04-15', '06-15', 'Black-headed grosbeaks back'],
+            ['07-01', '09-15', 'Rufous hummingbirds passing south'],
+            ['09-15', '12-15', 'Chinook salmon spawning in the lower Yuba'],
+            ['10-01', '11-30', 'Mule deer coming down from the high country'],
+            ['10-15', '03-15', 'Varied thrushes and juncos down from the mountains'],
+            ['11-01', '02-28', 'Bald eagles at the reservoirs']
+        ]
+    },
+    {
+        id: 'santamonica', name: 'the Santa Monica Mountains', scene: 'santamonica',
+        try: { lat: 34.094, lon: -118.601, name: 'Topanga', label: 'Topanga, California', tz: 'America/Los_Angeles' },
+        match: p => p.lat > 33.98 && p.lat < 34.2 && p.lon > -118.95 && p.lon < -118.48,
+        season: [
+            ['Hills green after the winter rains', 'Gray whales passing south', 'Toyon berries red', 'Storm surf'],
+            ['Ceanothus blooming blue on the slopes', 'Gray whales heading north', 'Wildflowers starting', 'The creek running'],
+            ['Wildflowers in the canyons', 'Ceanothus and black sage blooming', 'Hummingbirds nesting', 'Green hills'],
+            ['Wildflowers at their peak', 'White and black sage blooming', 'Gray whale mothers and calves heading north', 'Toyon flowering'],
+            ['May gray on the coast', 'Yuccas sending up tall flower stalks', 'Monkeyflower orange on the canyon walls', 'Grunion running on the beaches'],
+            ['June gloom in the mornings', 'Hills golden', 'Grunion running at night', 'Lilies in the shady canyon'],
+            ['Hot dry days inland, cool by the sea', 'Fire season', 'Dolphins in the surf', 'The creek low'],
+            ['Heat', 'Brown pelicans diving', 'Fire season', 'The warmest ocean of the year'],
+            ['The hottest days some years', 'Santa Ana winds starting', 'Monarchs passing', 'Fire danger high'],
+            ['Santa Ana winds', 'Sycamores turning gold in the canyon', 'Monarchs gathering in the coastal groves', 'Clear days'],
+            ['The first rain', 'Sycamores gold', 'Toyon berries reddening', 'Clear days after storms'],
+            ['Winter rains', 'Gray whales passing south', 'Toyon berries red', 'The hills starting to green']
+        ],
+        moves: [
+            ['12-01', '02-15', 'Gray whales passing south'],
+            ['02-15', '05-15', 'Gray whales heading north, mothers and calves last'],
+            ['03-01', '08-31', 'Grunion spawning on the beaches at high tide'],
+            ['04-01', '05-15', 'Warblers and tanagers passing north through the canyons'],
+            ['08-15', '10-31', 'Warblers passing south'],
+            ['10-15', '02-28', 'Monarchs wintering in the coastal groves'],
+            ['10-15', '03-31', 'Ducks, loons and grebes wintering in the bay and the lagoon']
+        ]
+    },
+    {
+        id: 'canyon', name: 'Utah\'s canyon country', scene: 'canyon', featured: true,
+        try: { lat: 38.573, lon: -109.55, name: 'Moab', label: 'Moab, Utah', tz: 'America/Denver' },
+        match: p => p.lat > 37.6 && p.lat < 39.4 && p.lon > -110.6 && p.lon < -108.9,
+        season: [
+            ['Snow on the La Sals', 'Red rock dusted with snow some mornings', 'Bald eagles along the Colorado', 'Cold clear nights'],
+            ['Cold mornings, mild afternoons', 'Snow on the La Sals', 'Ravens courting', 'Quiet trails'],
+            ['Cottonwoods budding along the river', 'The first wildflowers in the washes', 'Desert bighorn on the cliffs', 'Wind'],
+            ['Wildflowers on the slickrock benches', 'Cottonwoods leafing out green', 'The river rising with snowmelt', 'Lizards out on the warm rock'],
+            ['Cactus blooming', 'The river at its highest', 'Yucca flowering', 'Warm days, cool nights'],
+            ['Heat building', 'Datura opening at night', 'Rafting the Colorado', 'Early morning hikes only'],
+            ['The hottest weeks', 'Monsoon storms starting', 'Waterfalls off the cliffs after the storms', 'Flash floods in the narrow canyons'],
+            ['Monsoon storms', 'Potholes full of fairy shrimp after rain', 'Perseids over the arches', 'Heat'],
+            ['Cooler days return', 'Rabbitbrush blooming', 'The last monsoon storms', 'Clear skies'],
+            ['Cottonwoods gold along the river', 'Aspens gold on the La Sals', 'The best hiking days', 'First snow on the La Sals'],
+            ['Cottonwoods turning in the side canyons', 'Cold nights', 'Snow on the La Sals', 'Quiet trails'],
+            ['Snow on the La Sals, sometimes on the arches', 'Long cold nights, dark skies', 'Bald eagles arriving', 'Low winter light on the red rock']
+        ],
+        moves: [
+            ['03-15', '05-15', 'White-throated swifts and violet-green swallows back over the cliffs'],
+            ['04-01', '05-31', 'Warblers and flycatchers passing up the river'],
+            ['04-15', '06-15', 'Black-chinned hummingbirds back'],
+            ['05-15', '07-31', 'Native fish spawning in the Colorado and the Green'],
+            ['08-15', '10-15', 'Hummingbirds passing south'],
+            ['09-15', '11-15', 'Ducks passing south down the river'],
+            ['11-15', '03-15', 'Bald eagles wintering along the river']
+        ]
+    },
+    {
+        id: 'wasatch', name: 'the Wasatch Front', scene: 'wasatch',
+        try: { lat: 40.761, lon: -111.891, name: 'Salt Lake City', label: 'Salt Lake City, Utah', tz: 'America/Denver' },
+        match: p => p.lat > 40.2 && p.lat < 41.4 && p.lon > -112.25 && p.lon < -111.55,
+        season: [
+            ['Deep snow in the Wasatch', 'Inversions trapping haze in the valley', 'Bald eagles wintering', 'Ski season'],
+            ['The most snow up high', 'Bald eagles at Farmington Bay', 'Storms clearing the inversions', 'Long cold nights'],
+            ['Snowstorms and warm spells', 'Swans and cranes passing north', 'Valley snow melting', 'Spring skiing'],
+            ['Fruit trees blooming in the valley', 'Shorebirds arriving on the lake', 'Spring snowstorms', 'Balsamroot on the foothills'],
+            ['Gambel oak leafing out', 'Wildflowers on the foothills', 'Avocets and stilts nesting in the lake marshes', 'Creeks running high'],
+            ['Snowmelt peaking', 'Wildflowers climbing the canyons', 'Phalaropes arriving on the lake', 'Long days'],
+            ['Heat in the valley', 'Wildflowers in Albion Basin', 'Phalaropes on the lake by the hundred thousand', 'Thunderstorms some years'],
+            ['Heat', 'Peaches and corn', 'Wildflowers up high', 'Smoke some years'],
+            ['Gambel oak turning red on the foothills', 'Aspens gold up high', 'Elk bugling', 'Eared grebes gathering on the lake'],
+            ['Maples and oaks red on the mountainside', 'Aspens gold', 'First snow up high', 'Eared grebes on the lake by the million'],
+            ['First valley snow', 'Ski areas opening', 'Bald eagles arriving', 'Short days'],
+            ['Snow in the mountains', 'Inversions in the valley', 'Ski season', 'Long cold nights']
+        ],
+        moves: [
+            ['03-01', '04-15', 'Tundra swans and sandhill cranes passing north'],
+            ['04-01', '05-31', 'Shorebirds arriving on the Great Salt Lake'],
+            ['04-15', '05-31', 'Broad-tailed hummingbirds back in the canyons'],
+            ['06-15', '08-31', 'Phalaropes gathering on the lake'],
+            ['08-15', '11-30', 'Eared grebes gathering on the lake, millions at the peak'],
+            ['09-01', '10-31', 'Hawks moving south along the Wasatch ridges'],
+            ['10-15', '12-15', 'Tundra swans passing south'],
+            ['11-15', '03-15', 'Bald eagles wintering around the lake']
+        ]
+    },
+    {
+        id: 'nyc', name: 'the lower Hudson estuary', scene: 'harbor',
+        try: { lat: 40.713, lon: -74.006, name: 'New York', label: 'New York, New York', tz: 'America/New_York' },
+        match: p => near(p, 40.72, -73.95, 35),
+        season: [
+            ['Short cold days', 'Harbor seals hauled out on the rocks', 'Ducks and loons on the harbor', 'Snow some years'],
+            ['Red-tailed hawks courting over the parks', 'Harbor seals', 'Witch hazel blooming', 'Snowdrops'],
+            ['Ospreys back on their platforms', 'Crocuses and daffodils', 'Woodcock in the parks at dusk', 'Red maples flowering'],
+            ['Cherry and magnolia blossom', 'Warblers starting to come through the parks', 'Herring and shad running up the Hudson', 'Forsythia yellow'],
+            ['Warblers pouring through Central Park', 'Horseshoe crabs spawning on the beaches', 'Lilacs and dogwoods', 'Humpbacks back offshore'],
+            ['Fireflies in the parks', 'Horseshoe crabs', 'Lindens in bloom', 'Strawberries at the greenmarkets'],
+            ['Heat on the pavement', 'Cicadas and katydids', 'Peaches and tomatoes at the greenmarkets', 'Thunderstorms'],
+            ['Humpback whales feeding off the Rockaways', 'Katydids loud at night', 'Corn and tomatoes', 'Shorebirds passing south at Jamaica Bay'],
+            ['Monarchs passing south along the beaches', 'Hawks over the parks', 'Warblers passing south', 'Apples at the greenmarkets'],
+            ['Fall color in the parks', 'Ducks back on the harbor', 'Hawks still passing', 'Clear cool days'],
+            ['The last leaves on the oaks', 'Brant on Jamaica Bay', 'Harbor seals back', 'Short days'],
+            ['The shortest days', 'Ducks and loons on the harbor', 'Snow some years', 'Lights on the water']
+        ],
+        moves: [
+            ['03-01', '04-15', 'Ospreys back from South America'],
+            ['03-15', '05-15', 'Herring and shad running up the Hudson'],
+            ['04-20', '05-25', 'Warblers pouring through Central Park and Prospect Park'],
+            ['05-01', '06-30', 'Horseshoe crabs spawning on the beaches at high tide'],
+            ['05-01', '11-30', 'Humpback whales feeding off the Rockaways'],
+            ['07-15', '10-15', 'Shorebirds passing south at Jamaica Bay'],
+            ['09-01', '10-15', 'Monarchs passing south along the beaches'],
+            ['09-01', '11-15', 'Hawks passing south over the city'],
+            ['11-01', '04-15', 'Harbor seals wintering in the harbor'],
+            ['11-01', '03-31', 'Brant and ducks wintering on Jamaica Bay']
+        ]
+    },
+    {
+        id: 'hudson', name: 'the Hudson Valley', scene: 'hudson',
+        try: { lat: 41.927, lon: -73.997, name: 'Kingston', label: 'Kingston, New York', tz: 'America/New_York' },
+        match: p => p.lat > 41.25 && p.lat < 42.85 && p.lon > -74.45 && p.lon < -73.5,
+        season: [
+            ['Ice floes on the river', 'Bald eagles fishing the open water', 'Snow on the Catskills', 'Long cold nights'],
+            ['Bald eagles along the river', 'Maple sap starting to run in the warm spells', 'Ice on the river', 'Snow'],
+            ['Sugaring season', 'Red-winged blackbirds back', 'Ice going out on the river', 'Spring peepers in the warm spells'],
+            ['Shad running up the river', 'Shadbush blooming white on the hills', 'Wood frogs and peepers', 'Trout lilies and bloodroot'],
+            ['Apple orchards blooming', 'Warblers in the woods', 'Striped bass spawning in the river', 'Lilacs'],
+            ['Strawberries', 'Fireflies over the fields', 'Mountain laurel blooming in the Highlands', 'Long evenings'],
+            ['Hot humid days', 'Cherries and blueberries', 'Thunderstorms', 'Swimming in the creeks'],
+            ['Corn and tomatoes at the farm stands', 'Peaches', 'Katydids loud at night', 'Haze over the river'],
+            ['Apple picking', 'Hawks passing south along the ridges', 'Goldenrod and asters', 'Cool clear mornings'],
+            ['Peak color on the Catskills and the Highlands', 'Apples and cider', 'Pumpkins', 'First frost'],
+            ['The last oak leaves', 'Bare hills', 'Ducks on the river', 'First snow some years'],
+            ['Snow on the Catskills', 'Ice starting at the edges of the river', 'Bald eagles arriving', 'Short days']
+        ],
+        moves: [
+            ['03-01', '04-15', 'Red-winged blackbirds and woodcock back'],
+            ['04-01', '05-31', 'American shad running up the Hudson'],
+            ['04-15', '06-15', 'Striped bass coming up the river to spawn'],
+            ['04-25', '05-25', 'Warblers pouring through the woods'],
+            ['09-01', '10-15', 'Monarchs passing south'],
+            ['09-01', '10-31', 'Hawks passing south along the Shawangunk ridge'],
+            ['10-15', '12-15', 'Snow geese and ducks passing south down the valley'],
+            ['12-01', '03-15', 'Bald eagles wintering along the river']
+        ]
+    },
+    {
+        id: 'westmass', name: 'the Connecticut River valley', scene: 'kwinitekw',
+        try: { lat: 42.325, lon: -72.641, name: 'Northampton', label: 'Northampton, Massachusetts', tz: 'America/New_York' },
+        match: p => p.lat > 41.98 && p.lat < 42.75 && p.lon > -73.5 && p.lon < -72.2,
+        season: [
+            ['Snow on the fields', 'Bald eagles below the Turners Falls dam', 'Ice on the river', 'Long cold nights'],
+            ['Sugaring starting in the warm spells', 'Snow', 'Great horned owls nesting', 'Ice on the river'],
+            ['Sugarhouses steaming', 'Wood frogs and peepers in the vernal pools', 'Red-winged blackbirds back', 'Mud season'],
+            ['Shad coming up past Holyoke', 'Spring ephemerals in the woods', 'Shadbush blooming', 'Asparagus starting in the Hadley fields'],
+            ['Hadley asparagus', 'Apple blossom', 'Warblers in the woods', 'Lilacs'],
+            ['Strawberries', 'Fireflies over the river meadows', 'Mountain laurel in bloom', 'Long evenings'],
+            ['Hot humid days', 'Blueberries', 'Swimming holes', 'Thunderstorms'],
+            ['Corn and tomatoes', 'Peaches', 'Katydids loud at night', 'Haze over the valley'],
+            ['Apple picking', 'Hawks passing south over Mount Tom', 'Goldenrod and asters', 'Cool mornings'],
+            ['Peak color on the hills', 'Cider', 'Pumpkins', 'First frost'],
+            ['Bare hills', 'The last oak leaves', 'Geese on the river meadows', 'First snow some years'],
+            ['Snow on the hills', 'Ice starting on the river', 'Short days', 'Long dark nights']
+        ],
+        moves: [
+            ['03-01', '04-15', 'Red-winged blackbirds and woodcock back'],
+            ['04-15', '06-15', 'American shad coming up past the Holyoke dam'],
+            ['04-25', '05-25', 'Warblers pouring through the woods'],
+            ['05-01', '05-31', 'Ruby-throated hummingbirds back'],
+            ['09-01', '10-15', 'Monarchs passing south'],
+            ['09-01', '10-31', 'Hawks passing south over Mount Tom'],
+            ['10-15', '12-15', 'Ducks and geese passing south down the river'],
+            ['12-01', '03-15', 'Bald eagles wintering along the river']
+        ]
     }
+];
+// The other landscapes to try, by part of the country
+const TRY_GROUPS = [
+    ['Pacific Northwest', ['illinois', 'portland', 'bend', 'coast', 'seattle', 'islands', 'salish']],
+    ['California', ['sebastopol', 'bay', 'foothills', 'sierra', 'santamonica']],
+    ['Southwest and mountains', ['sonoran', 'canyon', 'wasatch', 'rockies']],
+    ['East', ['nyc', 'hudson', 'westmass', 'appalachia', 'everglades']]
 ];
 const ELSEWHERE = { id: 'other', name: null, scene: 'rolling', season: null, moves: null };
 
 function regionFor(p) {
     return REGIONS.find(r => r.match(p)) || ELSEWHERE;
+}
+
+// ---------------------------------------------------------------------------
+// Whose land. For each bioregion: Native names (with the language and what
+// they name), the peoples who lived there, and the nations with ties there
+// today. A town nearby can add its own names. Sources are in the README;
+// where a source was unsure or groups disagree, it says so.
+// ---------------------------------------------------------------------------
+
+const LAND = {
+    rogue: {
+        short: 'Takelma land',
+        names: [['Dagelma', 'Takelma', 'what the Takelma called themselves: "those living alongside the river"']],
+        people: 'Takelma along the Rogue; Latgawa, the upland Takelma; Shasta on Bear Creek south of Talent and on the upper Applegate; Dakubetede on the Applegate',
+        today: 'Descendants are in the Confederated Tribes of Siletz Indians and the Confederated Tribes of Grand Ronde. The Cow Creek Band of Umpqua Tribe of Indians and the Modoc Nation also have ties here',
+        src: 'BLM (Table Rocks); National Park Service (Oregon Caves); Jackson County Library land acknowledgment',
+        places: [
+            { lat: 42.43, lon: -123.05, km: 7, names: [['Tilomikh', 'Takelma', 'Powerhouse Falls on the Rogue near Gold Hill, where the first-salmon ceremony was held']] }
+        ]
+    },
+    illinois: {
+        short: 'Takelma land',
+        people: 'Takelma; Shasta Costa on the lower Illinois River. Exactly who held the upper valley is not well recorded',
+        today: 'Descendants are in the Confederated Tribes of Siletz Indians and the Confederated Tribes of Grand Ronde',
+        src: 'National Park Service (Oregon Caves); BLM',
+        places: [
+            { lat: 42.05, lon: -123.62, km: 5, note: 'The town of Takilma was named for the Takelma in 1902.' }
+        ]
+    },
+    sebastopol: {
+        short: 'Pomo and Miwok land',
+        people: 'Southern Pomo and Coast Miwok',
+        today: 'Federated Indians of Graton Rancheria',
+        note: 'No Native name for Sebastopol turned up in the sources I found.',
+        src: 'City of Sebastopol, resolution 6703'
+    },
+    bay: {
+        short: 'Ohlone land',
+        people: 'Ohlone peoples all around the bay, among them Chochenyo-speaking Ohlone in the East Bay and Ramaytush Ohlone on the peninsula',
+        today: 'Muwekma Ohlone Tribe, Confederated Villages of Lisjan, Association of Ramaytush Ohlone, among others',
+        note: 'Ohlone groups disagree with one another about names and territory. This lists each group\'s own claim and takes no side.',
+        src: 'Visit Berkeley; Association of Ramaytush Ohlone',
+        places: [
+            { lat: 37.83, lon: -122.26, km: 13, names: [['Huichin (xučyun)', 'Chochenyo Ohlone', 'the East Bay shore around Oakland and Berkeley']],
+              today: 'Confederated Villages of Lisjan, Muwekma Ohlone Tribe' },
+            { lat: 37.76, lon: -122.44, km: 10, names: [['Yelamu', 'Ramaytush Ohlone', 'the people and land of the San Francisco end of the peninsula']],
+              today: 'Association of Ramaytush Ohlone, which says the Muwekma name is not accurate for San Francisco' }
+        ]
+    },
+    portland: {
+        short: 'Chinook land',
+        people: 'Multnomah, Clackamas and Cascade bands of the Chinook, with the Kathlamet and Tualatin; Wasco, Cowlitz, Kalapuya and Molalla people also lived and traded here',
+        today: 'Many people of this region were moved to Grand Ronde, Siletz and Warm Springs, and those Confederated Tribes carry the ties on, among Oregon\'s nine federally recognized tribes',
+        note: 'The lowlands where the Willamette meets the Columbia were long called the Wapato Valley, for the wapato roots dug in its wetlands.',
+        src: 'Port of Portland; Oregon History Project; University of Oregon Portland land acknowledgment'
+    },
+    sierra: {
+        here: true,
+        short: 'Nüümü land',
+        names: [['Payahüünadü', 'Nüümü (Owens Valley Paiute)', '"the land of flowing water": the Owens Valley']],
+        people: 'Nüümü (Paiute), and Newe (Shoshone)',
+        today: 'Bishop Paiute Tribe, Big Pine Paiute Tribe of the Owens Valley, Lone Pine Paiute-Shoshone Tribe, Fort Independence Indian Community of Paiute',
+        src: 'Bishop Paiute Tribe; Claremont Colleges, Western Water'
+    },
+    coast: {
+        short: 'Native coast',
+        note: 'Many nations live along this long coast, each with its own stretch of it. Native Land Digital (native-land.ca) maps them town by town.',
+        src: 'National Park Service; Oregon Encyclopedia',
+        places: [
+            { lat: 45.89, lon: -123.96, km: 12, short: 'Nehalem land',
+              names: [['NeCus\'', 'Nehalem (northern Tillamook)', 'a village here, "place of the receding tide"'], ['Ecola', 'Chinookan', 'whale: the creek where one washed ashore']],
+              people: 'Nehalem (northern Tillamook), with Clatsop neighbors to the north',
+              today: 'Clatsop-Nehalem Confederated Tribes' }
+        ]
+    },
+    rockies: {
+        short: 'Ute and Arapaho land',
+        people: 'Ute, Arapaho and Cheyenne, among others',
+        today: 'Rocky Mountain National Park consults eleven tribes: Northern Arapaho, Cheyenne and Arapaho, Southern Ute, Ute Indian Tribe of the Uintah and Ouray Reservation, Ute Mountain Ute, Eastern Shoshone, Northern Cheyenne, Comanche, Kiowa, and the Assiniboine and Sioux',
+        src: 'Visit Estes Park; Rocky Mountain National Park',
+        places: [
+            { lat: 40.38, lon: -105.52, km: 18, names: [['heet-ko\'einoo\'', 'Arapaho', '"the Circle": Estes Park'], ['Neníisótoyóú\'u', 'Arapaho', '"the Two Guides": Longs Peak']] }
+        ]
+    },
+    sonoran: {
+        short: 'O\'odham land',
+        people: 'O\'odham, and Yaqui',
+        today: 'Tohono O\'odham Nation, Pascua Yaqui Tribe',
+        src: 'University of Arizona; Pima County Public Library; William Saxton\'s O\'odham dictionary, via Wikipedia',
+        places: [
+            { lat: 32.22, lon: -110.97, km: 22, names: [['Cuk Ṣon', 'O\'odham', '"the base is black", for the dark foot of Sentinel Peak, which gave Tucson its name']] }
+        ]
+    },
+    everglades: {
+        here: true,
+        short: 'Seminole and Miccosukee land',
+        names: [['Pa-hay-okee', 'the Park Service doesn\'t name the language', '"grassy waters": the Everglades']],
+        people: 'Tequesta and Calusa long ago; Seminole and Miccosukee since the 1700s',
+        today: 'Seminole Tribe of Florida, Miccosukee Tribe of Indians of Florida',
+        src: 'National Park Service (Everglades)'
+    },
+    appalachia: {
+        short: 'Cherokee land',
+        people: 'Cherokee (Anikituwagi)',
+        today: 'Eastern Band of Cherokee Indians, Cherokee Nation, United Keetoowah Band of Cherokee Indians',
+        src: 'UNC Asheville, with the Eastern Band of Cherokee Indians',
+        places: [
+            { lat: 35.6, lon: -82.55, km: 16, names: [['Togiyasdi', 'Cherokee', '"where they race": Asheville']] }
+        ]
+    },
+    bend: {
+        short: 'Warm Springs, Wasco and Paiute land',
+        people: 'Wana Łama (Warm Springs), Wasq\'ú (Wasco) and Northern Paiute people, here on their seasonal rounds',
+        today: 'Confederated Tribes of Warm Springs',
+        note: 'No Native name for Bend turned up in the sources I found.',
+        src: 'City of Bend land acknowledgment'
+    },
+    islands: {
+        short: 'Coast Salish land',
+        people: 'Coast Salish peoples',
+        src: 'The Mountaineers; City of Oak Harbor; HistoryLink; Vashon history sources',
+        places: [
+            { lat: 47.42, lon: -122.46, km: 12, short: 'sxʷəbabš land',
+              names: [['sxʷəbabš', 'Lushootseed', 'what the island\'s own people called themselves']],
+              people: 'The island\'s own people, who called themselves sxʷəbabš',
+              today: 'The Puyallup Tribe counts the island a traditional home, and the Muckleshoot Indian Tribe has ties here too',
+              note: 'No recorded Native name for the island itself turned up.' },
+            { lat: 48.1, lon: -122.5, km: 32, short: 'Skagit and Snohomish land',
+              names: [['čaʔkʷulči ("Tscha-kole-chy")', 'Lushootseed', 'a name recorded for Whidbey Island in the 1800s', true], ['Kwelshàn, Kwelshán', 'Lummi, Nooksack', 'Mount Baker, across the water', false, 'view']],
+              people: 'Lower Skagit to the north and Snohomish to the south',
+              today: 'Swinomish Indian Tribal Community, Tulalip Tribes' },
+            { lat: 48.55, lon: -122.95, km: 22, short: 'Lummi and Samish land', names: [['Kwelshàn, Kwelshán', 'Lummi, Nooksack', 'Mount Baker, across the water', false, 'view']],
+              people: 'Lummi and other Straits Salish peoples, with the Samish',
+              today: 'Lummi Nation, Samish Indian Nation',
+              note: 'No sourced Native names for these islands turned up.' }
+        ]
+    },
+    salish: {
+        short: 'Klallam land',
+        people: 'Klallam (S\'Klallam), and the Chemakum',
+        today: 'Jamestown S\'Klallam Tribe, Port Gamble S\'Klallam Tribe, Lower Elwha Klallam Tribe',
+        src: 'Klallam language word list',
+        places: [
+            { lat: 48.117, lon: -122.765, km: 7, names: [['qatáy', 'Klallam', 'Port Townsend'], ['qám̕qəm̕', 'Klallam', 'Point Hudson']] },
+            { lat: 48.08, lon: -123.1, km: 9, names: [['sxʷčkʷíyəŋ', 'Klallam', 'Sequim']] },
+            { lat: 48.11, lon: -123.43, km: 9, names: [['č̕xʷícən', 'Klallam', 'Port Angeles']] }
+        ]
+    },
+    seattle: {
+        short: 'Coast Salish land',
+        names: [['x̌ʷəlč (Whulge)', 'Lushootseed', '"salt water": Puget Sound'], ['təqʷubəʔ', 'Lushootseed (Puyallup)', 'Mount Rainier, on the skyline']],
+        people: 'Coast Salish peoples, among them the Duwamish, Suquamish, Muckleshoot and Puyallup',
+        today: 'Muckleshoot Indian Tribe, Suquamish Tribe, Puyallup Tribe, and the Duwamish Tribe, which the United States does not recognize',
+        src: 'Waterfront Seattle; Puyallup Tribal Language Program; Lushootseed Dictionary, via Wikipedia; The Mountaineers',
+        places: [
+            { lat: 47.605, lon: -122.335, km: 5, short: 'Duwamish land',
+              names: [['Dzidzilalich', 'Lushootseed', '"little crossing-over place": downtown and the waterfront']],
+              people: 'Duwamish (dxʷdəwʔabš), with the Suquamish and Muckleshoot' },
+            { lat: 47.25, lon: -122.44, km: 14, short: 'Puyallup land',
+              people: 'Puyallup', today: 'Puyallup Tribe',
+              note: 'Tacoma takes its name from the mountain\'s.' }
+        ]
+    },
+    foothills: {
+        short: 'Nisenan land',
+        people: 'Nisenan',
+        today: 'Nevada City Rancheria Nisenan Tribe, which the United States terminated and has not restored to federal recognition. It has had land returned to it, which it calls Yulića',
+        note: 'No Native name for Nevada City turned up in the sources I found.',
+        src: 'Nevada City Rancheria Nisenan Tribe (huswej.org)'
+    },
+    santamonica: {
+        short: 'Tongva and Chumash land',
+        people: 'Tongva to the east; Chumash from Malibu north',
+        note: 'Several Tongva and Chumash groups are active today. Native Land Digital (native-land.ca) lists them.',
+        src: 'William Bright (1998) and John Johnson, via Wikipedia',
+        places: [
+            { lat: 34.09, lon: -118.6, km: 7, short: 'Tongva land',
+              names: [['Topaa\'nga', 'Tongva, maybe from a Chumash root', 'the place that gave Topanga its name']] }
+        ]
+    },
+    canyon: {
+        short: 'Ute land',
+        people: 'Nuutsui (Ute) bands, among them the Seuvarits around Moab and the La Sals; before them, Ancestral Pueblo clans',
+        today: 'Ute Indian Tribe of the Uintah and Ouray Reservation, Ute Mountain Ute Tribe. The Hopi, Diné (Navajo) and Zuni also hold ties to this canyon country, as Bears Ears tribes',
+        note: 'No Native name for Moab turned up in the sources I found.',
+        src: 'Moab Museum; Bears Ears Inter-Tribal Coalition; Wikipedia'
+    },
+    wasatch: {
+        short: 'Newe land',
+        places: [{ lat: 40.7, lon: -111.9, km: 22, names: [['Soonkahni', 'Shoshone (Newe)', '"many houses": the Salt Lake Valley']] }],
+        names: [['Piapaa, Titsa\'pa', 'Shoshone (Newe)', 'the Great Salt Lake'], ['Pia Okwai', 'Shoshone (Newe)', '"big flow": the Jordan River']],
+        people: 'Shoshone, Goshute, Ute and Paiute',
+        today: 'Northwestern Band of the Shoshone Nation, Confederated Tribes of the Goshute Reservation, Skull Valley Band of Goshute, Ute Indian Tribe, Paiute Indian Tribe of Utah',
+        src: 'Tracy Aviary (Newe Taikwa); University of Utah'
+    },
+    nyc: {
+        here: true,
+        short: 'Lenape land',
+        names: [['Lenapehoking', 'Lenape', 'the Lenape homeland']],
+        people: 'Lenape, Munsee-speaking here',
+        today: 'Delaware Nation, Delaware Tribe of Indians, Stockbridge-Munsee Community, Munsee-Delaware Nation, Delaware Nation at Moraviantown, now in Oklahoma, Wisconsin and Ontario',
+        src: 'Whitney Museum land acknowledgment',
+        places: [
+            { lat: 40.739, lon: -74.009, km: 1.2, names: [['Sapokanikan', 'Lenape', '"tobacco field": a village by the river near today\'s Whitney Museum'], ['Mannahatta', 'Lenape', '"island of many hills": Manhattan']] },
+            { lat: 40.725, lon: -73.995, km: 3.8, names: [['Mannahatta', 'Lenape', '"island of many hills": Manhattan']] },
+            { lat: 40.775, lon: -73.968, km: 4.2, names: [['Mannahatta', 'Lenape', '"island of many hills": Manhattan']] },
+            { lat: 40.835, lon: -73.94, km: 4, names: [['Mannahatta', 'Lenape', '"island of many hills": Manhattan']] }
+        ]
+    },
+    hudson: {
+        here: true,
+        short: 'Mohican and Lenape land',
+        names: [['Mahicannituck', 'Mohican', 'the Hudson River'], ['Muhheakunnuk', 'Lenape', '"the river that runs both ways": the Hudson']],
+        people: 'Mohican (Muh-he-con-neok, "the People of the Waters That Are Never Still") on the east bank and up the valley; Munsee Lenape and Esopus on the west bank',
+        today: 'Stockbridge-Munsee Community, Band of Mohican Indians; the Lenape nations, among them the Delaware Nation and Delaware Tribe of Indians',
+        src: 'Stockbridge-Munsee Community (mohican.com); Riverkeeper'
+    },
+    westmass: {
+        here: true,
+        short: 'Nonotuck and Pocumtuck land',
+        names: [['Kwinitekw', 'Algonquian', '"long river": the Connecticut River']],
+        people: 'Nonotuck (Norwottuck), Pocumtuck, Agawam, Woronoco and Sokoki along the river; Mohican to the west in the Berkshires',
+        today: 'Stockbridge-Munsee Community (Mohican), Hassanamisco Nipmuc, Chaubunagungamaug Nipmuck',
+        src: 'Historic Northampton; Stockbridge-Munsee Community (mohican.com)',
+        places: [
+            { lat: 42.33, lon: -72.64, km: 9, short: 'Nonotuck land', names: [['Nonotuck (Norwottuck)', 'Algonquian', 'Northampton and its people']] },
+            { lat: 42.55, lon: -72.6, km: 8, short: 'Pocumtuck land', names: [['Pocumtuck', 'Algonquian', 'Deerfield and its people']] },
+            { lat: 42.4, lon: -73.3, km: 28, short: 'Mohican land', people: 'Mohican',
+              note: 'The Mohican homeland reached east into the Berkshires. Many Mohicans later lived at Stockbridge, on the Housatonic.' }
+        ]
+    }
+};
+
+// The land here: the bioregion's, with a nearby town's own names and people on top
+function landFor(p) {
+    const region = regionFor(p), base = LAND[region.id];
+    if (!base) return null;
+    const place = (base.places || []).filter(x => near(p, x.lat, x.lon, x.km))
+        .sort((a, b) => kmBetween(p.lat, p.lon, a.lat, a.lon) - kmBetween(p.lat, p.lon, b.lat, b.lon))[0];
+    const pick = k => place && place[k] != null ? place[k] : base[k];
+    const names = (place && place.names || []).concat(base.names || []);
+    // a name listed twice (a town's and the region's) only once
+    const seen = new Set();
+    return {
+        region, short: pick('short'),
+        here: (place && (place.names || []).find(n => !n[3] && !n[4]) || [])[0] || (place && place.short ? null : base.here ? base.names[0][0] : null),
+        names: names.filter(n => !seen.has(n[0]) && seen.add(n[0])),
+        people: pick('people'), today: pick('today'),
+        note: [place && place.note, base.note].filter(Boolean).join(' '),
+        src: base.src
+    };
 }
 
 function seasonIndex(date) {
@@ -2246,7 +2872,16 @@ function paintGrove(W, yf, alpha, size, seed, from, to, kind = 'round', gap = 9)
         const y = yf(x) + 1 + r() * size * 0.15;
         const h = size * (0.6 + r() * 0.6);
         ctx.fillStyle = ink(alpha * (0.55 + r() * 0.4));
-        if (kind === 'aspen') {
+        if (kind === 'pine') {
+            // ponderosa and Jeffrey pine: a tall bare trunk and an open, clumpy crown
+            const th = h * 1.4;
+            ctx.fillRect(x - 0.5, y - th * 0.5, 1, th * 0.5);
+            for (let j = 0; j < 8; j++) {
+                ctx.beginPath();
+                ctx.ellipse(x + (r() - 0.5) * th * 0.26, y - th * (0.36 + j * 0.075 + r() * 0.04), th * (0.12 + r() * 0.06) * (1 - j * 0.08), th * (0.055 + r() * 0.03), (r() - 0.5) * 0.4, 0, 2 * PI);
+                ctx.fill();
+            }
+        } else if (kind === 'aspen') {
             ctx.fillRect(x - 0.45, y - h * 0.55, 0.9, h * 0.55);
             for (let j = 0; j < 3; j++) {
                 ctx.beginPath();
@@ -2344,6 +2979,7 @@ function paintLayer(L, W, H, night) {
     if (L.saguaros) paintSaguaros(W, L.y, a, L.saguaros.size, L.seed + 7, L.saguaros.from, L.saguaros.to, L.saguaros.count);
     if (L.palms) paintPalms(W, L.y, a, L.palms.size, L.seed + 8, L.palms.xs);
     if (L.marsh) paintMarsh(W, L.y, a, L.marsh.band, L.seed + 9, L.marsh.count);
+    if (L.extra) L.extra(a, night);
     if (L.fog) paintFog(W, L.fog.y, L.fog.depth, L.fog.alpha * (1 - night * 0.5), L.fog.from, L.fog.to, L.seed + 10);
 }
 
@@ -2563,6 +3199,319 @@ const SCENES = {
                       water: { y: waterY, shore: marshY, from: -4, to: W + 4, clear: 0.45, foam: false, strokes: 30 } },
                     { y: marshY, depth: HS * 0.1, alpha: [0.3, 0.2], seed: 167, marsh: { band: HS * 0.05, count: Math.round(W * 1.6) } }],
             ridgeTop: x => Math.min(waterY, marshY(x))
+        };
+    },
+
+    // The Illinois Valley: the Siskiyous' forested ridges, the river, then pines and oaks on the valley floor
+    siskiyou({ W, HS, U, now }) {
+        const far = noise1D(231, 4), mid = noise1D(332, 4), near = noise1D(433, 4);
+        const snowy = [11, 0, 1, 2].includes(parts(now).m);
+        const peaks = [[0.2, 0.22, 0.055], [0.55, 0.24, 0.07], [0.86, 0.2, 0.05]];
+        const farY = x => HS * 0.566 + far(x / W * 3) * HS * 0.012 - rangeH(x, peaks, W, U, HS, far, 0.7);
+        const midY = x => HS * 0.605 + mid(x / W * 3.4) * HS * 0.024 + mid(x / W * 18) * HS * 0.003;
+        const riverY = HS * 0.633;
+        const nearY = x => HS * 0.666 + near(x / W * 2.4) * HS * 0.016 - HS * 0.045 * (1 - bump(x, W * 0.52, W * 0.38));
+        return {
+            back: [{ y: farY, depth: HS * 0.14, alpha: [0.17, 0.17], seed: 233, snow: snowy ? snowCaps(farY, [peaks[1]], W, U, HS, 0.3, 235) : [] }],
+            front: [{ y: midY, depth: HS * 0.11, alpha: [0.32, 0.2], seed: 237, firs: { size: HS * 0.018, gap: 3 } },
+                    { y: () => riverY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 239,
+                      water: { y: riverY, shore: nearY, from: -4, to: W + 4, clear: 0.55, foam: false, strokes: 30 } },
+                    { y: nearY, depth: HS * 0.11, alpha: [0.56, 0.2], seed: 241,
+                      grove: [{ size: HS * 0.05, from: -10, to: W * 0.3, kind: 'pine', gap: 10 }, { size: HS * 0.03, from: W * 0.74, to: W + 10, gap: 14 }] }],
+            ridgeTop: x => Math.min(midY(x), riverY, nearY(x))
+        };
+    },
+
+    // Central Oregon: the Three Sisters and Broken Top, Bachelor's smooth cone, a ponderosa ridge, then sage and juniper
+    highdesert({ W, HS, U, now }) {
+        const far = noise1D(243, 5), mid = noise1D(344, 4), near = noise1D(445, 3);
+        const m = parts(now).m;
+        const base = HS * 0.578;
+        const sisters = [[0.42, 0.1, 0.07], [0.51, 0.09, 0.066], [0.6, 0.11, 0.082], [0.72, 0.08, 0.058]];
+        const bach = [W * 0.9, U * 0.17, HS * 0.058];
+        const farY = x => base + far(x / W * 3) * HS * 0.008
+            - Math.max(rangeH(x, sisters, W, U, HS, far, 1.3, HS * 0.02 * bump(x, W * 0.58, W * 0.42)), coneH(x, bach[0], bach[1], bach[2]));
+        const line = [6, 7, 8].includes(m) ? 0.22 : [5, 9].includes(m) ? 0.42 : 0.7;
+        const snow = snowCaps(farY, sisters, W, U, HS, line, 247);
+        snow.push({ cx: bach[0], w: bach[1], top: highest(farY, bach[0] - bach[1], bach[0] + bach[1]), h: bach[2], line: line * 0.9, seed: 249 });
+        const midY = x => HS * 0.607 + mid(x / W * 3) * HS * 0.012;
+        const nearY = x => HS * 0.652 + near(x / W * 2) * HS * 0.01;
+        return {
+            back: [{ y: farY, depth: HS * 0.14, alpha: [0.18, 0.18], seed: 251, snow }],
+            front: [{ y: midY, depth: HS * 0.1, alpha: [0.32, 0.2], seed: 253, grove: { size: HS * 0.026, from: -10, to: W + 10, kind: 'pine', gap: 5 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 257, sage: { band: HS * 0.035 },
+                      grove: { size: HS * 0.075, from: W * 0.8, to: W * 0.97, kind: 'pine', gap: 26 } }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
+
+    // Seattle: the Olympics low across the Sound to the west, Rainier huge to the southeast, a fir island, the water, a fir bluff
+    puget({ W, HS, U, now }) {
+        const far = noise1D(261, 5), mid = noise1D(362, 4), near = noise1D(463, 4);
+        const m = parts(now).m;
+        const base = HS * 0.588;
+        const olys = [[0.05, 0.1, 0.038], [0.14, 0.09, 0.05], [0.23, 0.1, 0.043], [0.32, 0.08, 0.034]];
+        const rain = [W * 0.74, U * 0.26, HS * 0.12];
+        const farY = x => Math.min(base + far(x / W * 3) * HS * 0.006 - rangeH(x, olys, W, U, HS, far, 1.4, HS * 0.012 * (1 - smooth(W * 0.3, W * 0.45, x))),
+            base + HS * 0.006 - coneH(x, rain[0], rain[1], rain[2]) + far(x / W * 22) * HS * 0.003 * bump(x, rain[0], rain[1]));
+        const winter = [10, 11, 0, 1, 2, 3, 4].includes(m);
+        const snow = snowCaps(farY, olys, W, U, HS, winter ? 0.62 : [5, 9].includes(m) ? 0.35 : 0.15, 265);
+        snow.push({ cx: rain[0], w: rain[1], top: highest(farY, rain[0] - rain[1], rain[0] + rain[1]), h: rain[2], line: winter ? 0.8 : 0.5, seed: 267 });
+        const waterY = HS * 0.612;
+        const isleY = x => { const b = bump(x, W * 0.3, W * 0.3); return b > 0 ? waterY - HS * 0.02 * Math.pow(b, 0.5) + mid(x / W * 20) * HS * 0.002 : OFF; };
+        const nearY = x => HS * 0.67 + near(x / W * 2.4) * HS * 0.016 - HS * 0.05 * (1 - smooth(0, W * 0.38, x));
+        return {
+            back: [{ y: farY, depth: HS * 0.14, alpha: [0.17, 0.17], seed: 269, snow }],
+            front: [{ y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 271,
+                      water: { y: waterY, shore: nearY, from: -4, to: W + 4, clear: 0.55, foam: false, strokes: 40 } },
+                    { y: isleY, depth: HS * 0.03, alpha: [0.3, 0.2], seed: 273, firs: { size: HS * 0.012, gap: 2.6, from: W * 0.04, to: W * 0.56 } },
+                    { y: nearY, depth: HS * 0.11, alpha: [0.58, 0.2], seed: 277,
+                      firs: [{ size: HS * 0.05, gap: 6, from: -20, to: W * 0.34 }, { size: HS * 0.04, gap: 7, from: W * 0.86, to: W + 20 }] }],
+            ridgeTop: x => Math.min(waterY, isleY(x), nearY(x))
+        };
+    },
+
+    // The San Juans and Whidbey: Mount Baker over the water, forested island humps, then a shore of madrones and firs
+    islands({ W, HS, U, now }) {
+        const far = noise1D(281, 4), mid = noise1D(382, 4), near = noise1D(483, 4);
+        const m = parts(now).m;
+        const seaY = HS * 0.606;
+        const baker = [W * 0.68, U * 0.2, HS * 0.075];
+        const farY = x => Math.min(seaY - HS * 0.006 + far(x / W * 3) * HS * 0.003, seaY - HS * 0.004 - coneH(x, baker[0], baker[1], baker[2]) + far(x / W * 20) * HS * 0.003 * bump(x, baker[0], baker[1]));
+        const snow = [{ cx: baker[0], w: baker[1], top: highest(farY, baker[0] - baker[1], baker[0] + baker[1]), h: baker[2], line: [6, 7, 8, 9].includes(m) ? 0.38 : 0.62, seed: 285 }];
+        const humps = [[0.12, 0.16, 0.044], [0.38, 0.11, 0.026], [0.9, 0.15, 0.036]];
+        const humpY = x => {
+            let h = 0;
+            for (const [cx, w, ht] of humps) h = Math.max(h, HS * ht * Math.pow(bump(x, W * cx, U * w), 0.6));
+            return h > 0 ? seaY + HS * 0.002 - h + mid(x / W * 20) * HS * 0.002 : OFF;
+        };
+        const nearY = x => HS * 0.674 + near(x / W * 2.4) * HS * 0.012 - HS * 0.06 * (1 - smooth(0, W * 0.3, x));
+        return {
+            back: [{ y: farY, depth: HS * 0.06, alpha: [0.13, 0.15], seed: 287, snow }],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 289,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.6, foam: false, strokes: 45 } },
+                    { y: humpY, depth: HS * 0.04, alpha: [0.3, 0.2], seed: 291, firs: { size: HS * 0.013, gap: 2.6 } },
+                    { y: nearY, depth: HS * 0.11, alpha: [0.56, 0.2], seed: 293,
+                      grove: { size: HS * 0.046, from: -10, to: W * 0.26, gap: 11 }, firs: { size: HS * 0.05, gap: 6, from: W * 0.84, to: W + 20 } }],
+            ridgeTop: x => Math.min(seaY, humpY(x), nearY(x))
+        };
+    },
+
+    // Port Townsend: the Olympics white over the bay, Baker small far off, then a madrone bluff
+    salish({ W, HS, U, now }) {
+        const far = noise1D(301, 5), near = noise1D(503, 4);
+        const m = parts(now).m;
+        const base = HS * 0.592;
+        const olys = [[0.08, 0.12, 0.062], [0.2, 0.1, 0.085], [0.31, 0.12, 0.072], [0.43, 0.1, 0.055]];
+        const baker = [W * 0.86, U * 0.1, HS * 0.026];
+        const farY = x => Math.min(base + far(x / W * 3) * HS * 0.006 - rangeH(x, olys, W, U, HS, far, 1.5, HS * 0.03 * (1 - smooth(W * 0.42, W * 0.6, x))),
+            HS * 0.604 - coneH(x, baker[0], baker[1], baker[2]));
+        const line = [6, 7, 8].includes(m) ? 0.2 : [5, 9].includes(m) ? 0.42 : 0.7;
+        const snow = snowCaps(farY, olys, W, U, HS, line, 305);
+        snow.push({ cx: baker[0], w: baker[1], top: highest(farY, baker[0] - baker[1], baker[0] + baker[1]), h: baker[2], line: 0.5, seed: 307 });
+        const waterY = HS * 0.608;
+        const nearY = x => HS * 0.668 + near(x / W * 2.2) * HS * 0.01 - HS * 0.07 * smooth(W * 0.52, W * 0.74, x);
+        return {
+            back: [{ y: farY, depth: HS * 0.14, alpha: [0.18, 0.17], seed: 309, snow }],
+            front: [{ y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 311,
+                      water: { y: waterY, shore: nearY, from: -4, to: W + 4, clear: 0.6, foam: false, strokes: 45 } },
+                    { y: nearY, depth: HS * 0.11, alpha: [0.54, 0.2], seed: 313, grass: { from: -10, to: W * 0.55 },
+                      grove: { size: HS * 0.046, from: W * 0.62, to: W * 0.88, gap: 12 }, firs: { size: HS * 0.05, gap: 6, from: W * 0.88, to: W + 20 } }],
+            ridgeTop: x => Math.min(waterY, nearY(x))
+        };
+    },
+
+    // Moab: the La Sals white behind, mesas and buttes, an arch on the slickrock, sage
+    canyon({ W, HS, U, now }) {
+        const far = noise1D(321, 5), mid = noise1D(422, 4), near = noise1D(523, 3);
+        const m = parts(now).m;
+        const base = HS * 0.582;
+        const lasal = [[0.7, 0.13, 0.06], [0.8, 0.11, 0.078], [0.9, 0.12, 0.06]];
+        const farY = x => base + far(x / W * 3) * HS * 0.006 - rangeH(x, lasal, W, U, HS, far, 1.2, HS * 0.018 * bump(x, W * 0.8, W * 0.3));
+        const snow = [10, 11, 0, 1, 2, 3, 4].includes(m) ? snowCaps(farY, lasal, W, U, HS, 0.5, 325) : m === 5 ? snowCaps(farY, lasal, W, U, HS, 0.2, 325) : [];
+        const midY = x => HS * 0.614 + mid(x / W * 2) * HS * 0.004
+            - Math.max(mesaH(x, W * 0.17, U * 0.16, HS * 0.055), butteH(x, W * 0.42, U * 0.075, HS * 0.05), peakH(x, W * 0.5, U * 0.04, HS * 0.045), mesaH(x, W * 0.66, U * 0.12, HS * 0.036));
+        const nearY = x => HS * 0.662 + near(x / W * 2) * HS * 0.01 - HS * 0.026 * smooth(W * 0.6, W * 0.95, x);
+        const arch = (a, night) => {
+            // a freestanding arch: thick legs, a slumped top, the opening a little off-center
+            const cx = W * 0.79, gy = nearY(cx) + 3, w = U * 0.08, h = HS * 0.068;
+            const r = rng(331);
+            for (let k = 0; k < 6; k++) {
+                const d = (r() - 0.5) * 1.4;
+                ctx.fillStyle = ink(a * 0.22);
+                ctx.beginPath();
+                ctx.moveTo(cx - w * 1.15 + d, gy);
+                ctx.bezierCurveTo(cx - w * 1.0, gy - h * 0.45, cx - w * 1.05 + d, gy - h * 0.95, cx - w * 0.45, gy - h * 1.02 + d);
+                ctx.bezierCurveTo(cx + w * 0.2, gy - h * 1.08 + d, cx + w * 0.75, gy - h * 0.9, cx + w * 0.82 + d, gy - h * 0.55);
+                ctx.bezierCurveTo(cx + w * 0.9, gy - h * 0.25, cx + w * 1.05, gy - h * 0.1, cx + w * 1.12 + d, gy);
+                ctx.closePath();
+                ctx.moveTo(cx + w * 0.5, gy);
+                ctx.ellipse(cx - w * 0.12, gy, w * 0.62, h * 0.66, 0, 0, PI, true);
+                ctx.closePath();
+                ctx.fill('evenodd');
+            }
+        };
+        return {
+            back: [{ y: farY, depth: HS * 0.13, alpha: [0.18, 0.18], seed: 333, snow }],
+            front: [{ y: midY, depth: HS * 0.1, alpha: [0.34, 0.2], seed: 335 },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 337, sage: { band: HS * 0.03 }, extra: arch }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
+
+    // Salt Lake: the Wasatch a white wall to the east, the Oquirrhs low to the west, the lake shining, then scrub oak and sage
+    wasatch({ W, HS, U, now }) {
+        const far = noise1D(341, 5), mid = noise1D(442, 4), near = noise1D(543, 3);
+        const m = parts(now).m;
+        const base = HS * 0.588;
+        const peaks = [[0.6, 0.12, 0.078], [0.7, 0.1, 0.095], [0.8, 0.12, 0.105], [0.92, 0.13, 0.09], [1.03, 0.12, 0.085]];
+        const oq = [[0.07, 0.2, 0.034], [0.22, 0.15, 0.03]];
+        const farY = x => base + far(x / W * 3) * HS * 0.006
+            - Math.max(rangeH(x, peaks, W, U, HS, far, 1.5, HS * 0.055 * smooth(W * 0.5, W * 0.62, x)), rangeH(x, oq, W, U, HS, far, 0.6));
+        const line = [11, 0, 1, 2, 3].includes(m) ? 0.55 : [4, 10].includes(m) ? 0.4 : m === 5 ? 0.25 : m === 9 ? 0.18 : 0.08;
+        const snow = snowCaps(farY, peaks, W, U, HS, line, 345);
+        const lakeY = HS * 0.612;
+        const midY = x => HS * 0.632 + mid(x / W * 3) * HS * 0.005;
+        const nearY = x => HS * 0.664 + near(x / W * 2) * HS * 0.01 - HS * 0.04 * smooth(W * 0.55, W, x);
+        return {
+            back: [{ y: farY, depth: HS * 0.14, alpha: [0.19, 0.18], seed: 347, snow }],
+            front: [{ y: () => lakeY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 349,
+                      water: { y: lakeY, shore: midY, from: -4, to: W * 0.44, clear: 0.6, foam: false, strokes: 25 } },
+                    { y: midY, depth: HS * 0.06, alpha: [0.24, 0.2], seed: 351 },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 353, sage: { band: HS * 0.03 },
+                      grove: { size: HS * 0.022, from: W * 0.56, to: W + 10, gap: 5 } }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
+
+    // New York: the Palisades across the river, the skyline, the harbor, then a park on the near shore
+    harbor({ W, HS, U, now }) {
+        const far = noise1D(361, 4), near = noise1D(563, 4);
+        const waterY = HS * 0.616;
+        const farY = x => HS * 0.6 + far(x / W * 4) * HS * 0.003 - HS * 0.02 * (1 - smooth(W * 0.28, W * 0.34, x));
+        // the buildings, left to right, taller in midtown and downtown
+        const r = rng(367), towers = [];
+        for (let x = W * 0.36; x < W * 0.99;) {
+            const w = U * (0.012 + r() * 0.02);
+            const tall = 0.25 + 0.75 * Math.max(bump(x, W * 0.56, W * 0.12), bump(x, W * 0.88, W * 0.08) * 0.9);
+            towers.push({ x, w, h: HS * (0.01 + r() * 0.028 + tall * r() * 0.05), a: 0.45 + r() * 0.45, spire: r() < 0.06 });
+            x += w * (0.6 + r() * 0.5);
+        }
+        towers.push({ x: W * 0.545, w: U * 0.022, h: HS * 0.085, a: 0.8, spire: true, tiers: true });   // Empire State
+        towers.push({ x: W * 0.865, w: U * 0.03, h: HS * 0.095, a: 0.75, taper: true });              // the tallest downtown
+        const skyY = x => {
+            let y = OFF;
+            for (const t of towers) if (x >= t.x && x <= t.x + t.w) y = Math.min(y, waterY - 1 - t.h);
+            return y;
+        };
+        const city = (a, night) => {
+            const rr = rng(369);
+            for (const t of towers) {
+                const top = waterY - 1 - t.h;
+                ctx.fillStyle = ink(a * t.a);
+                ctx.beginPath();
+                if (t.taper) {
+                    ctx.moveTo(t.x, waterY); ctx.lineTo(t.x + t.w * 0.18, top); ctx.lineTo(t.x + t.w * 0.82, top); ctx.lineTo(t.x + t.w, waterY);
+                } else if (t.tiers) {
+                    ctx.rect(t.x, top + t.h * 0.25, t.w, t.h * 0.75);
+                    ctx.rect(t.x + t.w * 0.2, top + t.h * 0.1, t.w * 0.6, t.h * 0.16);
+                    ctx.rect(t.x + t.w * 0.38, top, t.w * 0.24, t.h * 0.1);
+                } else ctx.rect(t.x, top, t.w, t.h + 1);
+                ctx.fill();
+                if (t.spire || t.taper) ctx.fillRect(t.x + t.w / 2 - 0.4, top - HS * 0.016, 0.8, HS * 0.016);
+                // lit windows at night
+                if (night > 0.3) {
+                    ctx.fillStyle = paper(0.5 * night);
+                    for (let k = 0; k < t.h * t.w / 60; k++) ctx.fillRect(t.x + 1 + rr() * (t.w - 2), top + 2 + rr() * (t.h - 3), 0.9, 0.9);
+                }
+            }
+        };
+        const nearY = x => HS * 0.67 + near(x / W * 2.4) * HS * 0.012 - HS * 0.035 * (1 - smooth(0, W * 0.4, x));
+        return {
+            back: [{ y: farY, depth: HS * 0.05, alpha: [0.18, 0.16], seed: 371 }],
+            front: [{ y: skyY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 373, extra: city },
+                    { y: () => waterY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 377,
+                      water: { y: waterY, shore: nearY, from: -4, to: W + 4, clear: 0.55, foam: false, strokes: 45 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.54, 0.2], seed: 379, grove: { size: HS * 0.04, from: -10, to: W * 0.34, gap: 12 } }],
+            ridgeTop: x => Math.min(skyY(x), waterY, nearY(x))
+        };
+    },
+
+    // The Hudson Valley: the Catskills blue across the river, the wide river, then hardwoods
+    hudson({ W, HS, U }) {
+        const far = noise1D(381, 4), mid = noise1D(482, 4), near = noise1D(583, 4);
+        const farY = x => HS * 0.578 + far(x / W * 3) * HS * 0.01 + far(x / W * 14) * HS * 0.003
+            - HS * 0.058 * Math.pow(bump(x, W * 0.34, U * 0.5), 0.8) - HS * 0.04 * Math.pow(bump(x, W * 0.74, U * 0.3), 0.9);
+        const midY = x => HS * 0.606 + mid(x / W * 3) * HS * 0.006;
+        const riverY = HS * 0.62;
+        const nearY = x => HS * 0.668 + near(x / W * 2.4) * HS * 0.018 - HS * 0.045 * (1 - smooth(0, W * 0.3, x)) - HS * 0.03 * smooth(W * 0.75, W, x);
+        return {
+            back: [{ y: farY, depth: HS * 0.14, alpha: [0.17, 0.17], seed: 387 }],
+            front: [{ y: midY, depth: HS * 0.05, alpha: [0.26, 0.2], seed: 389, grove: { size: HS * 0.012, from: -10, to: W + 10, gap: 3 } },
+                    { y: () => riverY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 391,
+                      water: { y: riverY, shore: nearY, from: -4, to: W + 4, clear: 0.55, foam: false, strokes: 35 } },
+                    { y: nearY, depth: HS * 0.11, alpha: [0.56, 0.2], seed: 393,
+                      grove: [{ size: HS * 0.042, from: -10, to: W * 0.32, gap: 8 }, { size: HS * 0.036, from: W * 0.74, to: W + 10, gap: 9 }] }],
+            ridgeTop: x => Math.min(midY(x), riverY, nearY(x))
+        };
+    },
+
+    // The Connecticut River valley: the Holyoke Range and Mount Tom, a bend of the river, fields and hardwoods
+    kwinitekw({ W, HS, U, now }) {
+        const far = noise1D(401, 4), mid = noise1D(502, 4), near = noise1D(603, 4);
+        const farY = x => HS * 0.588 + far(x / W * 3) * HS * 0.006
+            - HS * 0.042 * Math.pow(bump(x, W * 0.42, U * 0.55), 0.5) * (1 + far(x / W * 9) * 0.15) - HS * 0.032 * Math.pow(bump(x, W * 0.86, U * 0.2), 0.8);
+        const midY = x => HS * 0.612 + mid(x / W * 3) * HS * 0.005;
+        const riverY = HS * 0.626;
+        const nearY = x => HS * 0.662 + near(x / W * 2) * HS * 0.008;
+        return {
+            back: [{ y: farY, depth: HS * 0.13, alpha: [0.18, 0.17], seed: 405 }],
+            front: [{ y: midY, depth: HS * 0.05, alpha: [0.28, 0.2], seed: 407, grove: { size: HS * 0.016, from: -10, to: W + 10, gap: 4 } },
+                    { y: () => riverY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 409,
+                      water: { y: riverY, shore: nearY, from: -4, to: W + 4, clear: 0.5, foam: false, strokes: 26 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.48, 0.2], seed: 411, grass: { from: -10, to: W + 10 },
+                      grove: [{ size: HS * 0.045, from: -10, to: W * 0.16, gap: 9 }, { size: HS * 0.04, from: W * 0.88, to: W + 10, gap: 9 }] }],
+            ridgeTop: x => Math.min(midY(x), riverY, nearY(x))
+        };
+    },
+
+    // Nevada City: the high Sierra faint and far, ridges of pine, then oaks in gold grass
+    foothills({ W, HS, U, now }) {
+        const far = noise1D(421, 5), mid = noise1D(522, 4), near = noise1D(623, 4);
+        const m = parts(now).m;
+        const crest = [[0.58, 0.15, 0.04], [0.7, 0.13, 0.05], [0.83, 0.15, 0.045], [0.97, 0.14, 0.042]];
+        const farY = x => HS * 0.572 + far(x / W * 3) * HS * 0.006 - rangeH(x, crest, W, U, HS, far, 1.1, HS * 0.022 * smooth(W * 0.4, W * 0.62, x));
+        const line = [11, 0, 1, 2].includes(m) ? 0.55 : [3, 4, 10].includes(m) ? 0.35 : m === 5 ? 0.15 : -1;
+        const snow = line > 0 ? snowCaps(farY, crest, W, U, HS, line, 425) : [];
+        const midY = x => HS * 0.6 + mid(x / W * 3.4) * HS * 0.028 + mid(x / W * 18) * HS * 0.003;
+        const nearY = x => HS * 0.654 + near(x / W * 2.4) * HS * 0.026;
+        return {
+            back: [{ y: farY, depth: HS * 0.1, alpha: [0.11, 0.13], seed: 427, snow }],
+            front: [{ y: midY, depth: HS * 0.11, alpha: [0.32, 0.2], seed: 429, grove: { size: HS * 0.022, from: -10, to: W + 10, kind: 'pine', gap: 3.4 } },
+                    { y: nearY, depth: HS * 0.11, alpha: [0.52, 0.2], seed: 431, grass: { from: W * 0.25, to: W * 0.75 },
+                      grove: [{ size: HS * 0.036, from: -10, to: W * 0.3, gap: 15 }, { size: HS * 0.06, from: W * 0.78, to: W * 0.95, kind: 'pine', gap: 22 }] }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
+
+    // Topanga: down the canyon to the sea, chaparral on the walls, sycamores along the creek
+    santamonica({ W, HS, U, now }) {
+        const far = noise1D(441, 4), mid = noise1D(542, 5), near = noise1D(643, 4);
+        const notch = W * 0.62, seaY = HS * 0.602;
+        const farY = x => Math.min(seaY, HS * 0.548 + far(x / W * 3) * HS * 0.012 + HS * 0.08 * Math.pow(bump(x, notch, W * 0.2), 0.7));
+        const wallY = x => {
+            const d = (x - notch) / W;
+            return HS * 0.64 - HS * (d < 0 ? 0.105 * Math.pow(-d / 0.62, 0.7) : 0.095 * Math.pow(d / 0.38, 0.75)) + mid(x / W * 6) * HS * 0.006;
+        };
+        const nearY = x => HS * 0.668 + near(x / W * 2) * HS * 0.01;
+        return {
+            back: [{ y: farY, depth: HS * 0.12, alpha: [0.13, 0.15], seed: 445 }],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 447,
+                      water: { y: seaY, shore: wallY, from: W * 0.45, to: W * 0.8, clear: 0.6, foam: false, strokes: 14 } },
+                    { y: wallY, depth: HS * 0.13, alpha: [0.36, 0.2], seed: 449, sage: { band: HS * 0.06 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.5, 0.2], seed: 451, grass: { from: -10, to: W + 10 },
+                      grove: { size: HS * 0.055, from: W * 0.08, to: W * 0.94, gap: 26 } }],
+            ridgeTop: x => Math.min(wallY(x), nearY(x))
         };
     },
 
@@ -2878,7 +3827,7 @@ function writeWords(s) {
 
     // in season
     const region = regionFor(s.place);
-    const where = isValley(s.place) ? '' : '<li class="where">' + escapeHtml(placeWords(s.place)) + '</li>';
+    const where = '<li class="where">' + escapeHtml(whereWords(s.place)) + '</li>';
     document.getElementById('season').innerHTML = where + (region.season
         ? seasonToday(region, now).map(x => '<li>' + escapeHtml(x) + '</li>').join('') : '');
 }
@@ -2910,7 +3859,7 @@ function fillDetails() {
     const idx = seasonIndex(s.now);
     const half = (idx % 2 ? 'late ' : 'early ') + s.now.toLocaleDateString([], { month: 'long', timeZone: ZONE });
 
-    let html = '';
+    let html = landHTML(s.place);
     html += '<h2>Sun</h2>';
     html += row('First light', clock(t.dawn));
     html += row('Sunrise', clock(t.rise));
@@ -2994,8 +3943,31 @@ function fillDetails() {
         ? ' The land and the lists are for ' + region.name + '.' : ' No landscape for here yet.';
     document.getElementById('useValley').style.display = isValley(p) ? 'none' : '';
     // the other landscapes, to try
-    document.getElementById('tryList').innerHTML = REGIONS.filter(r => r.id !== 'rogue' && r !== region)
-        .map(r => '<li><button type="button" data-try="' + r.id + '">Try ' + escapeHtml(r.name) + (r.name.includes(r.try.name) ? '' : '<em>' + escapeHtml(r.try.name) + '</em>') + '</button></li>').join('');
+    const tryOne = r => '<li><button type="button" data-try="' + r.id + '">' + (r.featured ? '<span class="star" aria-label="featured">✦</span> ' : '') + 'Try ' + escapeHtml(r.name)
+        + (r.name.includes(r.try.name) ? '' : '<em>' + escapeHtml(r.try.name) + '</em>') + '</button></li>';
+    document.getElementById('tryList').innerHTML = TRY_GROUPS.map(([title, ids]) => {
+        const rs = ids.map(id => REGIONS.find(r => r.id === id)).filter(r => r && r !== region);
+        return rs.length ? '<li class="group">' + title + '</li>' + rs.map(tryOne).join('') : '';
+    }).join('');
+}
+
+// Whose land this is: the bioregion, Native names, the peoples who lived here and the nations with ties here today
+function landHTML(p) {
+    const land = landFor(p), region = regionFor(p);
+    let html = '<h2>The land</h2>';
+    if (!land) {
+        return html + '<p class="note">No bioregion or Native names written for here yet. Native Land Digital (native-land.ca) maps whose land this is, nation by nation, with each nation\'s own names where it has them.</p>';
+    }
+    const town = isValley(p) ? null : (p.label || p.name || '').split(',')[0];
+    html += row('Bioregion', escapeHtml(region.name.replace(/^the /, '').replace(/^./, c => c.toUpperCase())));
+    if (land.names.length) html += '<ul class="names">' + land.names.map(([n, lang, what, unsure]) =>
+        '<li><b>' + escapeHtml(n) + '</b> ' + escapeHtml(what) + '<em>' + escapeHtml(lang) + (unsure ? ', not certain' : '') + '</em></li>').join('') + '</ul>';
+    if (land.people) html += '<h3>Who lived here</h3><p class="note land">' + escapeHtml(land.people) + '.</p>';
+    if (land.today) html += '<h3>Nations here today</h3><p class="note land">' + escapeHtml(land.today) + '.</p>';
+    if (land.note) html += '<p class="note">' + escapeHtml(land.note) + '</p>';
+    html += '<p class="note">' + (town ? escapeHtml(town) + ' is in ' + escapeHtml(region.name) + '. ' : '')
+        + 'Sources: ' + escapeHtml(land.src) + '. Territories overlapped and moved, and nations name them in their own ways, so this is a start, not the last word.</p>';
+    return html;
 }
 
 const sheet = document.getElementById('sheet');
@@ -3029,6 +4001,14 @@ const US_STATES = { al: 'alabama', ak: 'alaska', az: 'arizona', ar: 'arkansas', 
 
 function placeWords(p) {
     return p.label || p.name || (p.lat.toFixed(2) + ', ' + p.lon.toFixed(2));
+}
+
+// "Seattle, Washington · the Puget Sound lowlands · Dzidzilalich": the town, its bioregion and a Native name or whose land it is
+function whereWords(p) {
+    const land = landFor(p), region = regionFor(p);
+    const town = isValley(p) ? null : (p.label || p.name || '').replace(/, United States$/, '') || (p.lat.toFixed(2) + ', ' + p.lon.toFixed(2));
+    const native = land ? land.here || land.short : null;
+    return [town, region.name && !(town && town.toLowerCase().includes(region.name.replace(/^the /, '').toLowerCase())) ? region.name : null, native].filter(Boolean).join(' · ');
 }
 
 let findSeq = 0, findTimer = null, foundList = [];
