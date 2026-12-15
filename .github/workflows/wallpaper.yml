@@ -1,0 +1,56 @@
+# Paints the almanac as a lock screen picture for each of the next 24 hours and puts them on the
+# `wallpaper` branch, replacing what was there, so main's history stays clean.
+# The phone fetches https://raw.githubusercontent.com/mgilvryallen/almanac/wallpaper/hHH.jpg
+name: Lock screen wallpaper
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # every three hours; each run covers a full day ahead, so a late run doesn't matter
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'fonts/**', 'wallpaper/**', '.github/workflows/wallpaper.yml']
+
+permissions:
+  contents: write   # push the wallpaper branch
+  actions: write    # keep this schedule switched on
+
+concurrency:
+  group: wallpaper
+  cancel-in-progress: true
+
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Get the browser driver (uses the runner's own Google Chrome)
+        run: npm install --no-save --no-package-lock playwright-core@1
+
+      - name: Paint the next 24 hours
+        run: node wallpaper/render.mjs "$RUNNER_TEMP/wallpaper"
+
+      - name: Replace the wallpaper branch
+        working-directory: ${{ runner.temp }}/wallpaper
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b wallpaper
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Lock screen pictures for the next 24 hours"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" wallpaper
+
+      # GitHub pauses scheduled runs in a repo with no activity for 60 days; this asks it not to
+      - name: Keep the schedule switched on
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/wallpaper.yml/enable" || true

@@ -225,6 +225,28 @@
             text-wrap: balance;
         }
 
+        /* ?wall: a lock screen picture. Clear sky up top for the phone's clock, a few quiet words low down */
+        .sun-line { display: none; }
+        body.wall .lower, body.wall #sheet { display: none; }
+        body.wall .seal {
+            left: 50%;
+            top: auto;
+            bottom: 6.5%;
+            transform: translateX(-50%);
+            width: 60vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        body.wall .seal .stamp { width: 38px; height: 38px; }
+        body.wall .seal .num { font-size: 21px; padding-top: 2px; }
+        body.wall .seal .num.long { font-size: 15px; }
+        body.wall .seal .num.word { font-size: 9px; }
+        body.wall .seal .kou { order: 1; max-width: none; margin-top: 10px; font-size: 13px; }
+        body.wall .seal .cap { order: 2; margin-top: 5px; white-space: normal; }
+        body.wall .sun-line { display: block; order: 3; margin-top: 2px; font-size: 11px; line-height: 1.35; color: var(--text-soft); letter-spacing: 0.02em; }
+
         @media (max-height: 700px) {
             .light .big { font-size: 38px; }
             .light .big small { font-size: 19px; }
@@ -702,6 +724,7 @@
             </div>
             <div class="cap" id="sealCap"></div>
             <div class="kou" id="kouLine"></div>
+            <div class="sun-line" id="sunLine"></div>
         </div>
 
         <div class="moon-label" id="moonLabel"></div>
@@ -750,7 +773,11 @@
 const VALLEY = { lat: 42.26, lon: -122.81, name: 'the Rogue Valley', tz: 'America/Los_Angeles' };
 const isValley = p => p === VALLEY || p.name === VALLEY.name;
 
+// ?wall draws a phone lock screen picture of the Rogue Valley (see wallpaper/README.md)
+const WALL = new URLSearchParams(location.search).has('wall');
+
 function getPlace() {
+    if (WALL) return VALLEY;
     try {
         const saved = JSON.parse(localStorage.getItem('almanac-place'));
         if (saved && isFinite(saved.lat) && isFinite(saved.lon)) return saved.name === VALLEY.name ? VALLEY : saved;
@@ -14895,15 +14922,23 @@ function draw() {
     document.body.classList.toggle('night', night > 0.55);
 
     // write the words first, then fit the painting above them (short screens get a squatter valley)
+    document.body.classList.toggle('wall', WALL);
     writeWords(s);
-    const lowerTop = document.querySelector('.lower').getBoundingClientRect().top;
-    const S = Math.min(1, Math.max(0.6, (lowerTop - 24) / (H * 0.7)));
+    // on a lock screen the top of the sky is left bare for the clock, and the painting starts below it
+    const OY = WALL ? Math.round(H * 0.28) : 0;
+    const lowerTop = document.querySelector(WALL ? '.seal' : '.lower').getBoundingClientRect().top;
+    const S = WALL ? (lowerTop - 24 - OY) / (H * 0.7) : Math.min(1, Math.max(0.6, (lowerTop - 24) / (H * 0.7)));
     const HS = H * S;
     const U = Math.min(W, H * 0.62); // sizes of things, so a wide screen doesn't flatten the mountain
 
     const key = W + 'x' + H;
     if (paperKey !== key) { paperTex = makePaper(W, H, Math.min(dpr, 2)); paperKey = key; }
     ctx.drawImage(paperTex, 0, 0, W, H);
+    if (OY) {
+        ctx.fillStyle = ink(0.05 + night * 0.72);
+        ctx.fillRect(0, 0, W, OY);
+        ctx.translate(0, OY);
+    }
 
     const horizonY = HS * 0.615;
 
@@ -14994,7 +15029,7 @@ function draw() {
     // night falls over everything, paper included
     if (night > 0) {
         ctx.fillStyle = `rgba(14,13,12,${night * 0.76})`;
-        ctx.fillRect(0, 0, W, H);
+        ctx.fillRect(0, -OY, W, H + OY);
     }
 
     // the planets: each a small light where it is now, trailing a faint wake that fades behind it
@@ -15067,7 +15102,7 @@ function draw() {
     const top = night > 0.55 ? '#1e1c19' : '#e7e0d1';
     document.querySelector('meta[name="theme-color"]').setAttribute('content', top);
 
-    placeMoonLabel(mx, my, R);
+    placeMoonLabel(mx, my + OY, R);
 }
 
 function placeMoonLabel(mx, my, R) {
@@ -15105,7 +15140,13 @@ function writeWords(s) {
     } else {
         num.textContent = days; num.classList.remove('word');
         num.classList.toggle('long', days >= 100);
-        cap.innerHTML = (days === 1 ? 'day' : 'days') + ' to the<br>' + solName;
+        cap.innerHTML = (days === 1 ? 'day' : 'days') + ' to the' + (WALL ? ' ' : '<br>') + solName;
+    }
+    // the lock screen picture only says when the sun comes and goes, since it's an hour old by the end
+    if (WALL) {
+        const tt = s.today;
+        document.getElementById('sunLine').textContent = tt.allDay ? 'the sun stays up all day' : tt.allNight ? 'no sun today'
+            : 'sunrise ' + clock(tt.rise) + ' · sunset ' + clock(tt.set);
     }
 
     // light
