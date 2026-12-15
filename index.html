@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 81 other American bioregions, from Utqiaġvik and Honolulu to Bar Harbor, Jackson Hole, the Mojave and the bayous. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 90 other American bioregions, from Utqiaġvik and Honolulu to Bar Harbor, Glacier, the Mojave and the bayous. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -3486,7 +3486,7 @@ const REGIONS = [
         ]
     },
     {
-        id: 'arctic', name: 'the Arctic slope', scene: 'arctic', l3: [101, 102, 103],
+        id: 'arctic', name: 'the Arctic slope', scene: 'arctic', l3: [101, 102],
         try: { lat: 71.2906, lon: -156.7887, name: 'Utqiaġvik', label: 'Utqiaġvik, Alaska', tz: 'America/Anchorage' },
         season: [
             ['Polar night: the sun under the horizon all day until late in the month', 'Northern lights', 'Sea ice fast to the shore', 'Arctic foxes along the coast'],
@@ -3708,6 +3708,232 @@ const REGIONS = [
             ['08-15', '04-30', 'Kōlea, Pacific golden plovers, wintering after flying from Alaska'],
             ['11-01', '07-31', 'Mōlī, Laysan albatrosses, nesting on the north shore'],
             ['03-15', '11-15', 'Wedge-tailed shearwaters nesting on the shores']
+        ]
+    },
+    {
+        id: 'hiline', name: 'the glaciated northern plains', scene: 'hiline', l3: [42],
+        try: { lat: 47.5053, lon: -111.3008, name: 'Great Falls', label: 'Great Falls, Montana', tz: 'America/Denver' },
+        season: [
+            ['Chinook winds some weeks, deep cold between them', 'Snow drifted into the coulees', 'Snow buntings on the roadsides', 'Pronghorn bunched on the wind-cleared ridges'],
+            ['Blowing snow across the wheat stubble', 'Rough-legged hawks on the fence posts', 'Calving starting on the ranches', 'Light coming back'],
+            ['Snow geese and tundra swans passing north', 'The first meadowlarks singing', 'Ice going out on the Missouri', 'Mud on the gravel roads'],
+            ['Sharp-tailed grouse dancing on their leks', 'Spring wheat going in', 'Pasqueflowers on the hills', 'Gophers up'],
+            ['Green wheat and yellow fallow in long strips', 'Curlews calling over the grass', 'Pronghorn fawns', 'Ducks on every prairie pothole'],
+            ['Wildflowers on the coulee sides', 'Hail season', 'The longest evenings', 'Pelicans on the reservoirs'],
+            ['Hot dry wind', 'Winter wheat turning gold', 'Grasshoppers in the grass', 'Lightning over the plains'],
+            ['Harvest: combines running into the night', 'Smoke from distant fires some years', 'Grain trucks lining up at the elevators', 'Nighthawks'],
+            ['Stubble and fallow, gold and brown', 'Ducks and geese gathering', 'Cottonwoods yellow along the river', 'Cool nights'],
+            ['Snow geese back by the tens of thousands', 'Pheasant and grouse season', 'The first snow', 'Wind'],
+            ['Ice forming on the potholes', 'Rough-legged hawks back from the Arctic', 'Deer in the coulees', 'Short gray days'],
+            ['Snow and wind', 'Chinooks some weeks', 'The shortest days', 'Stars over the open plain']
+        ],
+        moves: [
+            ['03-10', '04-20', 'Snow geese and tundra swans stopping at the prairie lakes by the tens of thousands on their way north'],
+            ['04-01', '05-15', 'Long-billed curlews and McCown\'s longspurs back on the grass'],
+            ['10-20', '11-30', 'Snow geese and swans passing back south'],
+            ['11-01', '03-31', 'Rough-legged hawks down from the Arctic for the winter'],
+            ['11-01', '04-15', 'Pronghorn moving to wind-blown ground where the snow stays thin']
+        ]
+    },
+    {
+        id: 'northrockies', name: 'the northern Rockies', scene: 'northrockies', l3: [15],
+        try: { lat: 48.2766, lon: -116.5535, name: 'Sandpoint', label: 'Sandpoint, Idaho', tz: 'America/Los_Angeles' },
+        season: [
+            ['Snow deep in the cedar woods', 'Bald eagles on the lake', 'Fog on the water', 'Ski season up high'],
+            ['Long gray days', 'Elk down in the valleys', 'Ravens courting', 'Snow and rain'],
+            ['Tundra swans on the flooded marshes', 'Snow going off the low slopes', 'Pussy willows', 'Varied thrushes singing'],
+            ['Glacier lilies at the snow line', 'Ospreys back on their nests', 'Rivers rising', 'Larches budding pale green'],
+            ['Western tanagers in the pines', 'Runoff: rivers high and brown', 'Morels after the burns', 'Lupine and arrowleaf balsamroot'],
+            ['Huckleberries in flower', 'Fawns', 'The longest evenings', 'Thunderstorms over the ridges'],
+            ['Huckleberries ripe up high', 'Swimming in the lake', 'Beargrass in bloom some years', 'Fire season starting'],
+            ['Huckleberry picking', 'Smoke some years', 'Low rivers', 'Hot afternoons'],
+            ['Elk bugling', 'Cool nights', 'Kokanee turning red', 'The first frost'],
+            ['Larches gold on every mountainside', 'Snow on the peaks', 'Bears fattening before the den', 'Geese passing south'],
+            ['Kokanee spawning on the lake shores', 'Bald eagles gathering to eat them', 'Larches dropping their needles', 'Rain and the first valley snow'],
+            ['Eagles on the bays', 'Snow settling in', 'The shortest days', 'Woodsmoke']
+        ],
+        moves: [
+            ['03-01', '04-10', 'Tundra swans stopping on the lakes and flooded fields on their way north'],
+            ['04-01', '04-30', 'Ospreys back to nest on the pilings and snags along the lake'],
+            ['05-01', '06-15', 'Western tanagers, warblers and flycatchers back from the south'],
+            ['11-01', '12-31', 'Kokanee spawning along the lake shores and in the creeks'],
+            ['11-15', '01-31', 'Bald eagles gathering to feed on the spawned-out kokanee']
+        ]
+    },
+    {
+        id: 'glacier', name: 'the Crown of the Continent', scene: 'glacier', l3: [41],
+        try: { lat: 48.4967, lon: -113.9817, name: 'West Glacier', label: 'West Glacier, Montana', tz: 'America/Denver' },
+        season: [
+            ['Snow over everything', 'Avalanches in the high basins', 'Lynx and snowshoe hare tracks', 'Lakes frozen at the edges'],
+            ['Deep snow', 'Mountain goats on the wind-scoured ledges', 'Ravens over the cliffs', 'Light coming back'],
+            ['Snowplows starting on the high road', 'Golden eagles passing north along the Divide', 'The first melt on the south slopes', 'Elk low in the valleys'],
+            ['Grizzlies coming out of their dens', 'Snow still deep up high', 'Avalanche chutes roaring', 'Rivers starting to rise'],
+            ['Harlequin ducks on the fast creeks', 'Glacier lilies right behind the snow', 'Runoff and waterfalls everywhere', 'Bighorn lambs'],
+            ['The road over the Divide opening', 'Beargrass blooming', 'Wildflowers in the low meadows', 'Mountain goat kids on the cliffs'],
+            ['Alpine meadows in flower', 'Snowfields shrinking', 'Thunderstorms over the peaks', 'Hoary marmots whistling'],
+            ['Huckleberries ripe', 'The glaciers at their smallest', 'Smoke some years', 'Pikas haying'],
+            ['Golden eagles passing south over the ridges', 'Elk bugling', 'Larches turning on the west side', 'The first snow on the peaks'],
+            ['Larches gold', 'Bears looking for den sites', 'The high road closing', 'Snow coming down the mountains'],
+            ['Bighorns in the rut', 'Winter settling in', 'Lakes still and dark', 'Short days'],
+            ['Deep snow', 'Goats on the cliffs', 'The shortest days', 'Stars over the peaks']
+        ],
+        moves: [
+            ['03-01', '04-15', 'Golden eagles passing north along the Continental Divide'],
+            ['04-01', '05-15', 'Grizzly and black bears coming out of their dens'],
+            ['05-01', '06-30', 'Harlequin ducks nesting along the fast creeks after wintering on the Pacific coast'],
+            ['09-01', '10-31', 'Golden eagles passing south along the Divide by the hundreds'],
+            ['10-15', '12-15', 'Bears going into their dens for the winter']
+        ]
+    },
+    {
+        id: 'brooks', name: 'the Brooks Range', scene: 'brooks', l3: [103],
+        try: { lat: 68.1433, lon: -151.7358, name: 'Anaktuvuk Pass', label: 'Anaktuvuk Pass, Alaska', tz: 'America/Anchorage' },
+        season: [
+            ['The sun back for a little while at noon', 'Forty below', 'Ptarmigan in the willows', 'Wolves hunting the valleys'],
+            ['Daylight growing fast', 'Wind and blowing snow', 'Ravens', 'Wolverine tracks'],
+            ['Long bright days on the snow', 'Snow buntings back', 'Cold nights', 'Overflow ice on the rivers'],
+            ['Caribou moving north through the passes', 'Golden eagles back', 'Snow melting on the south slopes', 'Light all evening'],
+            ['Breakup on the rivers', 'Caribou passing north', 'Northern wheatears back from Africa', 'The sun no longer setting'],
+            ['Midnight sun', 'Tundra flowers', 'Mosquitoes', 'Dall sheep lambs on the cliffs'],
+            ['Midnight sun ending', 'Cotton grass on the tundra', 'Blueberries starting', 'Rain and snow up high'],
+            ['Caribou heading back south', 'Berries ripe', 'The first frost', 'Darkness coming back'],
+            ['Caribou passing south through the passes', 'Tundra red and gold', 'The first snow', 'Swans and cranes leaving'],
+            ['Snow staying', 'Rivers freezing', 'Caribou in the valleys', 'Days shortening fast'],
+            ['Dall sheep in the rut', 'Darkness at midday', 'Northern lights', 'Deep cold coming'],
+            ['The sun gone below the peaks', 'Northern lights', 'Forty below', 'Stars all day']
+        ],
+        moves: [
+            ['04-01', '05-31', 'Western Arctic caribou moving north through the passes to their calving grounds'],
+            ['05-15', '08-31', 'Northern wheatears nesting in the rocks after wintering in Africa'],
+            ['06-01', '08-15', 'Arctic warblers and yellow wagtails nesting, after wintering in Asia'],
+            ['08-15', '10-31', 'Caribou passing back south through the mountains toward their winter range'],
+            ['11-01', '12-31', 'Dall sheep in the rut on the high slopes']
+        ]
+    },
+    {
+        id: 'cumberland', name: 'the Cumberland Plateau', scene: 'cumberland', l3: [68],
+        try: { lat: 35.0456, lon: -85.3097, name: 'Chattanooga', label: 'Chattanooga, Tennessee', tz: 'America/New_York' },
+        season: [
+            ['Sandhill cranes in the river fields', 'Bare woods showing the cliffs', 'Ice on the waterfalls some years', 'Gray rainy days'],
+            ['Spring peepers on warm nights', 'Red maples flowering', 'Rain', 'Cranes leaving'],
+            ['Redbuds and dogwoods in the woods', 'Trout lilies and bloodroot', 'The first warm days', 'Waterfalls full'],
+            ['Warblers coming through', 'The woods leafing out', 'Mountain laurel in the gorges', 'Thunderstorms'],
+            ['Rhododendron in the gorges', 'Fireflies', 'Hot humid days', 'Wood thrushes singing'],
+            ['Kudzu climbing over everything', 'Afternoon storms', 'Cicadas', 'Swimming holes'],
+            ['Kudzu in purple bloom', 'Haze over the valley', 'Katydids at night', 'Blackberries'],
+            ['Dog days', 'Ironweed and goldenrod', 'Hummingbirds feeding up', 'Hawks starting south'],
+            ['Broad-winged hawks passing over the ridges', 'Muscadines ripe', 'Cooler nights', 'Monarchs heading south'],
+            ['Color on the mountains', 'Persimmons', 'Leaves on the river', 'Clear blue days'],
+            ['Leaves down', 'Sandhill cranes arriving at the Hiwassee', 'The first frost', 'Long views from the bluffs'],
+            ['Cranes in the fields by the thousands', 'Rain and cold', 'The shortest days', 'Woodsmoke']
+        ],
+        moves: [
+            ['03-15', '05-15', 'Warblers, tanagers and thrushes coming through and settling in the hollows'],
+            ['09-01', '10-15', 'Broad-winged hawks passing south over the ridges in big kettles'],
+            ['09-15', '10-31', 'Monarchs heading south toward Mexico'],
+            ['11-01', '02-28', 'Sandhill cranes gathering by the thousands where the Hiwassee meets the Tennessee River'],
+            ['11-01', '03-15', 'Ducks and bald eagles wintering on the reservoirs']
+        ]
+    },
+    {
+        id: 'loess', name: 'the loess bluffs', scene: 'loess', l3: [74],
+        try: { lat: 31.5604, lon: -91.4032, name: 'Natchez', label: 'Natchez, Mississippi', tz: 'America/Chicago' },
+        season: [
+            ['Ducks and geese over the river', 'Camellias in flower', 'Gray mild days', 'Bald eagles on the sandbars'],
+            ['Japanese magnolias and daffodils', 'Spring peepers', 'Mardi Gras some years', 'Rain'],
+            ['Azaleas and dogwoods', 'Wisteria in the trees', 'The river rising', 'Purple martins back'],
+            ['The river high', 'Warblers coming through', 'Mayhaws in bloom', 'Thunderstorms'],
+            ['Mississippi kites back over the bluffs', 'Magnolias flowering', 'Fireflies', 'Hot humid days'],
+            ['Long hot days', 'Kudzu over the ravines', 'Cicadas', 'Afternoon storms'],
+            ['Heat and haze', 'Crepe myrtles', 'Katydids', 'Figs ripe'],
+            ['The river falling', 'Hummingbirds feeding up', 'Hurricane season', 'Dog days'],
+            ['Hummingbirds and kites heading south', 'Sandbars showing', 'The first cool front', 'Muscadines'],
+            ['Pecans falling', 'Clear dry days', 'Monarchs passing', 'Ducks coming down the river'],
+            ['Cypress turning rust', 'Geese overhead', 'Leaves down in the ravines', 'The first frost'],
+            ['Mild and gray', 'Ducks on the river', 'The shortest days', 'Camellias starting']
+        ],
+        moves: [
+            ['04-25', '09-15', 'Mississippi kites back from South America, hunting insects over the bluffs and fields'],
+            ['03-15', '05-15', 'Warblers and buntings coming up from the Gulf'],
+            ['08-15', '10-10', 'Ruby-throated hummingbirds heading south to cross the Gulf'],
+            ['10-15', '02-28', 'Ducks and geese coming down the Mississippi flyway for the winter'],
+            ['10-01', '11-10', 'Monarchs passing south']
+        ]
+    },
+    {
+        id: 'gulfcoast', name: 'the Gulf coast', scene: 'gulfcoast',
+        match: p => ecoAt(p) === 75 && p.lon < -84.95,
+        try: { lat: 30.4213, lon: -87.2169, name: 'Pensacola', label: 'Pensacola, Florida', tz: 'America/Chicago' },
+        season: [
+            ['Loons and scaup on the bays', 'Cool clear days between the fronts', 'Empty white beaches', 'Brown pelicans diving'],
+            ['Camellias and azaleas', 'Fog on the bays', 'Mardi Gras in Mobile', 'Redfish in the shallows'],
+            ['Spring storms', 'The first warm water', 'Purple martins back', 'Titi in flower in the swamps'],
+            ['Songbirds dropping out of the sky after crossing the Gulf', 'Hummingbirds arriving', 'Magnolias budding', 'Warm days'],
+            ['Loggerhead turtles nesting on the beaches', 'Magnolias in flower', 'Hot sun', 'Least terns on the sand'],
+            ['Hurricane season starting', 'Afternoon thunderstorms', 'Warm Gulf water', 'Sea oats in seed'],
+            ['Heat and humidity', 'Turtle nests on the beach', 'Jellyfish some days', 'Storms'],
+            ['Sea turtles hatching', 'The peak of hurricane season coming', 'Hot nights', 'Shrimp boats out'],
+            ['Hummingbirds gathering before the Gulf crossing', 'Mullet running', 'Hurricanes some years', 'Hawks passing'],
+            ['Monarchs on the dunes, heading for Mexico', 'Dry cool fronts', 'The best weather of the year', 'Mullet season'],
+            ['Loons back on the bays', 'Cooler water', 'Pelicans', 'Short days'],
+            ['Mild and gray', 'Ducks on the bays', 'The shortest days', 'Quiet beaches']
+        ],
+        moves: [
+            ['03-25', '05-10', 'Songbirds landing on the barrier islands after flying across the Gulf from Mexico in one night'],
+            ['05-01', '08-31', 'Loggerhead sea turtles coming ashore at night to nest'],
+            ['07-15', '10-31', 'Baby sea turtles hatching and heading for the water'],
+            ['09-01', '10-20', 'Ruby-throated hummingbirds feeding up on the coast before crossing the Gulf'],
+            ['10-01', '11-10', 'Monarchs on the dunes, heading for Mexico']
+        ]
+    },
+    {
+        id: 'carolinacoast', name: 'the Carolina coastal plain', scene: 'carolinacoast', l3: [63],
+        try: { lat: 34.2257, lon: -77.9447, name: 'Wilmington', label: 'Wilmington, North Carolina', tz: 'America/New_York' },
+        season: [
+            ['Tundra swans and snow geese on the sounds', 'Gray days and nor\'easters', 'Loons offshore', 'Empty beaches'],
+            ['Camellias', 'Ducks on the marshes', 'Cold rain', 'Red-winged blackbirds back'],
+            ['Swans leaving north', 'Ospreys back', 'Yellow jessamine on the fences', 'Spring storms'],
+            ['Dogwoods and azaleas', 'Wisteria in the pines', 'Venus flytraps waking in the bogs', 'Warm days'],
+            ['Shorebirds on the beaches on their way to the Arctic', 'Loggerhead turtles nesting', 'Magnolias', 'Thunderstorms'],
+            ['Venus flytraps in flower', 'Fireflies', 'Hurricane season starting', 'Hot humid days'],
+            ['Heat', 'Turtle nests', 'Afternoon storms', 'Peaches and tomatoes'],
+            ['Sea turtles hatching', 'Hurricane season', 'Hot nights', 'Shrimp boats'],
+            ['Hurricanes some years', 'Monarchs passing on the dunes', 'Mullet running', 'Hawks passing'],
+            ['Clear cool days', 'Red drum in the surf', 'Monarchs', 'Leaves turning in the swamps'],
+            ['Tundra swans arriving', 'Snow geese on the refuges', 'Cypress rust', 'Short days'],
+            ['Swans by the tens of thousands', 'Mild and gray', 'The shortest days', 'Oyster season']
+        ],
+        moves: [
+            ['11-01', '02-28', 'Tundra swans wintering by the tens of thousands on the sounds and lakes, down from the Arctic'],
+            ['04-25', '06-05', 'Red knots and other shorebirds feeding on the beaches on their way to the Arctic'],
+            ['05-01', '08-31', 'Loggerhead sea turtles coming ashore at night to nest'],
+            ['07-15', '10-31', 'Baby sea turtles hatching and heading for the water'],
+            ['09-15', '10-31', 'Monarchs passing south along the dunes']
+        ]
+    },
+    {
+        id: 'interiorplateau', name: 'the Bluegrass and the Nashville Basin', scene: 'interiorplateau', l3: [71],
+        try: { lat: 38.0406, lon: -84.5037, name: 'Lexington', label: 'Lexington, Kentucky', tz: 'America/New_York' },
+        season: [
+            ['Bare oaks over the pastures', 'Horses in winter blankets', 'Gray days', 'Juncos and sparrows in the fence rows'],
+            ['Foals being born', 'Snow some days', 'Sandhill cranes passing north', 'Mud'],
+            ['Daffodils', 'Spring peepers', 'Redbuds starting', 'Grass greening'],
+            ['Redbuds and dogwoods', 'Warblers coming through', 'Wildflowers in the woods', 'Thunderstorms'],
+            ['Bluegrass in bloom: the purple-blue seed heads', 'Fireflies', 'Hay cutting', 'Chimney swifts over town'],
+            ['Tobacco being set out', 'Long warm evenings', 'Cicadas', 'Blackberries'],
+            ['Hot and humid', 'Corn high', 'Katydids at night', 'Storms'],
+            ['Tobacco cut and hung in the barns', 'Dog days', 'Hummingbirds feeding up', 'Goldenrod'],
+            ['Tobacco curing in the barns', 'Monarchs passing', 'Cooler nights', 'Hawks passing'],
+            ['Maples and sumac red', 'Sycamores white along the creeks', 'Frost', 'Sandhill cranes overhead'],
+            ['Leaves down', 'Cranes passing south', 'The first cold', 'Woodsmoke'],
+            ['Gray and cold', 'Snow some years', 'The shortest days', 'Horses steaming in the morning']
+        ],
+        moves: [
+            ['02-10', '03-31', 'Sandhill cranes passing north overhead'],
+            ['04-01', '05-15', 'Warblers and thrushes coming through the woods'],
+            ['04-01', '10-15', 'Chimney swifts back from South America, over the towns'],
+            ['09-01', '10-20', 'Monarchs heading south toward Mexico'],
+            ['10-25', '12-15', 'Sandhill cranes passing south overhead']
         ]
     }
 ];
@@ -5348,13 +5574,12 @@ const LAND = {
     },
     arctic: {
         short: 'Iñupiat land',
-        people: 'Iñupiat along the coast; Nunamiut, the inland people, at Anaktuvuk Pass',
+        people: 'Iñupiat along the coast; Nunamiut, the inland people, in the foothills and the mountains to the south',
         today: 'Iñupiat Community of the Arctic Slope, Native Village of Barrow, Native Village of Kaktovik, Arctic Slope Regional Corporation, among others',
         src: 'North Slope Borough',
         places: [
             { lat: 71.29, lon: -156.79, km: 30, short: 'Iñupiat land', names: [['Utqiaġvik', 'Iñupiaq', 'the town\'s own name, also given as Ukpeaġvik, "place where snowy owls are hunted"']],
-              today: 'Native Village of Barrow, Iñupiat Community of the Arctic Slope' },
-            { lat: 68.14, lon: -151.74, km: 40, short: 'Nunamiut land', people: 'Nunamiut Iñupiat', today: 'Village of Anaktuvuk Pass' }
+              today: 'Native Village of Barrow, Iñupiat Community of the Arctic Slope' }
         ]
     },
     bering: {
@@ -5448,6 +5673,117 @@ const LAND = {
         src: 'Hawaiʻi Place Names (Pukui, Elbert and Mookini)',
         places: [
             { lat: 22.04, lon: -159.77, km: 10, short: 'Polihale', names: [['Polihale', 'Hawaiian', '"house bosom"']] }
+        ]
+    },
+    hiline: {
+        short: 'Blackfeet, A\'aninin and Nakoda land',
+        people: 'Blackfeet (Niitsitapi) on the plains below the mountains; A\'aninin (Gros Ventre) and Nakoda (Assiniboine) along the Milk River; Plains Cree, Chippewa and Lakota, who hunted here too',
+        today: 'Blackfeet Nation; the Fort Belknap Indian Community (A\'aninin and Nakoda); the Chippewa Cree Tribe of Rocky Boy\'s Reservation; the Assiniboine and Sioux Tribes of Fort Peck',
+        note: 'In 1851 the United States set aside all the land north of the Missouri as a shared hunting ground for the Blackfeet, Cree, Assiniboine, Gros Ventre and Sioux.',
+        src: 'Montana Governor\'s Office of Indian Affairs (Fort Belknap; Blackfeet Nation); Lewis and Clark Trail Heritage Foundation (Montana\'s Indian country)',
+        places: [
+            { lat: 48.53, lon: -108.77, km: 60, short: 'A\'aninin and Nakoda land',
+              names: [['A\'aninin', 'A\'aninin', '"people of the white clay", their own name'], ['Nakoda', 'Nakoda', '"the generous ones", their own name']],
+              people: 'A\'aninin (Gros Ventre) and Nakoda (Assiniboine)', today: 'Fort Belknap Indian Community' },
+            { lat: 48.56, lon: -113.02, km: 60, short: 'Blackfeet land',
+              names: [['Niitsitapi', 'Blackfoot', '"the real people", their own name']],
+              people: 'Blackfeet, the Piegan or Pikuni branch', today: 'Blackfeet Nation, whose reservation runs from Glacier\'s east edge to the Canadian line' },
+            { lat: 48.25, lon: -109.79, km: 40, short: 'Chippewa Cree land', people: 'Chippewa (Ojibwe) and Cree families who settled in the Bears Paw Mountains', today: 'Chippewa Cree Tribe of Rocky Boy\'s Reservation, set aside in 1916' }
+        ]
+    },
+    northrockies: {
+        short: 'Ql̓ispé, Schitsu\'umsh and Kootenai land',
+        names: [['Ql̓ispé', 'Salish', 'the Kalispel or Pend d\'Oreille people. The French name Pend d\'Oreille means "something hanging from the ear", for their shell earrings']],
+        people: 'Ql̓ispé (Kalispel or Pend d\'Oreille) along the Pend Oreille, Clark Fork and Flathead rivers; Schitsu\'umsh (Coeur d\'Alene) around Lake Coeur d\'Alene; Kootenai to the north; Spokane on the Spokane River; Séliš (Salish) to the east',
+        today: 'Kalispel Tribe of Indians; Coeur d\'Alene Tribe; Kootenai Tribe of Idaho; Spokane Tribe of Indians; Confederated Salish and Kootenai Tribes of the Flathead Reservation',
+        src: 'Salish Institute (Salish and Kalispel history); Coeur d\'Alene Tribe; Visit Spokane',
+        places: [
+            { lat: 47.68, lon: -116.78, km: 40, short: 'Schitsu\'umsh land',
+              names: [['Schitsu\'umsh', 'Coeur d\'Alene', '"those who were found here", the tribe\'s own name. The French traders\' name, Coeur d\'Alene, means "heart of the awl"']],
+              people: 'Schitsu\'umsh', today: 'Coeur d\'Alene Tribe' },
+            { lat: 47.88, lon: -114.12, km: 35, short: 'Ql̓ispé land',
+              names: [['Čɫq̓étkʷ', 'Salish', '"broad water": Flathead Lake']],
+              people: 'The Pend d\'Oreille band called Sɫq̓etkʷmsčin̓t, "people living along the shore of the broad water"',
+              today: 'Confederated Salish and Kootenai Tribes, whose reservation takes in the south half of the lake' },
+            { lat: 47.66, lon: -117.42, km: 25, short: 'Spokane land',
+              names: [['Spokane', 'Salish', 'often said to mean "children of the sun"; the tribe\'s own pages don\'t give a meaning', true]],
+              people: 'Spokane, a river people who fished at the falls', today: 'Spokane Tribe of Indians' }
+        ]
+    },
+    glacier: {
+        short: 'Blackfeet, Salish and Kootenai land',
+        names: [['Backbone of the World', 'Blackfeet, in English', 'the Blackfeet name for these mountains, as the park service gives it']],
+        people: 'Blackfeet on the prairies along the east side; Salish, Pend d\'Oreille and Kootenai in the forests on the west side',
+        today: 'Blackfeet Nation, whose reservation shares the park\'s east edge; the Confederated Salish and Kootenai Tribes of the Flathead Nation, to the southwest',
+        src: 'National Park Service, Glacier National Park (tribes; history of the east side)'
+    },
+    brooks: {
+        short: 'Nunamiut and Gwich\'in land',
+        people: 'Iñupiat, among them the Nunamiut, the inland people who followed the caribou through the central range; Athabascan peoples on the south side, among them the Gwich\'in',
+        today: 'Village of Anaktuvuk Pass and Arctic Village Council, among others',
+        src: 'National Park Service (Gates of the Arctic; the Nunamiut); North Slope Borough; Wikipedia (Anaktuvuk Pass; Arctic Village)',
+        places: [
+            { lat: 68.14, lon: -151.74, km: 40, short: 'Nunamiut land',
+              names: [['Anaktuvuk', 'Iñupiaq', '"the place of caribou droppings", on the caribou\'s path through the mountains']],
+              people: 'Nunamiut Iñupiat', today: 'Village of Anaktuvuk Pass' },
+            { lat: 68.13, lon: -145.53, km: 40, short: 'Gwich\'in land',
+              names: [['Vashrąįį K\'ǫǫ', 'Gwich\'in', '"creek with steep bank": Arctic Village']],
+              people: 'Neets\'aii Gwich\'in, "those who dwell to the north"', today: 'Arctic Village Council' }
+        ]
+    },
+    cumberland: {
+        short: 'Cherokee and Muscogee land',
+        people: 'Cherokee towns along the Tennessee River and in the valleys of northeast Alabama, among them the Chickamauga towns below Chattanooga; Muscogee (Creek) to the south; Chickasaw to the west; and long before them, Mississippian towns along the river',
+        today: 'Cherokee Nation, the United Keetoowah Band of Cherokee Indians and the Eastern Band of Cherokee Indians; the Muscogee (Creek) Nation and the Chickasaw Nation',
+        note: 'Fort Payne, Alabama, was one of the stockades where Cherokee people were held before they were forced west in 1838.',
+        src: 'Tennessee Encyclopedia (Chattanooga); Encyclopedia of Alabama (Cherokees in Alabama)',
+        places: [
+            { lat: 35.05, lon: -85.31, km: 25, short: 'Cherokee land',
+              names: [['Chado-na-ugsa', 'Cherokee', '"rock that comes to a point", for Lookout Mountain, as the Tennessee Encyclopedia gives it. How it became Chattanooga isn\'t clear', true]] }
+        ]
+    },
+    loess: {
+        short: 'Natchez, Choctaw and Chickasaw land',
+        people: 'The Natchez on the bluffs, in five districts around their Grand Village, joined later by Tunica-speaking refugees; Choctaw to the east; Chickasaw to the north; and before them the mound builders, whose mounds still stand',
+        today: 'Natchez descendants live among the Muscogee (Creek) and Cherokee in Oklahoma and the southern Appalachians; the Choctaw Nation of Oklahoma, the Mississippi Band of Choctaw Indians and the Chickasaw Nation',
+        note: 'The Natchez fought the French in 1729. After the French nearly destroyed them, the survivors took refuge with the Chickasaw, Creek and Cherokee.',
+        src: 'National Park Service (Natchez National Historical Park; Natchez Trace); Mississippi History Now (the Natchez Indians)',
+        places: [
+            { lat: 31.53, lon: -91.39, km: 25, short: 'Natchez land',
+              people: 'The Natchez, whose Great Sun lived at the Grand Village; Emerald Mound, the second-largest ceremonial mound in the country, is near town' }
+        ]
+    },
+    gulfcoast: {
+        short: 'Pensacola, Mobile and Muscogee land',
+        names: [['Panzacola', 'Pensacola', 'reported to mean "long-haired people" or "hair people"; now the name of the bay and the city', true]],
+        people: 'The Pensacola around Pensacola Bay and the Mobile-Tensaw delta; the Mobile (Mauvila) on the Mobile River; the Chatot, close kin of the Pensacola; later the Choctaw to the west and the Muscogee (Creek) to the north and east',
+        today: 'Poarch Band of Creek Indians, at Poarch, Alabama; the Choctaw Nation of Oklahoma and the Mississippi Band of Choctaw Indians; the Muscogee (Creek) Nation',
+        note: 'By the late 1700s most of the Pensacola had joined the Choctaw.',
+        src: 'Poarch Band of Creek Indians; Encyclopedia of Alabama (Mobile); Wikipedia (Pensacola people)'
+    },
+    carolinacoast: {
+        short: 'Carolina Algonquian and Siouan land',
+        people: 'Carolina Algonquian towns on the Outer Banks and the sounds, among them Croatoan, Roanoac and Secotan; Chowanoke on the Chowan River; Tuscarora inland; Waccamaw and the Cape Fear people in the southeast',
+        today: 'Lumbee Tribe of North Carolina, the largest tribe east of the Mississippi; the Waccamaw Siouan Tribe, Coharie Tribe, Meherrin Indian Tribe and Haliwa-Saponi Indian Tribe, recognized by North Carolina; the Tuscarora, most of whom went north to join the Haudenosaunee',
+        src: 'National Park Service (Fort Raleigh: Carolina Algonquian towns); North Carolina Commission of Indian Affairs; East Carolina University land acknowledgment',
+        places: [
+            { lat: 35.25, lon: -75.6, km: 45, short: 'Croatoan land',
+              names: [['Croatoan', 'Carolina Algonquian', 'the island and village at the north end of what is now Hatteras Island']] },
+            { lat: 35.88, lon: -75.66, km: 20, short: 'Roanoac land',
+              names: [['Roanoac', 'Carolina Algonquian', 'the people of Roanoke Island; their town Dasamonguepeuk stood across Croatan Sound']] },
+            { lat: 34.3, lon: -78.55, km: 40, short: 'Waccamaw Siouan land', people: 'Waccamaw, first written of in 1712', today: 'Waccamaw Siouan Tribe, in Columbus and Bladen counties' },
+            { lat: 34.68, lon: -79.19, km: 45, short: 'Lumbee land', today: 'Lumbee Tribe of North Carolina, centered on Robeson County' }
+        ]
+    },
+    interiorplateau: {
+        short: 'Shawnee, Cherokee and Chickasaw land',
+        people: 'Shawnee, who lived here in the 1600s and kept hunting the Bluegrass later; Cherokee and Chickasaw, who pushed them north; the Haudenosaunee, who hunted here without settling. The country between the Ohio and Tennessee rivers was a hunting ground for many nations',
+        today: 'Absentee Shawnee Tribe, Eastern Shawnee Tribe and the Shawnee Tribe; the Cherokee Nation, United Keetoowah Band and Eastern Band of Cherokee Indians; the Chickasaw Nation',
+        note: 'Great Crossing, near Georgetown, Kentucky, is named for where buffalo herds crossed North Elkhorn Creek. The Choctaw Academy there schooled boys from many nations in the 1800s.',
+        src: 'Tennessee Encyclopedia (French Lick); VisitLEX (Indigenous Americans in Kentucky)',
+        places: [
+            { lat: 36.16, lon: -86.78, km: 30, short: 'Shawnee, Cherokee and Chickasaw land',
+              people: 'Hunters came to the salt lick here long before traders did. The Shawnee held it in the 1600s; by 1700 the Cherokee and Chickasaw were pushing them north, and around 1710 a trader turned an empty Shawnee fort at the lick into a storehouse' }
         ]
     },
     ozarks: {
@@ -6942,6 +7278,266 @@ function paintFluke(x, y, s, alpha) {
     ctx.beginPath(); ctx.ellipse(x, y + 0.5, s * 0.5, s * 0.05, 0, 0, 2 * PI); ctx.stroke();
 }
 
+
+function paintStrips(W, yf, alpha, seed, from, to, n, depth) {
+    // strip farming on the high plains: long bands of grain and fallow, laid across the wind
+    const r = rng(seed);
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(from, yf(from) + 0.5);
+    for (let x = from; x <= to; x += 4) ctx.lineTo(x, yf(x) + 0.5);
+    ctx.lineTo(to, yf(to) + depth); ctx.lineTo(from, yf(from) + depth); ctx.closePath(); ctx.clip();
+    const slant = 0.06 + r() * 0.04;
+    for (let k = 0; k < n; k++) {
+        const t0 = k / n, t1 = (k + 1) / n;
+        const y0 = d => depth * Math.pow(t0, 1.5) + d * slant, y1 = d => depth * Math.pow(t1, 1.5) + d * slant;
+        if (k % 2 === 0) {
+            ctx.fillStyle = ink(alpha * (0.45 + r() * 0.15));                // a band of standing grain or stubble
+            ctx.beginPath(); ctx.moveTo(from, yf(from) + y0(0));
+            for (let x = from; x <= to; x += 6) ctx.lineTo(x, yf(x) + y0((x - from) / W * 20));
+            for (let x = to; x >= from; x -= 6) ctx.lineTo(x, yf(x) + y1((x - from) / W * 20));
+            ctx.closePath(); ctx.fill();
+        } else {
+            ctx.strokeStyle = ink(alpha * 0.4); ctx.lineWidth = 0.5;         // the fallow strip, a thin line of tilled dirt
+            ctx.beginPath();
+            for (let x = from; x <= to; x += 6) ctx[x === from ? 'moveTo' : 'lineTo'](x, yf(x) + (y0((x - from) / W * 20) + y1((x - from) / W * 20)) / 2);
+            ctx.stroke();
+        }
+    }
+    ctx.restore();
+}
+function paintGlacier(yf, x0, x1, drop, alpha, seed) {
+    // a small glacier lying in a cirque under the ridge: bare white ice with a few crevasses
+    const r = rng(seed), cx = (x0 + x1) / 2, half = (x1 - x0) / 2;
+    const arc = x => Math.sqrt(Math.max(0, 1 - Math.pow((x - cx) / half, 2)));
+    const topY = x => yf(x) + 1.2;
+    const bottom = x => yf(x) + 1.2 + drop * arc(x) * (0.85 + 0.15 * Math.sin(x * 0.4 + seed));
+    ctx.fillStyle = paper(0.92);
+    ctx.beginPath(); ctx.moveTo(x0, topY(x0));
+    for (let x = x0; x <= x1; x += 1.5) ctx.lineTo(x, topY(x));
+    for (let x = x1; x >= x0; x -= 1.5) ctx.lineTo(x, bottom(x));
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = ink(alpha * 0.35); ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    for (let x = x0; x <= x1; x += 1.5) ctx[x === x0 ? 'moveTo' : 'lineTo'](x, bottom(x));
+    ctx.stroke();
+    ctx.strokeStyle = ink(alpha * 0.22);
+    for (let k = 0; k < 4; k++) {                                       // crevasses across the tongue
+        const x = cx + (r() - 0.5) * half * 1.1, top = topY(x) + 1, bot = bottom(x) - 1;
+        if (bot - top < 3) continue;
+        const y = top + (bot - top) * (0.4 + r() * 0.4), w = half * (0.15 + r() * 0.2);
+        ctx.beginPath(); ctx.moveTo(x - w, y - 0.6); ctx.quadraticCurveTo(x, y + 0.8, x + w, y - 0.6); ctx.stroke();
+    }
+}
+function paintGoat(x, y, s, alpha, flip = false, kind = 'goat') {
+    // a white mountain animal: a mountain goat (short black horns, a beard) or a Dall sheep (curled horns)
+    ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1);
+    const line = ink(alpha * 0.75);
+    ctx.fillStyle = paper(0.95); ctx.strokeStyle = line; ctx.lineWidth = Math.max(0.5, s * 0.03);
+    ctx.beginPath();
+    if (kind === 'goat') {                                              // the goat's high shoulder hump
+        ctx.moveTo(-s * 0.32, -s * 0.42);
+        ctx.quadraticCurveTo(-s * 0.2, -s * 0.56, s * 0.08, -s * 0.66);
+        ctx.quadraticCurveTo(s * 0.22, -s * 0.62, s * 0.26, -s * 0.48);
+        ctx.lineTo(s * 0.2, -s * 0.3);
+        ctx.quadraticCurveTo(-s * 0.05, -s * 0.26, -s * 0.3, -s * 0.3);
+    } else {
+        ctx.moveTo(-s * 0.32, -s * 0.46);
+        ctx.quadraticCurveTo(-s * 0.05, -s * 0.58, s * 0.24, -s * 0.52);
+        ctx.lineTo(s * 0.24, -s * 0.36);
+        ctx.quadraticCurveTo(-s * 0.05, -s * 0.3, -s * 0.3, -s * 0.34);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath();                                                    // legs
+    for (const lx of [-s * 0.24, -s * 0.16, s * 0.1, s * 0.18]) { ctx.moveTo(lx, -s * 0.32); ctx.lineTo(lx + s * 0.01, 0); }
+    ctx.stroke();
+    ctx.fillStyle = paper(0.95);                                         // head
+    ctx.beginPath(); ctx.ellipse(s * 0.34, -s * 0.6, s * 0.1, s * 0.055, 0.5, 0, 2 * PI); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = line; ctx.lineWidth = Math.max(0.5, s * 0.04);
+    ctx.beginPath();
+    if (kind === 'goat') {
+        ctx.moveTo(s * 0.3, -s * 0.66); ctx.quadraticCurveTo(s * 0.27, -s * 0.78, s * 0.24, -s * 0.82);   // short black horns
+        ctx.moveTo(s * 0.4, -s * 0.54); ctx.lineTo(s * 0.38, -s * 0.46);                                // the beard
+        ctx.stroke();
+    } else {
+        ctx.arc(s * 0.27, -s * 0.66, s * 0.08, -PI * 0.9, PI * 0.5);   // a curl of amber horn, drawn thin
+        ctx.stroke();
+    }
+    ctx.restore();
+}
+function paintLarch(W, yf, alpha, size, seed, from, to, gap, season) {
+    // western larch: a tall thin spire with sparse tufts; gold and pale in October, bare in winter
+    const r = rng(seed);
+    for (let x = from; x < to; x += size / gap * (0.7 + r() * 0.8)) {
+        const h = size * (0.7 + r() * 0.5), y = yf(x) + 1;
+        ctx.strokeStyle = ink(alpha * 0.6); ctx.lineWidth = Math.max(0.5, h * 0.025);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (r() - 0.5) * 0.6, y - h); ctx.stroke();
+        const tiers = 7;
+        for (let k = 1; k <= tiers; k++) {
+            const ty = y - h * (0.18 + 0.8 * k / tiers), w = h * 0.16 * (1 - k / tiers * 0.85);
+            if (season === 'bare') {
+                ctx.strokeStyle = ink(alpha * 0.5); ctx.lineWidth = 0.6;
+                ctx.beginPath(); ctx.moveTo(x - w * 1.3, ty + w * 0.7); ctx.quadraticCurveTo(x - w * 0.5, ty - w * 0.1, x, ty); ctx.quadraticCurveTo(x + w * 0.5, ty - w * 0.1, x + w * 1.3, ty + w * 0.7); ctx.stroke();
+                ctx.fillStyle = ink(alpha * 0.3);
+                for (let d = 0; d < 4; d++) { ctx.beginPath(); ctx.arc(x + (r() - 0.5) * w * 2.2, ty + r() * w * 0.5, 0.5, 0, 2 * PI); ctx.fill(); }
+            } else {
+                ctx.fillStyle = season === 'gold' ? paper(0.75) : ink(alpha * (0.4 + r() * 0.2));
+                for (let d = 0; d < 3; d++) { ctx.beginPath(); ctx.ellipse(x + (r() - 0.5) * w * 2, ty + (r() - 0.5) * w * 0.5, w * 0.45, w * 0.22, 0, 0, 2 * PI); ctx.fill(); }
+                if (season === 'gold') {
+                    ctx.strokeStyle = ink(alpha * 0.35); ctx.lineWidth = 0.4;
+                    ctx.beginPath(); ctx.ellipse(x, ty, w * 0.9, w * 0.3, 0, 0, 2 * PI); ctx.stroke();
+                }
+            }
+        }
+    }
+}
+function paintKudzu(W, yf, alpha, seed, from, to, size) {
+    // kudzu: vines heaped over the trees and poles in soft lumpy mounds that hang down at the edges like a sheet
+    const r = rng(seed);
+    for (let x = from; x < to;) {
+        const w = size * (0.7 + r() * 0.8), h = size * (0.55 + r() * 0.6), y = yf(x + w / 2) + 1;
+        ctx.fillStyle = ink(alpha * (0.62 + r() * 0.15));
+        ctx.beginPath();
+        ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w * 0.9, y - h * 0.5); ctx.lineTo(x + w * 0.1, y - h * 0.5); ctx.closePath();
+        for (let k = 0; k < 9; k++) {                                      // a crown of lumps, one ink wash
+            const u = k / 8, cx = x + w * (0.08 + u * 0.84), top = h * (0.55 + 0.45 * Math.sin(u * PI)) * (0.85 + r() * 0.3);
+            const rad = w * (0.1 + r() * 0.05);
+            ctx.moveTo(cx + rad, y - top + rad); ctx.arc(cx, y - top + rad, rad, 0, 2 * PI);
+            ctx.moveTo(cx + rad * 1.1, y - top * 0.55); ctx.arc(cx, y - top * 0.55, rad * 1.1, 0, 2 * PI);
+        }
+        ctx.fill();
+        ctx.strokeStyle = ink(alpha * 0.55); ctx.lineWidth = 0.5;             // vines trailing down off the edges
+        ctx.beginPath();
+        for (let k = 0; k < 5; k++) { const vx = x + (r() < 0.5 ? r() * w * 0.15 : w * (0.85 + r() * 0.15)), vy = y - h * (0.3 + r() * 0.4); ctx.moveTo(vx, vy); ctx.quadraticCurveTo(vx + (r() - 0.5) * 4, vy + h * 0.2, vx + (r() - 0.5) * 3, y); }
+        ctx.stroke();
+        ctx.fillStyle = paper(0.3);                                          // big leaves catching the light
+        for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.ellipse(x + w * (0.12 + r() * 0.76), y - h * (0.5 + r() * 0.45), 0.8 + r() * 1.1, 0.5, r() * 2, 0, 2 * PI); ctx.fill(); }
+        x += w * (0.7 + r() * 0.3);
+    }
+}
+function paintSeaOats(W, yf, alpha, seed, from, to, count, size) {
+    // sea oats on the dunes: tall stems with nodding heads of flat seeds
+    const r = rng(seed);
+    ctx.lineCap = 'round';
+    for (let k = 0; k < count; k++) {
+        const x = from + r() * (to - from), y = yf(x) + 1, h = size * (0.6 + r() * 0.6), lean = (r() - 0.3) * h * 0.25;
+        ctx.strokeStyle = ink(alpha * (0.45 + r() * 0.2)); ctx.lineWidth = 0.5;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + lean * 0.3, y - h * 0.6, x + lean, y - h); ctx.stroke();
+        for (let b = 0; b < 3; b++) {                                       // leaves curling out at the base
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + (b - 1) * h * 0.25, y - h * 0.3, x + (b - 1) * h * 0.4, y - h * 0.15); ctx.stroke();
+        }
+        ctx.fillStyle = ink(alpha * 0.5);
+        for (let s = 0; s < 5; s++) {                                       // the drooping panicle
+            const t = s / 4, sx = x + lean + t * h * 0.16, sy = y - h + t * h * 0.22;
+            ctx.beginPath(); ctx.ellipse(sx, sy, 0.6 + size * 0.012, 1.1 + size * 0.02, 0.4, 0, 2 * PI); ctx.fill();
+        }
+    }
+}
+function paintPier(x0, x1, deck, sea, alpha, seed) {
+    // a long fishing pier on pilings, running out past the breakers
+    const r = rng(seed);
+    ctx.strokeStyle = ink(alpha * 0.7); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x0, deck); ctx.lineTo(x1, deck); ctx.stroke();
+    ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.moveTo(x0, deck - 2); ctx.lineTo(x1, deck - 2); ctx.stroke();   // the rail
+    const gap = Math.max(3, (x1 - x0) / 22);
+    for (let x = x0; x <= x1 + 0.1; x += gap) {
+        ctx.strokeStyle = ink(alpha * 0.55); ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.moveTo(x, deck); ctx.lineTo(x, sea + 1 + r()); ctx.stroke();
+        ctx.lineWidth = 0.4; ctx.beginPath(); ctx.moveTo(x, deck - 2); ctx.lineTo(x, deck); ctx.stroke();
+    }
+    ctx.strokeStyle = ink(alpha * 0.25); ctx.lineWidth = 0.4;              // crossbracing
+    ctx.beginPath();
+    for (let x = x0; x < x1; x += gap) { ctx.moveTo(x, deck + 1); ctx.lineTo(x + gap, (deck + sea) / 2); }
+    ctx.stroke();
+    ctx.fillStyle = ink(alpha * 0.7);                                      // the shelter at the end
+    ctx.fillRect(x1 - gap * 1.6, deck - 5, gap * 1.4, 3);
+    ctx.beginPath(); ctx.moveTo(x1 - gap * 1.9, deck - 5); ctx.lineTo(x1 - gap * 0.9, deck - 7.5); ctx.lineTo(x1 + gap * 0.1, deck - 5); ctx.fill();
+}
+function paintLighthouse(x, y, h, alpha, kind = 'spiral', night = 0) {
+    // a brick lighthouse: Hatteras's black-and-white spiral, or a tower dark at the top
+    const wb = h * 0.13, wt = h * 0.085;
+    const side = (t, s) => x + s * (wb + (wt - wb) * t) / 2;
+    ctx.fillStyle = paper(0.95);
+    ctx.beginPath(); ctx.moveTo(side(0, -1), y); ctx.lineTo(side(1, -1), y - h); ctx.lineTo(side(1, 1), y - h); ctx.lineTo(side(0, 1), y); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = ink(alpha * 0.85);
+    if (kind === 'spiral') {
+        for (let k = -1; k < 6; k++) {                                     // diagonal bands wrapping the tower
+            const y0 = y - h * k / 4.5;
+            ctx.beginPath(); ctx.moveTo(x - wb, y0); ctx.lineTo(x + wb, y0 - h * 0.12); ctx.lineTo(x + wb, y0 - h * 0.23); ctx.lineTo(x - wb, y0 - h * 0.11); ctx.closePath(); ctx.fill();
+        }
+    } else {
+        ctx.fillRect(x - wb, y - h, wb * 2, h * 0.45);
+    }
+    ctx.restore();
+    ctx.strokeStyle = ink(alpha * 0.7); ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.moveTo(side(0, -1), y); ctx.lineTo(side(1, -1), y - h); ctx.moveTo(side(0, 1), y); ctx.lineTo(side(1, 1), y - h); ctx.stroke();
+    ctx.fillStyle = ink(alpha * 0.85);                                     // gallery, lantern and cap
+    ctx.fillRect(x - wt * 0.75, y - h - 1.2, wt * 1.5, 1.2);
+    ctx.strokeRect(x - wt * 0.35, y - h - h * 0.08, wt * 0.7, h * 0.07);
+    ctx.beginPath(); ctx.moveTo(x - wt * 0.45, y - h - h * 0.08); ctx.lineTo(x, y - h - h * 0.13); ctx.lineTo(x + wt * 0.45, y - h - h * 0.08); ctx.fill();
+    if (night > 0.5) {                                                    // the light, and a faint sweep of beam
+        ctx.fillStyle = paper(0.9); ctx.beginPath(); ctx.arc(x, y - h - h * 0.045, h * 0.03, 0, 2 * PI); ctx.fill();
+        const g = ctx.createLinearGradient(x, 0, x + h * 1.6, 0);
+        g.addColorStop(0, paper(0.35)); g.addColorStop(1, paper(0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(x, y - h - h * 0.045); ctx.lineTo(x + h * 1.6, y - h - h * 0.2); ctx.lineTo(x + h * 1.6, y - h + h * 0.1); ctx.closePath(); ctx.fill();
+    }
+}
+function paintPlankFence(W, yf, alpha, from, to, drop, h) {
+    // a four-board horse fence following the ground
+    const step = h * 1.6;
+    ctx.strokeStyle = ink(alpha * 0.7); ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    for (let x = from; x <= to; x += step) { const y = yf(x) + drop; ctx.moveTo(x, y + 0.5); ctx.lineTo(x, y - h * 1.05); }
+    ctx.stroke();
+    ctx.lineWidth = 0.55;
+    for (let b = 0; b < 4; b++) {
+        ctx.strokeStyle = ink(alpha * (0.55 - b * 0.05));
+        ctx.beginPath();
+        for (let x = from; x <= to; x += 4) { const y = yf(x) + drop - h * (0.2 + b * 0.26); ctx[x === from ? 'moveTo' : 'lineTo'](x, y); }
+        ctx.stroke();
+    }
+}
+function paintHorse(x, y, s, alpha, flip = false, grazing = false) {
+    ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1);
+    const c = ink(alpha * 0.8);
+    ctx.fillStyle = c; ctx.strokeStyle = c;
+    ctx.beginPath();                                                     // a long barrel and round rump
+    ctx.moveTo(-s * 0.34, -s * 0.5);
+    ctx.quadraticCurveTo(-s * 0.36, -s * 0.66, -s * 0.2, -s * 0.66);
+    ctx.quadraticCurveTo(s * 0.02, -s * 0.62, s * 0.22, -s * 0.66);
+    ctx.quadraticCurveTo(s * 0.32, -s * 0.62, s * 0.3, -s * 0.48);
+    ctx.quadraticCurveTo(s * 0.04, -s * 0.4, -s * 0.3, -s * 0.44);
+    ctx.closePath(); ctx.fill();
+    ctx.lineWidth = Math.max(0.8, s * 0.06); ctx.lineCap = 'round';     // legs
+    ctx.beginPath();
+    for (const [lx, d] of [[-s * 0.28, 0.02], [-s * 0.2, -0.03], [s * 0.18, 0.03], [s * 0.25, -0.02]]) { ctx.moveTo(lx, -s * 0.48); ctx.lineTo(lx + s * d, 0); }
+    ctx.stroke();
+    ctx.lineWidth = s * 0.14;                                            // neck and head
+    ctx.beginPath();
+    if (grazing) { ctx.moveTo(s * 0.24, -s * 0.6); ctx.quadraticCurveTo(s * 0.4, -s * 0.5, s * 0.44, -s * 0.18); }
+    else { ctx.moveTo(s * 0.22, -s * 0.62); ctx.quadraticCurveTo(s * 0.3, -s * 0.84, s * 0.38, -s * 0.92); }
+    ctx.stroke();
+    ctx.beginPath();
+    if (grazing) ctx.ellipse(s * 0.46, -s * 0.1, s * 0.05, s * 0.1, -0.2, 0, 2 * PI);
+    else ctx.ellipse(s * 0.46, -s * 0.86, s * 0.12, s * 0.05, 0.6, 0, 2 * PI);
+    ctx.fill();
+    ctx.lineWidth = Math.max(0.5, s * 0.03);                             // the tail
+    ctx.beginPath(); ctx.moveTo(-s * 0.34, -s * 0.6); ctx.quadraticCurveTo(-s * 0.44, -s * 0.46, -s * 0.4, -s * 0.24); ctx.stroke();
+    ctx.restore();
+}
+function paintTobaccoBarn(x, y, s, alpha) {
+    // a tall black tobacco barn, its side boards hinged open for air
+    const w = s * 1.3, h = s * 0.6, roof = s * 0.4;
+    ctx.fillStyle = ink(alpha * 0.85);
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - h); ctx.lineTo(x + w * 0.5, y - h - roof); ctx.lineTo(x + w, y - h); ctx.lineTo(x + w, y); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = paper(0.55);                                          // vent boards standing open
+    for (let k = 1; k < 9; k += 2) ctx.fillRect(x + w * k / 9, y - h * 0.9, w * 0.025, h * 0.75);
+    ctx.fillRect(x + w * 0.4, y - h * 0.5, w * 0.2, h * 0.5);              // the big door
+    ctx.strokeStyle = ink(alpha * 0.5); ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.moveTo(x - w * 0.04, y - h + 0.5); ctx.lineTo(x + w * 0.5, y - h - roof - 0.8); ctx.lineTo(x + w * 1.04, y - h + 0.5); ctx.stroke();
+}
 
 function paintLayer(L, W, H, night) {
     const a = L.alpha[0] + night * L.alpha[1];
@@ -8826,6 +9422,201 @@ const SCENES = {
         };
     },
 
+    hiline({ W, HS, U, now }) {
+        const far = noise1D(2901, 5), mid = noise1D(2902, 4), near = noise1D(2903, 3);
+        const m = parts(now).m;
+        const front = [[0.04, 0.1, 0.03], [0.16, 0.08, 0.036], [0.26, 0.1, 0.026]];
+        const farY = x => HS * 0.61 + far(x / W * 3) * HS * 0.002 - rangeH(x, front, W, U, HS, far, 1.2) * smooth(W * 0.36, W * 0.3, x)
+            - butteH(x, W * 0.7, W * 0.05, HS * 0.02) - HS * 0.008 * bump(x, W * 0.86, W * 0.08);
+        const winter = [11, 0, 1, 2].includes(m);
+        const snow = snowCaps(farY, front, W, U, HS, winter ? 1 : [3, 10].includes(m) ? 0.6 : [4, 9].includes(m) ? 0.35 : 0.15, 2905);
+        const midY = x => HS * 0.628 + mid(x / W * 2) * HS * 0.004;
+        const nearY = x => HS * 0.668 + near(x / W * 2) * HS * 0.006;
+        return {
+            back: [{ y: farY, depth: HS * 0.05, alpha: [0.15, 0.15], seed: 2907, snow }],
+            front: [{ y: midY, depth: HS * 0.04, alpha: [0.24, 0.2], seed: 2909,
+                      extra: (a) => { paintStrips(W, midY, winter ? a * 0.4 : a, 2911, -10, W + 10, 9, HS * 0.034); paintFarm(W * 0.24, midY(W * 0.24) + HS * 0.006, HS * 0.016, a, 2913); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.42, 0.22], seed: 2915, grass: winter ? null : { from: -10, to: W + 10 },
+                      extra: (a) => {
+                          paintElevator(W * 0.78, midY(W * 0.78) + HS * 0.004, HS * 0.04, a * 0.8, 3);
+                          if (!winter) { paintPronghorn(W * 0.3, nearY(W * 0.3), HS * 0.028, a); paintPronghorn(W * 0.36, nearY(W * 0.36) + 1, HS * 0.024, a, true); }
+                      } }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
+    northrockies({ W, HS, U, now }) {
+        const far = noise1D(2921, 5), near = noise1D(2923, 3);
+        const m = parts(now).m;
+        const hills = [[0.1, 0.24, 0.05], [0.34, 0.2, 0.062], [0.56, 0.22, 0.05], [0.82, 0.26, 0.068]];
+        const farY = x => HS * 0.6 + far(x / W * 3) * HS * 0.004 - rangeH(x, hills, W, U, HS, far, 0.6);
+        const snow = snowCaps(farY, hills, W, U, HS, [11, 0, 1, 2].includes(m) ? 0.85 : [3, 10].includes(m) ? 0.4 : [4, 9].includes(m) ? 0.15 : 0, 2925);
+        const lakeY = HS * 0.632;
+        const nearY = x => HS * 0.672 + near(x / W * 2) * HS * 0.008 - HS * 0.02 * smooth(W * 0.6, W * 0.85, x);
+        const larch = m === 9 ? 'gold' : [10, 11, 0, 1, 2, 3].includes(m) ? 'bare' : 'green';
+        return {
+            back: [{ y: farY, depth: HS * 0.06, alpha: [0.2, 0.17], seed: 2927, snow, firs: { size: HS * 0.014, gap: 2.4, from: -10, to: W + 10 } }],
+            front: [{ y: () => lakeY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2929,
+                      water: { y: lakeY, shore: nearY, from: -4, to: W + 4, clear: 0.55, foam: false, strokes: 50 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 2931, grass: { from: W * 0.1, to: W * 0.55 },
+                      firs: [{ size: HS * 0.06, gap: 6, from: -10, to: W * 0.1 }, { size: HS * 0.07, gap: 6, from: W * 0.84, to: W + 10 }],
+                      extra: (a) => paintLarch(W, nearY, a, HS * 0.07, 2933, W * 0.58, W * 0.84, 4, larch) }],
+            ridgeTop: x => Math.min(lakeY, nearY(x))
+        };
+    },
+    glacier({ W, HS, U, now }) {
+        const far = noise1D(2941, 5), mid = noise1D(2942, 4), near = noise1D(2943, 3);
+        const m = parts(now).m;
+        const peaks = [[0.08, 0.12, 0.085], [0.24, 0.1, 0.115], [0.4, 0.12, 0.095], [0.58, 0.1, 0.125], [0.76, 0.12, 0.105], [0.93, 0.1, 0.085]];
+        const farY = x => HS * 0.588 + far(x / W * 3) * HS * 0.004 - rangeH(x, peaks, W, U, HS, far, 3.6, HS * 0.045);
+        const summer = m >= 6 && m <= 8;
+        const snow = snowCaps(farY, peaks, W, U, HS, summer ? 0.22 : [5, 9].includes(m) ? 0.5 : 0.9, 2945);
+        const midY = x => HS * 0.616 + mid(x / W * 3) * HS * 0.006 - HS * 0.03 * bump(x, W * 0.1, W * 0.16) - HS * 0.026 * bump(x, W * 0.92, W * 0.14);
+        const lakeY = HS * 0.634;
+        const nearY = x => HS * 0.672 + near(x / W * 2) * HS * 0.008 - HS * 0.022 * bump(x, W * 0.14, W * 0.16);
+        return {
+            back: [{ y: farY, depth: HS * 0.14, alpha: [0.2, 0.17], seed: 2947, snow,
+                     extra: (a) => { if (summer || [5, 9].includes(m)) { paintGlacier(farY, W * 0.45, W * 0.53, HS * 0.022, a, 2949); paintGlacier(farY, W * 0.29, W * 0.36, HS * 0.016, a, 2951); } } }],
+            front: [{ y: midY, depth: HS * 0.05, alpha: [0.3, 0.2], seed: 2953, firs: { size: HS * 0.022, gap: 2.6, from: -10, to: W + 10 } },
+                    { y: () => lakeY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2955,
+                      water: { y: lakeY, shore: nearY, from: -4, to: W + 4, clear: 0.6, foam: false, strokes: 40 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 2957,
+                      firs: [{ size: HS * 0.07, gap: 6, from: W * 0.26, to: W * 0.34 }, { size: HS * 0.075, gap: 6, from: W * 0.8, to: W + 10 }],
+                      extra: (a) => paintGoat(W * 0.14, nearY(W * 0.14) - 0.5, HS * 0.032, a) }],
+            ridgeTop: x => Math.min(midY(x), lakeY, nearY(x))
+        };
+    },
+    brooks({ W, HS, U, now }) {
+        const far = noise1D(2961, 5), mid = noise1D(2962, 4), near = noise1D(2963, 3);
+        const m = parts(now).m;
+        const peaks = [[0.06, 0.12, 0.09], [0.2, 0.1, 0.11], [0.33, 0.1, 0.07], [0.68, 0.1, 0.075], [0.82, 0.1, 0.11], [0.95, 0.1, 0.09]];
+        const farY = x => HS * 0.6 + far(x / W * 3) * HS * 0.003 - rangeH(x, peaks, W, U, HS, far, 3.4, HS * 0.012);
+        const snow = snowCaps(farY, peaks, W, U, HS, [6, 7].includes(m) ? 0.2 : [5, 8].includes(m) ? 0.55 : 1, 2965);
+        const sideY = x => HS * 0.63 + mid(x / W * 3) * HS * 0.004 - HS * 0.05 * smooth(W * 0.22, 0, x) - HS * 0.044 * smooth(W * 0.78, W, x);
+        const nearY = x => HS * 0.668 + near(x / W * 2) * HS * 0.006;
+        const thaw = m >= 5 && m <= 8, migrate = [3, 4, 6, 7, 8, 9].includes(m);
+        return {
+            back: [{ y: farY, depth: HS * 0.12, alpha: [0.19, 0.17], seed: 2967, snow }],
+            front: [{ y: sideY, depth: HS * 0.05, alpha: [0.28, 0.2], seed: 2969,
+                      extra: (a) => {
+                          if (thaw) paintBraided(W, x => sideY(x) + HS * 0.004, a * 0.7, 2971, W * 0.26, W * 0.74, HS * 0.016);
+                          paintGoat(W * 0.88, sideY(W * 0.88) - 0.5, HS * 0.026, a, true, 'sheep');
+                      } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.4, 0.22], seed: 2973, grass: thaw ? { from: -10, to: W + 10 } : null,
+                      extra: (a) => {
+                          if (thaw) paintPotholes(W, x => nearY(x) + HS * 0.006, a, 2975, W * 0.6, W + 10, 8, HS * 0.03);
+                          if (migrate) { paintCaribou(W * 0.3, nearY(W * 0.3) - 0.5, HS * 0.034, a); paintCaribou(W * 0.38, nearY(W * 0.38), HS * 0.03, a); paintCaribou(W * 0.45, nearY(W * 0.45) + 0.5, HS * 0.026, a); }
+                      } }],
+            ridgeTop: x => Math.min(sideY(x), nearY(x))
+        };
+    },
+    cumberland({ W, HS, U, now }) {
+        const far = noise1D(2981, 5), near = noise1D(2983, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.616 + far(x / W * 3) * HS * 0.003
+            - mesaH(x, W * 0.2, W * 0.26, HS * 0.05) - mesaH(x, W * 0.86, W * 0.2, HS * 0.034);    // Lookout Mountain and Signal Mountain
+        const riverY = HS * 0.636;
+        const nearY = x => HS * 0.672 + near(x / W * 2) * HS * 0.008 - HS * 0.02 * smooth(W * 0.55, W * 0.8, x);
+        const leafy = m >= 4 && m <= 9, kudzu = m >= 5 && m <= 9;
+        return {
+            back: [{ y: farY, depth: HS * 0.07, alpha: [0.2, 0.17], seed: 2985, grove: leafy ? { size: HS * 0.014, from: -10, to: W + 10, gap: 4 } : null,
+                     extra: (a) => { if (!leafy) paintBare(W, farY, a, HS * 0.014, 2987, -10, W + 10, 3); paintBluff(W * 0.05, W * 0.3, farY(W * 0.2) + 1, HS * 0.012, a, 2989); } }],
+            front: [{ y: () => riverY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 2991,
+                      water: { y: riverY, shore: nearY, from: -4, to: W + 4, clear: 0.5, foam: false, strokes: 40 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 2993, grass: { from: -10, to: W * 0.5 },
+                      extra: (a) => {
+                          if (kudzu) paintKudzu(W, nearY, a, 2995, W * 0.56, W + 10, HS * 0.07);
+                          else if (leafy) paintGrove(W, nearY, a, HS * 0.07, 2995, W * 0.56, W + 10, 'round', 20);
+                          else paintBare(W, nearY, a, HS * 0.08, 2995, W * 0.56, W + 10, 18);
+                      } }],
+            ridgeTop: x => Math.min(riverY, nearY(x))
+        };
+    },
+    loess({ W, HS, U, now }) {
+        const far = noise1D(3001, 4), near = noise1D(3003, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.622 + far(x / W * 3) * HS * 0.002;
+        const riverY = HS * 0.63;
+        const nearY = x => HS * 0.668 + near(x / W * 2) * HS * 0.006 - HS * 0.05 * smooth(W * 0.5, W * 0.62, x) + HS * 0.004 * smooth(W * 0.85, W, x);
+        const leafy = m >= 3 && m <= 10, kudzu = m >= 5 && m <= 9;
+        return {
+            back: [{ y: farY, depth: HS * 0.02, alpha: [0.16, 0.15], seed: 3005, grove: { size: HS * 0.012, from: -10, to: W + 10, gap: 6 } }],
+            front: [{ y: () => riverY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 3007,
+                      water: { y: riverY, shore: nearY, from: -4, to: W + 4, clear: 0.45, foam: false, strokes: 70 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 3009,
+                      extra: (a) => {
+                          paintBluff(W * 0.6, W * 0.98, nearY(W * 0.7) + 2, HS * 0.04, a, 3011);
+                          paintLiveOaks(W, nearY, a, HS * 0.09, 3013, [W * 0.66, W * 0.9], true);
+                          if (kudzu) paintKudzu(W, nearY, a, 3015, W * 0.52, W * 0.62, HS * 0.05);
+                          else if (!leafy) paintBare(W, nearY, a, HS * 0.06, 3015, W * 0.52, W * 0.62, 12);
+                          paintMound(W * 0.95, nearY(W * 0.95) + 1, HS * 0.06, HS * 0.016, a);
+                      } }],
+            ridgeTop: x => Math.min(riverY, nearY(x))
+        };
+    },
+    gulfcoast({ W, HS, U, now }) {
+        const far = noise1D(3021, 4), near = noise1D(3023, 3);
+        const seaY = HS * 0.614;
+        const nearY = x => HS * 0.664 + near(x / W * 2) * HS * 0.004 - HS * 0.016 * bump(x, W * 0.62, W * 0.12) - HS * 0.02 * bump(x, W * 0.86, W * 0.14) - HS * 0.01 * bump(x, W * 0.08, W * 0.1);
+        return {
+            back: [],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 3025,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.15, foam: true, strokes: 80 },
+                      extra: (a) => paintPier(W * 0.16, W * 0.44, seaY + HS * 0.016, seaY + HS * 0.026, a, 3027) },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.16, 0.24], seed: 3029,
+                      extra: (a) => {
+                          paintSeaOats(W, nearY, a * 2.6, 3031, W * 0.5, W * 0.98, 40, HS * 0.04);
+                          paintPalmetto(W, nearY, a * 2.6, HS * 0.03, 3033, W * 0.9, W + 10, 3);
+                      } }],
+            ridgeTop: x => Math.min(seaY, nearY(x))
+        };
+    },
+    carolinacoast({ W, HS, U, now }) {
+        const far = noise1D(3041, 4), near = noise1D(3043, 3);
+        const seaY = HS * 0.618;
+        const bankY = x => HS * 0.636 + far(x / W * 3) * HS * 0.002 - HS * 0.008 * bump(x, W * 0.3, W * 0.2);
+        const nearY = x => HS * 0.672 + near(x / W * 2) * HS * 0.006 - HS * 0.014 * smooth(W * 0.62, W * 0.8, x);
+        return {
+            back: [],
+            front: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 3045,
+                      water: { y: seaY, shore: bankY, from: -4, to: W + 4, clear: 0.2, foam: true, strokes: 60 } },
+                    { y: bankY, depth: HS * 0.016, alpha: [0.3, 0.2], seed: 3047,
+                      extra: (a, night) => {
+                          paintLighthouse(W * 0.3, bankY(W * 0.3) + 1, HS * 0.09, a, 'spiral', night);
+                          paintSeaOats(W, bankY, a * 0.8, 3049, W * 0.05, W * 0.6, 26, HS * 0.018);
+                          paintGrove(W, bankY, a, HS * 0.016, 3051, W * 0.66, W + 10, 'round', 6);
+                      } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.42, 0.22], seed: 3053, marsh: { band: HS * 0.03, count: Math.round(W * 0.8) },
+                      extra: (a) => paintLiveOaks(W, nearY, a, HS * 0.08, 3055, [W * 0.82, W * 0.97], false) }],
+            ridgeTop: x => Math.min(seaY, bankY(x), nearY(x))
+        };
+    },
+    interiorplateau({ W, HS, U, now }) {
+        const far = noise1D(3061, 4), mid = noise1D(3062, 4), near = noise1D(3063, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.618 + far(x / W * 3) * HS * 0.006;
+        const midY = x => HS * 0.636 + mid(x / W * 2.5) * HS * 0.01 - HS * 0.01 * bump(x, W * 0.3, W * 0.3);
+        const nearY = x => HS * 0.672 + near(x / W * 2) * HS * 0.01;
+        const leafy = m >= 4 && m <= 9;
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.16, 0.15], seed: 3065, grove: leafy ? { size: HS * 0.012, from: -10, to: W + 10, gap: 3 } : null,
+                     extra: (a) => { if (!leafy) paintBare(W, farY, a, HS * 0.012, 3067, -10, W + 10, 3); } }],
+            front: [{ y: midY, depth: HS * 0.05, alpha: [0.26, 0.2], seed: 3069, grass: { from: -10, to: W + 10 },
+                      extra: (a) => {
+                          paintTobaccoBarn(W * 0.58, midY(W * 0.58) + 1, HS * 0.03, a);
+                          if (leafy) paintGrove(W, midY, a, HS * 0.026, 3071, W * 0.1, W * 0.4, 'round', 40);
+                          else paintBare(W, midY, a, HS * 0.026, 3071, W * 0.1, W * 0.4, 40);
+                      } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 3073, grass: { from: -10, to: W + 10 },
+                      extra: (a) => {
+                          paintHorse(W * 0.36, nearY(W * 0.36) + HS * 0.004, HS * 0.05, a, false, true);
+                          paintHorse(W * 0.5, nearY(W * 0.5) + HS * 0.006, HS * 0.048, a, true);
+                          if (leafy) paintLiveOaks(W, nearY, a, HS * 0.08, 3075, [W * 0.85], false);
+                          else paintBare(W, nearY, a, HS * 0.08, 3075, W * 0.8, W * 0.9, 60);
+                          paintPlankFence(W, nearY, a, -10, W + 10, HS * 0.018, HS * 0.012);
+                      } }],
+            ridgeTop: x => Math.min(midY(x), nearY(x))
+        };
+    },
     rolling({ W, HS }) {
         const far = noise1D(151, 4), mid = noise1D(252, 4), near = noise1D(353, 5);
         const farY = x => HS * 0.552 + far(x / W * 3) * HS * 0.04;
@@ -9238,7 +10029,7 @@ function fillDetails() {
 }
 
 // The top of the sheet: where this is, a search, the way back to where you are and a few landscapes to try
-const PICKS = ['canyon', 'everglades', 'insidepassage', 'chihuahuan', 'flinthills', 'islands', 'sonoran', 'chesapeake', 'appalachia', 'newmexico', 'rockies', 'maine', 'arctic', 'kauai'];
+const PICKS = ['canyon', 'everglades', 'insidepassage', 'chihuahuan', 'flinthills', 'islands', 'sonoran', 'chesapeake', 'appalachia', 'newmexico', 'rockies', 'maine', 'arctic', 'kauai', 'glacier'];
 function fillPlace(region) {
     const p = state.place;
     const here = p.name === 'here';

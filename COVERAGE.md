@@ -23,10 +23,10 @@ Hawaiʻi isn't in the EPA's Level III maps, so its four island groups (Hawaiʻi 
 
 ## Where things stand
 
-- 64 of 105 Level III regions have their own lists.
-- 33 more have local lists for part of their area.
-- 8 use only their Level II's general lists.
-- By area, about 78% of the US (Alaska included) gets its own or local lists; the rest gets general lists. Most of what is left is interior Alaska and the northern plains.
+- 71 of 105 Level III regions have their own lists.
+- 29 more have local lists for part of their area.
+- 5 use only their Level II's general lists.
+- By area, about 84% of the US (Alaska included) gets its own or local lists; the rest gets general lists. Most of what is left is interior Alaska's river flats and hills.
 
 ## Special Level IV regions
 
@@ -45,44 +45,46 @@ Every landscape is built from the same kit of painted pieces, stacked far, middl
 ### Land shapes
 
 - **Ridges and hills** (paintRange): the basic band of land, rough or smooth, with dotted trees on it if asked. Every scene uses it.
-- **Peaks** (rangeH): a jagged range from a list of summits, like the Cascades or the Sierra crest. Used by the lower Willamette and Columbia, the Eastern Sierra, the Colorado Rockies, the Sonoran Desert, the Illinois Valley and 27 more.
-- **Snow on the peaks** (snowCaps, paintSnow): snow lines that come and go with the season. Used by the lower Willamette and Columbia, the Eastern Sierra, the Colorado Rockies, the Sonoran Desert, the Illinois Valley and 28 more.
-- **Mesas and buttes** (mesaH, butteH): flat-topped tables and lone towers. Used by the Rogue Valley, Utah's canyon country, the upper Rio Grande, the Chihuahuan Desert, the southwestern tablelands, the Wyoming Basin; buttes by Utah's canyon country, the Texas Hill Country, the southwestern tablelands, the Wyoming Basin.
+- **Peaks** (rangeH): a jagged range from a list of summits, like the Cascades or the Sierra crest. Used by the lower Willamette and Columbia, the Eastern Sierra, the Colorado Rockies, the Sonoran Desert, the Illinois Valley and 31 more.
+- **Snow on the peaks** (snowCaps, paintSnow): snow lines that come and go with the season. Used by the lower Willamette and Columbia, the Eastern Sierra, the Colorado Rockies, the Sonoran Desert, the Illinois Valley and 32 more.
+- **Mesas and buttes** (mesaH, butteH): flat-topped tables and lone towers. Used by the Rogue Valley, Utah's canyon country, the upper Rio Grande, the Chihuahuan Desert, the southwestern tablelands and 2 more; buttes by Utah's canyon country, the Texas Hill Country, the southwestern tablelands, the Wyoming Basin, the glaciated northern plains.
 - **Granite spires** (spireH): narrow horn peaks and teeth, like the Tetons or the Sawtooths. Used by the middle Rockies, the Idaho mountains.
 - **Rock bands** (paintStrata): level bands of color across a badland butte or a canyon wall. Used by the Wyoming Basin.
 - **Playa** (paintPlaya): a dry lake bed lying white and dead flat. Used by the Great Basin.
 - **Dune field** (paintDunes): crested sand dunes with shaded slip faces. Used by the Mojave Desert.
 - **Lava flow** (paintLava): a dark, jagged tongue of basalt on the plain. Used by the Snake River Plain, Hawaiʻi Island.
-- **Shield volcanoes** (shieldH) (new): the long, low domes of Hawaiian volcanoes, like Mauna Loa or Haleakalā. Used by Hawaiʻi Island, Maui Nui.
-- **Fluted cliffs** (paliH, paintFlutes) (new): a sheer green wall carved into deep vertical grooves, the pali of Oʻahu, Maui and Nā Pali. Used by Maui Nui, Oʻahu, Kauaʻi and Niʻihau.
-- **Granite ledges** (paintLedges) (new): pale slabs sloping into the sea, a dark band of rockweed at the tide line. Used by Downeast and the Maine woods.
-- **Tundra polygons** (paintPolygons) (new): flat ground cracked by frost into a net of low ridges and wet troughs. Used by the Arctic slope.
+- **Shield volcanoes** (shieldH): the long, low domes of Hawaiian volcanoes, like Mauna Loa or Haleakalā. Used by Hawaiʻi Island, Maui Nui.
+- **Fluted cliffs** (paliH, paintFlutes): a sheer green wall carved into deep vertical grooves, the pali of Oʻahu, Maui and Nā Pali. Used by Maui Nui, Oʻahu, Kauaʻi and Niʻihau.
+- **Granite ledges** (paintLedges): pale slabs sloping into the sea, a dark band of rockweed at the tide line. Used by Downeast and the Maine woods.
+- **Tundra polygons** (paintPolygons): flat ground cracked by frost into a net of low ridges and wet troughs. Used by the Arctic slope.
 - **Levee** (leveeH): a long, ruler-straight bank on the horizon. Used by the Mississippi Delta.
-- **Bluffs** (paintBluff): a pale limestone face where a wooded slope breaks off, drawn as long ledges. Used by the Driftless, the north-central hardwoods, the great river bottoms.
-- **Potholes** (paintPotholes): small round glacial ponds scattered over flat ground, reeds at the edges. Used by the Red River Valley and the pothole prairie, the Bering Sea coast, Bristol Bay.
-- **Mounds** (paintMound): a flat-topped earthen platform mound, terraced, like Monks Mound at Cahokia. Used by the great river bottoms.
+- **Bluffs** (paintBluff): a pale limestone face where a wooded slope breaks off, drawn as long ledges. Used by the Driftless, the north-central hardwoods, the great river bottoms, the Cumberland Plateau, the loess bluffs.
+- **Potholes** (paintPotholes): small round glacial ponds scattered over flat ground, reeds at the edges. Used by the Red River Valley and the pothole prairie, the Bering Sea coast, Bristol Bay, the Brooks Range.
+- **Mounds** (paintMound): a flat-topped earthen platform mound, terraced, like Monks Mound at Cahokia. Used by the great river bottoms, the loess bluffs.
+- **Hanging glacier** (paintGlacier) (new): a tongue of ice tucked in a high saddle, split by crevasses, there in summer and buried in winter snow. Used by the Crown of the Continent.
 
 ### Water
 
-- **Water** (paintSea): ocean, bay, river, creek or spring run, with shore, glints and the occasional fish or boat. Used by the Bay Area, the lower Willamette and Columbia, the Everglades, the Illinois Valley, the Puget Sound lowlands and 39 more.
-- **Marsh** (paintMarsh): a band of reeds and cordgrass. Used by the Everglades, the Chesapeake Bay, the Flint Hills, the Lowcountry, the bayous and coastal marsh and 2 more.
+- **Water** (paintSea): ocean, bay, river, creek or spring run, with shore, glints and the occasional fish or boat. Used by the Bay Area, the lower Willamette and Columbia, the Everglades, the Illinois Valley, the Puget Sound lowlands and 45 more.
+- **Marsh** (paintMarsh): a band of reeds and cordgrass. Used by the Everglades, the Chesapeake Bay, the Flint Hills, the Lowcountry, the bayous and coastal marsh and 3 more.
 - **Fog** (paintFog): a bank of fog lying in the low ground. Used by west Sonoma County, the Bay Area, San Francisco and the Peninsula, Monterey Bay and the Santa Cruz Mountains, the Central Valley and 4 more.
 - **Steam** (paintSteam): a plume off a geyser basin or hot spring, taller on cold mornings. Used by the middle Rockies, the Idaho mountains, the Aleutians and the Alaska Peninsula, Hawaiʻi Island.
-- **Sea ice** (paintSeaIce) (new): a white shelf on the sea with heaped pressure ridges and dark leads, there or gone with the season. Used by the Arctic slope, the Bering Sea coast.
-- **Braided river** (paintBraided) (new): a glacial river splitting into many channels across a gravel bar. Used by the Alaska Range and the Wrangells.
+- **Sea ice** (paintSeaIce): a white shelf on the sea with heaped pressure ridges and dark leads, there or gone with the season. Used by the Arctic slope, the Bering Sea coast.
+- **Braided river** (paintBraided): a glacial river splitting into many channels across a gravel bar. Used by the Alaska Range and the Wrangells, the Brooks Range.
 
 ### Trees
 
-- **Groves** (paintGrove): round broadleaf crowns; also pines and aspens. Used by west Sonoma County, the Bay Area, the Eastern Sierra, the Colorado Rockies, the Illinois Valley and 43 more. Pines in the Illinois Valley, the Oregon high desert, the Sierra foothills, the Chesapeake Bay, the Blue Mountains and Wallowas and 6 more; aspens in the Colorado Rockies, Cook Inlet, interior Alaska, the middle Rockies.
-- **Firs** (paintFirs): dark conifer spires. Used by the Pacific Northwest coast, west Sonoma County, the lower Willamette and Columbia, the Colorado Rockies, the Illinois Valley and 18 more.
+- **Groves** (paintGrove): round broadleaf crowns; also pines and aspens. Used by west Sonoma County, the Bay Area, the Eastern Sierra, the Colorado Rockies, the Illinois Valley and 47 more. Pines in the Illinois Valley, the Oregon high desert, the Sierra foothills, the Chesapeake Bay, the Blue Mountains and Wallowas and 6 more; aspens in the Colorado Rockies, Cook Inlet, interior Alaska, the middle Rockies.
+- **Firs** (paintFirs): dark conifer spires. Used by the Pacific Northwest coast, west Sonoma County, the lower Willamette and Columbia, the Colorado Rockies, the Illinois Valley and 20 more.
 - **Palms** (paintPalms): cabbage and coconut palms. Used by the Everglades, the general hawaii scene, north and central Florida, Hawaiʻi Island, Maui Nui and 2 more.
-- **Live oaks** (paintLiveOaks): low, wide oaks with heavy sideways limbs, hung with Spanish moss (or not). Used by the Lowcountry, north and central Florida, the Gulf coastal prairie.
+- **Live oaks** (paintLiveOaks): low, wide oaks with heavy sideways limbs, hung with Spanish moss (or not). Used by the Lowcountry, north and central Florida, the Gulf coastal prairie, the loess bluffs, the Carolina coastal plain, the Bluegrass and the Nashville Basin.
 - **Longleaf pines** (paintLongleaf): tall bare trunks with a few tufted limbs at the top, open grass below. Used by the longleaf pine plains.
 - **Bald cypress** (paintCypress): flared trunks standing in water, flat feathery crowns, knees around them. Used by the bayous and coastal marsh, the Mississippi Delta.
 - **Paper birches** (paintBirches): slim pale trunks marked dark, with a light crown. Used by the Lake Superior shore, the northern lakes and forests, the northern Appalachians.
 - **Junipers** (paintJuniper): small dark scraggly trees dotted over a slope. Used by the southwestern tablelands, the Great Basin.
 - **Orchards** (paintOrchard): trees in rows. Used by west Sonoma County, the Central Valley.
-- **Bare hardwoods** (paintBare) (new): maples and oaks with their leaves down, branching limbs against the snow. Used by the northern Appalachians, the New England coast, the Champlain Valley, Bristol Bay.
+- **Bare hardwoods** (paintBare): maples and oaks with their leaves down, branching limbs against the snow. Used by the northern Appalachians, the New England coast, the Champlain Valley, Bristol Bay, the Cumberland Plateau and 2 more.
+- **Larches** (paintLarch) (new): narrow conifers that turn gold in October and stand bare in winter, twigs drooping. Used by the northern Rockies.
 
 ### Desert and ground plants
 
@@ -91,58 +93,65 @@ Every landscape is built from the same kit of painted pieces, stacked far, middl
 - **Joshua trees** (paintJoshua): a short shaggy trunk, crooked arms, spiky tufts. Used by the Mojave Desert.
 - **Creosote** (paintCreosote): round open bushes spaced evenly across the flats. Used by the Mojave Desert.
 - **Ocotillo and yucca** (paintOcotillo, paintYucca). Used by the Chihuahuan Desert.
-- **Palmetto** (paintPalmetto): low fans of saw palmetto thick on the ground. Used by north and central Florida.
-- **Grass** (paintGrass): tall prairie or meadow grass. Used by the Pacific Northwest coast, the Bay Area, the Olympic rain shadow, the Connecticut River valley, the Sierra foothills and 36 more.
+- **Palmetto** (paintPalmetto): low fans of saw palmetto thick on the ground. Used by north and central Florida, the Gulf coast.
+- **Grass** (paintGrass): tall prairie or meadow grass. Used by the Pacific Northwest coast, the Bay Area, the Olympic rain shadow, the Connecticut River valley, the Sierra foothills and 41 more.
+- **Kudzu** (paintKudzu) (new): a smothering blanket of vine over the woods' edge, trailing tendrils. Used by the Cumberland Plateau, the loess bluffs.
+- **Sea oats** (paintSeaOats) (new): tall dune grass with nodding seed heads. Used by the Gulf coast, the Carolina coastal plain.
 
 ### Farms, towns and boats
 
-- **Farmstead** (paintFarm): house, barn and silo. Used by the general cornbelt scene, the Piedmont, the Mississippi Delta, the western corn belt, the eastern corn belt and lake plains and 2 more.
+- **Farmstead** (paintFarm): house, barn and silo. Used by the general cornbelt scene, the Piedmont, the Mississippi Delta, the western corn belt, the eastern corn belt and lake plains and 3 more.
 - **Crop rows** (paintRows): field lines along the slope of the land. Used by the Columbia Plateau, the general cornbelt scene, the Snake River Plain.
-- **Taro terraces** (paintLoi) (new): flooded loʻi patches stepping down a valley, broad leaves standing in the water. Used by Maui Nui, Kauaʻi and Niʻihau.
-- **Stone wall** (paintStoneWall) (new): a dry-laid wall of field stones running across a pasture. Used by the northern Appalachians, the New England coast.
+- **Taro terraces** (paintLoi): flooded loʻi patches stepping down a valley, broad leaves standing in the water. Used by Maui Nui, Kauaʻi and Niʻihau.
+- **Stone wall** (paintStoneWall): a dry-laid wall of field stones running across a pasture. Used by the northern Appalachians, the New England coast.
 - **Furrows** (paintFurrows): straight rows running off to a point on the horizon, for ground that is dead flat. Used by the Mississippi Delta, the western corn belt, the eastern corn belt and lake plains.
 - **Windmill** (paintWindmill). Used by the High Plains, the central Great Plains.
-- **Grain elevator** (paintElevator): the tall house and round bins every plains town has. Used by the western corn belt, the eastern corn belt and lake plains, the Red River Valley and the pothole prairie, the central Great Plains.
+- **Grain elevator** (paintElevator): the tall house and round bins every plains town has. Used by the western corn belt, the eastern corn belt and lake plains, the Red River Valley and the pothole prairie, the central Great Plains, the glaciated northern plains.
 - **Pumpjack** (paintPumpjack): an oil pump nodding in the grass. Used by the central Great Plains, the Cross Timbers and Osage Plains.
 - **Skyline** (paintSkyline): city towers along a shore, taller where the downtown is. Used by the Chicago lakeshore, Oʻahu.
 - **Lake freighter** (paintFreighter): a long, low ore boat on the horizon. Used by the Lake Superior shore.
 - **Shrimp boat** (paintShrimpBoat): a trawler at anchor, outriggers up. Used by the Lowcountry.
+- **Strip farming** (paintStrips) (new): long bands of wheat and fallow ground side by side. Used by the glaciated northern plains.
+- **Fishing pier** (paintPier) (new): a long deck on pilings running out past the surf. Used by the Gulf coast.
+- **Lighthouse** (paintLighthouse) (new): a striped tower on the banks, its beam sweeping at night. Used by the Carolina coastal plain.
+- **Plank fence** (paintPlankFence) (new): the black board fences of horse country. Used by the Bluegrass and the Nashville Basin.
+- **Tobacco barn** (paintTobaccoBarn) (new): a tall dark barn with its slats open to cure the leaf. Used by the Bluegrass and the Nashville Basin.
 
 ### Animals
 
 - **Loon** (paintLoon): low on still water in the summer months. Used by the Lake Superior shore, the northern lakes and forests.
 - **Bison** (paintBison): the high hump and low head, out in the grass or sage. Used by the middle Rockies.
-- **Pronghorn** (paintPronghorn): light and leggy, with the white rump. Used by the Great Basin, the Wyoming Basin.
-- **Caribou** (paintCaribou) (new): the deep chest, pale mane and long swept antlers. Used by the Arctic slope, the Bering Sea coast, the Alaska Range and the Wrangells.
-- **Whale flukes** (paintFluke) (new): a tail lifting out of the sea as a whale dives, in its season. Used by the outer lands, the Aleutians and the Alaska Peninsula, Maui Nui, Kauaʻi and Niʻihau.
+- **Pronghorn** (paintPronghorn): light and leggy, with the white rump. Used by the Great Basin, the Wyoming Basin, the glaciated northern plains.
+- **Caribou** (paintCaribou): the deep chest, pale mane and long swept antlers. Used by the Arctic slope, the Bering Sea coast, the Alaska Range and the Wrangells, the Brooks Range.
+- **Whale flukes** (paintFluke): a tail lifting out of the sea as a whale dives, in its season. Used by the outer lands, the Aleutians and the Alaska Peninsula, Maui Nui, Kauaʻi and Niʻihau.
+- **Mountain goat and Dall sheep** (paintGoat) (new): white climbers on the rock, beards or curled horns. Used by the Crown of the Continent, the Brooks Range.
+- **Horse** (paintHorse) (new): grazing or standing in the pasture. Used by the Bluegrass and the Nashville Basin.
 
 ## The biggest gaps
 
 The Level III regions with the most land on general lists, largest first:
 
-1. **42 Northwestern Glaciated Plains** (West-Central Semi-Arid Prairies), about 180 thousand km² on general lists
 1. **119 Pacific Coastal Mountains** (Marine West Coast Forest), about 160 thousand km² on general lists
-1. **71 Interior Plateau** (Southeastern USA Plains), about 130 thousand km² on general lists
 1. **105 Interior Highlands** (Boreal Cordillera), about 130 thousand km² on general lists
 1. **22 Arizona/New Mexico Plateau** (Cold Deserts), about 120 thousand km² on general lists
 1. **23 Arizona/New Mexico Mountains** (Upper Gila Mountains), about 100 thousand km² on general lists
 1. **20 Colorado Plateaus** (Cold Deserts), about 90 thousand km² on general lists
-1. **63 Middle Atlantic Coastal Plain** (Mississippi Alluvial and Southeast USA Coastal Plains), about 90 thousand km² on general lists
-1. **15 Northern Rockies** (Western Cordillera), about 80 thousand km² on general lists
 1. **31 Southern Texas Plains** (Tamaulipas-Texas Semiarid Plain), about 70 thousand km² on general lists
 1. **67 Ridge and Valley** (Ozark/Ouachita-Appalachian Forests), about 60 thousand km² on general lists
 1. **70 Western Allegheny Plateau** (Ozark/Ouachita-Appalachian Forests), about 60 thousand km² on general lists
-1. **74 Mississippi Valley Loess Plains** (Southeastern USA Plains), about 60 thousand km² on general lists
 1. **6 Central California Foothills and Coastal Mountains** (Mediterranean California), about 60 thousand km² on general lists
-1. **75 Southern Coastal Plain** (Mississippi Alluvial and Southeast USA Coastal Plains), about 60 thousand km² on general lists
+1. **9 Eastern Cascades Slopes and Foothills** (Western Cordillera), about 50 thousand km² on general lists
+1. **83 Eastern Great Lakes Lowlands** (Mixed Wood Plains), about 50 thousand km² on general lists
+1. **33 East Central Texas Plains** (Southeastern USA Plains), about 50 thousand km² on general lists
+1. **85 Southern California/Northern Baja Coast** (Mediterranean California), about 50 thousand km² on general lists
+1. **4 Cascades** (Western Cordillera), about 50 thousand km² on general lists
+1. **30 Edwards Plateau** (South Central Semi-Arid Prairies), about 50 thousand km² on general lists
 
 In plainer terms, the big empty stretches are:
 
-- **The northwestern glaciated plains**: Bismarck and the Missouri Coteau, still general.
-- **The northern Rockies** outside Missoula (Coeur d'Alene, the Idaho panhandle, Glacier).
-- **Alaska's last pieces**: the Brooks Range itself, the Yukon flats and the Kuskokwim hills, still under interior Alaska.
+- **Alaska's last pieces**: the Yukon flats and the Kuskokwim hills, still under interior Alaska.
 - **Northern New York**: the St. Lawrence lowland around Watertown and the Tug Hill plateau, still general.
-- **What's left of the South**: the hills around Birmingham, Mississippi's interior around Jackson, Mobile Bay and the Panhandle, and the Carolina coast north of Myrtle Beach.
+- **The ridges and hills around Birmingham** and the western Allegheny plateau (West Virginia, eastern Ohio), still general.
 
 ## Every Level III region
 ## 2. Tundra
@@ -158,7 +167,7 @@ In plainer terms, the big empty stretches are:
 
 ### 2.3 Brooks Range Tundra
 
-- **103 Brooks Range**: own lists: the Arctic slope (try Utqiaġvik)
+- **103 Brooks Range**: own lists: the Brooks Range (try Anaktuvuk Pass)
 
 
 ## 3. Taiga
@@ -202,12 +211,12 @@ In plainer terms, the big empty stretches are:
 - **5 Sierra Nevada**: local lists for part of it: the Eastern Sierra (try Bishop); the Sierra foothills (try Nevada City). General lists elsewhere
 - **9 Eastern Cascades Slopes and Foothills**: local lists for part of it: the Oregon high desert (try Bend); the Rogue Valley (try the Rogue Valley). General lists elsewhere
 - **11 Blue Mountains**: own lists: the Blue Mountains and Wallowas (try Joseph). Local lists inside it: the Oregon high desert
-- **15 Northern Rockies**: local lists for part of it: western Montana's valleys (try Missoula). General lists elsewhere
+- **15 Northern Rockies**: own lists: the northern Rockies (try Sandpoint). Local lists inside it: western Montana's valleys
 - **16 Idaho Batholith**: own lists: the Idaho mountains (try Stanley). Local lists inside it: western Montana's valleys
 - **17 Middle Rockies**: own lists: the middle Rockies (try Jackson Hole). Local lists inside it: western Montana's valleys
 - **19 Wasatch and Uinta Mountains**: local lists for part of it: the Wasatch Front (try Salt Lake City). General lists elsewhere
 - **21 Southern Rockies**: local lists for part of it: the Colorado Rockies (try Estes Park); the upper Rio Grande (try Santa Fe); Utah's canyon country (try Moab). General lists elsewhere
-- **41 Canadian Rockies**: local lists for part of it: western Montana's valleys (try Missoula). General lists elsewhere
+- **41 Canadian Rockies**: own lists: the Crown of the Continent (try West Glacier). Local lists inside it: western Montana's valleys
 - **77 North Cascades**: local lists for part of it: the Pacific Northwest coast (try Cannon Beach); the Olympic rain shadow (try Port Townsend). General lists elsewhere
 - **78 Klamath Mountains/California High North Coast Range**: local lists for part of it: the Pacific Northwest coast (try Cannon Beach); the Rogue Valley (try the Rogue Valley); the Illinois Valley (try Cave Junction). General lists elsewhere
 
@@ -253,9 +262,9 @@ In plainer terms, the big empty stretches are:
 - **45 Piedmont**: own lists: the Piedmont (try Atlanta)
 - **64 Northern Piedmont**: local lists for part of it: the Chesapeake Bay (try Annapolis); the lower Hudson estuary (try New York). General lists elsewhere
 - **65 Southeastern Plains**: own lists: the longleaf pine plains (try Thomasville). Local lists inside it: the Chesapeake Bay
-- **71 Interior Plateau**: general lists only
+- **71 Interior Plateau**: own lists: the Bluegrass and the Nashville Basin (try Lexington)
 - **72 Interior River Valleys and Hills**: own lists: the great river bottoms (try St. Louis)
-- **74 Mississippi Valley Loess Plains**: general lists only
+- **74 Mississippi Valley Loess Plains**: own lists: the loess bluffs (try Natchez)
 
 ### 8.4 Ozark/Ouachita-Appalachian Forests
 
@@ -265,15 +274,15 @@ In plainer terms, the big empty stretches are:
 - **39 Ozark Highlands**: own lists: the Ozarks and Ouachitas (try Eureka Springs)
 - **66 Blue Ridge**: local lists for part of it: the southern Appalachians (try Asheville). General lists elsewhere
 - **67 Ridge and Valley**: local lists for part of it: the southern Appalachians (try Asheville); the Hudson Valley (try Kingston). General lists elsewhere
-- **68 Southwestern Appalachians**: local lists for part of it: the southern Appalachians (try Asheville). General lists elsewhere
+- **68 Southwestern Appalachians**: own lists: the Cumberland Plateau (try Chattanooga). Local lists inside it: the southern Appalachians
 - **69 Central Appalachians**: local lists for part of it: the southern Appalachians (try Asheville). General lists elsewhere
 - **70 Western Allegheny Plateau**: local lists for part of it: the southern Appalachians (try Asheville). General lists elsewhere
 
 ### 8.5 Mississippi Alluvial and Southeast USA Coastal Plains
 
-- **63 Middle Atlantic Coastal Plain**: local lists for part of it: the Chesapeake Bay (try Annapolis); the Lowcountry (try Charleston). General lists elsewhere
+- **63 Middle Atlantic Coastal Plain**: own lists: the Carolina coastal plain (try Wilmington). Local lists inside it: the Chesapeake Bay, the Lowcountry
 - **73 Mississippi Alluvial Plain**: own lists: the Mississippi Delta (try Clarksdale). Local lists inside it: the bayous and coastal marsh
-- **75 Southern Coastal Plain**: local lists for part of it: north and central Florida (try Gainesville); the Lowcountry (try Charleston); the Everglades (try Homestead). General lists elsewhere
+- **75 Southern Coastal Plain**: local lists for part of it: north and central Florida (try Gainesville); the Gulf coast (try Pensacola); the Lowcountry (try Charleston); the Everglades (try Homestead). General lists elsewhere
 - **84 Atlantic Coastal Pine Barrens**: own lists: the outer lands (try Wellfleet). Local lists inside it: the lower Hudson estuary
 
 
@@ -288,7 +297,7 @@ In plainer terms, the big empty stretches are:
 
 ### 9.3 West-Central Semi-Arid Prairies
 
-- **42 Northwestern Glaciated Plains**: general lists only
+- **42 Northwestern Glaciated Plains**: own lists: the glaciated northern plains (try Great Falls)
 - **43 Northwestern Great Plains**: own lists: the northwestern Great Plains (try Wall)
 - **44 Nebraska Sand Hills**: own lists: the Nebraska Sand Hills (try Valentine)
 
