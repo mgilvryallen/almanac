@@ -26,7 +26,7 @@ Hawaiʻi isn't in the EPA's Level III maps, so its four island groups (Hawaiʻi 
 - 71 of 105 Level III regions have their own lists.
 - 29 more have local lists for part of their area.
 - 5 use only their Level II's general lists.
-- By area, about 84% of the US (Alaska included) gets its own or local lists; the rest gets general lists. Most of what is left is interior Alaska's river flats and hills.
+- By area, about 84% of the US (Alaska included) gets its own or local lists; the rest gets general lists. Most of what is left is Alaska's coast mountains and interior hills, the Four Corners plateau and south Texas.
 
 ## Special Level IV regions
 
@@ -149,9 +149,11 @@ The Level III regions with the most land on general lists, largest first:
 
 In plainer terms, the big empty stretches are:
 
-- **Alaska's last pieces**: the Yukon flats and the Kuskokwim hills, still under interior Alaska.
-- **Northern New York**: the St. Lawrence lowland around Watertown and the Tug Hill plateau, still general.
+- **Alaska's last pieces**: the coast mountains behind the Gulf of Alaska and the interior hills and river flats (the Yukon flats, the Kuskokwim), still general or under interior Alaska.
+- **The Four Corners plateau**: Navajo and Hopi country, Gallup, Flagstaff and the Mogollon Rim, where only parts have local lists.
+- **South Texas**: the brush country between San Antonio and the Rio Grande.
 - **The ridges and hills around Birmingham** and the western Allegheny plateau (West Virginia, eastern Ohio), still general.
+- **Northern New York**: the St. Lawrence lowland around Watertown and the Tug Hill plateau, still general.
 
 ## Every Level III region
 ## 2. Tundra
