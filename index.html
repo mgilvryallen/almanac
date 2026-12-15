@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 146 other American landscapes, from Utqiaġvik and Honolulu to Point Reyes, Yellowstone, the Smokies and the Florida Keys. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 161 other American landscapes, from Utqiaġvik and Honolulu to Crater Lake, Yellowstone, the Smokies and the Florida Keys. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -1576,8 +1576,385 @@ function kmBetween(a, b, c, d) {
     return Math.sqrt(x * x + y * y) * 6371;
 }
 const near = (p, lat, lon, km) => kmBetween(p.lat, p.lon, lat, lon) <= km;
+// within km of a line drawn through [lat, lon] points
+const nearLine = (p, pts, km) => { for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, d] = pts[i], k = Math.cos(p.lat * RAD), ax = b * k, ay = a, bx = d * k, by = c, px = p.lon * k, py = p.lat, dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy))); if (kmBetween(p.lat, p.lon, ay + t * dy, (ax + t * dx) / k) <= km) return true; } return false; };
 
 const REGIONS = [
+    {
+        id: "mendocino", name: "the Mendocino coast", scene: "mendocino",
+        try: { lat: 39.305, lon: -123.8, name: "Mendocino", label: "Mendocino, California", tz: "America/Los_Angeles" },
+        match: p => l4In(p, ["1l"]),
+        season: [
+            ["Storm swells on the headlands", "Gray whales passing south", "Rain and green grass on the terraces", "Mushrooms in the pygmy forest"],
+            ["Gray whales heading north again", "Storms between clear days", "Douglas iris starting on the bluffs", "Rain"],
+            ["Whales close to shore with calves", "Wildflowers on the headlands", "Seals hauled out", "Wind"],
+            ["Sea thrift and poppies on the bluffs", "Wind off the sea", "Pelicans returning", "Abalone season talk"],
+            ["Fog moving in", "Harbor seal pups", "Nesting cormorants on the stacks", "Wind"],
+            ["Fog most mornings", "Wild strawberries on the terraces", "Pelicans in lines", "Long evenings"],
+            ["Fog, and sun a mile inland", "Huckleberries starting", "Ospreys fishing the river mouths", "Tide pools at low tide"],
+            ["Fog", "Huckleberries", "Brown pelicans everywhere", "Warm days only inland"],
+            ["The clearest days of the year", "Salmon at the river mouths", "Hawks heading south", "Warm still days"],
+            ["Clear and calm", "The first rains", "Mushrooms after the rain", "Monarchs in the cypress windbreaks"],
+            ["Storms beginning", "Big surf", "Chanterelles in the woods", "Gray whales starting south"],
+            ["Winter storms and king tides", "Gray whales passing", "Short days", "Rain"]
+        ],
+        moves: [
+            ["12-01", "02-15", "Gray whales passing south"],
+            ["02-15", "05-15", "Gray whales heading north with calves"],
+            ["04-01", "06-15", "Wildflowers on the headlands"],
+            ["10-15", "01-31", "Mushroom season in the coastal woods"]
+        ]
+    },
+    {
+        id: "sutterbuttes", name: "the Sutter Buttes and the rice basins", scene: "sutterbuttes",
+        try: { lat: 39.205, lon: -121.82, name: "the Sutter Buttes", label: "the Sutter Buttes, California", tz: "America/Los_Angeles" },
+        match: p => l4In(p, ["7f", "7c"]),
+        season: [
+            ["Snow geese and white-fronted geese by the hundred thousand", "Flooded rice fields", "Tule fog", "Bald eagles"],
+            ["Geese lifting off the fields at dawn", "Tule fog", "Green grass on the Buttes", "Rain"],
+            ["Wildflowers on the Buttes", "Geese heading north", "Fields drying", "Hawks nesting"],
+            ["Lupine and poppies on the Buttes", "Fields worked for planting", "Swainson's hawks back", "Warm days"],
+            ["Rice fields flooded and planted", "Egrets and ibis in the paddies", "The Buttes going gold", "Heat starting"],
+            ["Green rice", "Heat", "White-faced ibis", "Grass dry on the Buttes"],
+            ["Heat", "Rice tall and green", "Egrets", "Smoke some years"],
+            ["Rice heading out", "Heat", "Dust", "Long evenings"],
+            ["Rice harvest", "Combines and dust", "The first ducks", "Cooler nights"],
+            ["Harvest done and fields flooded", "Pintails and geese arriving", "The first rain", "Clear days"],
+            ["Geese arriving by the thousand", "Sandhill cranes", "Tule fog starting", "Rain greening the Buttes"],
+            ["Geese, ducks and cranes on the flooded fields", "Tule fog", "Bald eagles", "The shortest days"]
+        ],
+        moves: [
+            ["10-15", "02-28", "Snow geese and white-fronted geese wintering on the rice fields"],
+            ["10-01", "03-15", "Sandhill cranes in the basins"],
+            ["03-01", "05-01", "Wildflowers on the Buttes"],
+            ["09-15", "10-31", "Rice harvest"]
+        ]
+    },
+    {
+        id: "shastavalley", name: "the Shasta Valley", scene: "shastavalley",
+        try: { lat: 41.73, lon: -122.53, name: "Montague", label: "Montague, California", tz: "America/Los_Angeles" },
+        match: p => l4In(p, ["9k"]),
+        season: [
+            ["Mount Shasta white to its foot", "Cold clear days and inversions", "Bald eagles", "Frost on the hummocks"],
+            ["Snow on the valley some days", "Hawks on the fenceposts", "Shasta in cloud", "Cold"],
+            ["Green grass on the hummocks", "Meadowlarks singing", "Shasta snowy", "Wind"],
+            ["Wildflowers on the hummocks", "Sandhill cranes passing", "Calves in the pastures", "Wind"],
+            ["Grass going gold", "Pronghorn with fawns", "Snowmelt in the Shasta River", "Warm days"],
+            ["Hay cutting", "Heat", "Shasta losing its snow", "Nighthawks"],
+            ["Heat and dry", "Thunderstorms over the mountain", "Smoke some years", "Irrigation ditches running"],
+            ["Hot and dry", "Shasta at its barest", "Smoke some years", "Dust"],
+            ["Salmon in the Shasta River", "Cooler nights", "Hawks passing", "Clear days"],
+            ["Salmon spawning", "The first snow on Shasta", "Rabbitbrush gold", "Frost"],
+            ["Shasta white again", "Rain", "Ducks on the ponds", "Eagles arriving"],
+            ["Snow and cold", "Inversions", "Eagles", "The shortest days"]
+        ],
+        moves: [
+            ["09-15", "11-15", "Chinook salmon running up the Shasta River"],
+            ["11-15", "03-15", "Bald eagles wintering in the valley"],
+            ["03-15", "04-30", "Sandhill cranes passing north"],
+            ["10-15", "06-15", "Snow on Mount Shasta down to its foot"]
+        ]
+    },
+    {
+        id: "tahoe", name: "Lake Tahoe", scene: "tahoe",
+        try: { lat: 39.17, lon: -120.14, name: "Tahoe City", label: "Tahoe City, California", tz: "America/Los_Angeles" },
+        match: p => Math.pow((p.lat - 39.09) / 0.27, 2) + Math.pow((p.lon + 120.04) / 0.15, 2) <= 1,
+        season: [
+            ["Deep snow", "The lake never freezes", "Storms off the Pacific", "Skiers"],
+            ["Snow", "Bald eagles over the lake", "Blue days between storms", "Cold"],
+            ["Snow still deep", "Lengthening days", "Storms", "Coyote tracks"],
+            ["Snowmelt starting", "Mountain bluebirds", "The lake clearest of the year", "Spring storms"],
+            ["Snowmelt and loud creeks", "Wildflowers in the meadows", "Ospreys back on the shore", "Cold water"],
+            ["Wildflowers", "Snow on the peaks", "Kokanee in the deep", "Long days"],
+            ["Swimming in cold clear water", "Thunderstorms over the crest", "Crowds on the beaches", "Wildflowers high up"],
+            ["Warm days, cold nights", "Smoke some years", "Wildflowers fading", "Ospreys fledging"],
+            ["Kokanee turning red", "Aspens turning", "Quiet beaches", "Cool nights"],
+            ["Kokanee spawning in Taylor Creek", "Aspens gold", "Bears fattening", "The first snow"],
+            ["Snow coming", "The lake gray and wild", "Eagles", "Quiet"],
+            ["Snow", "Skiers", "The lake steaming on cold mornings", "The shortest days"]
+        ],
+        moves: [
+            ["09-25", "10-31", "Kokanee salmon spawning in Taylor Creek"],
+            ["04-15", "09-30", "Ospreys nesting on the shore"],
+            ["06-15", "08-15", "Wildflowers in the meadows"],
+            ["11-15", "04-15", "Snow season"]
+        ]
+    },
+    {
+        id: "monolake", name: "Mono Lake and the Mono Basin", scene: "monolake",
+        try: { lat: 37.96, lon: -119.12, name: "Lee Vining", label: "Lee Vining, California", tz: "America/Los_Angeles" },
+        match: p => l4In(p, ["13ad"]),
+        season: [
+            ["Snow on the Sierra wall", "Ice on the shore some years", "Cold and clear", "Eagles"],
+            ["Snow and wind", "Coyotes on the tufa flats", "Cold", "Ravens"],
+            ["Snow melting on the flats", "Sage grouse strutting", "Wind", "Lengthening days"],
+            ["Sage grouse on their leks", "California gulls returning to Negit and the islets", "Wind", "Snow still on the crest"],
+            ["Gulls nesting by the tens of thousands", "Brine shrimp hatching", "Wildflowers in the sage", "Snowmelt in the creeks"],
+            ["Alkali flies swarming on the shore", "Gull chicks", "Brine shrimp turning the water pink at the edge", "Long days"],
+            ["Phalaropes arriving", "Alkali flies thick on the shore", "Thunderstorms over the Sierra", "Heat"],
+            ["Phalaropes by the tens of thousands", "Eared grebes gathering", "Heat", "Smoke some years"],
+            ["Eared grebes by the million", "Aspens turning in the canyons", "Cool nights", "Pinyon nuts ripe"],
+            ["Grebes feeding on the brine shrimp", "Aspens gold", "The first snow", "Clear days"],
+            ["Grebes leaving", "Snow coming", "Cold", "Quiet"],
+            ["Snow on the crest", "Cold", "Eagles", "The shortest days"]
+        ],
+        moves: [
+            ["04-15", "08-15", "California gulls nesting on the islands"],
+            ["07-01", "09-15", "Phalaropes stopping on the lake"],
+            ["08-15", "11-30", "Eared grebes by the million"],
+            ["06-01", "09-15", "Alkali flies swarming on the shore"]
+        ]
+    },
+    {
+        id: "gorge", name: "the Columbia River Gorge", scene: "gorge",
+        try: { lat: 45.71, lon: -121.52, name: "Hood River", label: "Hood River, Oregon", tz: "America/Los_Angeles" },
+        match: p => p.lon > -122.32 && p.lon < -121.1 && nearLine(p, [[45.565,-122.30],[45.56,-122.22],[45.58,-122.10],[45.62,-121.98],[45.665,-121.89],[45.70,-121.80],[45.72,-121.67],[45.715,-121.52],[45.70,-121.40],[45.68,-121.30],[45.61,-121.20]], 6),
+        season: [
+            ["East wind howling down the gorge", "Ice on the waterfalls", "Silver thaw some years", "Eagles on the river"],
+            ["Rain on the west end, sun on the east", "Waterfalls running full", "Eagles", "Wind"],
+            ["Waterfalls at their fullest", "Grass widows and the first wildflowers on the bluffs", "Spring Chinook running", "Rain"],
+            ["Wildflowers on the east end bluffs", "Balsamroot and lupine", "Orchards in bloom", "Wind starting"],
+            ["Balsamroot gold on the hills", "Wind and sailboarders", "Spring Chinook at the falls", "Cherry blossoms done"],
+            ["The west wind blowing up the gorge", "Kiteboarders", "Cherries ripe", "Long days"],
+            ["Wind every afternoon", "Heat on the east end", "Sturgeon in the deep", "Sockeye passing"],
+            ["Wind and heat", "Fall Chinook arriving", "Smoke some years", "Pears ripening"],
+            ["Fall Chinook running", "Tribal fishermen on platforms", "Apples and pears picked", "The wind dropping"],
+            ["Bigleaf maples gold", "Coho running", "The first rains", "Fog in the morning"],
+            ["East wind returns", "Rain", "Waterfalls filling", "Eagles arriving"],
+            ["East wind and cold", "Ice storms some years", "Eagles on the river", "The shortest days"]
+        ],
+        moves: [
+            ["08-15", "10-31", "Fall Chinook running up the Columbia"],
+            ["03-20", "06-15", "Wildflowers on the bluffs, earliest at the east end"],
+            ["05-15", "09-15", "Afternoon west winds and sailboarders"],
+            ["12-01", "02-28", "Bald eagles on the river"]
+        ]
+    },
+    {
+        id: "palouse", name: "the Palouse", scene: "palouse",
+        try: { lat: 46.73, lon: -117.18, name: "Pullman", label: "Pullman, Washington", tz: "America/Los_Angeles" },
+        match: p => l4In(p, ["10h"]),
+        season: [
+            ["Snow over the rolling hills", "Wind drifting the snow", "Hawks over the fields", "Cold"],
+            ["Snow and thaw", "Winter wheat under the snow", "Hawks", "Fog"],
+            ["The hills turning green with winter wheat", "Mud", "Meadowlarks", "Rain"],
+            ["Green hills", "Rain", "Lentils and peas planted", "Bluebirds"],
+            ["Green waves of wheat", "Camas and grass widows in the last prairie remnants", "Wind", "Warm days"],
+            ["Wheat heading", "Canola yellow in some fields", "Long evenings", "Thunderstorms"],
+            ["Wheat going gold", "Heat", "Swathers in the peas", "Hawks"],
+            ["Wheat harvest", "Combines on steep hills", "Dust", "Heat"],
+            ["Stubble and bare brown hills", "Hawks passing", "Cool nights", "Clear days"],
+            ["Fields worked and winter wheat sown", "Rain", "Geese", "Fog"],
+            ["The first green of winter wheat", "Rain and frost", "Geese", "Gray days"],
+            ["Snow coming", "Hawks on the fenceposts", "Cold", "The shortest days"]
+        ],
+        moves: [
+            ["07-20", "08-31", "Wheat harvest on the hills"],
+            ["04-25", "06-15", "The hills deepest green"],
+            ["10-15", "04-15", "Rough-legged hawks wintering over the fields"],
+            ["05-15", "06-15", "Camas blooming in prairie remnants"]
+        ]
+    },
+    {
+        id: "paintedhills", name: "the John Day country and the Painted Hills", scene: "paintedhills",
+        try: { lat: 44.66, lon: -120.25, name: "the Painted Hills", label: "the Painted Hills, Oregon", tz: "America/Los_Angeles" },
+        match: p => l4In(p, ["11a"]),
+        season: [
+            ["Snow on the rims", "The painted hills dark red and gold after rain", "Cold", "Eagles on the river"],
+            ["Snow and thaw", "Elk down low", "Cold", "Ravens"],
+            ["The hills brightest after rain", "Wind", "Lengthening days", "Sage buttercups"],
+            ["Wildflowers on the clay hills", "Bitterroot", "Meadowlarks", "Rain"],
+            ["Wildflowers: John Day chaenactis on the clays", "Balsamroot on the slopes", "Warm days", "Steelhead in the river"],
+            ["Heat starting", "Grass going gold", "Nighthawks", "Long days"],
+            ["Heat", "The clay hills cracked and pale", "Thunderstorms", "Smoke some years"],
+            ["Heat and dry", "Smoke some years", "Rattlesnakes", "The river low"],
+            ["Cool nights", "Hawks passing", "Clear days", "Rabbitbrush"],
+            ["Cottonwoods gold along the river", "Elk bugling", "The first rain", "Frost"],
+            ["Rain and snow", "The colors deep with the wet", "Cold", "Eagles"],
+            ["Snow", "Cold", "Elk in the valleys", "The shortest days"]
+        ],
+        moves: [
+            ["04-15", "06-15", "Wildflowers on the clay hills"],
+            ["09-15", "10-31", "Elk bugling"],
+            ["02-01", "05-15", "Steelhead in the John Day River"],
+            ["11-01", "05-31", "The hills brightest after rain"]
+        ]
+    },
+    {
+        id: "wallowas", name: "the Wallowa Mountains", scene: "wallowas",
+        try: { lat: 45.3, lon: -117.21, name: "Wallowa Lake", label: "Wallowa Lake, Oregon", tz: "America/Los_Angeles" },
+        match: p => l4In(p, ["11e", "11m"]),
+        season: [
+            ["Deep snow on the peaks", "Cold clear days", "Elk and deer in the valley", "Eagles"],
+            ["Snow", "Cold", "Elk", "Ice on Wallowa Lake some years"],
+            ["Snow up high", "Calving season on the ranches", "Lengthening days", "Wind"],
+            ["Snow up high, green in the valley", "Bluebirds", "Snowmelt starting", "Rain"],
+            ["Wildflowers in the meadows below", "Elk calves", "Snowmelt and full rivers", "Kokanee in the lake"],
+            ["Snow melting off the high lakes", "Wildflowers climbing", "Long days", "Thunderstorms"],
+            ["High lakes open", "Wildflowers in the basins", "Mountain goats on the cliffs", "Thunderstorms"],
+            ["High country at its best", "Huckleberries", "Smoke some years", "Warm days"],
+            ["Elk bugling", "Larches and aspens turning", "Kokanee spawning", "The first snow up high"],
+            ["Larches gold", "Snow on the peaks", "Hunters", "Frost"],
+            ["Snow coming down", "Elk moving down", "Cold", "Gray days"],
+            ["Snow", "Cold", "Elk in the valley", "The shortest days"]
+        ],
+        moves: [
+            ["09-01", "10-15", "Elk bugling"],
+            ["07-01", "08-31", "Wildflowers in the high basins"],
+            ["10-01", "10-25", "Larches gold on the slopes"],
+            ["09-15", "10-31", "Kokanee spawning in the Wallowa River"]
+        ]
+    },
+    {
+        id: "oregondunes", name: "the Oregon Dunes", scene: "oregondunes",
+        try: { lat: 43.85, lon: -124.14, name: "the Oregon Dunes", label: "the Oregon Dunes near Florence, Oregon", tz: "America/Los_Angeles" },
+        match: p => p.lat > 43.42 && p.lat < 44.06 && p.lon > -124.32 && p.lon < -124.07,
+        season: [
+            ["Storm swells", "Rain and wind", "Gray whales passing south", "Sand wet and dark"],
+            ["Rain", "Gray whales heading north", "Wind", "Elk in the deflation plains"],
+            ["Gray whales close in", "Rain between sunny days", "Rhododendrons budding", "Wind"],
+            ["Rhododendrons in bloom", "Shorebirds passing", "The north wind starting", "Wildflowers in the hollows"],
+            ["Rhododendron festival", "Snowy plovers nesting", "The north wind sculpting the dunes", "Pelicans returning"],
+            ["North wind every afternoon", "Snowy plovers with chicks", "Fog", "Long days"],
+            ["Wind and fog", "Plovers nesting", "Huckleberries starting", "Ospreys"],
+            ["Wind", "Huckleberries", "Brown pelicans", "Fog"],
+            ["The calmest, clearest days", "Salmon in the Siuslaw", "Shorebirds passing", "Warm still days"],
+            ["Rain returning", "Mushrooms", "Coho in the rivers", "Clear days between storms"],
+            ["Storms", "Big surf", "Rain", "Gray whales starting south"],
+            ["Storms and king tides", "Gray whales passing", "Rain", "The shortest days"]
+        ],
+        moves: [
+            ["03-15", "09-15", "Snowy plovers nesting on the open sand"],
+            ["12-01", "02-15", "Gray whales passing south"],
+            ["02-15", "05-15", "Gray whales heading north"],
+            ["04-15", "05-31", "Rhododendrons in bloom"]
+        ]
+    },
+    {
+        id: "sthelens", name: "Mount St. Helens", scene: "sthelens",
+        try: { lat: 46.25, lon: -122.13, name: "Windy Ridge", label: "Windy Ridge, Mount St. Helens, Washington", tz: "America/Los_Angeles" },
+        match: p => near(p, 46.20, -122.18, 14),
+        season: [
+            ["Snow over the crater and the pumice plain", "The roads closed", "Elk down in the valleys", "Steam from the lava dome some days"],
+            ["Snow", "Elk in the Toutle valley", "Cold", "Rain"],
+            ["Snow", "Lengthening days", "Elk", "Rain"],
+            ["Snow melting off the blast zone", "Elk calving season coming", "Rain", "Snow up high"],
+            ["The pumice plain greening with lupine", "Elk calves", "Roads opening", "Snowmelt"],
+            ["Prairie lupine purple on the pumice", "Paintbrush and penstemon", "Long days", "Spirit Lake's log mat drifting"],
+            ["Wildflowers on the pumice plain", "Fireweed in the blast zone", "Hot dry days", "Thunderstorms"],
+            ["Huckleberries", "Dust on the pumice plain", "Smoke some years", "Warm days"],
+            ["Elk bugling", "Fall color in the young alders and huckleberry", "Cool nights", "Clear days"],
+            ["Huckleberry red on the slopes", "The first snow", "Elk", "Rain"],
+            ["Snow coming", "The roads closing", "Rain", "Gray days"],
+            ["Snow", "Cold", "Elk in the valleys", "The shortest days"]
+        ],
+        moves: [
+            ["06-15", "08-15", "Lupine and paintbrush on the pumice plain"],
+            ["09-01", "10-15", "Elk bugling"],
+            ["05-18", "05-18", "The anniversary of the 1980 eruption"],
+            ["11-15", "05-15", "Snow over the blast zone"]
+        ]
+    },
+    {
+        id: "craterlake", name: "Crater Lake", scene: "craterlake",
+        try: { lat: 42.91, lon: -122.145, name: "Rim Village", label: "Rim Village, Crater Lake, Oregon", tz: "America/Los_Angeles" },
+        match: p => near(p, 42.94, -122.10, 9),
+        season: [
+            ["Snow ten feet deep on the rim", "The lake rarely freezes", "Clark's nutcrackers", "Storms"],
+            ["Snow deeper still", "Blue days between storms", "Snowshoers", "Cold"],
+            ["Snow at its deepest", "Storms", "Lengthening days", "Ravens"],
+            ["Snow still deep", "Snowshoers on the rim", "Storms", "Nutcrackers"],
+            ["Snow melting off the south slopes", "The rim drive still closed", "Cold nights", "Gray jays"],
+            ["Snowbanks on the rim", "The rim road opening", "Wildflowers starting low", "Long days"],
+            ["Wildflowers in the meadows", "Swimming in the coldest water you know", "Thunderstorms", "Boats to Wizard Island"],
+            ["Wildflowers high up", "Warm days", "Smoke some years", "Clark's nutcrackers caching seeds"],
+            ["Clear cold mornings", "Hawks passing over the rim", "The first snow", "Quiet"],
+            ["Snow returning", "The rim road closing", "Elk", "Cold"],
+            ["Snow", "Storms", "Cold", "Quiet"],
+            ["Snow deepening", "The lake steaming on cold mornings", "Storms", "The shortest days"]
+        ],
+        moves: [
+            ["07-15", "08-31", "Wildflowers in the rim meadows"],
+            ["10-15", "06-30", "Snow on the rim"],
+            ["08-01", "10-15", "Clark's nutcrackers caching whitebark pine seeds"],
+            ["09-01", "10-15", "Hawks passing over the rim"]
+        ]
+    },
+    {
+        id: "lakemichigan", name: "the Lake Michigan dunes", scene: "lakemichigan",
+        try: { lat: 44.88, lon: -86.04, name: "Sleeping Bear Dunes", label: "Sleeping Bear Dunes, Michigan", tz: "America/Detroit" },
+        match: p => l4In(p, ["56d", "51m"]) && nearLine(p, [[41.60,-87.40],[41.62,-87.25],[41.68,-86.95],[41.76,-86.75],[41.95,-86.57],[42.12,-86.47],[42.40,-86.28],[42.66,-86.21],[42.80,-86.21],[43.05,-86.24],[43.25,-86.33],[43.43,-86.45],[43.66,-86.54],[43.90,-86.45],[44.05,-86.51],[44.25,-86.33],[44.45,-86.24],[44.63,-86.24],[44.80,-86.08],[44.92,-86.05],[45.02,-85.78]], 5),
+        season: [
+            ["Shelf ice along the shore", "Lake-effect snow", "Ice volcanoes spouting at the shelf edge", "Cold"],
+            ["Shelf ice and snow", "Long-tailed ducks on the lake", "Cold", "Gray days"],
+            ["Ice breaking up", "Snow on the dunes", "Lengthening days", "Wind"],
+            ["Hawks passing along the shore", "Trilliums in the beech-maple woods", "Cold lake, warm sand", "Wind"],
+            ["Warblers along the shore", "Cherry blossoms inland", "Piping plovers back", "Morels"],
+            ["Piping plovers nesting", "Long evenings", "Dune grass greening", "Thunderstorms"],
+            ["Climbing the dunes in the heat", "Swimming in cold water", "Thunderstorms over the lake", "Pitcher's thistle in bloom"],
+            ["Warm lake", "Blueberries", "Sunsets over the water", "Plovers fledging"],
+            ["Monarchs gathering along the shore", "Hawks passing", "Cool nights", "Salmon running up the rivers"],
+            ["Color in the beech-maple woods", "Gales on the lake", "Salmon", "Clear days"],
+            ["Gales", "Gray days", "The first lake-effect snow", "Ducks on the lake"],
+            ["Lake-effect snow", "The shelf ice starting", "Cold", "The shortest days"]
+        ],
+        moves: [
+            ["01-01", "03-15", "Shelf ice along the shore"],
+            ["04-15", "08-15", "Piping plovers nesting on the beaches"],
+            ["09-01", "10-15", "Monarchs gathering along the shore"],
+            ["09-01", "10-31", "Salmon running up the rivers"]
+        ]
+    },
+    {
+        id: "northbarrens", name: "the northern pine barrens", scene: "northbarrens",
+        try: { lat: 46.2, lon: -91.8, name: "the Namekagon Barrens", label: "the Namekagon Barrens, Wisconsin", tz: "America/Chicago" },
+        match: p => l4In(p, ["50c", "50k", "50ag"]),
+        season: [
+            ["Snow over the open barrens", "Jack pines dark against the snow", "Sharp-tailed grouse budding in the birches", "Cold"],
+            ["Snow", "Wolves crossing the open ground", "Cold", "Ravens"],
+            ["Snow melting on the sand", "Lengthening days", "Sharp-tails starting to dance", "Wind"],
+            ["Sharp-tailed grouse dancing on their leks at dawn", "Prescribed burns", "Sandhill cranes back", "Wind"],
+            ["Blueberries in bloom", "Lupine", "Karner blue butterflies in some barrens", "Warblers in the jack pines"],
+            ["Lupine and prairie flowers", "Long evenings", "Thunderstorms", "Fawns"],
+            ["Blueberries ripe on the burned ground", "Heat on the sand", "Thunderstorms", "Kirtland's warblers in young jack pine in Michigan"],
+            ["Blueberries", "Blazing star", "Heat", "Dry"],
+            ["Scrub oaks turning red", "Cranes gathering", "Cool nights", "Hawks passing"],
+            ["Red oaks and gold aspen", "Cranes leaving", "Frost", "Clear days"],
+            ["Bare scrub oaks and dark pines", "Snow coming", "Hunters", "Gray days"],
+            ["Snow", "Cold", "Wolves", "The shortest days"]
+        ],
+        moves: [
+            ["04-15", "05-31", "Sharp-tailed grouse dancing on their leks"],
+            ["07-10", "08-15", "Blueberries ripe on the barrens"],
+            ["04-01", "05-15", "Prescribed burns on the barrens"],
+            ["05-20", "06-30", "Lupine in bloom"]
+        ]
+    },
+    {
+        id: "gulfmarsh", name: "the Louisiana and Texas coastal marshes", scene: "gulfmarsh",
+        try: { lat: 29.8, lon: -93.33, name: "Cameron", label: "Cameron, Louisiana", tz: "America/Chicago" },
+        match: p => l4In(p, ["34g", "73o"]),
+        season: [
+            ["Snow geese and ducks by the hundred thousand", "Northers", "Mild days", "Alligators sluggish in the mud"],
+            ["Ducks and geese", "Crawfish season starting", "Mild", "Fog"],
+            ["Spring migrants arriving off the Gulf", "Alligators out sunning", "Warm days", "Irises in the marsh"],
+            ["Fallout days: warblers, tanagers and buntings dropping into the cheniers", "Roseate spoonbills", "Warm", "Thunderstorms"],
+            ["Alligators bellowing", "Spoonbills and egrets nesting", "Heat starting", "Shrimp season"],
+            ["Heat and humidity", "Alligators nesting", "Mosquitoes", "Hurricane season starts"],
+            ["Heat", "Thunderstorms", "Spoonbills", "Shrimpers out"],
+            ["Hurricane season", "Heat", "Alligator hatchlings", "Thunderstorms"],
+            ["Hurricane season", "Teal arriving", "Cooler nights at last", "Hawks passing"],
+            ["The first northers", "Ducks arriving", "Marsh grass gold", "Clear days"],
+            ["Geese and ducks arriving by the thousand", "Northers", "Mild", "Hunters"],
+            ["Ducks and geese", "Northers", "Mild and gray", "The shortest days"]
+        ],
+        moves: [
+            ["11-01", "02-28", "Ducks and geese wintering on the marsh"],
+            ["04-01", "05-10", "Spring migrants falling out in the cheniers"],
+            ["04-15", "06-15", "Alligators bellowing in the marsh"],
+            ["06-01", "11-30", "Hurricane season"]
+        ]
+    },
     {
         id: "mammothcave", name: "Mammoth Cave and the karst", scene: "mammothcave",
         try: { lat: 37.187, lon: -86.1, name: "Mammoth Cave", label: "Mammoth Cave, Kentucky", tz: "America/Chicago" },
@@ -3436,7 +3813,7 @@ const REGIONS = [
     },
     {
         id: 'bluemountains', name: 'the Blue Mountains and Wallowas', scene: 'bluemountains', l3: [11],
-        try: { lat: 45.3543, lon: -117.2296, name: 'Joseph', label: 'Joseph, Oregon', tz: 'America/Los_Angeles' },
+        try: { lat: 45.426, lon: -117.279, name: 'Enterprise', label: 'Enterprise, Oregon', tz: 'America/Los_Angeles' },
         season: [
             ['Snow on the Wallowas and in the valley', 'Elk on the winter range', 'Bald eagles along the rivers', 'Clear cold nights'],
             ['Deep snow up high', 'Elk and deer low', 'Cold bright days', 'Great horned owls nesting'],
@@ -5427,7 +5804,7 @@ const ECO_L3 = {
 
 // A few special EPA Level IV ecoregions in Oregon and California, on a grid of about 1 km, coded as in ECO_L4_LIST
 const ECO_L4_GRID = { lat1: 43.0, lon0: -124.6, res: 0.01, W: 610, H: 800, data: 'AP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAEsBAgD/AP8AFwBKAQMA/wD/ABcASQEEAP8A/wAXAEgBBAB5AgEAAgICAP8AmQBIAQMAcgIBAAUCCQD/AJcARwEEAHECAwACAg0A/wCVAEYBAwBoAgEACgIUAP8AkwBFAQMAZwIEAAgCFQD/AJMAQwEEAGgCBAAHAhUA/wCUAEMBBABoAgUABAIWAP8AlQBDAQMAaQIaAP8AmgBCAQMAaQIaAP8AmwClAgQABQIZAP8AnAClAiAA/wCeAKUCHQD/AKEApQIdAP8AoQClAh8A/wCfAKUCIAD/AJ4ApAIiAP8AnQCkAiMA/wCcAHYCBAAqAiIA/wCdAHUCBgACAgUAIQIjAP8AnQB1Ag0AIAIjAP8AngBrAQEABwIQAB8CIwD/AJ4AaQEGAAQCCgADAgMAIAINAAICEwD/AJ4AaQEGAgEAAgILACcCDAACAhYA/wCbAGkBBgIOACkCBAABAgUAAgIXAP8AmgBoAQYCDwAiAgMABAIDAAQCAgADAhgA/wCZAGcBBwISAB4CCwAJAhcA/wCaAGUBCgISABwCCwALAhYA/wCaAGQBDAIQAB0CBAACAgQADQIWAP8AmQBkAQsCDwAgAgMABgIFAAsCFAD/AJgAMwECAC8BCwIRAB4CDgANAhQA/wCWADIBBAAYAQ4ACAEJAAICEAAgAg4ACQIZAP8AlAAyAQQAAwEBABMBDwAIAQkAAgIQACACCAADAgEACAIcAP8AlAAyAQgAEgEQAAcBCQADAggABAIDACICBgANAhwA/wCUADABAQABAQgAEAERAAcBCgAIAgIAKwICABICHAD/AJIALwEDAAEBBgARAREABwEJAEsCHAD/AJEALgEDAAMBBQAUAQwACAEJABUCAgAzAh4A/wCRAC4BAwADAQUAFQELAAcBCQARAgMAAQIGAC8CIAD/AJAALQEEAAMBAwAXAQoACAEIABECCwAuAiYA/wCLAC0BBAAEAQEAGgEIAAgBBwIDAAcCAQACAg8ALAIpAP8AiwAtAQMAIQEGAAkBBgIFAAYCEAABAgIAKwIlAP8AjwAtAQMAIgEFAAcBCAIGAAUCEwAsAiYA/wCNACwBBAAiAQUABwEHAgYABQIUACwCKAD/AIsALAEEACIBBQAGAQcCBQAGAgkAAQIMACsCKQD/AIoALQEDACEBBQAHAQcCBAALAgMABgIJAAMCAwAmAikA/wCJAFABBQAJAQYCBAAUAgoAAQIEACgCKQD/AIcAUAEFAAkBBQIGABICEAAoAh8ABgIEAP8AhwBQAQUACAEFAAECBgACAgQADAICAAQCDAAnAhUAAgICAP8AlgBOAQcACAEEAAMCBAACAgQAFwIIACcCCgABAgkA/wCbAE4BBwAHAQMABgIIABcCCAAqAgkAAgIHAP8AmwBCAQQACAEKAAIBBgAFAgwAAQICAA8CCgAqAgkAAgIFAP8AnABCAQcABQETAAECEwAOAg0AJwIKAP8AogBCAQgABAETAAECEwANAggAAQIIAAMCBAADAgEAGgIKAAYCBAD/AJcAQQEfAAECDQABAgMADwIIAAQCEgAbAhMA/wCWAD0BIwINABMCCAAKAgwAHgIRAP8AlgA9ASIAAQIEAAMCAwABAgIAEgIIAA4CCAAfAhMA/wCUAD0BIgABAgcAAQICABUCCAASAgQAIQIRAP8AlAA8ASIAAgIEABoCCgARAgQAIwIQAP8AkwA8ASIAAgIFABkCCgASAgMAJQIKAAECAgD/AJQAPQEgAAQCCwARAgUAAQIDABQCAwAlAgoA/wCXAD0BIAAEAg4ADwIBAAQCAwAUAgIAJwIJAAMCAQD/AJMAPgEgAAMCDgAWAgEAFAIDACcCDQD/AJIAPgEgAAMCBgACAgYAKgIEACcCDQD/AJIAPwEdAAcCAgAHAgIAKgIEACkCDAD/AJIAQAEbABECAgApAgQAKwILAP8AkgBAARoAEAIFACgCAgAtAg0A/wCQAEABGQAOAgkAVgINAP8AkABBARgABQIDAAUCCgBXAgwA/wCQAEEBGAAFAgMABAIFAAECBABXAg0A/wCQAEEBFwADAgcAAQIFAF4CDQD/AJAAQAEXAAQCDABgAgwA/wCQAEABFwAEAgsAYgILAP8AkABAARcCDwBiAgkA/wCSADsBAgADARcCDQBnAgEA/wCXADsBAwADARUCCAABAgUA/wD/ADsBBAACARUCAwAGAgUA/wD/ADsBBQACARQACQIDAP8A/wACADsBBgABARUACQICAP8A/wACADoBHQAIAQIABAEBAP8A/QA6ARMAAgEFAAoBAwADAQMA/wD8ADkBEwAFAQIACwEDAAMBBAAFAQEAQwEFAP8ArQA5ARMABQEBAAsBBAAEAQMABAEDAEIBBgD/AKwANwEUABIBAwAEAQQABQEDAEEBBwD/AKsANwEUABEBBAADAQUABQEEAEABAgABAQQABQECAP8ApAA3ARQAEAEEAAMBBgAGAQQAQQEFAAMBBAD/AKQANgEVABABBQACAQMAAQEDAAYBBABAAQsA/wClADUBFgAPAQYAAwECAAEBBAAFAQYAPQEMAP8ApQA1ARYADgEEAAEBAgACAQMAAQERADsBCgD/AKcANQEWAA0BBwACAQQAAgEaADIBBwD/AKkANAEYAAwBAwACAQIAAgEDAAEBDwACAQwAMQEHAP8AqQA0ARgADAEDAAEBAwABAQQAAQEOAAUBCgAwAQkA/wCoADQBAwADARIADAEDAAEBBgADAQ8ABgEEADQBCQD/AKgANAECAAQBEwAKAQMAAgEHAAEBEQASAQMAKAEJAP8AqAA0AQIABAETAAUBAwABAQQAAgEHAAEBEQASAQUABwEDABwBBwD/AKoANAECAAQBBAADAQwABAEHAAQBBwACARAAEgEFAAcBAwAcAQQA/wCtADQBAgAFAQMAAwEMAAQBAwABAQIABQEZABIBBAAHAQUAGwEDAP8ArgA0AQIABQEDAAUBCgAEAQIACwEWABMBBAAHAQYAGgECAP8ArwA0AQMABQECAAUBCwACAQMADQETABMBBAAIAQYA/wDLADQBBAAFAQEABQELAAEBBAACAQIACQESABQBBAAJAQYA/wDKADQBBAAGAQQAAgEJAAEBBQABAQQACQEPAAgBAgAMAQMACgEGAP8AygA1AQUABAEFAAIBCAABAQUAAQEEAAcBEQAGAQQADAEDAAoBBgD/AMoANgENAAMBEgAGAREABgEFABoBBQD/AMoANwEMAAMBEgAGAREABgEFABsBBwD/AMcAOgEGAAgBEAAGARAABgEGABsBCAD/AMYAOwEGAAgBEAAGAQsACgEFAB4BBwD/AMUAPAEFAAkBCgABAQQABgEHAA4BBQAfAQYA/wDFADwBBgAJAQgABAECAAYBBgAPAQUAIAEEAP8AxgA8AQcACQEGAA0BBQAPAQYAIgEBAP8AxwA8AQgACQEFAA0BBQAMAQkA/wDqAD0BBwAMAQMADQEEAAsBCgD/AOoAPQEHAAwBAgAOAQMACwEKAP8A6wA9AQgAGwEDAAsBCQD/AOwAPgEHABkBBAAMAQgA/wDtAD4BBwAFAQYADgEEAAwBBwD/AO4APwEGAAUBBwANAQMADAEHAP8A7wBAAQUABQEIAAQBAgAGAQMADAEGAP8A8ABAAQUABgEHAAQBAwAEAQQADAEFAP8A8QBBAQMABwEHAAQBAwAEAQQADAEEAP8A8gBBAQQABgEIAAMBAwAEAQQADAEDAP8A8wBCAQMABwEHAAQBAwADAQQACwEDAP8A9ABCAQMABwEHAAQBCgALAQIA/wD1AEIBBAAHAQYABQEKAAoBAgD/APUAQwEEAAcBBQAIAQkACAECAP8A9QBEAQMABwEGAAkBCAAHAQIA/wD1AEMBBQAFAQgADAEEAAcBAwD/APQAQwEFAAQBCQAXAQMA/wD0AEQBBwACAQkAFgEDAP8A9ABEAQgABAEHABYBAgD/APQARQEJAAQBBQAWAQMA/wDzAEcBBwAFAQMAFwEDAP8A8wBHAQcAIAEDAP8A8gBHAQkAHwEDAP8A8QBLAQcAHQEDAP8A8QBMAQcAHQECAP8A8QBNAQcA/wD/ABAATQEIAP8A/wAPAE4BCgD/AP8ADABOAQ0A/wD/AAkATwENAP8A/wAIAE8BDQD/AP8ACABQAQ4A/wD/AAYAUQEGAAIBBQD/AP8ABgBSAQQABAEHAP8A/wADAFkBCAD/AP8AAwBYAQkA/wD/AAMAWAEJAP8A/wADAFQBAwACAQcA/wD/AAQAUwEMAP8A/wAFAFMBCwD/AP8ABgBTAQsA/wD/AAYAVgEIAP8A/wAGAFcBCAD/AP8ABQBXAQkA/wD/AAQAVwEJAP8A/wAEAFYBCQD/AP8ABQBWAQkA/wD/AAUAWAEGAP8A/wAGAFwBAQD/AP8ABwD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AP8AZAD/AC8DBgD/AC8A/wAwAwUA/wAvAP8AMAMFAP8ALwD/ADADBAACAwMA/wArAP8ALwMLAP8AKgD/AC8DCwD/ACoA/wAvAw0A/wAoAP8ALgMOAP8AKAD/AC4DDQD/ACkA/wAtAwwA/wArAP8ALQMMAP8AKwD/AC4DDQACAwIA/wAlAP8ALgMRAP8AJQD/AC4DEgD/ACQA/wAtAxYAAgMCAP8AHQD/AC0DGgD/AB0A/wAsAxsA/wAdAP8ALAMcAP8AHAD/AC4DHAD/ABoA/wAuAxwA/wAaAP8ALgMcAP8AGgD/ADADGQD/ABsA/wAyAxYA/wAcAP8AMwMTAP8AHgD/ADUDEAD/AB8A/wA1AxAA/wAfAP8ANQMQAP8AHwD/ADQDFQD/ABsA/wAzAxYAAQMDAP8AFwD/ADMDGgD/ABcA/wAzAxkA/wAYAP8ANAMXAAQDAgD/ABMA/wA2AxIABwMCAP8AEwD/ADUDEwAGAwQA/wASAP8ANAMgAP8AEAD/ADQDIAD/ABAA/wA0AyEA/wAPAP8ANgMgAP8ADgD/ADYDIQD/AA0A/wA3Ax8A/wAOAP8AOAMfAP8ADQD/ADgDHwD/AA0A/wA5Ax4A/wANAP8AOAMeAP8ADgD/ADgDHwD/AA0A/wA4Ax8A/wANAP8AOQMeAP8ADQD/ADoDHQD/AA0A/wA7Ax0A/wAMAP8APAMcAP8ADAD/ADwDHAD/AAwA/wA8Ax4A/wAKAP8APQMeAP8ACQD/AEADGwD/AAkA/wA/Ax0A/wAIAP8APwMdAP8ACAD/AD8DHQD/AAgA/wBDAxkA/wAIAP8AQwMZAP8ACAD/AEIDHQD/AAUA/wBCAx0A/wAFAP8AQgMdAAEDAgD/AAIA/wBDAx8AAgMCAP0A/wBEAx4AAQMDAP0A/wBFAyIA/AD/AEUDIQD9AP8ARQMhAP0A/wBFAyQA+gD/AEUDJQD5AP8ARgMjAPoA/wBHAyIA+gD/AEcDIgD6AP8ARgMkAPkA/wBHAyMA+QD/AEgDIgD5AP8ASQMgAPoA/wBKAx4A+wD/AEsDHQD7AP8ASwMcAAEDBAD3AP8ASwMhAPcA/wBLAx8AAQMDAPUA/wBNAyEA9QD/AE0DIgD0AP8ATQMjAPMA/wBOAyMA8gD/AE4DJADxAP8ATgMlAPAA/wBMAycA8AD/AEsDKQDvAP8ASwMqAO4A/wBLAywA7AD/AEoDLgDrAP8ASgMvAOoA/wBLAy8A6QD/AEsDMADoAP8ASwMwAOgA/wBLAzEA5wD/AEsDMQDnAP8ATAMwAOcA/wBPAywA6AD/AFEDLADmAP8AUwMtAOMA/wBUAysA5AD/AFUDKgDkAP8AVQMrAOMA/wBVAysA4wD/AFcDKQDjAP8AVwMoAOQA/wBbAyMA5QD/AFoDIwAEAwQA3gD/AFoDIwACAwYA3gD/AFoDIwABAwYAAgMBANwA/wBaAy8A2gD/AFsDLQDbAP8AWwMpAN8A/wBbAyoA3gD/AFwDKQDeAP8AXAMoAN8A/wBcAygA3wD/AFwDJwDgAP8AXQMmAOAA/wBeAyUA4AD/AF8DJADgAP8AXwMkAOAA/wBfAyUA3wD/AGADJQDeAP8AZAMjANwA/wBnAyAA3AD/AGgDHwDcAP8AaAMeAN0A/wBpAxwA3gD/AGkDGwDfAP8AagMZAOAA/wBqAxkAAgMBAN0A/wBrAxwA3AD/AG0DGwDbAP8AbgMbANoA/wBuAxsA2gD/AG8DGwDZAP8AbwMbANkA/wBwAxsAAQMDANQA/wBxAx4A1AD/AHIDHQDUAP8AcwMcANQA/wBzAxsA1QD/AHMDGgDWAP8AcwMZANcA/wB0AxYA2QD/AHQDFgDZAP8AdAMWANkA/wB1AxUA2QD/AHQDGADXAP8AdAMFAAEDFADVAP8AdAMEAAIDFADVAP8AdgMCAAQDEwAJAwMAyAD/AHwDFAADAwIAAwMEAMcA/wB6AyIAxwD/AHkDIgDIAP8AeAMiAMkA/wB3AyQAyAD/AHYDJQDIAP8AdgMlAMgA/wB1AyYABAMBAMMA/wB1AycAAQMEAAIDAgC+AP8AdQMrAAIDAwC+AP8AdQMrAAIDAwC+AP8AdgMvAL4A/wB4AywAvwD/AHgDKwDAAP8AeAMrAMAA/wB5AysAvwD/AHoDKQDAAP8AegMqAL8A/wB6AyoAvwD/AHsDKQC/AP8AfAMqAL0A/wB8AysAvAD/AHwDMgC1AP8AfQMyALQA/wB+AzEAtAD/AH4DMgCzAP8AfgMyAAIDAQCwAP8AfgM1ALAA/wCAAzMAsAD/AIADMgCxAP8AgQMyALAA/wCCAzMArgD/AIQDMgCtAP8AhQMyAKwA/wCGAzIAqwD/AIcDMQCrAP8AigMrAK4A2QUBAK8DKwCuANQFAQAEBQMArQMqAK8A0wUKAKwDKgCvANMFCwCsAwEAAgMlALAA0AUOAK8DJgCvANAFDgCwAyYArgDQBQ8ArwMoAKwA0AUPALADKQCqANEFDwC0AyYAqADRBRAAtAMnAKYA0QUQALQDKAClANEFEAC3AyUApQDRBQ4AugMiAKcA0QUMAL4DIgClANIFDAC+AyMAowDSBQwAwAMjAKEA0gUNAL4DJwCeANIFDQC+AykAnADSBwMFCgC/AygAnADSBwQFCQC/AyIAAgMCAJ4A0gcFBQkAvgMiAKIA0gcGBQkAvQMiAKIA0QcHAAIFBwC+AyEAogDPBwsAAQUKALsDJACeANAHCwABBQkAwAMgAJ0AzwcNAAIFCQC+AyEAnADQBw0AAgUIALwDKgCVANAHDQAFBQQAvAMsAJQA0AYCBwwAxAMsAJQA0AYDBwwAxwMoAJQA0AYEBwwAygMoAJAA0AYHBwkAywMnAJAA0QYIBwkAyAMmAJIA0QYDAAEGBAcDBgMHBADIAyYAkQDWBgoHBADHAycAkADWBgoHBQDGAxkEBQMLAAIEAgACBAMAhQDXBgoHBQDGAxgECQMDBAgAAQQEAIUA1wYLBwQAxwMYBBcAhgDXBgsHBQDGAxgEGQCEANcGCQcIAMUDGAQfAH4A1wYJBwkAxAMZBB4AfgDYBggHCgDDAxoEBAMCBAQDAQQSAH4A2QYIBwoAwgMbBAMDBwQVAHsA2QYJBwkAwgMkBBYAewDZBgkHCwDAAyQEGQB4ANoGCQcMAMEDIQQbAHYA2wYKBwsAAgcBAL0DIQQcAHUA2wYKBxMAvQMcBB0AAQQCAHEA2wYKBxQAvQMbBCIAbwDbBgsHFAC9AxoEFQABBAwAbwDbBgsHFQC8AxYEAwMBBCIAbwDbBgsHFwC6AxUEHwADBAYAbgDbBg0HFQC8AxMEIAADBAYAbQDbBg0HFgC7AxMEIQAEBAQAbQDaBg4HFgC8AxIEIgB0ANoGCwcaALwDEQQjAHMA2gYIBx0AvAMRBCUAcQDaBgkHHQC8AxAEJQBxANkGCAcgALsDEAQpAAYEAwBkANoGBwciALoDDwQrAAQEBQBiANoGCAcjALoDDQQsAAMEBQBiANsGBwcjALwDDAQ0AGEA2wYHByMAvAMNBDQAYADbBgcHIwC+AwsENQBfANwGBgckAL0DDAQ1AAEEAgBbAN4GBgciAMIDCAQ5AAEEAwBVAN8GBwciAMADCAQ9AFUA3wYGByQAwAMIBDsAVgDfBgcHJAC/AwkEOQBXAOEGBQclAMADCQQ3AFcA4gYFByYAvwMHBDEAXgDiBgUHKQC9AwYEMABfAOYGAQcsALoDBAQyAF8A5wcvALcDBAQxAGAA6AcwALcDAgQxAGAA6QcyALUDAgQxAF8A6gczALgELwBeAOoHNAC3BC8AXgDrBzQAtgQxAFwA7Ac1ALQEMgBbAO0HGwgCBxgAtAQyAFoA7gcZCAMHDggBBwIIAgcGALsELAAEBAMAUQDwBxcIBQcFCA0HBgC6BDMAUQDxCAUHCAgBBwEIDgcCCA8HBwC4BAcAAgQqAFEA8wgFBwUIIwcGALkEBgAEBCsAAQQDAAEEAwBGAPQILQcGALoEBAAFBDMARQD2CBMAAwgVBwcAugQDAAUEMwBFAPgICwABCAQABggUBwgAwAQyAEYA/AgEAA8IFAcIAMAELwACBAIAAwQDAD4A/wASCBQHBwC/BDQAAgQEAD0A/wASCBUHBwC9BDsAPQD/ABMIFgcGALwEEQABBCsAOwD/ABQIFQcHALsEEAABBCwAOwD/ABUIGAcDALsEPAA8AP8AFQgYBwIAvQQEAAEEBwADBCwAPAD/ABYIFwC/BAMABAQEAAMEJgABBA0ANQD/ABYIFgDOBCQABAQMADUA/wAXCBYAzwQfAAkECgA1AP8AFwgWAM8EJQBCAP8AGAgVAM8EJwBAAP8AGAgVANAEJgBAAP8AGQgUAM8EJwBAAP8AGggTANAEJgBAAP8AGQgUANEEBwABBB0AQAD/ABkIFQDQBAUABQQdAD4A/wAZCBUA0QQBAAgEHgA9AP8AGAgTAN0EHwA8AP8AGAgTANwEBQABBB0AOQD/ABgIEgDcBCkANAD/ABgIDgDeBAcAAQQjADQA/wAYCA4A3wQFAAEEJAA0AP8AGAgUANkEBAAFBCIAMwD/ABgIFQDZBAQABQQhADMA/wAXCBYA2AQFAAQEIgAzAP8AFwgXANcEBAAFBAQAAQQhAC8A/wAXCBYA4QQDAAIEIQAvAP8AFggWAOIEAgAEBCAALwD/ABYIFQDqBB8ALwD/ABUIEgDvBB4ALwD/AAsIAgAHCBMA7wQeAC8A/wAKCAUABAgUAPAEHgAuAP8ACQgHAAIIFgDxBB0ALQD/AAgIIADsBAEAAQQgAC0A/wAICBwA8AQjACwA/wAHCBwA8wQgAC0A/wAHCAcAAQgTAPYEHgABBAMAKQD/AAcIBwAKCAkA9wQcAAIEBgAnAP8ACwgEAA4IBAD4BAMAAQQgACYA/wALCAUA/wAPBB8AJgD/AAsIBQD/AAwEIgAmAP8ACwgEAP8ACwQkACYA/wD/ABoECgABBBkAJgD/AP8AGgQkAAMEBQAeAP8A/wAhBAUAAQQYAAEEBQAfAP8A/wAiBAQAAQQeAB8A/wD/ACAEBQACBB4AHwD/AP8AIAQEAAIEIAAeAP8A/wAhBAMAAgQfAB8A/wD/ACEEBAAEBAIAAQQWACIA/wD/ACIEAwAEBBkAIgD/AP8AIwQCAAQEGgAhAP8A/wArBBgAIQD/AP8ALAQYACAA/wD/ADAEFAAgAP8A/wAwBBcAHQD/AP8ALQQbABwA/wD/ACwEHQAbAP8A/wAsBB0AGwD/AP8ALQQWAAIEBAAbAP8A/wArBBgAIQD/AP8AKAQCAAEEGAAhAP8A/wAoBBgAAQQCACEA/wD/ACgEAgABBBUAJAD/AP8AJwQZACQA/wD/ACcEGwAiAP8A/wAnBCMAGgD/AP8AKQQiABkA/wD/ACkEIwAYAP8A/wAqBCMAFwD/AP8AKgQiABgA/wD/ACsEIQAYAP8A/wAsBCIAFgD/AP8ALAQiABYA/wD/AC8EHgAXAP8A/wAwBAEAAQQaABgA/wD/ADIEGgAYAP8A/wAyBB0AFQD/AP8AMgQCAAEEGQAWAP8A/wA1BBgAFwD/AP8ANgQXABcA/wD/ADIEAgABBBgAFwD/AP8ALgQHAAEEFQAZAP8A/wAuBBwAGgD/AP8AMQQZABoA/wD/ADIEGQAZAP8A/wAzBB4AEwD/AP8ANQQcABMA/wD/ADcEGgATAP8A/wA5BBkAEgD/AP8ANAQeABIA/wD/ADQEHgASAP8A/wA1BB0AEgD/AP8ANAQfABEA/wD/ADUEGQABBAMAEgD/AP8ANQQZABYA/wD/ADUEGQAWAP8A/wA2BBkAFQD/AP8ANwQYABUA/wD/ADgEGAAUAP8A/wA3BBsAEgD/AP8ANQQdAAEEAgAPAP8A/wA1BCEADgD/AP8ANQQiAA0A/wD/ADcEIAANAP8A/wA6BB0ADQD/AP8AOgQdAA0A/wD/ADoEHQANAP8A/wA6BBoAEAD/AP8AOwQZABAA/wD/ADsEGAARAP8A/wA7BBkAEAD/AP8AOgQbAA8A/wD/ADoEGwAPAP8A/wA7BBoADwD/AP8AOgQVAAEEBQAPAP8A/wA6BBUABAQDAA4A/wD/ADoEBwADBAgAAQQBABYA/wD/ADoEAgAoAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBkAP8A/wBk' };
-// More special Level IV regions across the lower 48 (Point Reyes, Death Valley, Yellowstone, the Smokies, the Keys and others), each group on its own small grid, coded as in ECO_L4_LIST
+// More special Level IV regions across the lower 48 (Point Reyes, Crater Lake, Yellowstone, the Smokies, the Keys and others), each group on its own small grid, coded as in ECO_L4_LIST
 const ECO_L4_MORE = [
     { lat1: 38.361, lon0: -123.118, res: 0.005, W: 91, H: 136, data: 'AFsACgkBAFAACQkDAE8ACQkDAE8ACQkEAE4ACQkFAE0ACQkEAE4ACAkFAE4ACAkFAE4ACQkHAEsACQkFAE0ACgkEAE0ACwkDAE0AWwBbAFsAWwBbAFsAWwBbAFsAWwBbABgJAwBAABgJBAA/ABkJBAA+ABoJBAA9ABsJBAA8ABsJBQA7ABwJBQA6AB0JBgA4AB4JBQA4AB4JBgA3AB4JCAA1AB0JCQA1AB4JCQA0ACAJCAAzACAJCQAyACEJCAAyACEJCgAwACEJCgAwACEJCgAwACEJCwAvACEJDAAuACAJDgAtACAJDwAsACAJEAArAB8JEwApAB8JFAAoAB8JFQAnAB4JFwAmAB4JGAAlAB0JGgAkAB0JHAAiABwJHQAiABwJHgAhABsJHwAhABsJHwAhABsJIAAgABoJCQACCRcAHwAaCQgAAgkYAB8AGQkJAAIJGQAeABkJCgABCRoAHQAYCQwAAQkbABsAGAkoABsAFwkqABoAFwkJAA0JFgAYABcJBwATCRMAFwAWCQcAFwkRABYAFQkHABoJEQAUABUJBwAcCRAAEwATCQkAHQkQABIAEgkNABwJDgASABwJAwAdCQ8AEAA9CQ8ADwA+CQ4ADwBACQ0ADgBBCQ4ADABBCQ8ACwBCCQ8ACgBCCRAACQBCCRAACQBECQ8ACABGCQ0ACABHCQ4ABgBJCQwABgBMCQsABABNCQoABABNCQoABABNCQwAAgBOCQoAAwBQCQUABgBRCQMABwBbAFsAWwBbAFsAWwBbAFsAWwBbAFsAWwBbAFsAWwBbAFsAWwBbAFsAWwBbAFsAAgkBAFgAAgkCAFcAAwkCAFYAWwBbAFsAWwBbAFsAEQkBAEkAWwBbAFsAWwAWCQIAQwAUCQQAQwAWCQIAQwBbAFs=' },
     { lat1: 36.604, lon0: -121.975, res: 0.01, W: 64, H: 81, data: 'AEAAQAAGCgcAMwAFCggAMwAGCggAMgAHCgcAMgAICgUAMwACCgEAAwoGADQAAQoLADQAAgoLADMAAwoLADIAAgoNADEAAwoMADEAAwoLADIABAoKADIABAoKADIABAoJADMABQoJADIABQoKADEABQoKADEABgoJADEABwoKAC8ABgoMAC4ABgoMAC4ABgoOACwABwoNACwACAoNACsABwoPACoABwoPACoABwoQACkABwoQACkACQoPACgACwoPACYADAoQACQADQoRACIADQoRACIADgoSACAAEAoRAB8AFAoPAB0AFQoPABwAFwoNABwAGQoLABwAGgoLABsAGwoKABsAHQoIABsAHgoIABoAHwoJABgAIAoKABYAIQoLABQAIgoLABMAIgoMABIAIwoMABEAIwoNABAAJAoMABAAJgoKABAAJgoKABAAJgoLAA8AJwoKAA8AKAoKAA4ALAoHAA0ALgoHAAsALwoHAAoAMAoGAAoAMAoGAAoAMAoHAAkAMQoHAAgAMQoHAAgAMQoIAAcAMQoKAAUAMgoKAAQAMgoLAAMAMgoLAAMAMwoJAAQANAoIAAQANgoGAAQAOAoFAAMAOAoGAAIAOQoFAAIAOgoDAAMAQABA' },
@@ -5467,9 +5844,19 @@ const ECO_L4_MORE = [
     { lat1: 29.971, lon0: -82.772, res: 0.01, W: 171, H: 295, data: 'AKsAUTQBAFkATjQGAFcATDQIAFcASzQJAFcAFTQDADM0CABYABQ0BQAyNAUAWwAUNAUAMjQFAFsAFDQFADE0BwBaABM0BgAxNAgAWQATNAYAMTQJAFgADzQLAC80DABWAA80CwAvNA0AVQAONAwALjQQAFMABzQCAAM0EAArNBIAUgAENBsAKDQTAFEABDQcACY0FQBQAAM0HgAlNBUAUAADNB4AJTQVAFAAAzQfACQ0EQACNAIAUAAENB0AJTQQAFUABDQbACg0DwBVAAM0GwAqNA4AVQACNB0AKjQOAFQAAjQdACo0DgBUAAE0HgAqNA8AUwACNB4ABzQEAB00EABTAAM0IAACNAgAGzQQAAI0AwBOAAU0KAAbNBUATgAFNCkAGjQVAE4ABTQqABk0FQBOAAU0LAAXNBYATQAFNC0AFTQXAE0ABTQtABU0FwBNAAY0LAAVNBcATQAHNCsAFjQWAE0ABzQlAAM0AgAUNBgATgAHNCUAGDQXAFAACDQkABg0FwBQAAg0HwAcNBcAFTQCADoACDQeAB00FwAVNAUANwAKNBsAHjQXABQ0CAA1AAs0FwAhNBMAFzQJADUACzQYACA0EAABNAIAFzQKADQADDQXACU0CwAbNAoAMwAMNBcAJjQKAAc0AQATNAoAMwAMNBUALDQEAAU0CQAPNAoAMwAMNBQAFDQDAB80CwANNAoAMwAMNBQACjQOAB40DQALNAsAMgAMNBQACDQQAB40DgAKNAwAMQAMNBQABTQUABw0EAAKNA0ALwANNCsAHTQRAAk0DwAtAA00KwAdNBQABzQOAC0ADTQsABw0FQAHNA4ALAAONCsABjQCABQ0FgAGNA4ALAAONDQAFDQWAAY0DQAsAA40NQATNBYABzQMACwADzQ0ABQ0FQAINAsALAAPNDUAEzQVAAo0CgArAA80NQAUNBQADjQGACsAEDQ3ABE0EgARNAgAKAAQNDcAETQRABM0BwAoABA0NwARNBEAEzQHACgAEDQ4ABE0EwAQNAYAKQAQNDgAETQUAA80BwAoABE0OAAQNBQAEDQHACcAETQ4ABI0FAAQNAUAJwARNDgAEjQVABA0BQAmABE0OAASNBYADzQGACUAETQ5ABE0FgAQNAYAJAASNDgAETQXAA40CAAjABI0OAARNBcADjQJACIAEjQ3AA80GgAONAoABjQBABoAEjQ3AA40GgAPNAoABTQDABkAEjQ3AA80GQAPNAsABDQDABkAEzQ2AA80GQAPNAsAAzQEABkAEzQ3AAg0BAACNBoADjQKAAQ0BQAYABM0NwAINCAADjQKAAQ0BQAYABM0NwAINCEADTQFAAk0BQAYABM0OAAHNCQACjQEAAk0BwAXABQ0NwAINCQACjQDAAk0BwAXABQ0NwAJNCUAFDQJABUAFTQ3AAg0JQAUNAkAFQAXNDYABzQmABM0CgAUABc0NgAINCYAEjQKABQAFzQ3AAc0JwAQNAsAFAAYNDYACTQmAA80CwAUABk0NgAINCcADjQLABQAHDQ0AAY0KQANNAsAFAAdNDUAAzQrAAw0CwAUAB40BAABNDAAATQtAAs0DAATACM0YAAKNAwAEgAmNF8ACDQMABIAGDQJABA0VQAHNA0AEQAXNAsAEDRVAAY0DQARABc0DQAONFYABjQNABAAFjQQAA40VQAGNAwAEAAWNBAADzRUAAY0DQAPABY0EQAQNFIABzQNAA4AFjQRABE0UAAINA0ADgAWNBEAETRRAAY0EAAMABY0EAASNFEABjQRAAsAFjQQABM0UAAGNBEACwAXNA8AEzRRAAY0EQAKABc0DwATNFAABzQRAAoAFzQQABI0UAAHNBEACgAXNBEAETRQAAc0EQAKABc0EQARNE8ACDQSAAkAFzQSABI0TQAINBMACAAXNBIAFDRIAAs0FAAHABc0EwAVNAMAAjQ9ABc0DAAHABc0EwAWNAEABDQ5ABw0CgAHABc0FAAcNDYAIDQHAAcAFzQVABw0NgAgNAYABwAXNBYAGzQ5AAg0BQASNAIACQAXNBcAGDQ7AAc0BwAcABc0GAAXNDsABzQJABoAGDQXABY0OwAJNBAAEgAYNBgADzQBAAU0OgALNBAAEQAYNBgADzQDAAM0OgALNBAAEQAXNBkADzQDAAY0NwALNBAACTQDAAUAFzQZAA80BAACNDsACjQPAAk0BQAEABc0GQAONEIACjQNAAs0BgADABc0GQAONEMACTQLAAw0BwADABc0GgANNEMACTQJAA40BwADABc0GgANNEQABTQCAAE0CQAONAgAAgAWNBwADzRSAA00CQACABY0HAAONFUACTQLAAIAFjQdAA00WAABNA4ABAAWNB4ADDRnAAQAFjQfAAs0aAADABY0IAALNGcAAwAWNCEACzRmAAMAFjQiAAs0ZQADABY0IwAJNAoAAjRZAAQAFjQjAAk0CwAENFIACAAWNCQACTQKAAQ0TgAMABY0JQAJNAkABDRNAA0AFjQlAAs0BgAFNEIAAjQJAA0AFjQmAAw0BAAFNEIAAzQIAA0AFjQnABQ0QgAENAcADQAWNCcAGTQ9AAY0BQANABY0JwAZND0ABzQDAA4AFjQnABk0PQAYABY0JwAZNAUAATQ3ABgAFjQnABg0BAADNDgAFwAVNCkAGDQCAAU0NgAYABU0KQAYNAIABTQ2ABgAFTQpAB80NQAZABU0CQADNB0AHzQ1ABkAFTQIAAU0HAAfNDQAGgAUNAgABjQcAB80KAAENAcAGwAUNAgACDQaACA0JgAKNAEAHAAUNAcACjQYACE0GQABNAsAKAAUNAYADTQWACI0FgAENAoAKAAUNAQAEDQVACI0FQAGNAkAKAAVNAMAEDQVACM0AwACNA8ABzQIACgAKTQUACQ0AQAENA4ACDQHACgAKTQVACg0AwABNAoACjQEACkAKjQVACw0CgA2AC00EwArNAsANQAtNBQAKzQLADQALTQVACs0CgA0AC40FAArNAoANAAtNBYAKjQKADQALTQWACo0CgA0AC40FAArNAoANAAuNBMALTQJADQALjQTAC00CgAzAC80EgAtNAoAMwA0NAwALzQKADIANDQLADA0CwAxADg0BAAzNAwAMABvNAwAMABvNAwAMABvNAwAMABvNAwAMABvNAwAMABdNAQADjQLADEASjQDAA80BwANNAoAMQBKNAQADjQHAA00CgAxAEo0BQANNAgADDQJADIASjQGAA00CAABNAMAAjQCAAE0CwAyAEo0DAAHNAgAATQUADEASjQMAAc0HwAvAEo0DAAHNCAALgBKNAoACjQhACwASzQHAAw0IQAsAEw0BQANNCIAKwBNNAYACzQiACsATjQFAAw0IgAqAE80BQAMNCIAKQBPNAUADTQhACkAUDQGAAw0IAApAFA0BwALNCAAKQBQNAcACzQgACkAUDQIAAo0IAApAFE0CAAJNCAAKQBPNAwABzQgACkATzQMAAc0IQAoAE80DQAGNBAAATQRACcATzQNAAY0BgACNAgAATQRACcAUDQMAAY0BQAFNAYAATQSACYAUTQKABI0BAADNBEAJgBWNAUAGTQRACYAVzQCABs0EgAlAHQ0EgAlAHQ0EgAlAHQ0EgAlAHQ0EgAlAHQ0EgAlAHQ0EgAlAHQ0EgAlAHQ0EgAlAHM0EgAmAHM0EgAmAHM0EgAmAHM0EgAmAHM0EgAmAHQ0EQAmAHQ0EQAmAHU0EAAmAHU0EAAmAHc0DgAmAHc0DgAmAHg0DgAlAHc0DwAlAHU0EQAlAHU0EQAlAHU0EgAkAHU0EQAlAHU0DwAnAHc0DQAnAHg0DQAmAHg0DQAmAHk0DgAkAHk0DgAkAHk0DwAjAHk0EAAiAHk0EAAiAHk0EAAiAHk0EAAiAHk0EAAiAHk0EQAhAHo0EQAgAHo0EQAgAHo0EgAfAHo0EgAfAHs0EQAfAHs0EQAfAHo0EgAfAHo0EgAfAHo0EgAfAHw0EAAfAH40DwAeAH80DgAeAH80DgAeAH80DgAeAH80EAAcAIA0EAAbAIA0EQAaAIE0EAAaAIE0EAAaAIE0EAAaAIE0EQAZAII0EAAZAIM0DwAZAIQ0DwAYAIQ0DwAYAIQ0DwAYAIQ0DwAYAIU0DwAXAIU0DwAXAIU0DwAXAIU0DwAXAIU0DwAXAIc0DQAXAIg0DAAXAIk0CwAXAIk0CwAXAIo0CgAXAIo0CgAXAIo0CgAXAIo0CgAXAIo0CgAXAIo0CgAXAIs0CAAYAIs0CAAYAIw0BgAZAI00BQAZAIw0BQAaAIw0BAAbAI00AgAcAKsAqw==' },
     { lat1: 26.117, lon0: -82.176, res: 0.005, W: 403, H: 317, data: 'AP8AlAD/AJQATjUEAP8AQgBNNQYA/wBBAEo1CgD/AEAASjULAP8APwBLNQoA/wA/AEs1CgD/AD8ATDUKAP8APgBMNQsA/wA9AE01DgD/ADkATTUPAP8AOABNNRAA/wA3AE41EAD/ADYATjURAP8ANQBPNQMAATUMAP8ANQBQNQIAAzUKAP8ANQBQNQIABDUKAP8ANABRNQIABDUKAP8AMwBRNQIAAzUNAP8AMQBRNQIAAzURAP8ALQBSNQEAAzUTAP8AKwBSNQIAAzUUAP8AKQBTNQEABDUTAP8AKQBYNRgA/wAkAFk1GQD/ACIAWDUaAAE1AwD/AB4AVzUEAAE1GwD/AB0AVzUDAAI1HQD/ABsAVjUEAAI1HQD/ABsAVTUJAAE1HAD/ABkAVTUJAAE1HQD/ABgAVTUKAAE1HwD/ABUAVTUqAAQ1BAD/AA0AVjUxAP8ADQBXNTIA/wALAFg1EwABNR0A/wALAFg1MQAGNQEA/wAEAFk1OgD/AAEAWTU9AP0AWTUQAAI1EQABNRsA+wBZNREAATUvAAY1AwDwAGA1CgABNQUAATUzAO8AYTUFAAU1AwACNRAAATUkAAE1AgDrAGw1AQAENQEAAjUHAAY1KADqAHY1AgABNQIABDUrAOkAfzUIAAU1HwDoAIE1BwAFNSAA5gCBNQcABTUiAOQAgTUGAAc1IwDiAIE1AwAJNQMAATUhAOEAgTUCAAs1AgAINRsA4ACBNQIAFjUaAOAAgTUBABo1FwDgAJ01FwDfAJ41GQDcAJ81GQABNQIA2AChNRwA1gCiNRwA1QCiNRwA1QCiNQIAATUcANIAojUCAAI1GwDSAKY1CAABNREA0wCmNQgAATUQANQApzUMAAI1CAABNQEA1ACnNRkA0wCmNRsA0gChNSEA0QChNSIA0ACfNRcAAjULANAAnzUDAAE1IQDPAKM1AgACNR4AzgCnNRIAAzUNAMoApzURAAQ1DADLAKY1EwABNQIAAjULAMoApjUWAAI1CwDKAKY1FwACNQwAyAClNSYAyAClNRwAAzUIAMcApTUbAAQ1CADHAKc1GwABNQgAyACrNRcAAjUIAMcAqzUXAAM1CADGAK01BAACNRoAxgCuNQIABDURAAE1CwDCALM1HwABNQEAvwCyNSMAvgCyNSQAvQCzNSQAvAC0NSQAuwC1NSUAuQC1NSYAuAC0NSkAtgC0NSoAtQC1NSkAtQC4NSgAswC4NSkAsgC5NSgAsgC5NScAswC4NSgAswC6NSYAswC6NScAAzUCAK0AujUsAK0AujUsAK0AujUvAKoAvDUtAKoAvDUtAKoAvTUsAKoAvDUtAKoAvDUvAKgAvTUwAKYAvTUwAKYAvjUvAKYAxTUoAKYAxDUpAKYAxDUpAKYAwjUrAKYAwjUrAKYAwTUsAKYAwTUsAKI1AgACAME1LACiNQIAAgDBNS0ACzUDAJM1AQADAME1LQACNQMABDUGAJA1AwADAMI1OgCRNQMAAwDCNTYAlTUDAAMAxDUwAJo1AgADAMQ1MACZNQMAAwDFNTMAlTUDAAMAxjUyAJQ1AwAEAMk1LQCWNQMABADJNS0ACTUDAAE1BACFNQIABQDJNS8ABjUIAIU1AwAFAMk1MAAENQcAhzUDAAUAyTUwAAM1BwCINQIABgDKNTcAiTUDAAYAyzU1AIo1AwAGAMs1OQCGNQIABwDLNQcAATUxAIQ1BAAHANE1LwCJNQIACADQNS8AijUCAAgAzjUwAIo1AwAIAM41LACNNQMACQDNNSoAejUBABQ1AwAKAM01KQADNQMAdTUBABM1AwALAM01MAB0NQIAEjUCAAwAzTUwAAw1AwBlNQUACzUCAAE1AgANAM01LwADNQIABDUGAGY1BQAKNQYADQDONS4AAjUDAAE1CABoNQQACjUGAA0A0jUpAAM1CwBoNQUACTUGAA4A1jUlAAI1CwBpNQQACzUFAA4A2DUjAAE1DQBoNQQACjUFAA8A2TUxAGY1AwAMNQUADwDZNQMAATUsAGc1AgAONQQADwDeNSsAZjUDABA1AgAPAM81AgAPNSgAZjUDACIAzjUGAA01JwBkNQUAIgDNNQkADDUHAAI1AQACNRoAYTUHAAw1BAATAMw1DAAONQIABjUaAGA1BwALNQYAEwDMNQwAFzUBAAI1FABeNQIAATUEAA41BwATAM01CgAbNRMAXTUIAA81BQAVAM01CQAbNRUAXDUHAA41BgAWAMw1DAAZNRUAXTUGAA01BwAWAMs1DgAYNRUAWzUHAA01BwAXAMs1DgAaNRMAWjUIAAw1CAAXAMs1EAAYNRQAVjULAAs1CQAXAMo1EQAZNRkASjUBAAU1CQABNQIABDUOABgAyjUSAA81AgAINRsARjUDAAM1CAAFNREAGQDLNRMADTUCAAk1HQA0NQIADTUNAAg1DwAZAMo1FAAKNQQACjUgADA1AwAONQ0ACTUMABoAyTUVAAY1AQACNQQADjUeAC41BwALNQ0ACjUKABsAyTUYAAI1AgABNQQAEDUdAC01CAALNQoAATUCAAo1CQAcAMk1GQABNQIAATUDAAE1AQARNR0AKjUKAAo1CAADNQIADDUHABwAyTUjABE1HQAnNQ8AAjUBAAM1CQARNQYAHQDJNSMAETUdACA1JAASNQYAHQDINSgADTUhABk1AQABNSQAEzUFAB4AyDUoAA01JAAVNSkAETUFAB4AyDUnAAM1AQAINSUAFjUiAAM1BAAQNQUAHwDINSsACDUlAAc1AgAHNQMAAzUgAAQ1BAARNQQAIADINSAAATUKAAc1JQAGNQQAATUDAAE1BQACNRwAATUBAAQ1BwAQNQQAIQDINSoACTUnAAE1CgABNSMAATUGAAQ1BAANNQUAIQDKNSYABDVWAAI1CwAGNQMADTUEACIAyzV5AAE1AwAFNQYAATUFAAU1AgAJNQcAIwDMNXQAATUDAAE1AwAFNQQABTUDAAQ1AwAINQgAIwDMNXgAAzUBAAc1AgAHNQkABDUKACQAzTVqAAI1BAADNQMAFjUDAAM1EAAkAM41ZgAFNQQAHDUDAAU1DQAlAM41YwAFNQQAHzUDAAc1CgAmAM41YgABNQQAATUEAB41BAAJNQgAJgDPNTkAATUJAAI1IQACNQIAHzUDAAk1BwAoAM41NgAINQYAATUfACU1AgANNQQAKQDONTUACjUEAAI1FgACNQEAATUBAAE1AwAkNQMACzUIACcAzjUyAA01AgADNQIAAzURAAc1AgAlNQIACzUKACYAzzUwABM1AgAENQIAATUNAAY1AwAlNQUACTUIACcA0zUtABI1AgAENQIAAjUHAAE1AwAGNQQAJTUGAAE1AgAENQcAKQDUNSwAEjUCAAQ1AgADNQYAAjUCAAU1BQAmNQgABDUGACoA1TUrABc1AgAMNQIABTUDACg1AgABNQ8AKgDWNSMAXTUCAAM1DgAqANc1GgBmNQEAAjUCAAE1CwArANg1CAAINQUAbDUDAAM1CAAsANg1BQB9NQMAATUJACwA2TUCAIA1CgAuAP8AXTUIAC8A/wBcNQkALwD/AFs1BAABNQIAMgD/AFc1AgABNQUANQD/AFY1CQA1AP8AWDUGADYA/wBXNQYANwD/AFY1BgA4AP8AVTUDADwA/wBUNQMAPQD/AFM1AwA+AP8AUjUDAD8A/wBQNQUAPwD/AE81BQBAAP8ATzUEAEEA/wBONQUAQQD/AE01BgBBAP8ATTUFAEIA/wBJNQMAATUEAEMA/wBGNQoARAD/AEc1CABFAP8ARzUGAEcA/wBGNQYASAD/AEY1BABKAP8ARTUFAEoA/wBFNQQASwD/AEQ1BABMAP8ARDUDAE0A/wA/NQEAAjUEAE4A/wA9NQgATwD/ADw1CABQAP8AOTUCAAE1CABQAP8AOTUIAFMA/wA3NQYAVwD/ADc1BQBYAP8ANzUDAFoA/wA2NQMAWwD/ADU1AwBcAP8ANDUDAF0A/wAyNQQAXgD/ADE1BABfAP8ALzUFAGAA/wAvNQMAYgD/AC41AwBjAP8ALDUCAGYA/wAmNQYAaAD/ACY1BQBpAP8AJzUCAGsA/wAiNQEAAjUDAGwA/wAhNQYAbQD/ACA1BgBuAP8AHzUEAHEA/wAfNQMAcgD/ABU1AQAHNQMAdAD/ABM1BgABNQQAdgD/ABI1BAAENQIAeAD/ABE1AwCAAP8ADzUEAAI1AgB9AP8ADjUJAH0A/wAONQgAfgD/AAo1BQAFNQEAfwD/AAo1AwCHAP8AlAD/AJQA/zUEAJAA/TUEAJIA+jUEAJUA9jUIAJUA8zUGAAE1BACVAPI1BgACNQQAlQDtNQIAATUGAJ0A7TUHAJ8AkDUBAFs1BwCgAJA1AgAKNQEARTUBAAc1BwCiAI81BAAINQMAQzUCAAE1AgACNQYAATUBAKMAkDUEAAY1BABCNQ0ApgCQNQQABjUEAEA1DgCnAJA1BQAFNQYAOzUJAAE1BQCpAJA1BQAGNQcANjUKAAM1BACqAJI1BAAFNQgAMjULAAY1AQCsAJM1AwAGNQkALTUMALUAhTUBAA41BAAENQ8AJzULALYAhTUCAA01BgACNRAAJzUJALcAezUCAAY1BgAMNQYAAjUJAAE1BgAnNQkAtgB5NQUABTUIAAo1CAABNQcAAzUFACc1CQC2AHk1BgAENQkABjUBAAQ1BgACNQcAAjUFAOYAeTUHAAI1CgAFNQIABDUHAAE1CAACNQEAATUCAOYAdzUBAAE1CAABNQsAAzUDAAQ1BwACNQgAAzUCAAk1AwDaAHc1FgABNQUABDUHAAI1CAANNQUA2QB3NQMAAzUXAAI1CQACNQcADDUFANoAdjUEAAQ1CQACNQQAATUGAAI1CQABNQYAATUCAAU1AQAENQQA3ABxNQkAAjULAAQ1AgAENQQAATUFAAE1AwABNQMAAzUDAAQ1AwACNQIA3wBwNRYABDUDAAQ1AwACNQUAAjUCAAE1AQAFNQQAATUEAOQAcDUMAAU1BQAENQIABjUBAAM1AQABNQIACTUHAOkAczUCAAI1BwADNQUAHjUFAOoAbTUVAAE1AwAbNQYA7ABuNQgAAjUKAAE1AwAcNQEA8ABuNQgAAjUOAP8ADgBuNQMAATUDAAQ1CwD/ABAAaDUBAAw1AQADNQcA/wAUAGY1AQABNQIACDUEAAE1BwD/ABYAXjUBAAQ1BAABNQMABTUBAAE1CQD/ABkACDUDAFI1AwACNQgABTUKAP8AGwAGNQcAPjUCABA1AwACNQgAAjULAP8AHQAGNQkAPDUCAAg1AwAENQsAAjUBAAI1CQD/AB8ABjUBAAI1BwA6NQMAAjUDAAM1BQACNQsAATUDAAI1AgABNQMA/wAhAAs1BQA7NQIAATUEAAI1FgADNQIA/wAlAAs1BQA7NQIAATUDAAE1FgD/ACwACzUFADo1AwADNQoAAjUKAP8ALgACNQIACDUEADg1HQD/AC8AAjUBAAk1AwA5NRwA/wAwAAI1AgAENQUAOzUOAAY1AgD/ADYAAjUDAAM1BQA7NQoAAjUBAP8APwBINQUAATUBAP8ARQD/AJQA/wCU' },
     { lat1: 27.732, lon0: -97.795, res: 0.005, W: 133, H: 365, data: 'AIUAhQBaNgQAJwBYNgkAJABZNgoAIgBZNhAAHABaNhEAATYBABgAWjYVABYAWzYUABYAWzYRAAI2AQAWAFs2EAAaAFg2EgAbAFg2EgAbAFg2EQAcAFc2EQABNgMAGQBYNhQAGQBYNhAAAzYCABgAVzYQAAU2AgAXAE42GQADNgUAFgBONhgABDYBAAI2BAABNgEAAzYBAA4ATzYBAAQ2EgADNgIABTYEAAE2BAAMAFY2EAAJNgkADQBUNhEACjYJAA0AUjYSAAo2CQAOAFE2EwAJNgoADgBPNhUACTYJAA8ATzYVAAg2CQAQAE82FgAHNgkAEABPNhUACDYJABAAUTYSAAo2BwARAFE2EQAJNgkAEQBNNhQACjYIABIASzYVAAo2CAATAEs2FAALNggAEwBMNhMACzYHABQATDYSAAw2BwAUAE02EQAMNgYAFQBNNhAADDYHABUATTYQAAw2BgAWADM2AgAXNhEACzYHABYAMzYCABU2EgALNgcAFwA0NgIAEjYUAAo2CAAXADM2AwAPNhcACjYHABgAMzYCAA42GAAKNggAGAAzNgIADTYZAAo2BwAZADM2AwALNhkACjYIABkAJjYBAAw2AgALNhoACjYHABoAJDYEAAo2AwALNhoACjYHABoAJTYEAAg2BAAJNhsACTYIABsAJzYDAAc2AwAJNh0ACDYHABwAKDYDAAM2BgAHNh8ABzYIABwAKTYwAAc2CAAdACk2BgACNicACDYIAB0AKjYDAAQ2JwAHNggAHgAxNiYACDYIAB4AMTYmAAc2CAAfADA2JwAHNggAHwAwNiYABzYJAB8ALzYOAAE2GAAHNgkAHwAvNg4AATYYAAY2CQAgAC82DgABNhgABjYJACAALjYHAAE2AQACNgIABDYXAAY2CAAhAC02CAACNgQAAzYYAAY2CAAhAC02CAABNgUAAzYYAAY2BwAiAA02BwAYNhEAAjYWAAc2BwAiAAs2AgACNgcAFTYqAAY2BwAjAAo2BQABNggAEjYrAAU2CAAjAAk2BgACNggAEDYrAAY2BwAkAAk2BgADNggADjYVAAE2FQAGNggAJAAJNgcAAjYKAAs2FQABNhYABjYIACQACTYHAAM2DQAGNhYAATYWAAU2CAAlAAk2BQABNgMABDYlAAI2FQAFNgkAJQAKNgkABDYkAAM2FAAFNgkAJQAONgUABDYiAAQ2FAAFNgkAJgARNgMABTYgAAU2EwAFNgkAJgARNgMABjYdAAY2FAAFNggAJwASNgMAAzYfAAc2EgAGNggAJwASNgMAAzYeAAg2EgAGNggAJwATNgIABTYbAAg2EgAHNgcAKAAONgEABDYDAAU2GQAINhMABjYIACgADjYCAAI2BQAENhcABzYWAAY2CAAoAA42CQAENhYACDYVAAg2BwAoAA42CgAINg8ACzYSAAo2BgApABA2AwABNgQABzYOAA42DwANNgUAKQAWNgUABTYMAA82CgASNgUAKQAWNgcAAzYKAA02CwAUNgUAKgAXNgUAAzYKAA02CgAVNgYAKgAXNgUABTYHAA02CgAWNgYAKgACNgIAAzYCAAw2BgAHNgUACjYCAAE2CQAYNgUAKwACNgwABTYIAAg2AwALNgsAGTYFACsAAzYIAAE2CQAdNgkAGTYGACsAAzYIAAE2CAAFNgYAGjYBABo2BQAsAAQ2AQAENgIAATYTADU2BQAsAAw2AgACNg8AJTYHAAk2BQAsABE2DgAjNgkACTYFACwAEjYOACA2CwAJNgUALAAYNggAGzYQAAk2BQAsABo2CQABNgUAETYQAAo2BQAsABo2FAALNhEACjYEAC0AGzYVAAc2EwAKNgQALQAcNgcAAzYXAAI2CwAJNgQALgAcNgQADDYPAAM2DAAINgUALgAcNgMADzYLAAU2CwAJNgUALgAcNgMAEDYHAAc2DAAJNgUALgAcNgMAETYFAAg2DAAINgYALgAwNgQACTYMAAc2BgAvAD02CwAKNgQALwA9NgsACjYEAC8APTYLAAo2BAAvAD02CwAKNgQALwA9NgsACjYEAC8APTYKAAs2BAAvAD42CAALNgUALwA+NggACzYEADAAPzYHAAs2BAAwAD82BgABNgEACTYFADAAPzYGAAE2AQAKNgQAMAA+NgkACjYEADAAPjYJAAo2BAAwAD02CgAKNgQAMAA8NgsACTYFADAAOzYMAAk2BQAwADg2DwAKNgMAMQA3NhAACjYDADEANjYOAA02AwAxADU2DwANNgMAMQA1NggAATYGAA02AwAxADU2CAADNgMADjYDADEANDYJABQ2AwAxADQ2CQAUNgMAMQA0NgkAFDYDADEANDYKABM2AwAxADQ2CwASNgMAMQA1NgsAETYDADEANjYKABE2AwAxADY2CAATNgMAMQA3NggAETYEADEANzYIABE2BAAxADY2CAATNgMAMQA1NgsAETYDADEAMjYPABA2AwAxADE2EAAQNgMAMQAvNhIAEDYDADEAKjYXABA2AwAxACY2GgARNgMAMQAlNhwAAjYCAAs2BAAxACU2IAAMNgMAMQAlNg4AATYHAAU2BQAMNgMAMQAlNgsABjYDAAc2BQALNgQAMQAmNgsADzYEAA02AwAxACY2CwAPNgQADTYDADEAJjYLAA42BAAONgMAMQAnNgsADjYCAA82AwAxACc2CwAfNgMAMQAnNgsAHzYDADEAJzYLAB82AwAxACg2CQAgNgMAMQAoNgkAIDYEADAAJzYKAB82BQAwACc2CgAfNgUAMAAmNgsAIDYEADAAJjYMACA2AwAwACY2DAAgNgMAMAAmNg0AHzYDADAAJjYNAB82AwAwACc2DQAfNgMALwAoNgwAHzYDAC8AKDYMAB82AwAvACg2CgABNgMAHTYDAC8AKDYJAAI2BAAbNgQALwAoNgkAAzYDABs2BAAvACc2CwAgNgQALwAoNgoAHzYGAC4AKDYJAB82BwAuACg2CAAgNgcALgAoNgkAIDYGAC4AKDYJACE2BgAtACk2BwAhNgcALQApNggAIDYHAC0AKjYHACA2BwAtACs2BgAgNgcALQAsNgkAHDYIACwALDYKABs2CAAsAC02CgAbNgcALAAuNgoAGzYGACwAMDYKABo2BQAsADI2CAAaNgYAKwAzNggAGjYFACsAMzYJABg2BgArADQ2CQAYNgUAKwA1NgkAFjYHACoANTYJABc2BgAqADY2CQAWNgYAKgA4NgcAFzYFACoAOjYHABY2BQApADs2BgAUNgcAKQA8NgUAFDYHACkAPTYFABM2BwApAD02BQAUNgcAKAA8NgYAFDYHACgAPDYGABQ2BwAoADw2BgAVNgcAJwA9NgUAFzYFACcAPTYFABg2BAAnAD02BQAZNgQAJgA9NgUAGTYEACYAPTYGABg2BAAmAD02BgAWNgcAJQA9NgYAFzYGACUAPTYGABc2BgAlAD02BwAWNgcAJAA9NgcAFjYHACQAPTYHABY2BwAkAD02BwAXNgcAIwA+NgcAFDYJACMAPTYIABQ2CQAjAD02CAAUNgcAATYCACIAPTYJABU2CAAiAD02CQAVNggAIgA9NgkAFjYIACEAPTYJABY2BQABNgIAIQA+NggAFjYIACEAPjYIABY2CAAhAD42CAAXNggAIAA/NggAGDYGACAAPzYIABg2BwAfAEA2CAAYNgYAHwBANggAGTYFAB8AQTYIABk2BQAeAEE2CAAZNgUAHgBBNggAGjYFAB0AQTYJABk2BQAdAEE2CQAWNggAHQBBNgkAFzYJABsAQjYIABI2DgAbAEI2CgARNgEAAjYKABsAQzYJABU2CQAbAEM2CQAWNggAGwBDNgkAFjYFAAE2AwAaAEQ2BwAYNgQAATYDABoARDYIABg2AwACNgIAGgBENgUAATYCABg2AwACNgMAGQA9NgIABDYJAB42AgAZADw2BAADNgcAIDYCABkAPDYOACA2AwAYADw2DgAgNgMAGAA6NhAAIDYDABgAOTYQACE2AwAYADg2EQAgNgQAGAA3NhMAITYDABcAODYSACI2AwAWADk2EAAjNgMAFgA7Ng4AIzYDABYAPDYMACQ2AwAWAD02BwABNgIAJjYDABUAPTYLACU2AwAVADw2DgAjNgMAFQA8Ng4AIzYEABQAPTYLAAE2AQAjNgQAFAA9NgwAJTYEABMAPTYPACI2BAATAD02DwAiNgQAEwA+NgkAATYFAAM2AQAdNgQAEwA/NggAAjYFAAE2AgAdNgUAEgA/NhIAHTYFABIAQTYPAB42BQASAEE2DgAhNgMAEgBFNgkAIjYEABEARTYIACU2AgARAEQ2CQAmNgEAEQBDNgsAJTYCABAAQjYMAAE2AQAjNgIAEABCNg4AIzYCABAAQzYPACE2AgAQAEM2DwAHNgEAGjYCAA8AQzYPAAQ2BAACNgEAFzYCAA8AQjYXAAE2AwAXNgIADwBCNhUAAzYDABg2AQAPAEM2FQACNgMAFzYDAA4ARjYTAAE2AwAXNgMADgBJNhMAGTYCAA4ASTYSABo2AwANAEk2EQAcNgIADQBKNhAAHDYCAA0ASjYQABw2AgANAEo2EAAdNgIADABKNhAAHDYDAAwASjYQABw2AwAMAEo2EAAcNgMADABKNhEAGzYEAAsASjYRABw2AwALAEo2EQAFNgEAFjYDAAsASjYRAAI2BAAXNgIACwBKNhYAFzYDAAsASjYUAAU2AgATNgIACwBKNhMAAzYEABQ2AwAKAEo2GQAVNgMACgBJNhkAFjYDAAoASDYaABY2AwAKAEc2FgAbNgMACgBHNhgAGjYCAAoARjYaABk2AgAKAEg2GQAYNgMACQBINhkAGTYCAAkASTYZABg2AgAJAEs2GQAWNgIACQBNNhcAFjYDAAgATTYYABU2AwAIAE02FwAWNgMACABONgQABDYPABU2AwAIAFc2DQAXNgIACABYNgwAFjYDAAgAWDYLABc2AwAIAFg2DAAYNgEACABYNgwAFzYDAAcAWDYNABY2AwAHAFk2DAAXNgIABwBYNgwAGDYCAAcAVzYOABc2AgAHAFc2DwAVNgMABwBXNg8AFTYDAAcAWDYPABU2AgAHAFg2DAABNgIAFTYCAAcAWTYLAAE2AgAVNgMABgBYNgwAGDYDAAYAVzYPABY2AwAGAFY2EAAXNgIABgBUNhMAFjYCAAYAVDYVABQ2AgAGAFM2GQARNgIABgBTNiMABzYDAAUAUzYlAAU2AwAFAFM2JwADNgMABQBTNhgAAjYLAA0AUjYYAAM2CwAENgUABABPNhsAAzYDAAE2CAADNgUABABPNhwAATYNAAU2AwAEAE42KAAJNgIABABNNigACjYCAAQATTYmAAs2AwAEAE02JQAMNgMABABNNiMADzYCAAQATTYhABE2AgAEAEw2IQADNgIADTYCAAQATTYgAAM2AgALNgQABABNNiQAATYCAAg2BgADAE02JwACNgEAAzYIAAMATjYmAAE2DQADAE82MwADAE82MwADAFE2MQADAFM2MAACAFM2MAACAFM2LwADAFM2LwADAFM2HgAGNgMABTYDAAMAUzYcAA82AwAEAFQ2FAAdAFU2EwAdAFc2EQAdAFk2CgAiAFs2BAABNgIAIwBbNgQAJgCFAIU=' },
-    { lat1: 29.542, lon0: -97.624, res: 0.005, W: 627, H: 385, data: 'AP8A/wB1AP8A/wB1AP8A/wBjNwYADAD/AP8AYjcJAAoA/wD/AGE3EAAEAP8A/wBgNxIAAwD/AP8AXzcUAAIA/wD/AF83FAACAP8A/wBfNxEABQD/AP8AXzcQAAYA/wD/AF43DgAJAP8A/wBcNw4ACwD/AP8AUDcFAAQ3DgAOAP8A/wBPNxYAEAD/AP8ATTcVABMA/wD/AE03EwAVAP8A/wBLNxIAGAD/AP8ASzcQABoA/wD/AEs3DgAcAP8A/wBKNw0AHgD/AP8ASTcMACAA/wD/AEk3CwAhAP8A/wBHNwsAIwD/AP8ARjcJACYA/wD/AEU3CAAoAP8A/wBENwkAKAD/AP8AQjcJACoA/wD/AEE3CQArAP8A/wBANwkALAD/AP8AJjcCABc3CQAtAP8A/wAlNwMAFTcLAC0A/wD/ACc3BAARNwsALgD/AP8AJDcBAAU3BAANNwsALwD/AP8AIzcCAAg3BQAINwwALwD/AP8AIjcDAAs3BQAFNwsAMAD/AP8AIjcEAA03AgAFNwcANAD/AP8AITcEABY3AQACNwEANgD/AP8AITcEAA83AgA/AP8A/wAgNwUADzcDAD4A/wD/AB83BgANNwYAPQD/AP8AHTcHAA43CAABNwEAATcCAAM3AwAwAP8A/wAcNwgADjcVAC4A/wD/ABg3DAAONwkAATcLAC4A/wD/ABQ3EQANNwkAATcIADEA/wD/ABM3EgANNxEAMgD/AP8ADzcWAA03DwA0AP8A/wAPNwwAAjcIAA03DQA2AP8A/wAONw0ABTcEAAw3DgA3AP8A/wALNw8AAzcGAAg3EQA5AP8A/wAJNxAABDcFAAU3AQABNxIAOgD/AP8ACDcQAA83EwA7AP8A/wAINw8AEDcGAAE3DAA7AP8A/wAINw0AETcGAAE3CgA+AP8A/wAENwMAATcLABI3EQA/AP8A/wAENwsAATcCABE3EQBBAP8A/wAENw0AEDcRAEMA/wD/AAU3CwAPNxIARAD/AP8ABTcKAA43EQBHAP8A/wAGNwgADzcQAEgA/wD/AAU3CAAONw8ASwD/AP8ABDcJAA43DgBMAP8A/wADNwgADjcPAE0A/wD/AAI3CAANNxAATgD/AP8AAjcIAA83DABQAP8A8jcEAAQ3BAACNwgADTcNAFIA/wDwNxgACjcOAFQA/wDwNxcACjcOAFUA/wDwNxUADDcMAFcA/wDvNxQACzcNAFkA/wDvNxIADTcMAFoA/wDvNwEAAjcCAAM3CAAONwsAXAD/AO83AgAHNwYADTcLAF4A/wDtNwQABTcGAA43CgBgAP8A7TcDAAU3BgAONwoAYQD/AOw3BAAWNwsAYwD/AOs3BQAWNwkAZQD/AOo3BgAXNwcAZgD/AOk3BwAUNwgAaAD/AOc3CQATNwcAagD/AOU3CgATNwcAawD/AOQ3CwARNwcAbQD/AOQ3CgAQNwgAbgD/AOM3CwAONwgAcAD/AOE3DAANNwgAcgD/AN83DgAMNwgAcwD/AN83DgAMNwYAdQD/AN43EAAKNwYAdgD/ANs3DgACNwMACjcFAHcA/wDZNw8ABDcCAAk3BAB5AP8A2DcOABE3AwB6AP8A1zcQABA3AwB6AP8A1jcSAIwA/wDWNxYABjcEAH4A/wDWNxUABzcEAH4A/wDXNxIABTcIAH4A/wDXNxAABzcHAH8A/wDXNw8ABzcGAIEA/wDXNw4ACDcFAIIA/wDWNw0ACTcFAIMA/wDONwMAATcQAAg3BQCFAP8AzTcVAAU3BwCGAP8AzTcWAAM3BgCIAP8AzTcXAAE3BgCJAP8AzjcWAAE3BACLAP8AzzcYAI0A/wDPNxcAjgD/AM43FwCPAP8AzjcWAJAA/wDNNxUAkgD/AMw3FACUAP8AyjcVAJUA/wDJNxUAlgD/AMg3FQCXAP8AxzcVAJgA/wDGNxUAmQD/AMU3FACbAP8AwzcVAJwA/wC7NwQAATcXAJ0A/wCtNwMACTcdAJ4A/wCrNwgABTcdAJ8A/wCqNwoABDccAKAA/wCpNwwAAjccAKEA/wCpNykAogD/AKg3KACkAP8AqDcnAKUA/wCfNwYAAjcmAKcA/wCdNy8AqAD/AJs3LwCqAP8AmTcvAKwA/wCZNy8ArAD/AJg3LgCuAP8AlzcuAK8A/wCXNy0AsAD/AJc3LACxAP8AljcsALIA/wCWNywAsgD/AJY3JwC3AP8AljcfAL8AzzcEAME3HwDAAM83BQDANx0AwgDONwYAvzcbAMUAzTcHAL43GgDHAM03BwC3Nx8AyQDMNwgAtDcgAMsAyzcJAKQ3AgANNx8AzQDKNwkAozcGAAU3JADOAMo3CQChNwkAAjckANAAyjcKAJ83LgDSAMo3CwCeNywA1ADLNwsAnDcrANYAzDcKAJo3KwDYAM03CQCYNysA2gC6NwQAEDcIAJc3KgDcALk3BgAMNwoAjjcFAAQ3KQDeALk3BgALNwsATDcIADc3MgDhALo3BgAKNwoATDcJADY3MgDiALw3BAAKNwoASzcKADU3MgDjALw3BQAJNwoASjcKADU3KQADNwQA5gC8NwUACDcMAEg3BQABNwQANTcnAAQ3BQDnALw3BQAINw0ARjcEAAE3BQA1NxQAAzcEAAE3CgAENwUA6QC8NwUACDcNABw3BAAbNwIACDcEAAE3BgA1NxAADDcHAAU3BADsAL03BQAHNw0AHDcFABg3BQAHNwMAATcGACg3CQAFNw0ADzcDAAY3BgDtAL03BgAFNw4AGzcBAAE3AQACNwIAFTcHAAY3AwACNwUAKDcLAAM3CwAaNwUA7wC+NwcAAzcOABs3AQABNwEAAzcBABQ3CAAGNwMAATcEACk3FgAbNwYA8QC+Nw8AAzcFAB03AgADNwYADTcJAAc3AwACNwYAFzcCAA03EwAcNwYA8wC6Nw4ACDcFABw3AwACNwgACTcNAAY3BAACNwUAFjcFAAo3EgAcNwYA9QC5NwwACzcFABw3AwACNwgABDcCAAI3DwAENwQAAzcFABY3BwAHNxIAGzcHAPYAuTcKAA43BQAbNwMAAjcIAAM3GwADNwUAFjcIAAY3EAAbNwgA+AC6NwgADjcGABo3BAACNyYAAjcFABY3CgACNxAAHDcIAPoAvzcCABA3BQAYNwYAAjckAAQ3BAAVNxwAGzcJAPwAvzcDACs3BQAENxoAATcEAAk3AwAVNxwAGjcJAP4AwDcDABE3AQAYNwQABDcZAAI3AwAKNwMAFTccABg3CgD/AAEAwDcFAA43AgAONwYAAjcGAAQ3FgADNwQACjcEABU3HAAWNwoA/wADAME3BQAMNwMADDcRAAQ3FAACNwMADDcEAA83AQAFNx4AEzcKAP8ABQDDNwMACzcEAAs3FAADNxIAAzcBAA03BQANNwQAAzcfABI3CQD/AAcAxDcCAAo3BQAHNxgAAzcRABE3BgAMNyYAETcKAP8ACADFNwIACDcCAAE3AwAHNxcACTcMABI3BAANNyUADzcKAP8ACwDFNwIADDcDAAU3FwALNwsAETcEAA03JgAONwkA/wANAMU3BQAJNwUAAzcXAAs3DAAONwYABDcCAAc3FAABNwYAAzcHAAw3CgD/AA8AxjcFAAg3HwALNwwADDcHAAM3BwADNxIABjcEAAI3BwALNwoA/wARAMY3BQAJNwQABDcXAAo3CAARNwYAAjcbAA43CAAFNwwA/wAUAIY3BAA9NwQACTcCAAo3GQAENwQAFjcgABA3BwAFNwsA/wAWAIU3CQA5NwMAFzcGAAM3EAABNwQAGTccABM3BgABNw4A/wAYAIU3CwA3NwIAFzcHAAM3DAACNwMAATcCABs3GgAUNxIA/wAbAIU3DAA2NwIAFTcIAAY3DgAgNxUAGTcOAP8AHgCFNw0ANTcDABQ3BwAHNw0AITcRABo3DwD/ACAAhTcOADU3AgAYNwMABzcKACI3EAAeNwsA/wAjAIU3DgA0NwMAGjcBAAg3BwAiNxAAIDcJAP8AJQCFNw8AMzcEACI3BQAjNw8AHjcKAP8AKACHNw4AMDcGABk3AwAENwQAJzcMAB43CgD/ACoAiDcQACw3BwAZNwMAAjcFACg3CgAeNwkA/wAtAIk3EAAqNxEAEDcIACs3BgAeNwkA/wAwAIo3EAApNwoAATcGABA3BgAtNwQAHDcBAAE3CQD/ADIAizcPACk3BQAENwkADjcFAE83CAD/ADUAizcPACk3FAALNwMAUDcGAP8AOQCMNw4AKTcOAAI3BgBYNwgA/wA7AIw3DwAqNwoABjcHAFM3CQD/ADwAjTcQAC03AQALNwcATzcJAP8APwCNNxYANDcGAE03CQD/AEEAjTcXADU3BQBJNwkA/wBEAIw3GQA1NwQARzcKAP8ARQCINx0ANjcEAEQ3CQD/AEgAhTcgADY3BQBBNwkA/wBKAIQ3IAA3NwYAPjcJAP8ATACCNyIANzcIADk3CgD/AE4AgTcjADs3BQA3NwgA/wBRAIE3JwA3NwcAMzcIAP8AUwCBNygANDcLAC83AQABNwYA/wBVAII3DwABNxgAMjcNAC43BwD/AFYAgzcNAAM3FwAvNxIAKjcGAP8AWQCJNwcABDcWACk3GQAnNwYA/wBbAIo3BgAFNxUAKDccACM3BgD/AF0AizcDAAg3FAAnNx4AIDcHAP8AXgCXNwwAAzcEACU3IQAdNwcA/wBgAJc3CgAFNwQAIjclABo3BwD/AGIAlzcJAAQ3AQABNwQAIDcpABY3CAD/AGMAlzcJAAE3CgAdNywAFDcHAP8AZQCXNxYAGTcuABI3CAD/AGYAlzcRAAE3BQAWNzEAEDcHAP8AaACXNxIAAjcEABM3MwAPNwYA/wBqAJg3EgADNwMAETczAA03CAD/AGsAmDcTAAM3AgAQNzEAEDcGAP8AbQCYNxQAAjcCAA83LwARNwgA/wBtAJg3AwAFNw0AATcDAA03LgASNwgA/wBuAJg3AgAINwoAAjcEAAw3LAATNwUA/wByAJg3AgAJNwoAATcHAAI3AgAENyoAFTcEAP8AdACYNwIACjcJAAI3CgADNykAFTcFAP8AdQCZNwMACjcEAAw3AwACNygAFzcDAP8AdwCZNwMACzcDAA03KgAYNwQA/wB3AJo3AwAaNycAGDcFAP8AeQCbNwMAGDcmABo3BAD/AHoAnDcDABk3IgD/AJoAnTcEABc3IAD/AJwAnzcDABY3HQD/AJ8AoDcEABQ3HAAdNwQA/wB/AKE3BgARNxoAHzcEAP8AfwCjNwQAETcYACA3BQD/AH8ApDcDABE3CgABNwsAIjcFAP8AfwCjNwQAEDcMAAI3BAACNwEAIjcIAP8AfgChNwYAETcCAAE3CgAnNwoA/wB+AKE3BgAVNwUAATcDACU3CwD/AH8AoTcGABU3AwABNwUAIjcOAP8AfwCgNwcAGDcGABs3EwD/AIEAnTcKABg3AgAZNxgA/wCCAJw3CwAxNwUABDcOAP8AhQCaNw0AMDcDAAU3DgD/AIcAmTcOADA3AgACNwIAATcNAP8AiQCYNw4AKzcDAAM3AQABNw8A/wCMAIs3AgAJNw8ALDcDAAI3EAD/AI4AijcEAAc3DwArNxMA/wCSAIo3BQAENxEAJzcWAP8AkwCKNxoAJjcVAP8AlQCJNx0AJDcTAP8AlwCHNx8AJDcQAP8AmgCGNyAAIDcSAP8AnACFNyIAIDcPAP8AngCFNwcAATcbABw3EAD/AKAAhTcjABo3EQD/AKEAhDcHAAE3HAAZNxAA/wCjAIM3BQADNxwAGjcOAP8ApQCDNwQABDccABk3DQD/AKcAgzcEAAI3HQAaNwwA/wCoAII3BQACNx4AGDcLAP8AqgBUNwIAJzcIAAM3HgAXNwsA/wCsAFQ3AgAmNwgABDccABU3DQD/AK4AVDcDAB43BAACNwoAAzcbABU3DQD/AK8AUzcEABs3FAAENxgAFjcLAP8AsQBTNwQAGTcXAAQ3FgAYNwkA/wCyAE03BAACNwQAGDcZAAM3FQAXNwkA/wC0AEw3DAAVNwwAAjcNAAM3FAAUNwsA/wC2AEw3DQAUNwsAAzcNAAI3EwAINxgA/wC3AEw3DgASNwkABDcOAAI3EQAKNxgA/wC4AE03EQAKNwoABzcNAAM3EAAKNxcA/wC6AE43FAAENwkACjcMAAQ3DwAJNxgA/wC7AFI3DAACNw0ADDcLAAI3EAAKNxcA/wC9AFQ3CAAENwsADTcMAAM3DgALNxYA/wC+AFQ3BQAHNwgAETcLAAM3DgAMNxQA/wC/AFU3BAAINwYAEjcKAAQ3DAAONxIA/wDBAFY3AwAINwQAEjcMAAQ3CgAQNxEA/wDCAFE3BAABNwMABjcFABQ3CwADNwoAEDcQAP8AxABRNwkAAzcEABk3CAAENwoAEDcDAAE3CwD/AMUAUTcOABs3CAACNwsAEzcMAP8AxgBSNwsAHzcGAAI3CAAWNwoA/wDIAFU3CAAiNwMAATcJABY3CQD/AMkAVTcGABc3BAAqNwoA/wDKAFY3AwAZNwYAJzcJAP8AzABVNwMAGzcGACU3CQD/AM0AQTcEAA43AwAdNwYAJTcHAP8AzwBBNwUADDcDAB03BgAlNwcA/wDQAEE3CAAHNwQAHjcFACY3BgD/ANEAQTcKAAQ3BAAdNwcAJTcGAP8A0gBANxIAGzcKACU3BQD/ANMAPzcTABY3DgAlNwUA/wDUAD03FgAUNw8AJTcDAP8A1gA8NxMAATcGABA3EAAfNwIABDcCAP8A1wA8NwYABDcIAAE3CQAONxEAHDcGAAE3AgD/ANgARzcUAAc3FQAbNwcA/wDbAEc3FAAINxQAGjcIAP8A2wBGNxgAAzcXABY3CwD/ANsARTcZAAQ3FgAWNwoA/wDcAEU3GQAENxYAFDcKAP8A3gBFNwkABTcNAAQ3FAATNwoA/wDfAEQ3BgALNyMAEjcKAP8A4ABFNwQADTcJAAE3FAAWNwkA/wDhAEU3AwAONwkAATcUAA83AQAHNwcA/wDiAFc3BwABNxQADzcCAAM3AwABNwYA/wDjAFc3BwABNxQADzcBAAI3AQABNwkA/wDkAFc3BwABNxMADzcCAAE3CwD/AOUAVzcFAAE3FQAPNw0A/wDmAFc3GgAPNw0A/wDnAFc3GAARNwwA/wDoAFY3GAARNwwA/wDpAFY3FwASNwsA/wDqAFY3AgABNxQAEjcKAP8A6wBWNxYAEzcJAP8A7ABVNxYAFTcHAP8A7QBUNxcAFDcHAP8A7gBUNxYAFTcGAP8A7wBUNxUAFTcGAP8A8ABUNxUAFDcGAP8A8QBSNxYAFTcFAP8A8gBQNxcAFTcFAP8A8wBQNxYAFTcFAP8A9ABPNxcAFDcGAP8A9AAGNwIARjcXABU3BQD/APUABDcGAEQ3FgAVNwUA/wD2AAM3DQA+NxUAFjcEAP8A9wACNxAAPTcUABc3AwD/APcAAjcRAD03EwAWNwMA/wD4AAI3FQA6NxEAFzcCAP8A+QACNxgANzcPABg3AgD/APoAAjcaADU3EAAWNwMA/wD6AAI3FQADNwMANDcPABc3AgD/APsAAjcTAAY3AgAzNw4AGDcCAP8A/AACNw4AATcDAAg3AgAxNw8AGDcBAP8A/QACNxAACTcDACw3AgADNw4ADzcCAAc3AgD/AP0ABDcQAAc3AwAtNwEAAjcOABA3AwAFNwIA/wD+AAY3EwA2Nw0ADzcFAAI3AwD/AP8ADTcOADE3AQACNwwAEDcKAP8A/wAONw4AMDcCAAE3CwASNwkA/wD/ABA3DAATNwIAHDcBAAI3CgASNwgA/wD/AAEAFDcIAAc3AwAENwgAHjcJAA43DQD/AP8AAQAVNwgABTcGAAI3CAAdNwkADzcMAP8A/wACABY3GwAeNwkAEDcLAP8A/wACABg3GAAjNwIAFzcFAP8A/wAEABs3FAA7NwYA/wD/AAUAJjcJADo3BgD/AP8ABgBpNwYA/wD/AAYAaDcGAP8A/wAHAGg3BQD/AP8ACABnNwUA/wD/AAkAZzcEAP8A/wAKAGY3BAD/AP8ACwBlNwUA/wD/AAsAZDcFAP8A/wAMAGM3BQD/AP8ADQBjNwUA/wD/AA0AYjcFAP8A/wAOAGE3BQD/AP8ADwBdNwgA/wD/ABAAXjcHAP8A/wAQAFs3AwABNwUA/wD/ABEAWzcIAP8A/wASAFs3CAD/AP8AEgBaNwgA/wD/ABMAWTcIAP8A/wAUAFk3BwD/AP8AFQBYNwgA/wD/ABUAWDcHAP8A/wAWAFg3BgD/AP8AFwBVNwIAATcGAP8A/wAXAFU3CAD/AP8AGABVNwgA/wD/ABgAVTcIAP8A/wAYAFU3BgD/AP8AGgBVNwUA/wD/ABsAVTcFAP8A/wAbAFU3BAD/AP8AHABVNwQA/wD/ABwAVDcFAP8A/wAcAFQ3BAD/AP8AHQBUNwMA/wD/AB4AVTcCAP8A/wAeAP8A/wB1AP8A/wB1' }
+    { lat1: 29.542, lon0: -97.624, res: 0.005, W: 627, H: 385, data: 'AP8A/wB1AP8A/wB1AP8A/wBjNwYADAD/AP8AYjcJAAoA/wD/AGE3EAAEAP8A/wBgNxIAAwD/AP8AXzcUAAIA/wD/AF83FAACAP8A/wBfNxEABQD/AP8AXzcQAAYA/wD/AF43DgAJAP8A/wBcNw4ACwD/AP8AUDcFAAQ3DgAOAP8A/wBPNxYAEAD/AP8ATTcVABMA/wD/AE03EwAVAP8A/wBLNxIAGAD/AP8ASzcQABoA/wD/AEs3DgAcAP8A/wBKNw0AHgD/AP8ASTcMACAA/wD/AEk3CwAhAP8A/wBHNwsAIwD/AP8ARjcJACYA/wD/AEU3CAAoAP8A/wBENwkAKAD/AP8AQjcJACoA/wD/AEE3CQArAP8A/wBANwkALAD/AP8AJjcCABc3CQAtAP8A/wAlNwMAFTcLAC0A/wD/ACc3BAARNwsALgD/AP8AJDcBAAU3BAANNwsALwD/AP8AIzcCAAg3BQAINwwALwD/AP8AIjcDAAs3BQAFNwsAMAD/AP8AIjcEAA03AgAFNwcANAD/AP8AITcEABY3AQACNwEANgD/AP8AITcEAA83AgA/AP8A/wAgNwUADzcDAD4A/wD/AB83BgANNwYAPQD/AP8AHTcHAA43CAABNwEAATcCAAM3AwAwAP8A/wAcNwgADjcVAC4A/wD/ABg3DAAONwkAATcLAC4A/wD/ABQ3EQANNwkAATcIADEA/wD/ABM3EgANNxEAMgD/AP8ADzcWAA03DwA0AP8A/wAPNwwAAjcIAA03DQA2AP8A/wAONw0ABTcEAAw3DgA3AP8A/wALNw8AAzcGAAg3EQA5AP8A/wAJNxAABDcFAAU3AQABNxIAOgD/AP8ACDcQAA83EwA7AP8A/wAINw8AEDcGAAE3DAA7AP8A/wAINw0AETcGAAE3CgA+AP8A/wAENwMAATcLABI3EQA/AP8A/wAENwsAATcCABE3EQBBAP8A/wAENw0AEDcRAEMA/wD/AAU3CwAPNxIARAD/AP8ABTcKAA43EQBHAP8A/wAGNwgADzcQAEgA/wD/AAU3CAAONw8ASwD/AP8ABDcJAA43DgBMAP8A/wADNwgADjcPAE0A/wD/AAI3CAANNxAATgD/AP8AAjcIAA83DABQAP8A8jcEAAQ3BAACNwgADTcNAFIA/wDwNxgACjcOAFQA/wDwNxcACjcOAFUA/wDwNxUADDcMAFcA/wDvNxQACzcNAFkA/wDvNxIADTcMAFoA/wDvNwEAAjcCAAM3CAAONwsAXAD/AO83AgAHNwYADTcLAF4A/wDtNwQABTcGAA43CgBgAP8A7TcDAAU3BgAONwoAYQD/AOw3BAAWNwsAYwD/AOs3BQAWNwkAZQD/AOo3BgAXNwcAZgD/AOk3BwAUNwgAaAD/AOc3CQATNwcAagD/AOU3CgATNwcAawD/AOQ3CwARNwcAbQD/AOQ3CgAQNwgAbgD/AOM3CwAONwgAcAD/AOE3DAANNwgAcgD/AN83DgAMNwgAcwD/AN83DgAMNwYAdQD/AN43EAAKNwYAdgD/ANs3DgACNwMACjcFAHcA/wDZNw8ABDcCAAk3BAB5AP8A2DcOABE3AwB6AP8A1zcQABA3AwB6AP8A1jcSAIwA/wDWNxYABjcEAH4A/wDWNxUABzcEAH4A/wDXNxIABTcIAH4A/wDXNxAABzcHAH8A/wDXNw8ABzcGAIEA/wDXNw4ACDcFAIIA/wDWNw0ACTcFAIMA/wDONwMAATcQAAg3BQCFAP8AzTcVAAU3BwCGAP8AzTcWAAM3BgCIAP8AzTcXAAE3BgCJAP8AzjcWAAE3BACLAP8AzzcYAI0A/wDPNxcAjgD/AM43FwCPAP8AzjcWAJAA/wDNNxUAkgD/AMw3FACUAP8AyjcVAJUA/wDJNxUAlgD/AMg3FQCXAP8AxzcVAJgA/wDGNxUAmQD/AMU3FACbAP8AwzcVAJwA/wC7NwQAATcXAJ0A/wCtNwMACTcdAJ4A/wCrNwgABTcdAJ8A/wCqNwoABDccAKAA/wCpNwwAAjccAKEA/wCpNykAogD/AKg3KACkAP8AqDcnAKUA/wCfNwYAAjcmAKcA/wCdNy8AqAD/AJs3LwCqAP8AmTcvAKwA/wCZNy8ArAD/AJg3LgCuAP8AlzcuAK8A/wCXNy0AsAD/AJc3LACxAP8AljcsALIA/wCWNywAsgD/AJY3JwC3AP8AljcfAL8AzzcEAME3HwDAAM83BQDANx0AwgDONwYAvzcbAMUAzTcHAL43GgDHAM03BwC3Nx8AyQDMNwgAtDcgAMsAyzcJAKQ3AgANNx8AzQDKNwkAozcGAAU3JADOAMo3CQChNwkAAjckANAAyjcKAJ83LgDSAMo3CwCeNywA1ADLNwsAnDcrANYAzDcKAJo3KwDYAM03CQCYNysA2gC6NwQAEDcIAJc3KgDcALk3BgAMNwoAjjcFAAQ3KQDeALk3BgALNwsATDcIADc3MgDhALo3BgAKNwoATDcJADY3MgDiALw3BAAKNwoASzcKADU3MgDjALw3BQAJNwoASjcKADU3KQADNwQA5gC8NwUACDcMAEg3BQABNwQANTcnAAQ3BQDnALw3BQAINw0ARjcEAAE3BQA1NxQAAzcEAAE3CgAENwUA6QC8NwUACDcNABw3BAAbNwIACDcEAAE3BgA1NxAADDcHAAU3BADsAL03BQAHNw0AHDcFABg3BQAHNwMAATcGACg3CQAFNw0ADzcDAAY3BgDtAL03BgAFNw4AGzcBAAE3AQACNwIAFTcHAAY3AwACNwUAKDcLAAM3CwAaNwUA7wC+NwcAAzcOABs3AQABNwEAAzcBABQ3CAAGNwMAATcEACk3FgAbNwYA8QC+Nw8AAzcFAB03AgADNwYADTcJAAc3AwACNwYAFzcCAA03EwAcNwYA8wC6Nw4ACDcFABw3AwACNwgACTcNAAY3BAACNwUAFjcFAAo3EgAcNwYA9QC5NwwACzcFABw3AwACNwgABDcCAAI3DwAENwQAAzcFABY3BwAHNxIAGzcHAPYAuTcKAA43BQAbNwMAAjcIAAM3GwADNwUAFjcIAAY3EAAbNwgA+AC6NwgADjcGABo3BAACNyYAAjcFABY3CgACNxAAHDcIAPoAvzcCABA3BQAYNwYAAjckAAQ3BAAVNxwAGzcJAPwAvzcDACs3BQAENxoAATcEAAk3AwAVNxwAGjcJAP4AwDcDABE3AQAYNwQABDcZAAI3AwAKNwMAFTccABg3CgD/AAEAwDcFAA43AgAONwYAAjcGAAQ3FgADNwQACjcEABU3HAAWNwoA/wADAME3BQAMNwMADDcRAAQ3FAACNwMADDcEAA83AQAFNx4AEzcKAP8ABQDDNwMACzcEAAs3FAADNxIAAzcBAA03BQANNwQAAzcfABI3CQD/AAcAxDcCAAo3BQAHNxgAAzcRABE3BgAMNyYAETcKAP8ACADFNwIACDcCAAE3AwAHNxcACTcMABI3BAANNyUADzcKAP8ACwDFNwIADDcDAAU3FwALNwsAETcEAA03JgAONwkA/wANAMU3BQAJNwUAAzcXAAs3DAAONwYABDcCAAc3FAABNwYAAzcHAAw3CgD/AA8AxjcFAAg3HwALNwwADDcHAAM3BwADNxIABjcEAAI3BwALNwoA/wARAMY3BQAJNwQABDcXAAo3CAARNwYAAjcbAA43CAAFNwwA/wAUAIY3BAA9NwQACTcCAAo3GQAENwQAFjcgABA3BwAFNwsA/wAWAIU3CQA5NwMAFzcGAAM3EAABNwQAGTccABM3BgABNw4A/wAYAIU3CwA3NwIAFzcHAAM3DAACNwMAATcCABs3GgAUNxIA/wAbAIU3DAA2NwIAFTcIAAY3DgAgNxUAGTcOAP8AHgCFNw0ANTcDABQ3BwAHNw0AITcRABo3DwD/ACAAhTcOADU3AgAYNwMABzcKACI3EAAeNwsA/wAjAIU3DgA0NwMAGjcBAAg3BwAiNxAAIDcJAP8AJQCFNw8AMzcEACI3BQAjNw8AHjcKAP8AKACHNw4AMDcGABk3AwAENwQAJzcMAB43CgD/ACoAiDcQACw3BwAZNwMAAjcFACg3CgAeNwkA/wAtAIk3EAAqNxEAEDcIACs3BgAeNwkA/wAwAIo3EAApNwoAATcGABA3BgAtNwQAHDcBAAE3CQD/ADIAizcPACk3BQAENwkADjcFAE83CAD/ADUAizcPACk3FAALNwMAUDcGAP8AOQCMNw4AKTcOAAI3BgBYNwgA/wA7AIw3DwAqNwoABjcHAFM3CQD/ADwAjTcQAC03AQALNwcATzcJAP8APwCNNxYANDcGAE03CQD/AEEAjTcXADU3BQBJNwkA/wBEAIw3GQA1NwQARzcKAP8ARQCINx0ANjcEAEQ3CQD/AEgAhTcgADY3BQBBNwkA/wBKAIQ3IAA3NwYAPjcJAP8ATACCNyIANzcIADk3CgD/AE4AgTcjADs3BQA3NwgA/wBRAIE3JwA3NwcAMzcIAP8AUwCBNygANDcLAC83AQABNwYA/wBVAII3DwABNxgAMjcNAC43BwD/AFYAgzcNAAM3FwAvNxIAKjcGAP8AWQCJNwcABDcWACk3GQAnNwYA/wBbAIo3BgAFNxUAKDccACM3BgD/AF0AizcDAAg3FAAnNx4AIDcHAP8AXgCXNwwAAzcEACU3IQAdNwcA/wBgAJc3CgAFNwQAIjclABo3BwD/AGIAlzcJAAQ3AQABNwQAIDcpABY3CAD/AGMAlzcJAAE3CgAdNywAFDcHAP8AZQCXNxYAGTcuABI3CAD/AGYAlzcRAAE3BQAWNzEAEDcHAP8AaACXNxIAAjcEABM3MwAPNwYA/wBqAJg3EgADNwMAETczAA03CAD/AGsAmDcTAAM3AgAQNzEAEDcGAP8AbQCYNxQAAjcCAA83LwARNwgA/wBtAJg3AwAFNw0AATcDAA03LgASNwgA/wBuAJg3AgAINwoAAjcEAAw3LAATNwUA/wByAJg3AgAJNwoAATcHAAI3AgAENyoAFTcEAP8AdACYNwIACjcJAAI3CgADNykAFTcFAP8AdQCZNwMACjcEAAw3AwACNygAFzcDAP8AdwCZNwMACzcDAA03KgAYNwQA/wB3AJo3AwAaNycAGDcFAP8AeQCbNwMAGDcmABo3BAD/AHoAnDcDABk3IgD/AJoAnTcEABc3IAD/AJwAnzcDABY3HQD/AJ8AoDcEABQ3HAAdNwQA/wB/AKE3BgARNxoAHzcEAP8AfwCjNwQAETcYACA3BQD/AH8ApDcDABE3CgABNwsAIjcFAP8AfwCjNwQAEDcMAAI3BAACNwEAIjcIAP8AfgChNwYAETcCAAE3CgAnNwoA/wB+AKE3BgAVNwUAATcDACU3CwD/AH8AoTcGABU3AwABNwUAIjcOAP8AfwCgNwcAGDcGABs3EwD/AIEAnTcKABg3AgAZNxgA/wCCAJw3CwAxNwUABDcOAP8AhQCaNw0AMDcDAAU3DgD/AIcAmTcOADA3AgACNwIAATcNAP8AiQCYNw4AKzcDAAM3AQABNw8A/wCMAIs3AgAJNw8ALDcDAAI3EAD/AI4AijcEAAc3DwArNxMA/wCSAIo3BQAENxEAJzcWAP8AkwCKNxoAJjcVAP8AlQCJNx0AJDcTAP8AlwCHNx8AJDcQAP8AmgCGNyAAIDcSAP8AnACFNyIAIDcPAP8AngCFNwcAATcbABw3EAD/AKAAhTcjABo3EQD/AKEAhDcHAAE3HAAZNxAA/wCjAIM3BQADNxwAGjcOAP8ApQCDNwQABDccABk3DQD/AKcAgzcEAAI3HQAaNwwA/wCoAII3BQACNx4AGDcLAP8AqgBUNwIAJzcIAAM3HgAXNwsA/wCsAFQ3AgAmNwgABDccABU3DQD/AK4AVDcDAB43BAACNwoAAzcbABU3DQD/AK8AUzcEABs3FAAENxgAFjcLAP8AsQBTNwQAGTcXAAQ3FgAYNwkA/wCyAE03BAACNwQAGDcZAAM3FQAXNwkA/wC0AEw3DAAVNwwAAjcNAAM3FAAUNwsA/wC2AEw3DQAUNwsAAzcNAAI3EwAINxgA/wC3AEw3DgASNwkABDcOAAI3EQAKNxgA/wC4AE03EQAKNwoABzcNAAM3EAAKNxcA/wC6AE43FAAENwkACjcMAAQ3DwAJNxgA/wC7AFI3DAACNw0ADDcLAAI3EAAKNxcA/wC9AFQ3CAAENwsADTcMAAM3DgALNxYA/wC+AFQ3BQAHNwgAETcLAAM3DgAMNxQA/wC/AFU3BAAINwYAEjcKAAQ3DAAONxIA/wDBAFY3AwAINwQAEjcMAAQ3CgAQNxEA/wDCAFE3BAABNwMABjcFABQ3CwADNwoAEDcQAP8AxABRNwkAAzcEABk3CAAENwoAEDcDAAE3CwD/AMUAUTcOABs3CAACNwsAEzcMAP8AxgBSNwsAHzcGAAI3CAAWNwoA/wDIAFU3CAAiNwMAATcJABY3CQD/AMkAVTcGABc3BAAqNwoA/wDKAFY3AwAZNwYAJzcJAP8AzABVNwMAGzcGACU3CQD/AM0AQTcEAA43AwAdNwYAJTcHAP8AzwBBNwUADDcDAB03BgAlNwcA/wDQAEE3CAAHNwQAHjcFACY3BgD/ANEAQTcKAAQ3BAAdNwcAJTcGAP8A0gBANxIAGzcKACU3BQD/ANMAPzcTABY3DgAlNwUA/wDUAD03FgAUNw8AJTcDAP8A1gA8NxMAATcGABA3EAAfNwIABDcCAP8A1wA8NwYABDcIAAE3CQAONxEAHDcGAAE3AgD/ANgARzcUAAc3FQAbNwcA/wDbAEc3FAAINxQAGjcIAP8A2wBGNxgAAzcXABY3CwD/ANsARTcZAAQ3FgAWNwoA/wDcAEU3GQAENxYAFDcKAP8A3gBFNwkABTcNAAQ3FAATNwoA/wDfAEQ3BgALNyMAEjcKAP8A4ABFNwQADTcJAAE3FAAWNwkA/wDhAEU3AwAONwkAATcUAA83AQAHNwcA/wDiAFc3BwABNxQADzcCAAM3AwABNwYA/wDjAFc3BwABNxQADzcBAAI3AQABNwkA/wDkAFc3BwABNxMADzcCAAE3CwD/AOUAVzcFAAE3FQAPNw0A/wDmAFc3GgAPNw0A/wDnAFc3GAARNwwA/wDoAFY3GAARNwwA/wDpAFY3FwASNwsA/wDqAFY3AgABNxQAEjcKAP8A6wBWNxYAEzcJAP8A7ABVNxYAFTcHAP8A7QBUNxcAFDcHAP8A7gBUNxYAFTcGAP8A7wBUNxUAFTcGAP8A8ABUNxUAFDcGAP8A8QBSNxYAFTcFAP8A8gBQNxcAFTcFAP8A8wBQNxYAFTcFAP8A9ABPNxcAFDcGAP8A9AAGNwIARjcXABU3BQD/APUABDcGAEQ3FgAVNwUA/wD2AAM3DQA+NxUAFjcEAP8A9wACNxAAPTcUABc3AwD/APcAAjcRAD03EwAWNwMA/wD4AAI3FQA6NxEAFzcCAP8A+QACNxgANzcPABg3AgD/APoAAjcaADU3EAAWNwMA/wD6AAI3FQADNwMANDcPABc3AgD/APsAAjcTAAY3AgAzNw4AGDcCAP8A/AACNw4AATcDAAg3AgAxNw8AGDcBAP8A/QACNxAACTcDACw3AgADNw4ADzcCAAc3AgD/AP0ABDcQAAc3AwAtNwEAAjcOABA3AwAFNwIA/wD+AAY3EwA2Nw0ADzcFAAI3AwD/AP8ADTcOADE3AQACNwwAEDcKAP8A/wAONw4AMDcCAAE3CwASNwkA/wD/ABA3DAATNwIAHDcBAAI3CgASNwgA/wD/AAEAFDcIAAc3AwAENwgAHjcJAA43DQD/AP8AAQAVNwgABTcGAAI3CAAdNwkADzcMAP8A/wACABY3GwAeNwkAEDcLAP8A/wACABg3GAAjNwIAFzcFAP8A/wAEABs3FAA7NwYA/wD/AAUAJjcJADo3BgD/AP8ABgBpNwYA/wD/AAYAaDcGAP8A/wAHAGg3BQD/AP8ACABnNwUA/wD/AAkAZzcEAP8A/wAKAGY3BAD/AP8ACwBlNwUA/wD/AAsAZDcFAP8A/wAMAGM3BQD/AP8ADQBjNwUA/wD/AA0AYjcFAP8A/wAOAGE3BQD/AP8ADwBdNwgA/wD/ABAAXjcHAP8A/wAQAFs3AwABNwUA/wD/ABEAWzcIAP8A/wASAFs3CAD/AP8AEgBaNwgA/wD/ABMAWTcIAP8A/wAUAFk3BwD/AP8AFQBYNwgA/wD/ABUAWDcHAP8A/wAWAFg3BgD/AP8AFwBVNwIAATcGAP8A/wAXAFU3CAD/AP8AGABVNwgA/wD/ABgAVTcIAP8A/wAYAFU3BgD/AP8AGgBVNwUA/wD/ABsAVTcFAP8A/wAbAFU3BAD/AP8AHABVNwQA/wD/ABwAVDcFAP8A/wAcAFQ3BAD/AP8AHQBUNwMA/wD/AB4AVTcCAP8A/wAeAP8A/wB1AP8A/wB1' },
+    { lat1: 39.691, lon0: -123.838, res: 0.005, W: 132, H: 243, data: 'AIQACTgBAHoACTgBAHoACTgCAHkACTgDAHgACTgDAHgACjgCAHgACjgCAHgACjgDAHcACjgDAHcACjgDAHcACjgDAHcACjgDAHcACjgDAHcACjgDAHcACjgEAHYACjgEAHYACTgFAHYACTgEAHcACjgDAHcACjgEAHYACzgEAHUACzgEAHUACzgEAHUADDgEAHQADTgDAHQADjgDAHMADjgGAHAADTgIAG8ADTgHAHAADTgHAHAADDgIAHAADDgGAHIACzgGAHMACzgHAHIACjgIAHIACjgIAHIACTgJAHIACTgIAHMACDgIAHQABjgKAHQABjgJAHUABjgJAHUABjgJAHUABTgLAHQABTgLAHQABTgLAHQABDgMAHQABDgMAHQABDgNAHMAAzgOAHMAAzgOAHMABDgNAHMAAzgOAHMABDgOAHIABDgPAHEAAzgRAHAAAzgQAHEAAzgPAHIAAzgPAHIAAzgPAHIAAzgPAHIAAzgPAHIAAjgQAHIAAjgRAHEAAjgQAHIAAjgQAHIAAjgMAHYAAjgLAHcAAjgMAHYAAzgOAHMAAzgQAHEABDgQAHAABTgQAG8ABzgPAG4ABTgRAG4ABTgQAG8ABTgNAHIABjgBAAE4BwB1AAc4CQB0AAY4EABuAAY4EQBtAAY4EwBrAAc4EwBqAAk4EQBqAAk4EQBqAAo4DwBrAAo4DgBsAAo4CAABOAIAbwALOAcAcgALOAoAbwALOA0AbAALOA4AawALOA4AawAMOA4AagAMOBIAZgAMOBMAZQAMOBMAZQAMOBAAaAANOAgAAzgDAGkADzgGAG8AEDgFAG8AEDgGAG4AEDgHAG0AEjgGAGwAEjgHAGsAEzgHAGoAEzgIAGkAFDgHAGkAEzgIAGkAFDgHAGkAFjgFAGkAFzgDAGoAFzgDAGoAGDgEAGgAGDgEAGgAGDgEAGgAGTgDAGgAGTgEAGcAGTgEAGcAGjgDAGcAGjgEAGYAGjgEAGYAGzgEAGUAGzgFAGQAGzgFAGQAHDgFAGMAHDgFAGMAHDgFAGMAHDgFAGMAHDgEAGQAHTgDAGQAHTgEAGMAHTgEAGMAHTgEAGMAHDgGAGIAHDgGAGIAGzgHAGIAGzgHAGIAGjgKAGAAGjgLAF8AGTgMAF8AGTgMAF8AGDgNAF8AGDgOAF4AFjgPAF8AFDgRAF8AEzgSAF8AEzgRAGAAFDgRAF8AFTgSAF0AFjgRAF0AFTgTAFwAFTgUAFsAFTgUAFsAGTgRAFoAGTgRAFoAGjgRAFkAGzgRAFgAHTgQAFcAHjgQAFYAHzgQAFUAIDgRAFMAIjgQAFIAIzgQAFEAJDgQAFAAJDgRAE8AJTgQAE8AJTgRAE4AJjgRAE0AKDgQAEwAKTgQAEsAKzgOAEsALTgNAEoALjgOAEgALzgOAEcALzgPAEYAMTgOAEUAMjgBAAE4CwBFADU4CwBEADY4CwBDADc4CwBCADk4CQBCADs4CQBAADw4CQA/AD04CgA9AD04CwA8AD44DwA3AD44EAA2AD84EAA1AEE4DgA1AEU4CwA0AEU4DAAzAEc4DAAxAEk4CgAxAEs4CQAwAEw4CAAwAEw4CQAvAE44BwAvAE84BwAuAE84BwAuAFA4BwAtAFA4CAAsAFI4BwArAFQ4BgAqAFQ4CAAoAFU4BwAoAFU4BwAoAFY4BwAnAFc4BgAnAFg4BwAlAFk4BwAkAFk4CAAjAFo4CAAiAFs4CAAhAFw4CQAfAF04CgAdAF04DAAbAF44CwAbAGE4CQAaAGI4CgAYAGM4CwAWAGM4CwAWAGM4DAAVAGM4DgATAGQ4DgASAGY4DAASAGk4CQASAGo4CQARAGs4CAARAG04BgARAG44BQARAG84BwAOAHE4CAALAHI4CAAKAHQ4BwAJAHU4CAAHAHg4CAAEAHo4CAACAH04BQACAIA4AgACAIQAhA==' },
+    { lat1: 39.820, lon0: -122.282, res: 0.01, W: 71, H: 107, data: 'AEcARwAhOgQAIgAhOgcAHwAhOgcAHwAgOgcAIAAgOgYAIQAhOgUAIQAiOgQAIQAiOgQAIQAiOgUAIAAiOgQAIQAiOgYAHwAjOggAHAAjOggAHAAjOgcAHQAjOgUAHwAiOgYADjoBAAE6AQAOACM6BQAMOgUADgAQOgIAAToGAAo6BAAMOgYADgAQOgoACToEAAE6AwAFOggADwAQOgsABzoWAA8AEDoMAAY6FQAQABA6CwAFOhoADQAPOgwABToaAA0ADzoMAAU6HAALAA86DQAEOhwACwANOg8AAzohAAcACzoQAAQ6IQAHAAU6AgAEOhAAAzofAAoABToWAAI6HgAMAAU6FQADOh4ADAAFOhUAAzoeAAwABToUAAQ6HQANAAU6FQADOh0ADQAFOhUAAzocAA4ABToWAAI6HQANAAU6FgACOh4ADAAFOhYAAjoeAAwAAjoZAAI6HQANAAI6GQACOhwADgABOhoAATodAA4AAjoYAAI6HAAPAAI6GAADOhsADwACOhcABDoYABIAAzoVAAQ6GgARAAU6EwAEOhoAEQADOhUABDoaABEAAzoVAAQ6GgARAAQ6FAAFOhkAEQAFOhMABToaABAABToTAAU6GgAQAAM6FgADOhI5AzoGABAABDoVAAM6DjkJOgcADQAEOhUABDoNOQw6BgALAAQ6FAAFOgs5DjoGAAsABToUAAQ6CjkQOgcACQAHOhIABDoKORI6BQAJAAM6FgAEOgk5EzoFAAkAAzoWAAQ6CTkTOgQACgACOhcABDoIORQ6BAAKAAI6FwAFOgQAAToDORI6BQAKAAI6GAABOgIAAjoBAAU6ATkSOgQACwACOhwABzoCORA6BAAMAAQ6GwAHOgI5DToGAAwABjoaAAc6AjkLOgcADAAEOh4ACDoBOQc6CQAMAAM6HwAHOgIAAToOAA0AAjohAAU6BgABOgsADQACOiIABDoTAAwACDodAAI6FgAKAAg6HgACOhYACQAKOhwAAjoVAAoACjoCAAI6GAACOhQACwAOOhkABjoPAAsAEDoXAAc6DgALABQ6BQABOhAABDoOAAsAFToDAAI6EgADOg0ACwAbOhIAAzoMAAsAGzoSAAQ6CgAMABs6EwADOgoADAAbOhMABDoJAAQ6AwAFABw6EgAEOgoAAzoEAAQAHjoQAAQ6CwABOgUABAAdOg8ABToSAAQAHzoNAAM6FAAEACE6CgADOhYAAwAiOgkABDoWAAIAIzoGAAY6FgACACQ6BQAHOhQAAwAjOggABToUAAMAIzoMAAI6EwADACI6DQAEOhAABAAhOg0ABToPAAUAIToOAAQ6DwAFACM6DQAFOgwABgAjOhQAAToJAAYAIjoVAAE6CAAHACQ6EwACOgYACAAlOgIAAjoOAAI6BgAIACs6DQABOgYACAAsOgQAAToHAAQ6BAAHADE6BwAEOgQABwA8OgQABwA8OgMACABHAEc=' },
+    { lat1: 41.884, lon0: -122.713, res: 0.01, W: 55, H: 54, data: 'ADcANwAaOwMAGgAYOwUAGgAYOwcAGAAYOwgAFwAXOwoAFgAVOwwAFgATOw4AFgASOw4AFwAJOxUAGQAHOxcAGQAHOxcAGQAEOxkAATsDABYABDsfAAE7AgARAAQ7IQASAAE7JQARAAI7JQAQAAI7JAARAAI7JQAQAAI7JQAQAAU7IQARAAg7HwAQAAg7HwAQAAw7GwAQAA47GwAOAA47AQABOxoADQAQOx4ACQAQOyAABwAPOyEABwAOOyIAAzsCAAIADjsnAAIADjsmAAMACjsoAAUACjsnAAYACjsCAAI7HgALABE7GQANAAw7HQAOAA07HAAOAA47GwAOAA87AQAEOxQADwAVOxIAEAAWOw8AEgAXOwwAFAAXOwcAGQAYOwEAATsEABkAGjsEABkAGjsEABkAGjsEABkAGjsFABgAGzsEABgAGzsDABkANwA3' },
+    { lat1: 38.197, lon0: -119.198, res: 0.01, W: 66, H: 45, data: 'AEIAQgAZPAIAATwEAAU8AQAcABc8CgACPAQAGwAXPBAAATwBABkAFDwXABcAETwbABYADTwfABYADTweABcADDwfABcACzwfABgACjwhABcAAzwpABYAAzwkAAM8AQAXAAI8JAAcAAE8JAAdAAI8IwAdAAI8IgAeAAM8IAAfAAQ8HQAhAAQ8HQAhAAU8HAATPAEAATwFAAcABTwcAAk8BAADPAoABwAGPBoACjwEAAI8CwAHAAc8GAAMPAMAAjwKAAgACDwXAAw8BAABPAwABgAJPAYAATwOAA48EgAEAAk8BgADPAkAEjwSAAMABzwJAB48EQADAAc8CAAgPBEAAgAHPAgAHzwSAAIABzwHACA8EQADAAc8AwAkPAIAATwCAAI8CgADAAY8AwAxPAQABAA7PAQAAwA7PAQAAwA8PAMAAwA8PAMAAwA8PAMAAwA9PAMAAgA9PAMAAgA9PAIAAwA9PAIAAwBCAEI=' },
+    { lat1: 47.561, lon0: -117.821, res: 0.01, W: 119, H: 113, data: 'AHcAdwBEPQQALwA8PQwALwA7PREAKwA2PRcAKgAvPQEAAz0cACgALj0DAAI9HQAnAC09IwAnACs9AQABPQYAAT0cACcAKT0LAAI9GgAnACk9KAAmACg9KgAlACY9MQAgACU9NQAdACQ9NgAdACM9NwAdACE9NQAhACA9NQAiAB89NgAiAB89NwAhAB49OQAgAB09OgAgAB09OQAhAB09OAABPQMAHgAdPS4AAT0NAB4AHT0uAAE9DwAcABw9LgACPRAAGwAaPTAAAT0RABsAGj0wAAE9EQAbABo9QwAaABk9RwAXABk9SAAWABU9SwAXABM9TQAXABI9TgAXABE9TgAYAA89UQAXAA49VAAVAA09VQAVAA09WAASAAw9WgARAAs9SgACPRAAEAALPUcABT0PABEADD0BAAc9PgAEPRMADgAPPQUAAT0+AAM9BAACPQ0ADgAKPUkAAz0EAAM9DAAOAAk9SgAOPQgADgAGPU4ACz0KAA4ABT1QAAo9CgAOAAM9UAAMPQkADwADPVAAJAADPVAABz0FABgAAj1QAAU9CAAYAAE9UwABPQoAGAACPV0AGAACPVwAAT0BABcABT1eABQABz1cABQACT1aAA09BAADAAs9WwAHPQgAAgANPVsAAj0LAAIACj1qAAMACj1oAAUACj1nAAYACj1RABwACj1QAB0ACz1OAB4ACz1JACMADD1HACQADD1HACQADD1HACQADD1HACQADD1HACQADD1GACUADD1EACcADT1EACYADT1IACIADT1JACEADT1JACEADT0KAAE9QAAfAA49CAACPUIAHQAOPQUAAz0PAAE9NAAdABU9DwACPTQAHQAVPQ0ABD00AB0AFj0LAAg9AQABPS4AHgAWPQYAAT0BAAo9LwAgACk9KwAjACo9KQACPQcAGwAsPTEAGgAuPS8AGgAvPS4AGgAwPTEAFgAyPTEAFAAzPTIAEgAyPTQAEQAzPTMAEQA3PTAAEAA5PS4AEAA6PS0AEAA7PS0ADwA9PSwADgA9PS0ADQA+PSwADQA+PQIAAT0nAA8APj0CAAE9JwAPAEE9JwAPAEQ9FgABPQkAAT0CABAARD0TAAQ9BAACPQQAEgBEPQ4ACT0EAAM9AwASAEg9BwAoAHcAdw==' },
+    { lat1: 45.107, lon0: -121.447, res: 0.01, W: 292, H: 152, data: 'AP8AJQD/ACUABT4DAFQ+BADEAAU+BQBSPgUAwwAGPgUAUD4IAMEABT4IAAU+AwAFPgEAQD4IAAY+AwABPgQAswAGPhkAPj4GAAU+BQABPgYABD4JAKMAAz4BAAE+GQA+PgcABT4ZAKMAAj4XAAU+BwA3PggAAz4aAEk+BwBTAAI+FgABPg0ANj4IAAM+HgBFPgcAUwABPiUANT4JAAQ+HgBDPgoAUQACPhkAAT4JADY+CQAEPh8AQz4KAFAAAj4YAAE+CAA3PgsAAj4gAD0+AgAEPgsATwAEPiMAKj4BAAc+DAACPh8APj4EAAE+DAAFPgYAAj4IADoABT4jACU+BgAEPisAQj4SAAQ+DwA7AAs+HwAgPgkAAT4uAEE+EwACPg8APQAOPh4AGz46AC4+AQARPgEAAT4UAAE+FAA4AA4+IAAYPjgAJz4MABA+LAA3AAg+AwADPiEAET4/ACI+EAAaPiMAAz4CADEACD4EAAM+IAAQPkAAFz4HAAM+EQAbPiMAAj4DADAACD4FAAI+IAAOPkEAFz4cABo+IwADPgMAMAAJPgQAAj4gAA4+QQAPPgUAAj4dABI+AwAFPiMAAj4GAC4ABz4HAAE+IAAHPkcABT4BAAo+JAAQPgUABT4jAAE+CAAtAAc+CAACPh0ABj5LAAE+BQAIPiUADz43ACwACz4EAAI+GwAHPlIACT4lAAg+PgArAAw+HwAIPlMABz4oAAE+AgADPkAAKQAMPh0ACj5WAAI+cQADPgEAJAANPhoADD5XAAE+cAADPgQAIgAMPhoADD7RACEADD4XAA4+0wAgAAQ+BgADPhUADj7UACAABT4bABA+xQADPg4AHgAHPhMAFj7GAAQ+DAAeAAo+DwAXPsYABD4MAB4ACj4OABM+AgADPsQABj4MAB4ACT4NABU+bQACPlsABT4HACMACT4LABc+bAAEPlsAAz4HACQACz4IABg+agAHPjwAAT4eAAI+BQAmACw+aAAGPgMAAj45AAE+HgAtAC0+ZQAQPhsABD4SAAI+AQAFPgMAAj4YACwALT5kABE+AgAEPhYABT4QAAk+AQAIPhMALAAtPmQAGD4CAAI+EQAIPgwAFT4RACwALT5kAB0+EAAKPgoAFj4MAAE+AwAsACo+ZwAOPgEADz4PAAs+CQBSACk+ZwANPgQADj4PAAs+CQBSACc+aQANPgYADD4OAA4+CQBQACY+MAABPgIAAj4xABA+BwAMPg8ADj4JAE8AJj4wAAY+MAAPPgcADD4SAAw+CgBOACc+MAALPioADD4LAAg+FgANPggATgAnPjAADD4oAA4+DQAGPhQADz4FAFAAJz4ZAAg+DwANPicADD4pAGQAKT4XAAs+CwAOPigACz4pAGQAKT4VAA8+CQANPioACD4tAGIAKT4TACc+KgACPjQAAj4CAF0AKj4RACg+ZAACPgEAWgArPgQAAT4JACs+ZwBZADA+CQAtPgIAAj5iAFgAMT4HADM+AQADPh4AAT5AAAw+AgBIADI+BgA4Ph4AAT5CAAM+CwAxPgIAAj4DAA0AMT4HADo+AQAGPgIABT4CAAY+BQADPlkABT4GABs+CwAKADA+CABZPlkABD4LABU+DwAHADA+CABaPgEABT5SAAU+DAAIPggAAj4QAAcAMz4FAGQ+TQADPjAACAAxPgcAZz5+AAcALj4JAGs+fAAGAC0+BgAEPgQAaD58AAUALT4FAAU+BgBnPnsABQAuPgQAAT4PAGw+cwADAC4+FQBsPnMAAgAwPhQAbj5vAAMANT4RAHQ+CwADPgEABj5TAAIANj4QAHU+CgAMPlEAAgA3PhEACD4FAGY+CgATPiYACT4bAAIAOj4DAAE+DwADPgcAYz4JABk+GwAFPgEADj4XAAIAOj4CAAE+GgBhPgsAGj4BAAE+FwAfPgsABAA9PhsAXT4PABw+BgADPgUAAj4FACg+AwAEAD0+HgBaPhEAJj4CAAM+AwAwAD4+HQBcPhMAWgA+Ph0AMD4CAAE+AwApPhMAAT4CAFQAPj4dADA+CAAoPhYAUwBGPhUAKj4DAAQ+BwACPgMAID4CAAE+GABRAEk+EgAqPgMAAj4BAAI+DQAePhsAUQBOPgwAKj4XAAM+AwANPgIACT4ZAFIASD4DAAQ+CgArPhcAAz4DAAs+BQAJPhYAVABIPhEAKj4YAAI+BAALPgYACT4UAFUAST4QACU+AwABPhcAAz4GAAQ+AgAEPgcACD4OAAE+AwBXAEw+BwATPgMAAT4BABM+HQACPgYAAj4DAAI+DAAGPhEAVwBNPgcAET4IABE+OQAFPgwAXABOPgkAAj4FAAI+AQADPgsADz44AAg+AgBkAE0+JQAMPjYAcABJPjEAAj44AHAARz5tAHAARz5tAHAARz5rAHIARj5sAA4+CQBbAEU+bQAOPgkAWwBEPm8ADj4LAFgAQz50AAo+CwAGPgQAAT4EAEkARD5zAAQ+EgACPgEAAT4KAEkAQT52AAQ+IQBIAEE+eAABPiIASABBPgIAAT4gAAc+cQBIAEM+EQAaPgIABj5jAEsAQz4RACg+WgBOAEQ+EQApPlcATwBDPhQAJz5XAE8AQj4VACc+WABOAEE+FgAePgEACD5ZAE0AQT4WAB0+BAAEPl0ASwBBPhcAFj4DAAM+UQAIPgwASwBAPiQABj5XAAs+DQBLADc+LAAHPlgACj4MAEwANz4sAAY+VQABPgQACj4JAE4ANj6BAAE+BQAQPgcAUAAzPoAABj4CABM+BgBQAC0+HAACPmcAHD4EAFIAIz4FAAQ+HAAEPmYAHT4DAFIAIj4RAAQ+EAAFPmYAcgAiPhAAET4DAAg+PwABPiIAdAAiPg0AIT48AAI+IQB1ACI+CAABPgEAJz44AAQ+IAB1ACI+CAArPg0ABT4hAAY+IQB1ACI+BwAtPgoACD4hAAQ+HwB4AG4+AgABPhgABD4eAHkAcj4WAAU+HgB5AHU+EwAFPh0AegBwPhYACD4cAHoAbz4XAAk+GgB7AG8+FgAPPhYAegBvPhYADz4WAHoAbz4WABA+FQB6AG8+FQASPhEAfQBvPhUAEj4QAH4AcD4UABI+EAB+AHA+FAASPg0AAT4CAH4AcT4TABI+DACCAHI+EgATPgsAggBzPhAAFD4LAIIAdT4NABg+CACCAHY+CwAaPgYAgwB4PgYAHT4HAIIAnD4GAIIAnD4HAIEAnD4NAHsAnD4NAHsAnD4MAHwAnT4LAHwAoD4IAHwAoj4GAHwAoz4DAH4A/wAlAP8AJQ==' },
+    { lat1: 46.134, lon0: -118.956, res: 0.01, W: 270, H: 193, data: 'AP8ADwD/AA8AaEADAKMAaEADAKMAaEAEAKIAaEAEAKIAZUAGAKMAZkAFAKMAZ0AEAKMAZ0AEAKMAaEAEAKIAZ0AEAKMAZ0AEAKMAZkAFAKMAZkAEAKQA/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/z8DAAwA/z8EAAsA/z8GAAkA/D8JAAkA/D8KAAgAeT8DAAI/BQB7PwgACAB5PwwAeD8LAAYAeT8PAHU/CwAGAHg/EQB0PwgACQB3PxMAdD8JAAcAdj8VAHE/CwAHAHU/FwBvPwsACAB1PxcAAT8CAGs/DAAIAHU/GgBsPwoACQB1PxsAaD8CAAI/CAAKAHU/HABlPw4ACgBwPwMAAj8dAGQ/DwAJAG0/AgABPwgAAj8aAGA/EQAJAGo/DgACPwEAAT8ZAF8/EQAJAGo/CwAIPxkAXj8RAAkAaT8JAAE/AwAGPxsAYD8NAAoAaD8IAAE/AQAJPx0AXz8MAAsAZz8JAAs/EAABPwQAAT8IAF0/DQALAGc/CQALPw8AAj8EAAM/BgACPwMAWD8LAA0AZz8IAA0/DgAEPwIABD8MAE8/AgADPwsADwBoPwcADT8MAA0/CwBPPwMAAj8MAA4AaD8IAA0/CQAQPwsATj8RAA4AaT8IAAw/CAAKQAIABT8MAE0/FAALAGs/CAAKPwgACUAEAAU/DABLPxYACgBvPwUACT8JAAJABAACQAcAAz8GAAI/BABJPxMADgBwPwUACT8JAAJADgAEPwMAAz8FAEU/AUADPw8AEABxPwUACj8JQA4ACz8EAEQ/AkADPw8AEAByPwUACj8JQA4ABkACAAQ/BABCPwJABT8OAA8Acz8FAAo/CEAPAARABAABQAEAAj8EAEE/AkAGPwwAEAB0PwUADD8GQA8AA0AHAAE/BQADPwIAOz8CQAk/CQACPwIADAB1PwQADj8FQA4ABEAGAAE/CwA7PwFACT8JAAE/AwAMAHY/BAAPPwNADwAEQAYAAz8IADk/A0AJPwkAAT8DAAwAdj8FABA/AkAOAARABQADQAMAAT8FADk/A0AIPwgAAj8EAAwAdj8GABA/AUAOAANABwACQAQAAT8EADk/BEAGPwoAAT8EAAwAdj8HAA8/AkANAAJACAACQAU/BAA2PwYAAUAGPwoAAT8FAAsAdD8JABBADwABQBA/BAA1PwUAAkAEPwVAAj8EAAE/BgALAHQ/BwAOQAEAA0AaAAFAAwACPwMANT8GAAFABD8CQAI/AUADPw4ACAB0PwcADEAGAAFAHgAHQAIAMD8HQAQ/AkAGPw8ABwB1PwcACkAGAAJAHgAGQAMAMD8HAAFACz8PAAcAdj8GAAlABwADQB0AAkAJADNAAwABQAo/DwAHAHg/BAAJQAcAA0AdAAFACwAyQAMAAUAKPwZAAz8HAAYAeD8EAAtABgAEQCkAMEAKPwlABD8IAAUAeT8EAApACAAEQCcAMEAKPwlAAz8JAAUAeT8EAAtABwAEQCgAL0AJPwlABD8JAAUAeT8FAAtABwABQAEABEAmAC9ABT8LQAY/CQAEAHg/CAAJQAsABUAeADRABT8HQAk/CgAEAHg/CQAJQAoABkAgADNABD8GQAY/AgADPwgABAB5PwgABD8BAAVADgACQCIAMUAEPwFAAT8CQAc/AQAGPwYABABzPw4AAz8DAAZAMAAwQBAACD8GAAMAdD8CAAQ/CAABPwQAB0AvACU/AwAHQBEACD8HAAIAdT8BAAY/CgADPwUAAUAsACc/BAAHQAMAA0AJAAk/BwACAHU/AwAEPxIAAUArACY/BgALQAsADD8CAAQAdj8CAAU/EgADQCMAKz8HAAlADAASAHY/AgAFPxIABUAdAARAAQAnPwgAC0ALABMAdj8DAAQ/EwAEQBsAAkABAAFABgAjPwgAEEAHABMAdz8EAAI/EwAGQCcAHz8FAC0AeD8VAApAAgACQCMAHD8FAC8AeT8IAAE/EAAJQCEAHT8EADEAez8YAAI/BAACQAUAA0AZABs/BQAyAHw/BgACPxYAAUAFAAI/AUASAAFABwAaPwQAMwCFPxdABAABPwRADAADQAEAAUAGABk/BgAzAIY/F0ACAAE/BkAJAAhABAAaPwUANACIPx1ACgAFPwMAAT8HAAE/AwBLAIg/HUAJAAQ/FQBHAIg/IEAEAAU/FgBHAIg/IEAEAAI/GQBHAEJABAAGQAIAOz8kAAE/GQBHAEJABQADQAUAOj89AEgAREALAAFAAQA5PzwASABFQAcAAUAGADk/BAAFPy0AAT8EAEcAREAPADo/AQAKPxoABT8IAAc/AQBHAEVADQBHPxoACT8CAFAARkAMAEY/BQABPxYAWgBDQAIAAkAFAAFABgBGPwQAAT8WAFoAREACAAFADABLPxcAWQAaQAIAKEACAAFADQACQAUARD8IAAI/AgAEPwcAWAAaQAQAIkAUAAFABwBDPwcACj8HAFcAGkAEACJAEwACQAcART8EAAw/AQADPwIAVwAcQAMAHUALAAFAAgABQAYAAkAGALUAHUACAB5ACAAGQA4AAUACALIAPkAFAApADgCzAE9ADQCyABtABAAxQAwAsgAcQAMAM0AJALMAHEAFADZABQCyABlAAgACQAUANkAGALAAGEALADVABgABQAYAqQAZQAoAOEAKAKkAGUANAAFAAgAzQAUArQAcQA0ANEAFAKwAHEAQADNAAwCsAB9ADQDiACBABAACQAYA4gAhQAIAAkAHAOIA/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8A/wAPAP8ADwD/AA8AA0ABAP8ACwABQAcABkADAP0AAkALAAFABAAFQAIABkABABBAAgDcAAJAEAABQAkAAUAHAAtAAwDcAAJAIQAJQAUA3QAIQBwACEAFAN0AD0AEAAFAEQAGQAgA2wAVQBEABUAIANsAFkARAAVABADeABVAEgAGQAQA3QAWQBIABUAFANwAF0ASAARABgDbABhABAAGQAcABUAEANwAGUADAAlAAwAGQAMA3QD/AA8A/wAP' },
+    { lat1: 45.439, lon0: -87.329, res: 0.01, W: 252, H: 386, data: 'APwA/ADxQgEACgDxQgIACQDwQgYABgDtQgsABADZQgQACkITAAIA00InAAIA0kIoAAIAz0IqAAMAz0IjAAoAykICAAJCJQAJAMlCKgAJAMdCLgAHAMZCLwAHAMVCMAAHAMNCMgAHAMNCMgAHAMJCMgAIAMJCLwALAMFCMQAKAMJCMAAKALFCAgAOQjEACgCwQgQADUIxAAoAr0IGAA1CMQAJAKpCCwANQjEACQCpQgsADkIwAAoAgEICACZCCgAQQjAACgB+QggAIUIKABFCMAAKAH5CCgAfQgYAA0ICABBCMQAJAH5CCgAeQgcAA0ICABFCJwABQggACQB+QgoAHUIHABdCHwAMQgUACQB+QgkAHkIIABdCHAAcAH5CCQAdQgoAFkIcABwAf0IIAB1CCgAWQhYAA0IEABsAgEIHABxCDAAUQhMAJgCCQgYAGkINABRCFQAkAINCBgAWQhIAEkIWACMAg0IEABdCEwARQhcAIwB2QgcAIEIRAAFCAgARQhYAJAB2QggAHkISABRCFQAlAHVCBgAhQhEAFUIVACUAdUIHAB5CEwAVQhUAJQB1QgcAHkISABdCFAAlAHZCBAAhQg8AAkIBAApCAwAIQhYAJACaQg8AAkICAAlCBAAIQhcAIwCLQgIADEIQAAFCAwAHQgcAB0IXACMAikIGAAlCFAAHQgcABkIXACQAikIHAAZCFgAHQgUAAUIBAAZCFgAlAIlCCQACQhkABkIGAAhCFgAlAIhCJQAGQgUACUIWACUAh0ImAAVCBgAIQhcAJQB+QgQABUIkAAZCBwAIQhYAJgB9Qi0ABkIIAAdCFwAmAH1CLQAGQgIAAUIFAAZCGAAmAH1CLAAHQgIAAUIFAAZCEgAEQgEAJwB9QiwACkIFAAVCEwAsAH1CLAAIQgcABEITAC0AfUIrAAlCBgAEQhQALQB+QioACEIHAARCEwAuAH5CKgAIQgQABkIUAC4AfkIrAAZCBAAGQhYALQB9QiwABUIEAAZCFgAuAH1CLQAEQgQABEIYAC4AfUIIAAVCBgADQhcABEIDAAVCGAAuAH1CBwAIQgIABkIWAANCBAAEQhkALgB9QgcAEUIVAANCBAAFQhYAMAB9QggAEEIbAAVCCQABQgcANgB8QgkAFEIZAAJCBwBBAHtCCwAWQhoARgB0QgMAAkINABhCFwBHAHNCEwAZQhUASABuQhcAG0ITAEkAbEIZABtCDQBPAGtCGQAdQgsAUABrQhkAHkIJAFEAakIbAB5CBwBSAGpCGwAgQgUAUgBrQhoAIUIDAFMAa0IaAHcAa0IZAHgAbEIYAHgAbUIWAHkAbUIWAHkAbkIUAHoAbkITAHsAbkITAHsAbkITAHsAbkITAHsAbkITAHsAbUIUAHsAbUIUAHsAbUIUAHsAbEIVAHsAbEIVAHsAa0IWAHsAa0IWAHsAa0IRAIAAa0IRAIAAa0ISAH8Aa0ISAH8Aa0ITAH4Aa0IUAH0Aa0IUAH0Aa0IUAH0AakIUAH4AakIUAH4AakITAH8AakITAH8AaUIUAH8AaEIVAH8AZ0IXAH4AZkIYAH4AZkIXAH8AZUIXAIAAZEIQAIgAZEINAIsAY0INAIwAYkIJAJEAYkIHAJMAYUIIAJMAYUIIAJMAYEIKAJIAX0ILAJIAXkIMAJIAXUINAJIAXUINAJIAXEIJQQYAkQBcQQFCA0ELAJEAW0ERAJAAWkETAI8AWUEWAI0AWEEZAIsAV0EaAIsAVUEcAIsAU0EeAIsAUkEgAIoAUUEjAIgAUUEkAIcAUUEmAIUAUUEoAIMAUkEpAIEAU0EoAIEAVEEnAIEAVEEmAIIAVUEkAIMAVkEiAIQAVkEhAIUAVkEgAIYAVkEfAIcAV0EdAIgAV0EcAIkAWEEbAIkAWEEZAIsAWEEYAIwAWEEYAIwAWEEaAIoAWEEcAIgAWUEbAIgAWUEbAIgAWUEbAIgAWUEaAIkAWUEaAIkAWUEZAIoAWUEUAI8AWEEVAI8AWEEVAI8AV0EWAI8AVkEXAI8AVkEXAI8AVUEZAI4AVEEcAIwAUkEeAIwAUUEWAANBBgCMAFBBFwCVAFBBFwCVAE9BGgCTAE9BGwCSAE5BHQCRAE5BHgCQAE5BIACOAE5BIACOAE5BIQCNAE9BIgCLAE9BIwAGQQIAggBQQSwAgABQQS0AfwBRQS0AfgBSQSwAfgBSQSwAfgBTQS0ACEECAHIAVEEvAARBBABxAFRBNwBxAFVBNgBxAFVBNgBxAFZBNQBxAFZBNgBwAFZBNwBvAFdBNwBuAFdBOABtAFdBOQBsAFhBOQBrAFhBOgBqAFhBOgBqAFlBOQBqAFlBOQBqAFpBNwBrAFpBNwBrAFtBNgBrAFtBNwBqAFxBNgBqAFxBNABsAF1BMABvAF1BMABvAF5BLwBvAF9BLgBvAF9BLgBvAGBBLQBvAGFBKwBwAGJBKAByAGJBJwBzAGJBJwBzAGNBJgBzAGRBIAB4AGVBHwB4AGVBHwB4AGZBHwB3AGdBHwB2AGdBHwB2AGhBGwB5AGhBGwB5AGlBGgB5AGlBGgB5AGpBGQB5AGpBGgB4AGtBGQB4AGtBGgB3AGtBGgB3AGtBGwB2AGxBGwB1AGxBHAB0AG1BHABzAG1BHwBwAG1BIQBuAG1BIgBtAG5BIQBtAG5BIQBtAG5BIQBtAG5BIABuAG5BHwBvAG9BHgBvAG9BHwBuAG9BHwBuAG9BIQBsAG9BIgBrAG9BIgBrAG9BFgAGQQYAawBvQRQAeQBvQRUAeABvQRUAeABvQRYAdwBvQRYAdwBvQRcAdgBvQRcAdgBvQQ8AAkEHAHUAb0EOAAVBBQB1AG9BDgAHQQIAdgBvQQsAggBwQQUAhwBwQQUAhwBwQQUAIEEIAF8AcEEEABxBDQBfAHBBBAAaQQ8AXwBwQQQAFUECAAFBEQBfAG9BBQASQRYAYABvQQYADEEbAGAAb0EHAAhBFQACQQYAYQBvQQkABEEXAANBBABiAG5BIwBrAG1BIwBsAG1BIwBsAG5BIgBsAG5BIQBtAG5BHQBxAG5BHQBxAG1BHwBwAG1BHwBwAG1BIABvAG1BIQBuAGxBIQBvAGxBIABwAGxBIQBvAGxBIQBvAGxBIABwAGxBGQB3AGtBGgB3AGtBGgB3AGtBGgB3AGpBGwB3AGpBGwB3AGlBHAB3AGlBGwB4AGhBHAB4AGhBHAB4AGhBGwB5AGdBHAB5AGdBGwB6AGdBFwB+AGZBFwB/AGZBFwB/AGVBGAB/AGVBFwCAAGRBFwCBAGNBGACBAGNBGACBAGJBGACCAGJBFwCDAGFBGACDAGBBGACEAGBBFgCGAF9BFgCHAF5BFgCIAF5BFQCJAFxBFQCLAFtBFACNAFpBCwAEQQQAjwBaQQoAmABYQQoAmgBXQQkAnABWQQkAnQBVQQkAngBUQQoAngBTQQsAngBTQQsAngBSQQwAngBSQQsAnwBRQQwAnwBRQQwAnwBQQQ0AnwBPQQ0AoABPQQ0AoABOQQ4AoABNQQ8AoABNQQ8AoABMQRAAoABMQRAAoABLQQ8AogBLQQwApQBKQQ0ApQBKQQ0ApQBJQQ4ApQBJQQ4ApQBIQQ8ApQBHQRAApQBGQRAApgBFQRAApwBDQRIApwBCQRIAqABBQRQApwBAQRUApwA+QRcApwA9QRgApwA7QRkAqAA5QRsAqAA3QRYABkEBAKgANkEXAK8ANEEYALAAMkEaALAAMEEbALEALkERAAdBAwCzACtBFAC9AClBFgC9ACdBGAC9ACRBGgC+ACJBGgDAAB9BGwDCABxBFQDLABlBGADLABNBAQABQRsAzAARQR0AzgANQSAAzwABQSsA0AAEQSUA0wAHQQgACkEJANoA/AD8' },
+    { lat1: 46.924, lon0: -92.909, res: 0.01, W: 751, H: 364, data: 'AP8A/wDxAP8A/wDxAMpDBgD/AP8AIQDFQwsA/wD/ACEAxEMNAP8A/wAgAMNDDQD/AP8AIQDDQwkA/wD/ACUAwUMBAAFDCQD/AP8AJQDAQwwA/wD/ACUAwEMLAP8A/wAmAL9DDAD/AP8AJgC9Qw4A/wD/ACYAr0MCAAJDBAAEQw4A/wD/ACgArUMcAP8A/wAoAKVDAgAFQx4A/wD/ACcApEMEAAJDGwABQwUA/wD/ACYAo0MiAP8A/wAsAKJDIwD/AP8ALAChQyMA/wD/AC0AoEMlAP8A/wAsAJ9DHQADQwYA/wD/ACwAn0MhAAFDAwD/AP8ALQCfQyMA/wD/AC8An0MjAP8A/wAvAJ5DIgD/AP8AMQCdQx8A/wD/ADUAnEMgAP8A/wA1AJtDIQD/AP8ANQCbQyEA/wD/ADUAmkMiAP8A/wA1AJlDIwD/AP8ANQCYQyQA/wD/ADUAkkMBAANDJgD/AP8ANQCQQywA/wD/ADUAjkMoAAJDAwD/AP8ANgCMQygA/wD/AD0AhkMtAP8A/wA+AINDMAD/AP8APgCCQysAAUMDAP8A/wBAAIFDKQD/AP8ARwCBQykA/wD/AEcAgUMpAP8A/wBHAIJDKAD/AP8ARwB/QysA/wD/AEcAf0MrAP8A/wBHAH5DKgD/AP8ASQB+QygA/wD/AEsAe0MoAP8A/wBOAHpDKAD/AP8ATwB4QygA/wD/AFEAdkMpAP8A/wBSAHVDKQD/AP8AUwBzQysA/wD/AFMAcUMtAP8A/wBTAG9DLgD/AP8AVABuQy0A/wD/AFYAbkMrAP8A/wBYAG5DKwD/AP8AWABtQywA/wD/AFgAbEMsAP8A/wBZAGtDLQD/AP8AWQBqQyoA/wD/AF0AaUMpAP8A/wBfAGdDKgD/AP8AYABnQykA/wD/AGEAY0MCAAFDKAD/AP8AYwBeQy4A/wD/AGUAXEMvAP8A/wBmAFpDMAD/AP8AZwBZQy8A/wD/AGkAWEMvAP8A/wBqAFdDLgD/AP8AbABVQy8A/wD/AG0AVUMuAP8A/wBuAFRDLgD/AP8AbwBTQy4A/wD/AHAAUUMvAP8AUkQEAP8AGwBQQy8A/wBTRAUA/wAaAE9DLgD/AFREBgD/ABoATkMsAP8AV0QHAP8AGQBNQysA/wBXRAkA/wAZAE1DKgD/AFZEDAD/ABgATEMpAP8AV0QOAAVEBAD/AA4AS0MmAP8AW0QZAP8ADABBQyoA/wBgRBoA/wAMAD9DKgD/AGFEGwD/AAwAOkMBAAJDLQD/AGBEGgD/AA0AOUM0AP8AXUQaAAJEBAD/AAcAOUM0AP8AXUQlAP8AAgAwQwMABUM1AP8AXUQlAAZEAgD5AC5DCAABQzYA/wBcRDMA9AAuQz8A/wBcRDMA9AAtQz0A/wBeRDYA8gAsQz0A/wBfRDkA7wAkQwcAAUM+AP8AX0Q7AOwAI0NHAApDAgD/AFREOgDsACNDRgAIQwUA/wBVRDoA6wAgQ0oABkMHAP8AV0QCAANEMgDrABtDTwADQwsA/wBdRDAA6wAZQ18A/wBdRDEA6gAXQ2AA/wBeRDEA6gAWQ14A/wBgRDMA6QAUQ2AA/wBgRDUA5wATQ1EACEMFAP8AYUQ5AOUAEkNQAAxDAgD/AGJEOQDlABFDUgD/AG9ENgDoABFDUgD/AG5ENgDpABBDUQD/AHBENwDoAA5DHQACQzQA/wBwRDgA5wAOQx0AAUMqAAFDCQD/AHJEOADmAA5DEgAEQwcAAUMpAARDCAD/AHBEOQDmAA5DEAAHQwYAAUMoAAdDBgD/AHFEOADmAA1DDwAKQwUAAkMkAApDBgD/AHFEOADmAA1DDQANQwUABkMeAAtDAwD/AHRENwDnAAxDDAAQQwMACUMaAP8AhEQ0AOoADEMKAB9DGQD/AIRENADqAAtDCgAgQxkA/wCFRDQA6QAKQwwAHkMaAP8AhkQzAOkACEMOAB5DGQD/AIdEMQDrAAVDEgAdQxkA/wCHRDIA6gADQxUAHUMTAAJDAwD/AIdEMwDpAANDFQAgQwsA/wCRRDMA6QADQxUAIkMDAP8Al0QzAOkAA0MWAP8AvEQxAOoAA0MWAP8AvEQvAOwAA0MWAP8Au0QuAO4AAkMXAP8Au0QuAO4AAkMWAP8Au0QvAO4AAUMWAP8AvEQvAO4AAkMVAP8Au0QzAOsAAkMVAP8Au0QzAOsAAkMUAP8Au0Q1AOoAAkMUAP8Au0Q1AOoAAkMTAP8Au0Q3AOkAAkMSAP8Au0Q4AOkAAkMSAP8AukQ4AOoAB0MEAANDBQD/ALpEOQDqABBDAwD/ALpEOgDpAP8AzEQ7AOkA/wDMRDsA6QD/AMtEPQDoAP8AykQ+AOgA/wDKRD4A6AD/AMtEPQDoAP8AykQ9AOkA/wDKRD4A6AD/AMpEPQDpAP8AykQ9AOkA/wDKRD0A6QD/AMpEPgDoAP8AyUQ/AOgA/wDJRAQAAkQ5AOgA/wDPRDkA6AD/AM1EOgDpAP8AzUQ6AOkA/wDNRDoA6QD/AM1EOgDpAP8AzkQ3AOsA/wDORC4A9AD/AM5ELQD1AP8Az0QqAPcA/wDQRCUA+wD/AMhEAwAFRCMA/QD/AMZELQD9AP8AxUQyAPkA/wDFRDQA9wD/AMZEMwD3AP8AxEQ0APgA/wDDRDIA+wD/AMJELgD/AAEA/wDCRC0A/wACAP8Aw0QrAP8AAwD/AMJEKwD/AAQA/wDARCIABkQDAP8ABgD/AL9EIwD/AA8A/wC9RCQA/wAQAP8AvUQkAP8AEAD/ALxEHQABRAcA/wAQAP8Au0QeAAFEBwD/ABAA/wC6RB4ABEQFAP8AEAD/ALlEHAD/ABwA/wC5RBsA/wAdAP8AuEQcAP8AHQD/ALhEGgD/AB8A/wC4RBgA/wAhAP8AuEQWAP8AIwD/ALdEFQD/ACUA/wC2RBUA/wAmAP8AtUQUAP8AKAD/ALZEDwD/ACwA/wC6RAkA/wAuAP8Au0QHAP8ALwD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8A8QD/AP8AykUBACYA/wD/AMpFAQAmAP8A/wDHRQQAJgD/AP8AxkUFACYA/wD/AMVFBgAmAP8A/wDDRQgAJgD/AP8AwUUKACYA/wD/AL9FCwAnAP8A/wC+RQoAKQD/AP8AvUULACkA/wD/ALxFCwAqAP8A/wC8RQsAKgD/AP8AvEUKACsA/wD/AL1FCQArAP8A/wC8RQoAKwD/AP8AvEULACoA/wD/ALxFCwAqAP8A/wC8RQoACEUDACAA/wD/ALxFCgAGRQUAIAD/AP8AvEUKAANFCAAgAP8A/wC8RRIAIwD/AP8AukUUACMA/wD/ALlFFgAiAP8A/wC3RRkAIQD/AP8AtUUbACEA/wD/ALBFHwAiAP8A/wCwRR4AIwD/AP8Ar0UgACIA/wD/AKZFKQAiAP8A/wCjRSwAIgD/AP8AoEUsACUA/wD/AJ9FLAAmAP8A/wCaRTAAJwD/AP8AmEUyACcA/wD/AJhFMQAoAP8A/wCYRTEAKAD/AP8AmEUxACgA/wD/AJlFMQAnAP8A/wCZRTMAJQD/AP8AmUU1ACMA/wD/AJlFNQAjAP8A/wCZRTUAIwD/AP8AmkU0ACMA/wD/AJpFNQAiAP8A/wCbRTQAIgD/AP8AnEUzACIA/wD/AJ5FMgAhAP8A/wCgRTEAIAD/AP8AoEUxACAA/wD/AKBFMQAgAP8A/wChRTIAHgD/AP8AoUUyAB4A/wD/AKNFMAAeAP8A/wClRS4AHgD/AP8Ap0UsAB4A/wD/AKhFKgAfAP8A/wCqRSgAHwD/AP8AqkUnACAA/wD/AKlFJwAhAP8A/wCoRSgAIQD/AP8Ap0UoACIA/wD/AKZFKgAhAP8A/wClRSsAIQD/AP8ApUUrACEA/wD/AKNFLQAhAP8A/wCiRS4AIQD/AP8AokUvACAA/wD/AKBFMQAgAP8A/wCfRTQAHgD/AP8An0U0AB4A/wD/AJ9FNAAeAP8A/wCgRTQAHQD/AP8Ao0UxAB0A/wD/AKNFMgAcAP8A/wCjRTIAHAD/AP8AokUyAB0A/wD/AKJFMgAdAP8A/wCdRQMAAUUxAB8A/wD/AJxFNQAgAP8A/wCcRTUAIAD/AP8AnEU1ACAA/wD/AJxFNAAhAP8A/wCcRTQAIQD/AP8AnEU0ACEA/wD/AJxFNgAfAP8A/wCdRTUAHwD/AP8AnkU2AB0A/wD/AJVFCQABRTcAGwD/AP8AlUVCABoA/wD/AJZFQQAaAP8A/wCXRUAAGgD/AP8AmEU+ABsA/wD/AJpFPAAbAP8A/wCaRTsAHAD/AP8Am0U6ABwA/wD/AJ1FOQAbAP8A/wCdRTsAGQD/AP8AnkU7ABgA/wD/AJ9FOwAXAP8A/wChRTkAFwD/AP8Ao0UDAARFMAAXAP8A/wCsRS4AFwD/AP8ArUUsABgA/wD/AK1FKwAZAP8A/wCtRSsAGQD/AP8ArkUpAApFBAAMAP8A/wCxRQYAA0UeAAJFCwAMAP8A/wC6RSwACwD/AP8AukUsAAsA/wD/ALpFLQAKAP8A/wC6RS8ACAD/AP8Au0UvAAcA/wD/ALxFMQAEAP8A/wC8RTIAAwD/AP8AvkUxAAIA/wD/AL9FMAACAP8A/wDARRcABEUSAAQA/wD/AMFFFgAHRQ0ABgD/AP8AwUUWAAdFDAAHAP8A/wDBRRUACkUKAAcA/wD/AMBFFQAMRQgACAD/AP8AwEUVAApFCgAIAP8A/wDARRAADkUJAAoA/wD/AMBFDwAORQkACwD/AP8AwEUNABBFCQALAP8A/wDdRQkACwD/AP8A3kUHAAwA/wD/AOBFAQAQAP8A/wDxAP8A/wDx' },
+    { lat1: 30.433, lon0: -94.858, res: 0.01, W: 607, H: 153, data: 'AP8A/wBhAP8A0EcBAI8A/wDPRwkAiAD/AM5HDQCFAP8AzkcOAIQA/wDPRw0AhAD/AM5HDwCDAP8AzUcTAIAA/wDLRxcAfgD/AMtHGAB9AP8AykcdAHkA/wDJRyAAdwD/AMhHIgB2AP8AyEcjAHUA/wDHRyYAcwD/AMZHJwACRwEABUcBAGoA/wDFRzIAaQD/AMRHNQBnAP8Aw0c4AGUA/wDBRz0AYgD/AMBHQQBfAJ1GAQD/ACBHRABeAJpGBQD/AB5HRwBcAJpGBgD/ABxHSAAQRwIASgCaRgUA/wAcR1MABUcDAEoAmUYGAP8AHEdbAEoAmUYFAP8AHUdTAAFHAwBOAJhGBQD/AB5HVwBOAJdGBQD/AB9HUgABRwMATwBzRgUAHkYGAP8AH0dRAFQAc0YFAANGAgAZRgUA/wAgR1AAVQByRgwAGEYGAP8AH0dPAFYAcEYTABRGBwD/AB5HTQBXAHFGEwASRgcAG0YFAP5HSwBZAFBGBAAcRhQAB0YCAAlGCwAXRgcA/UdKAFkAT0YGABtGFAAFRgYABEYPABZGBwD+R0kAEkcCAEUAT0YGABpGFQAERhoAFkYHAAVGAgD4R0cAE0cEAEMAT0YHAANGBQAQRhYABEYZABlGBQAERgQAAUYBAAFGAQD0R0MAFUcIADZHAQAJAE9GEQANRhcABEYZABdGBgAGRggABEYEAOxHQQAXRwgANUcDAAcAT0YSAAhGGwADRhsAFkYGAAZGCAAERgQA7Uc3AAVHBQAVRwkAN0cCAAYAUEYSAAdGGwADRhwAF0YFAAVGBwAFRgMA7kciAARHEAAIRwQAEkcMADZHAwAFAFJGEwABRgIAA0YYAANGHAAaRgIAB0YLAAFGBQDsRxYAEEcDAANHCAAKRwIAEUcLAAFHAQA4RwIABQBURi0ABUYjABNGGgDsRwYAAkcOAA1HEAAdRwwAOkcDAAQAV0YqAAVGFwAFRggAEkYZAARGBADQRwIAE0cFAApHBgANRxEAGkcPADtHAgAEAFlGKAAFRhcABkYJAAdGAgAGRhkABEYGAM1HBQATRwQAC0cEAA1HEgAaRxAAO0cBAAQAW0YkAAJGAwACRhcABkYKAANGBgAFRiMAy0cIABNHAQANRwMADUcTABtHEAA6RwIAAwBdRkMABUY6AMhHDAAyRxEAGkcVADVHAgADAF9GgADGRw8ANEcOAAlHAwANRxUANUcDAAMAYEZ/AA1GAgC3Rw8AN0cMAAZHBgAMRxUAN0cBAAMAYEaAAANGBgACRgQANEcCAIBHDwAWRwMAIUcUAA1HFQA2RwMAAgBMRgMAEEaRAC9HCwB8Rw4AAkcDAA9HBgATRwUAC0cPAA5HFwA1RwMAAgBMRgQADkaTAC1HDwB5RxQADkcHAAVHAwAKRwkAB0cPAA5HFwA2RwIAAgBNRgQADEaWACtHEQB3RxUADUcIAAJHBgAIRwwABUcQAA1HFwA2RwIAAgBNRgQAC0aYACpHCQADRwUAdkcXAAxHEQAGRw0ABUcRAAxHFwAwRwIABEcCAAIABEYIADxGAQACRgkABUacAClHCQAGRwIAdkcXAAxHEgADRw8ACEcEAAFHCgALRxgAAUcBACxHAwAERwEAAwACRgoAOkavAChHEAB4RxgACkcfABRHCgAIRxwAKkcFAANHAgADAANGCgA5Rq8AKEcUAHVHFwAKRx4AFkctAClHAwADRwEAAkcCAAMABEYKADxGqwAiRwMAAkcXAHpHEAACRyYABUcDAAVHCQABRysAKkcCAARHAQACRwIAAwAERgoAPUarAB9HHwB5RzkAA0cTAAZHJQAwRwEAAkcCAAMABUYIAD1GrQAeRx8AeUc5AAJHPQA0RwMAAwAFRggAAUYGADZGrgAMRgsABUcUAAJHCgB6RzgAAkc8ADVHAgAEAAVGEAA1RrAACEYNAARHDQACRwUAB0cGAHBHBQAGRzYAA0c7ADZHAgAEAANGEgA0RrIABkYPAANHDgAORwUAb0cIAARHNgADRz4AB0cCAClHAwAEAANGEgA2RrEABEYPAAJGAUcPAAtHAQACRwMAcUcKAAJHNQADR0EAAkcFAChHAwAFAANGEQA3RrEAA0YTRw0ADEcDAAFHBQAGRwMABkcDAF1HQQADR0cAKUcDAAUAAkYJAAFGCAAxRrgAAkYTRwkAEEcJAANHEQBbR0AAAUc5AAFHBAACRwkAKkcCAAYAAUYIAANGBgAzRlcAC0ZWAAFGFEcHABFHIgBZRwgAAUc1AAJHPQAHRwYAKEcCAAYAAkYEAAdGBQA2RjwAD0YFABNGZAABRgJHBQASRyMAWkcGAAJHNQACRzwAC0cDACdHAgAHAAJGAgALRgMAOEYyADNGYAABRgJHAwAURyQAWUcBAAdHNQACRyUAAUcWADRHAwAHABBGAQA1Ri0AQEZXAAFGAwACRgMAGEcKAARHBAAFRwsAAUcCAF5HNgACRyQAAkcCAANHAwABRwYAAkcDADVHAgAIADdGBQAKRikAR0ZVAARGAwAZRwcAEUcNAF5HNwABRyQADUcFAAJHAgA0RwIACQA2Rg0AA0YmAExGVAADRgIAGEcHABNHDQBJRwkADEc4AAFHIwAPRwUANkcBAAoAN0YzAFJGUQAcRwUAFUcOAEhHDgAJRwUAAkcvAAJHJwAKRwcAPwA3RjEAV0ZVAC9HDgBIRxIADEcwAAFHJwALRwYAPwA4Ri8AWkZTAC9HDgAYRwIAMEcRAAxHLwACRyYADEcEAEAAOUYtAF1GUAAwRw4AGEcDAAJHBQAqRxAAEUcpAAJHKgAJRwQAPwA6RhcAEUYBAGNGSwAyRw4AGEcLACxHDQAPRwIAAUcoAANHHwABRwsASgA6RhQAekZKADBHDQAaRwsALUcNAA5HAwABRykAAUcgAAFHDABIACtGAwACRgIAA0YVAIBGSAAwRwwAGkcNAC1HDQAIRwMAAkcDAAJHSQAIRwYARwAnRiEAhUZFAAdHAgAJRwUAAkcBABNHDwAIRwMADkcPAAxHAwAeRwwACEcFAAFHTAAMRwQARgAXRgMAAkYBAARGJACKRkQABUcEAAhHCgARRwEAAUcGAANHBAAGRwUAAkcCAARHAQAERxIACEcHAB1HDAAIRwUAAUdIABFHAwBFAA5GAgAGRgoAAUYhAJBGQUcOAANHCwAbRwQABkcJAANHAgAERyIAHEcMAAlHTQATRwEARQANRgUAA0YrAJRGPkcHAANHFQAZRwUABUcJAAFHBQACRyQAHEcMAApHSgBaAA1GMACbRjpHBgAERxgAF0cFAARHCQABRwQAAkcsABdHCwALR0gAWgAMRi8An0Y2RwoAAUcaAANHAQASRxAAAkcFAAJHLgAYRw4ACEdEAFsAC0YtAKZGMgAFRwQAAUcfABJHFwADRy4AGEcQAAdHQwBaAApGFAABRhYAr0YoAA5HIgAPR0kACkcEAAlHEwAFR0IAWgAKRhEABEYUALlGHQASRyEAEEdJAANHAgADRwUAC0cSAAVHDQADRzEAWgAGRhIACUYPAMNGFAAWRx4AEkdJAAFHCwAMRxAAB0cMAARHMQBZAAdGDAAORgIAAkYJAMtGDQAaRxkAE0cHAAJHAgABRw4AAUc4AAVHAwAHRw0AC0cKAAZHAgABRy4AWAAHRgcAFkYHANRGAgAgRwEAAUcUABRHBAAHRxAAAUc3AAZHBAAGRxQABUcLAAVHAQACRy0AWAAkRgUA/EcRABRHAgAKR0gABEcBAAFHBQAGRxUABEcLAApHLQBVACNGAwD/AAJHDgAkRwIAAkdAAAVHCQAFRxUABEcHAAlHMwBTAP8AKkcMAClHPwAFRwoAB0cSAARHCgAGRzMAAUcDAE8A/wAtRwoAKUcHAAFHNQAFRwsAA0cDAAJHEgAERwkAAkcCAAFHCwABRywATwD/AC1HBQABRwIALUcFAAFHNQAERwsAA0cGAAFHEgADRwoAAUcCAARHCAABRywATwD/AGhHNQAERwsAA0ccAAFHDQADRwMAAUcGAAFHCAABRwYAAUceAEsA/wBoRzUABEcLAAFHHwABRxAAAUcFAAFHAwABRwYACUcdAAFHAgBJAP8AaUc0AARHKwACRxMAA0cDAA9HIQBJAP8AakczAARHLAABRxMAA0cDAA9HIABKAP8AbUcxAANHLQABRxIABUcBAA5HIQBKAP8AbUdiAAFHEgATRyIASQD/AG1HdQAVRyEASAD/AG5HdAAURwUAAUcZAAFHAgACRwQAAUcBAAJHAQABRwEAOwD/AG5HdAAVRwMAAUcsAAJHAQA2AP8Aa0cBAAJHdAAWRwEAA0cuADYA/wBoRwQAAkdzABdHLQACRwIANwD/AGdHBQAER3EAFkcuAAdHAwAxAP8AZ0cFAAdHbQAWRy8AA0cJAAVHAgAoAP8AZ0cGAAdHRgABRycAFEc8AARHAgAoAP8AX0cCAAVHCAADRwIAAkdFAAFHJwAVRwIAAUc4AAJHBgAmAP8AX0cCAARHDgACR0UAAkcnABRHEwABRycAAkcGACYA/wBgRxMAA0dDAAVHHwADRwQAFEcRAAJHMAAlAP8AYEcTAAJHNgADRwEAAUcJAAZHHAABRwEABUcCAB5HBgABRzQAIwD/AGJHEQACRzUAB0cBAAFHBQAGRwQAAkcYACpHAQACRzUAIgD/AGNHDwADRzYACkcDAAVHBgACRxgAL0cyACIA/wBjRxAAA0c3ABBHBgADRxcADUcCAB9HNAAhAP8AZUcQAAFHNwARRwEAAUcCAAZHFQAMRwMAIEczACEA/wBmR0kAGkcCAAJHEAAKRwQAI0cxACEA/wBoR0gAGUcCAAJHEQAHRwQAKUcGAAJHJQAhAP8Aa0dHABdHAgABRxQABEcEAC1HKgAhAP8Abkc3AAFHCQABRwMAF0cBAAFHFAABRwUAMkcBAAFHJQAIRwIAFwD/AHZHLwAERwcAG0caADZHJQAGRwMAFwD/AHdHLgAFRwEABEcBABtHGQA4RyMAAUcKABYA/wB4Ry0AJ0cXADpHLgAVAP8AfEcCAAFHJQAoRxUAPEcMAAFHGQABRwYAFgD/AIFHBAADRxwAKUcTAD5HCgACRxkAAUcGABYA/wCIRxwAKEcSAEBHCAAFRxgAAUcDABkA/wCKRxkAKkcQAEJHBQAHRwwAAUcMAANHAQAYAP8Ai0cYAChHEABFRwMACUcBAANHFQABRwMAFwD/AIxHFgAhRwMACEcLAFZHGQAYAP8AjUcQAAJHAwAgRwQACUcJAFdHGAAZAP8AjkcHAANHAwABRwEAAkcBACFHBAAIRwkAWEcTAAFHBAAaAP8Aj0cFAAVHAQAoRwIAB0cKAFlHDQABRwUAAkcDABoA/wCQRwIAHkcDABdHCABbRwUAAUcDAAFHAgABRwgAAUcCABsA/wCxRwUAE0cDAGBHBgABRw8AAUcCABsA/wCjRwUADEcHAAlHBgBhRwcAAkcMAARHAQAbAP8AhkcFAAdHAQABRwMABUcLAA9HBgAIRwMAZEcGAARHCAAjAP8Ah0cKAAFHBwADRwcAFkcEAG1HBQAHRwcAIwD/AItHBgABRwYABEcCAItHAwALRwQAJQD/AP8AKUcDAAxHBAAlAP8A/wAoRwMADkcEACQA/wD/ACdHAwAQRwMAJAD/AP8AJkcEABJHAgAjAP8A/wAlRwQAOAD/AP8AJEcEADkA/wD/ACNHBAA6AP8A/wAjRwQAOgD/AP8AI0cDADsA/wD/ACJHAwA8AP8A/wAhRwMAPQD/AP8AYQD/AP8AYQ==' }
 ];
-const ECO_L4_LIST = [["78d", "Serpentine Siskiyous"], ["78b", "Oak Savanna Foothills"], ["6b", "Northern Sierran Foothills"], ["6c", "Southern Sierran Foothills"], ["6s", "San Francisco Peninsula"], ["1o", "San Mateo Coastal Hills"], ["1n", "Santa Cruz Mountains"], ["6w", "Monterey Bay Plains and Terraces"], ["1m", "Point Reyes/Farallon Islands"], ["6ah", "Santa Lucia Coastal Forest and Woodland"], ["6an", "Carrizo Plain"], ["7j", "Delta"], ["85i", "Northern Channel Islands"], ["85j", "Southern Channel Islands"], ["5a", "Sierran Alpine"], ["5b", "Northern Sierra Subalpine Forests"], ["5k", "Southern Sierra Subalpine Forests"], ["9s", "Modoc Lava Flows and Buttes"], ["1c", "Low Olympics"], ["10a", "Channeled Scablands"], ["80f", "Owyhee Uplands and Canyons"], ["4d", "Cascade Subalpine/Alpine"], ["77c", "North Cascades Subalpine/Alpine"], ["14i", "Mesquite Flat/Badwater Basin"], ["14o", "Mojave Sand Dunes"], ["81d", "Sand Hills/Sand Dunes"], ["24g", "Gypsiferous Dunes"], ["22w", "Grand Canyon"], ["14p", "Lower Grand Canyon"], ["23k", "Sunset Crater Volcanics"], ["13a", "Salt Deserts"], ["12b", "Lava Fields"], ["17j", "Yellowstone Plateau"], ["17a", "Black Hills Foothills"], ["17b", "Black Hills Plateau"], ["17c", "Black Hills Core Highlands"], ["21a", "Alpine Zone"], ["19a", "Alpine Zone"], ["17h", "Alpine Zone"], ["43h", "White River Badlands"], ["43b", "Little Missouri Badlands"], ["71a", "Crawford-Mammoth Cave Uplands"], ["66i", "High Mountains"], ["58z", "Adirondack High Peaks"], ["58ad", "Central Adirondacks"], ["58j", "Upper Montane/Alpine Zone"], ["84b", "Pine Barrens"], ["63g", "Carolinian Barrier Islands and Coastal Marshes"], ["63d", "Virginian Barrier Islands and Coastal Marshes"], ["75j", "Sea Islands/Coastal Marsh"], ["75g", "Okefenokee Swamp"], ["75c", "Central Florida Ridges and Uplands"], ["76d", "Southern Coast and Islands"], ["34i", "Laguna Madre Barrier Islands and Coastal Marshes"], ["34h", "Mid-Coast Barrier Islands and Coastal Marshes"]];
+const ECO_L4_LIST = [["78d", "Serpentine Siskiyous"], ["78b", "Oak Savanna Foothills"], ["6b", "Northern Sierran Foothills"], ["6c", "Southern Sierran Foothills"], ["6s", "San Francisco Peninsula"], ["1o", "San Mateo Coastal Hills"], ["1n", "Santa Cruz Mountains"], ["6w", "Monterey Bay Plains and Terraces"], ["1m", "Point Reyes/Farallon Islands"], ["6ah", "Santa Lucia Coastal Forest and Woodland"], ["6an", "Carrizo Plain"], ["7j", "Delta"], ["85i", "Northern Channel Islands"], ["85j", "Southern Channel Islands"], ["5a", "Sierran Alpine"], ["5b", "Northern Sierra Subalpine Forests"], ["5k", "Southern Sierra Subalpine Forests"], ["9s", "Modoc Lava Flows and Buttes"], ["1c", "Low Olympics"], ["10a", "Channeled Scablands"], ["80f", "Owyhee Uplands and Canyons"], ["4d", "Cascade Subalpine/Alpine"], ["77c", "North Cascades Subalpine/Alpine"], ["14i", "Mesquite Flat/Badwater Basin"], ["14o", "Mojave Sand Dunes"], ["81d", "Sand Hills/Sand Dunes"], ["24g", "Gypsiferous Dunes"], ["22w", "Grand Canyon"], ["14p", "Lower Grand Canyon"], ["23k", "Sunset Crater Volcanics"], ["13a", "Salt Deserts"], ["12b", "Lava Fields"], ["17j", "Yellowstone Plateau"], ["17a", "Black Hills Foothills"], ["17b", "Black Hills Plateau"], ["17c", "Black Hills Core Highlands"], ["21a", "Alpine Zone"], ["19a", "Alpine Zone"], ["17h", "Alpine Zone"], ["43h", "White River Badlands"], ["43b", "Little Missouri Badlands"], ["71a", "Crawford-Mammoth Cave Uplands"], ["66i", "High Mountains"], ["58z", "Adirondack High Peaks"], ["58ad", "Central Adirondacks"], ["58j", "Upper Montane/Alpine Zone"], ["84b", "Pine Barrens"], ["63g", "Carolinian Barrier Islands and Coastal Marshes"], ["63d", "Virginian Barrier Islands and Coastal Marshes"], ["75j", "Sea Islands/Coastal Marsh"], ["75g", "Okefenokee Swamp"], ["75c", "Central Florida Ridges and Uplands"], ["76d", "Southern Coast and Islands"], ["34i", "Laguna Madre Barrier Islands and Coastal Marshes"], ["34h", "Mid-Coast Barrier Islands and Coastal Marshes"], ["1l", "Fort Bragg/Fort Ross Terraces"], ["7f", "Sutter Buttes"], ["7c", "Butte Sink/Sutter and Colusa Basins"], ["9k", "Shasta Valley"], ["13ad", "Mono-Adobe Valleys"], ["10h", "Palouse Hills"], ["11a", "John Day/Clarno Uplands"], ["11e", "Wallowas/Seven Devils Mountains"], ["11m", "Subalpine-Alpine Zone"], ["56d", "Michigan Lake Plain"], ["51m", "Manistee-Leelanau Shore"], ["50c", "St. Croix Pine Barrens"], ["50k", "Wisconsin/Michigan Pine Barrens"], ["50ag", "Newaygo Barrens"], ["34g", "Texas-Louisiana Coastal Marshes"], ["73o", "Deltaic Coastal Marshes and Barrier Islands"]];
 
 // General notes for each EPA Level II ecoregion, used where a place's own Level III region has none yet.
 // Three things a month and a few migrations, true across most of the region.
@@ -7724,6 +8111,124 @@ const LAND = {
         today: "Karankawa Kadla; Carrizo/Comecrudo Tribe of Texas",
         note: "\"Coahuiltecan\" is an archaeologists' name for many separate bands. The Karankawa's reputation as cannibals is undeserved, the park says.",
         src: "National Park Service, Padre Island (Native Americans)"
+    },
+    mendocino: {
+        short: "Pomo land",
+        names: [["Buldam", "Pomo", "a village on the north bank of the Big River near its mouth, said to mean \"big river\" or \"big holes,\" for the blowholes", true]],
+        people: "Northern Pomo along the coast and the Big River, with villages on the terraces and seasonal camps on the shore; Kashaya Pomo to the south",
+        today: "Sherwood Valley Rancheria of Pomo Indians; other Pomo rancherias of Mendocino County",
+        src: "Wikipedia (Buldam); Sherwood Valley Rancheria",
+        places: [
+            { lat: 38.52, lon: -123.25, km: 25, short: "Kashaya Pomo land", names: [["Metini", "Kashaya Pomo", "an important old village by the shore where Fort Ross stands"]], people: "Kashaya Pomo, whose land ran from the Gualala River to Duncan's Point; Russian traders built Fort Ross here in 1812 on about one by two miles that they negotiated with the Kashaya", today: "Kashia Band of Pomo Indians of the Stewarts Point Rancheria, whose reservation inland of Stewarts Point dates from 1914" }
+        ]
+    },
+    sutterbuttes: {
+        short: "Maidu, Nisenan and Patwin land",
+        names: [["Histum Yani", "Maidu", "\"middle mountains of the Valley\"; also written Esto Yamani"], ["Estom Yanim", "Nisenan", "\"the middle mountains\""], ["Olonai-Tol", "Patwin (Wintun)", "\"the middle mountains\"; also written Onolai-Tol"]],
+        people: "Patwin on the west side of the Buttes and the Sacramento River, Nisenan and Valley Maidu on the east side and along the Feather River; the Buttes were a sacred place to all of them, where spirits rested on the way to the afterlife",
+        today: "Mechoopda Indian Tribe of Chico Rancheria; Enterprise Rancheria and other Maidu tribes; Shingle Springs Band of Miwok Indians and other Nisenan descendants; Yocha Dehe Wintun Nation and Cachil DeHe Band of Wintun Indians of the Colusa Rancheria",
+        note: "All three names mean much the same thing: the mountains in the middle of the valley.",
+        src: "Wikipedia (Sutter Buttes)"
+    },
+    shastavalley: {
+        short: "Shasta land",
+        people: "Shasta, whose land ran from Ashland to Mount Shasta and from the Scott Mountains to Seiad, along the Klamath, Shasta and Scott rivers and Bear Creek",
+        today: "Shasta descendants at the Quartz Valley Indian Reservation and in Yreka, and in the Confederated Tribes of Grand Ronde, the Confederated Tribes of Siletz, the Karuk Tribe and the Alturas Indian Rancheria",
+        note: "The name Shasta may come from a man's name, Susti or Sustika. The app doesn't give a Native name for the mountain, because it couldn't confirm one from a good source.",
+        src: "Wikipedia (Shasta people)"
+    },
+    tahoe: {
+        short: "Washoe land",
+        names: [["dáʔaw", "Washo", "\"the lake,\" Lake Tahoe"], ["dewʔá·gaʔa", "Washo", "\"edge of the lake,\" the shore"], ["Waashiw", "Washo", "the people's own name, \"people from here\""]],
+        people: "Washoe, who have called Lake Tahoe home for at least 2,000 years, summering on its shores to fish and gather and wintering in the valleys to the east",
+        today: "Washoe Tribe of Nevada and California",
+        note: "The 1859 Comstock silver strike, and the logging that stripped the Tahoe basin to timber its mines, was the first great disruption.",
+        src: "Wikipedia (Washoe people); U.S. Forest Service, Lake Tahoe Basin"
+    },
+    monolake: {
+        short: "Kootzaduka'a land",
+        names: [["Kootzaduka'a", "Mono (Northern Paiute)", "the people's name, for kootzabe, the alkali fly pupae that women gathered from the shores in late spring"]],
+        people: "Kootzaduka'a, the Mono Lake Paiute, who gathered fly pupae on the shore and pinyon nuts in the hills",
+        today: "The Kootzaduka'a Tribe, still living by Mono Lake and still gathering kootsavi and pinyon; it isn't federally recognized and has sought recognition since the 1970s",
+        src: "Mono Lake Committee (the Kootzaduka'a)"
+    },
+    gorge: {
+        short: "Chinookan and Sahaptin river country",
+        names: [["Wy-am", "Sahaptin", "Celilo Falls, just east of the gorge: \"echo of falling water\" or \"sound of water upon the rocks\""]],
+        people: "Chinookan peoples along the river through the gorge, among them the Cascades and Wasco; Sahaptin-speaking peoples to the east; for thousands of years the falls and rapids were among the great fishing places and marketplaces of the continent",
+        today: "Confederated Tribes of Warm Springs; Confederated Tribes and Bands of the Yakama Nation; Confederated Tribes of the Umatilla Indian Reservation; Nez Perce Tribe; Confederated Tribes of Grand Ronde; Chinook Indian Nation; tribal fishermen still fish from platforms in the gorge",
+        note: "Celilo Falls went under the water of The Dalles Dam on March 10, 1957.",
+        src: "Columbia River Inter-Tribal Fish Commission (Celilo Falls)"
+    },
+    palouse: {
+        short: "Palouse and Nez Perce land",
+        names: [["Naxiyamtama", "Sahaptin", "the Palouse people's own name, \"the river people\"; also written Naha'ámpoo"], ["Palúšpam", "Sahaptin", "\"people of Pa-luš-sa,\" a main village where the Palouse meets the Snake, probably where the name Palouse comes from", true]],
+        people: "Palouse, a Sahaptin people of the rivers, known for their horses; Nez Perce to the east, Spokane and Coeur d'Alene to the north",
+        today: "Palouse descendants mostly in the Confederated Tribes and Bands of the Yakama Nation, and also in the Confederated Tribes of the Colville Reservation, the Confederated Tribes of the Umatilla Indian Reservation and the Nez Perce Tribe",
+        src: "Wikipedia (Palouse people)"
+    },
+    paintedhills: {
+        short: "Northern Paiute land",
+        people: "Northern Paiute, the main people of the John Day country, with Bannock and Umatilla who came to hunt and gather",
+        today: "Burns Paiute Tribe; Confederated Tribes of Warm Springs; Confederated Tribes of the Umatilla Indian Reservation",
+        src: "National Park Service, John Day Fossil Beds (people of the area)"
+    },
+    wallowas: {
+        short: "Nimíipuu (Nez Perce) homeland",
+        names: [["nimíipuu", "Nez Perce", "the people's own name, \"the people\""]],
+        people: "The Wallowa band of the nimíipuu, led by Old Chief Joseph, tıwi·teq̉ıs, who summered in the valley and fished the lake",
+        today: "Nez Perce Tribe; Confederated Tribes of the Colville Reservation, where descendants of Joseph's band live; Confederated Tribes of the Umatilla Indian Reservation",
+        note: "\"This country holds your father's body,\" Old Chief Joseph told his son before he died in 1871. His first grave was dug up, and in 1926 he was reburied at the foot of Wallowa Lake, looking over his homeland, still a special place to the Nez Perce.",
+        src: "National Park Service, Nez Perce National Historical Park (Old Chief Joseph gravesite)"
+    },
+    oregondunes: {
+        short: "Siuslaw, Lower Umpqua and Coos land",
+        people: "Siuslaw on the Siuslaw River, Lower Umpqua (Kuitsh) on the lower Umpqua, and Hanis and Miluk Coos around Coos Bay, on about 1.6 million acres from the Coast Range to the sea",
+        today: "Confederated Tribes of Coos, Lower Umpqua and Siuslaw Indians",
+        note: "Their 1855 treaty was never ratified. They were marched to Fort Umpqua, then in 1860 to the Alsea subagency at Yachats, where they were held for 17 years and half of them died. They came home in 1876.",
+        src: "Confederated Tribes of Coos, Lower Umpqua and Siuslaw Indians (history)"
+    },
+    sthelens: {
+        short: "Cowlitz and Yakama land",
+        names: [["Lawetlat'la", "Cowlitz", "\"one from whom smoke comes,\" the mountain; also written lawilátɬa"]],
+        people: "Cowlitz on the rivers west and south of the mountain, Yakama and Klickitat to the east; people hunted and gathered huckleberries on its slopes",
+        today: "Cowlitz Indian Tribe; Confederated Tribes and Bands of the Yakama Nation",
+        note: "The mountain is on the National Register of Historic Places as Lawetlat'la, a traditional cultural place of the Cowlitz Indian Tribe and the Yakama Nation.",
+        src: "U.S. Geological Survey (Mount St. Helens FAQ); National Register of Historic Places"
+    },
+    craterlake: {
+        short: "Klamath land",
+        names: [["gii-was", "Klamath", "\"a sacred place,\" the lake"]],
+        people: "Klamath, Modoc and Yahooskin, whose ancestors saw Mount Mazama collapse about 7,700 years ago; the Cow Creek Umpqua also knew the lake",
+        today: "The Klamath Tribes (Klamath, Modoc and Yahooskin band of Snake Indians); Cow Creek Band of Umpqua Tribe of Indians",
+        note: "A sagebrush bark sandal found under Mazama ash near Fort Rock shows people were living here when the mountain fell in.",
+        src: "Crater Lake National Park Trust (the Klamath Tribes)"
+    },
+    lakemichigan: {
+        short: "Anishinaabe land",
+        people: "Anishinaabek: Odawa, Ojibwe and Potawatomi (Bode'wadmi), who are indigenous to Michigan; the name Sleeping Bear comes from an Ojibwe story of a mother bear waiting on the shore for her cubs",
+        today: "Grand Traverse Band of Ottawa and Chippewa Indians; Little Traverse Bay Bands of Odawa Indians; Little River Band of Ottawa Indians; Match-E-Be-Nash-She-Wish Band of Pottawatomi; Pokagon Band of Potawatomi",
+        src: "National Park Service, Sleeping Bear Dunes and Indiana Dunes",
+        places: [
+            { lat: 41.63, lon: -87.05, km: 30, short: "Potawatomi and Miami land", people: "Miami, the main people here by the late 1600s, then Potawatomi by the mid-1700s", today: "Pokagon Band of Potawatomi; Citizen Potawatomi Nation; Prairie Band Potawatomi Nation; Miami Tribe of Oklahoma", note: "Both were forced out to Kansas and Oklahoma in the mid-1800s. Some Potawatomi families stayed, among them those on tribal land in southern Michigan." }
+        ]
+    },
+    northbarrens: {
+        short: "Ojibwe land",
+        people: "Ojibwe, and before them other peoples for some 10,000 years, who kept the barrens open with fire; the burns brought blueberries, and the blueberries fed Ojibwe gatherers and sharp-tailed grouse",
+        today: "St. Croix Chippewa Indians of Wisconsin; Bad River and Red Cliff Bands of Lake Superior Chippewa; Lac Courte Oreilles Band of Lake Superior Ojibwe; in Michigan, the Little River Band of Ottawa Indians near the Newaygo barrens",
+        src: "Wisconsin Historical Society (\"Sand and Fire,\" on the pine barrens)"
+    },
+    gulfmarsh: {
+        short: "Atakapa-Ishak and Chitimacha land",
+        names: [["Ishak", "Atakapa-Ishak", "the people's own name, \"the people\""]],
+        people: "Atakapa-Ishak on the coast of southwest Louisiana and southeast Texas; Chitimacha in the Atchafalaya and the delta, whose lands once covered 23 parishes, each with sacred places like burial mounds",
+        today: "Chitimacha Tribe of Louisiana, at Charenton on Bayou Teche; the Atakapa-Ishak Nation, based in Lake Charles and not federally recognized",
+        note: "Much of the Chitimacha homeland could be lost to rising seas.",
+        src: "U.S. Geological Survey (the Chitimacha and the coast); Wikipedia (Atakapa-Ishak Nation)",
+        places: [
+            { lat: 29.39, lon: -90.48, km: 15, short: "Biloxi-Chitimacha-Choctaw land", people: "The Isle de Jean Charles Band of Biloxi-Chitimacha-Choctaw, who settled the island in the 1830s", today: "Isle de Jean Charles Band of Biloxi-Chitimacha-Choctaw, recognized by Louisiana", note: "The island has lost about 98% of its land since 1955. In 2016 a $48 million federal grant paid for the first community relocation for climate change." }
+        ]
     },
     ozarks: {
         short: 'Osage, Caddo and Quapaw land',
@@ -10342,6 +10847,226 @@ function paintCauseway(x0, x1, deck, alpha, spacing, water) {
     for (let x = x0 + spacing / 2; x < x1; x += spacing) { ctx.beginPath(); ctx.moveTo(x, deck); ctx.lineTo(x, water); ctx.stroke(); }
     ctx.strokeStyle = ink(alpha * 0.25); ctx.lineWidth = 0.5;
     ctx.beginPath(); ctx.moveTo(x0, deck - 2.6); ctx.lineTo(x1, deck - 2.6); ctx.stroke();      // the railing
+}
+
+// Wind-shaped cypress: Monterey cypress planted as windbreaks on the coastal terraces, their crowns sheared flat and streaming inland
+function paintWindCypress(W, yf, alpha, size, seed, xs) {
+    const r = rng(seed);
+    ctx.lineCap = 'round';
+    for (const x of xs) {
+        const y = yf(x) + 1, h = size * (0.7 + r() * 0.5), lean = h * (0.45 + r() * 0.2);
+        ctx.strokeStyle = ink(alpha * 0.9); ctx.lineWidth = Math.max(0.8, h * 0.07);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + lean * 0.15, y - h * 0.3, x + lean * 0.45, y - h * 0.5); ctx.stroke();
+        ctx.fillStyle = ink(alpha * 0.8);
+        for (let row = 0; row < 3; row++) {                                   // the crown in dense tiers, flat on top, streaming to the lee side
+            const ty = y - h * (0.42 + row * 0.12), x0 = x - h * (0.25 - row * 0.05), x1 = x + lean * (1.7 - row * 0.35);
+            for (let k = 0; k < 9; k++) {
+                const t = k / 8, cx = x0 + (x1 - x0) * t + (r() - 0.5) * h * 0.05, cy = ty - h * 0.04 * Math.sin(t * PI) + (r() - 0.5) * h * 0.03 + t * h * 0.04;
+                ctx.beginPath(); ctx.ellipse(cx, cy, h * (0.12 + r() * 0.05), h * (0.07 + r() * 0.03), 0.12, 0, 2 * PI); ctx.fill();
+            }
+        }
+    }
+}
+
+// A water tower: the old wooden tank on stilts over a house, as in the town of Mendocino
+function paintWaterTower(x, y, s, alpha) {
+    ctx.fillStyle = ink(alpha * 0.85); ctx.strokeStyle = ink(alpha * 0.85); ctx.lineWidth = Math.max(0.5, s * 0.03);
+    ctx.fillRect(x - s * 0.22, y - s * 0.32, s * 0.44, s * 0.32);                          // the house below
+    ctx.beginPath(); ctx.moveTo(x - s * 0.26, y - s * 0.32); ctx.lineTo(x, y - s * 0.46); ctx.lineTo(x + s * 0.26, y - s * 0.32); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x + s * 0.3, y); ctx.lineTo(x + s * 0.34, y - s * 0.8); ctx.moveTo(x + s * 0.58, y); ctx.lineTo(x + s * 0.54, y - s * 0.8);
+    ctx.moveTo(x + s * 0.32, y - s * 0.4); ctx.lineTo(x + s * 0.56, y - s * 0.62); ctx.moveTo(x + s * 0.56, y - s * 0.4); ctx.lineTo(x + s * 0.32, y - s * 0.62); ctx.stroke();
+    ctx.fillRect(x + s * 0.28, y - s * 1.08, s * 0.32, s * 0.28);                          // the tank
+    ctx.beginPath(); ctx.moveTo(x + s * 0.26, y - s * 1.08); ctx.lineTo(x + s * 0.44, y - s * 1.2); ctx.lineTo(x + s * 0.62, y - s * 1.08); ctx.fill();
+    ctx.strokeStyle = paper(0.5); ctx.lineWidth = 0.5;
+    for (const t of [0.35, 0.65]) { ctx.beginPath(); ctx.moveTo(x + s * 0.28, y - s * (0.8 + 0.28 * t)); ctx.lineTo(x + s * 0.6, y - s * (0.8 + 0.28 * t)); ctx.stroke(); }
+}
+
+// Tufa towers: knobbly limestone spires that grew underwater where springs met the alkaline lake, left standing as the lake fell, in clusters with ragged sides and lumpy tops
+function paintTufa(W, yf, alpha, seed, from, to, count, h) {
+    const r = rng(seed);
+    for (let k = 0; k < count; k++) {
+        const cx = from + (to - from) * (k + 0.15 + r() * 0.7) / count, y0 = yf(cx) + 1, n = 1 + Math.floor(r() * 3);
+        for (let j = 0; j < n; j++) {
+            const x = cx + (j - (n - 1) / 2) * h * 0.22 + (r() - 0.5) * h * 0.08, th = h * (0.35 + r() * 0.65) * (j === Math.floor(n / 2) ? 1 : 0.65), w = th * (0.2 + r() * 0.14);
+            const L = [], Rt = [];
+            for (let t = 0; t <= 1.001; t += 0.1) {
+                const ww = w * (1 - t * 0.45) * (1 + (r() - 0.5) * 0.7) * (t < 0.12 ? 1.35 : 1);
+                L.push([x - ww, y0 - th * t]); Rt.push([x + ww * (0.8 + r() * 0.4), y0 - th * t]);
+            }
+            ctx.fillStyle = ink(alpha * (0.55 + r() * 0.25));
+            ctx.beginPath(); ctx.moveTo(...L[0]);
+            for (const q of L) ctx.lineTo(...q);
+            const top = L[L.length - 1], tr = Rt[Rt.length - 1], nubs = 2 + Math.floor(r() * 2);
+            for (let q = 1; q <= nubs; q++) { const nx = top[0] + (tr[0] - top[0]) * (q - 0.5) / nubs; ctx.quadraticCurveTo(nx - w * 0.2, top[1] - th * (0.06 + r() * 0.12), nx + w * 0.15, top[1] + th * 0.02); }
+            for (const q of Rt.reverse()) ctx.lineTo(...q);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = paper(0.3);
+            for (let q = 0; q < 4; q++) { ctx.beginPath(); ctx.arc(x + (r() - 0.5) * w, y0 - th * (0.1 + r() * 0.75), w * 0.12, 0, 2 * PI); ctx.fill(); }
+        }
+    }
+}
+
+// A sea stack: a lone pillar of rock standing in the surf off the headland
+function paintStack(x, seaY, w, h, alpha) {
+    ctx.fillStyle = ink(Math.min(0.8, alpha * 1.3));
+    ctx.beginPath(); ctx.moveTo(x - w / 2, seaY + 0.5);
+    ctx.lineTo(x - w * 0.42, seaY - h * 0.7); ctx.quadraticCurveTo(x - w * 0.3, seaY - h, x + w * 0.05, seaY - h * 0.98); ctx.quadraticCurveTo(x + w * 0.38, seaY - h * 0.9, x + w * 0.45, seaY - h * 0.5);
+    ctx.lineTo(x + w / 2, seaY + 0.5); ctx.closePath(); ctx.fill();
+}
+
+// Rice paddies: flat checks of shallow water behind low levees, shining in spring and winter, green in summer, gold before harvest
+function paintPaddies(W, yf, alpha, seed, from, to, rows, depth, state) {
+    const r = rng(seed);
+    for (let k = 0; k < rows; k++) {
+        const t0 = Math.pow(k / rows, 1.4), t1 = Math.pow((k + 1) / rows, 1.4), y0 = yf(from) + depth * t0, y1 = yf(from) + depth * t1;
+        if (state === 'water') {
+            ctx.strokeStyle = paper(0.85); ctx.lineWidth = 0.7;
+            for (let j = 0; j < 3; j++) { const yy = y0 + (y1 - y0) * (0.3 + j * 0.2); ctx.beginPath(); ctx.moveTo(from + r() * 20, yy); ctx.lineTo(to - r() * 20, yy); ctx.stroke(); }
+        } else {
+            ctx.fillStyle = ink(alpha * (state === 'gold' ? 0.22 : 0.38) * (0.8 + r() * 0.3));
+            ctx.fillRect(from, y0 + 0.6, to - from, (y1 - y0) - 1.2);
+            if (state === 'stubble') { ctx.strokeStyle = ink(alpha * 0.3); ctx.lineWidth = 0.4; for (let x = from; x < to; x += 3 + r() * 3) { ctx.beginPath(); ctx.moveTo(x, y1 - 1); ctx.lineTo(x, y1 - 1 - (y1 - y0) * 0.4); ctx.stroke(); } }
+        }
+        ctx.strokeStyle = ink(alpha * 0.6); ctx.lineWidth = 0.6;              // the levee
+        ctx.beginPath(); ctx.moveTo(from, y1); ctx.lineTo(to, y1 + (r() - 0.5)); ctx.stroke();
+        for (let x = from + (r() * 80); x < to; x += 60 + r() * 90) { ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x - (x - W / 2) * 0.05, y1); ctx.stroke(); }
+    }
+}
+
+// Snow geese: white geese with black wingtips, rising off a field in a cloud or strung out in long wavering lines
+function paintGeese(x, y, s, alpha, n, seed, spread) {
+    const r = rng(seed);
+    for (let k = 0; k < n; k++) {
+        const bx = x + (r() - 0.5) * spread, by = y + (r() - 0.5) * spread * 0.22 - Math.abs(r() - 0.5) * spread * 0.1, z = s * (0.7 + r() * 0.5), up = r() < 0.5;
+        ctx.fillStyle = paper(0.95); ctx.strokeStyle = ink(alpha * 0.55); ctx.lineWidth = 0.4;
+        ctx.beginPath(); ctx.ellipse(bx, by, z * 0.28, z * 0.09, 0, 0, 2 * PI); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx - z * 0.05, by); ctx.lineTo(bx - z * 0.25, by + (up ? -z * 0.42 : z * 0.22)); ctx.lineTo(bx + z * 0.1, by); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = ink(alpha * 0.9); ctx.lineWidth = Math.max(0.6, z * 0.07);   // the black wingtip
+        ctx.beginPath(); ctx.moveTo(bx - z * 0.2, by + (up ? -z * 0.33 : z * 0.17)); ctx.lineTo(bx - z * 0.25, by + (up ? -z * 0.42 : z * 0.22)); ctx.stroke();
+    }
+}
+
+// The blast zone: whole forests flattened by the 1980 eruption, the logs all lying the same way, a few dead snags still standing
+function paintSnags(W, yf, alpha, seed, from, to, count, size) {
+    const r = rng(seed);
+    ctx.lineCap = 'round';
+    for (let k = 0; k < count; k++) {
+        const x = from + (to - from) * r(), y = yf(x) + size * (0.05 + r() * 0.4), l = size * (0.5 + r() * 0.8);
+        ctx.strokeStyle = ink(alpha * (0.45 + r() * 0.3)); ctx.lineWidth = Math.max(0.5, size * 0.05);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + l, y - l * 0.08); ctx.stroke();
+    }
+    for (let k = 0; k < Math.ceil(count / 8); k++) {
+        const x = from + (to - from) * r(), y = yf(x) + 1, h = size * (0.6 + r() * 0.9);
+        ctx.strokeStyle = ink(alpha * 0.8); ctx.lineWidth = Math.max(0.6, size * 0.05);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + h * 0.04, y - h); ctx.stroke();
+        ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(x + h * 0.03, y - h * 0.7); ctx.lineTo(x + h * 0.15, y - h * 0.78); ctx.stroke();
+    }
+}
+
+// A sailboarder: a bright triangle of sail leaning into the wind, a dot of a person, a white wake behind
+function paintSailboarder(x, y, s, alpha, flip = false) {
+    ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1);
+    ctx.strokeStyle = paper(0.9); ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(-s * 0.15, s * 0.02); ctx.lineTo(-s * 0.8, s * 0.05); ctx.stroke();
+    ctx.fillStyle = ink(alpha * 0.85);
+    ctx.beginPath(); ctx.moveTo(-s * 0.05, 0); ctx.lineTo(s * 0.12, -s * 0.95); ctx.quadraticCurveTo(s * 0.42, -s * 0.5, s * 0.3, -s * 0.05); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = paper(0.3); ctx.beginPath(); ctx.moveTo(s * 0.06, -s * 0.5); ctx.lineTo(s * 0.12, -s * 0.9); ctx.lineTo(s * 0.26, -s * 0.5); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = ink(alpha * 0.9); ctx.beginPath(); ctx.arc(-s * 0.08, -s * 0.28, s * 0.05, 0, 2 * PI); ctx.fill();
+    ctx.strokeStyle = ink(alpha * 0.9); ctx.lineWidth = Math.max(0.5, s * 0.04);
+    ctx.beginPath(); ctx.moveTo(-s * 0.08, -s * 0.24); ctx.lineTo(-s * 0.1, 0); ctx.moveTo(-s * 0.08, -s * 0.18); ctx.lineTo(s * 0.06, -s * 0.3); ctx.moveTo(-s * 0.25, s * 0.01); ctx.lineTo(s * 0.12, s * 0.01); ctx.stroke();
+    ctx.restore();
+}
+
+// Contour stripes: wheat, peas and fallow laid in curving bands that follow the swell of the loess hills, as on the Palouse
+function paintContours(yf, x0, x1, depth, alpha, seed, n, phase) {
+    const r = rng(seed);
+    for (let k = 0; k < n; k++) {
+        const t0 = Math.pow(k / n, 1.3), t1 = Math.pow((k + 1) / n, 1.3), wob = 0.25 + r() * 0.3, f = 2 + r() * 3, ph = r() * 6;
+        const off = (x, t) => depth * t * (1 + wob * Math.sin(x / (x1 - x0) * f * PI + ph) * (1 - t));
+        const shade = (k + phase) % 3;
+        if (shade === 1) continue;
+        ctx.fillStyle = ink(alpha * (shade === 0 ? 0.42 : 0.2) * (0.8 + r() * 0.35));
+        ctx.beginPath(); ctx.moveTo(x0, yf(x0) + off(x0, t0));
+        for (let x = x0; x <= x1; x += 4) ctx.lineTo(x, yf(x) + off(x, t0));
+        for (let x = x1; x >= x0; x -= 4) ctx.lineTo(x, yf(x) + off(x, t1) - 0.4);
+        ctx.closePath(); ctx.fill();
+    }
+}
+
+// Sharp-tailed grouse: a speckled bird with a pointed tail; in spring the cocks dance on the lek, wings out, tails up, feet drumming
+function paintGrouse(x, y, s, alpha, flip = false, dancing = false) {
+    ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1);
+    ctx.fillStyle = ink(alpha * 0.8); ctx.strokeStyle = ink(alpha * 0.85); ctx.lineWidth = Math.max(0.4, s * 0.04);
+    ctx.beginPath(); ctx.moveTo(-s * 0.04, 0); ctx.lineTo(-s * 0.06, -s * 0.2); ctx.moveTo(s * 0.06, 0); ctx.lineTo(s * 0.05, -s * 0.2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, -s * 0.35, s * 0.3, s * 0.18, dancing ? -0.35 : -0.1, 0, 2 * PI); ctx.fill();
+    ctx.beginPath(); ctx.arc(s * 0.3, dancing ? -s * 0.42 : -s * 0.52, s * 0.1, 0, 2 * PI); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-s * 0.26, -s * 0.38); ctx.lineTo(-s * 0.5, dancing ? -s * 0.85 : -s * 0.5); ctx.lineTo(-s * 0.28, -s * 0.28); ctx.fill();   // the pointed tail
+    if (dancing) { ctx.beginPath(); ctx.moveTo(-s * 0.05, -s * 0.42); ctx.lineTo(-s * 0.35, -s * 0.6); ctx.lineTo(s * 0.12, -s * 0.48); ctx.fill(); }
+    ctx.fillStyle = paper(0.6); for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(-s * 0.12 + k * s * 0.1, -s * 0.33 + (k % 2) * s * 0.06, s * 0.025, 0, 2 * PI); ctx.fill(); }
+    ctx.restore();
+}
+
+// Egrets: white wading birds, tall and thin, stalking the marsh edge or standing in a row along a levee
+function paintEgrets(x, y, s, alpha, n, seed, spread) {
+    const r = rng(seed);
+    ctx.lineCap = 'round';
+    for (let k = 0; k < n; k++) {
+        const bx = x + (n > 1 ? (k / (n - 1) - 0.5) * spread : 0) + (r() - 0.5) * s * 0.3, z = s * (0.8 + r() * 0.35), flip = r() < 0.5 ? -1 : 1;
+        ctx.save(); ctx.translate(bx, y + (r() - 0.5) * s * 0.06); ctx.scale(flip, 1);
+        ctx.strokeStyle = ink(alpha * 0.85); ctx.lineWidth = Math.max(0.35, z * 0.02);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(z * 0.02, -z * 0.4); ctx.moveTo(z * 0.06, 0); ctx.lineTo(z * 0.04, -z * 0.4); ctx.stroke();
+        ctx.fillStyle = paper(0.95); ctx.strokeStyle = ink(alpha * 0.6); ctx.lineWidth = 0.45;
+        ctx.beginPath(); ctx.ellipse(z * 0.02, -z * 0.5, z * 0.14, z * 0.07, -0.4, 0, 2 * PI); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = paper(0.95); ctx.lineWidth = Math.max(1, z * 0.05);
+        ctx.beginPath(); ctx.moveTo(z * 0.1, -z * 0.55); ctx.quadraticCurveTo(z * 0.02, -z * 0.72, z * 0.1, -z * 0.86); ctx.stroke();
+        ctx.strokeStyle = ink(alpha * 0.55); ctx.lineWidth = 0.4;
+        ctx.beginPath(); ctx.moveTo(z * 0.13, -z * 0.55); ctx.quadraticCurveTo(z * 0.06, -z * 0.72, z * 0.13, -z * 0.86); ctx.stroke();
+        ctx.strokeStyle = ink(alpha * 0.9); ctx.lineWidth = Math.max(0.4, z * 0.025);
+        ctx.beginPath(); ctx.moveTo(z * 0.11, -z * 0.87); ctx.lineTo(z * 0.28, -z * 0.84); ctx.stroke();
+        ctx.restore();
+    }
+}
+
+// Shelf ice: in hard winters the surf freezes into ridges and mounds along the shore, some with spouts that throw up slush
+function paintShelfIce(x0, x1, y, h, alpha, seed) {
+    const r = rng(seed);
+    for (let x = x0; x < x1; x += h * (0.8 + r() * 1.4)) {
+        const w = h * (0.7 + r() * 1.2), hh = h * (0.35 + r() * 0.65);
+        ctx.fillStyle = paper(0.96); ctx.strokeStyle = ink(alpha * 0.5); ctx.lineWidth = 0.6;
+        ctx.beginPath(); ctx.moveTo(x - w, y); ctx.quadraticCurveTo(x - w * 0.4, y - hh, x, y - hh * (r() < 0.3 ? 1.25 : 1)); ctx.quadraticCurveTo(x + w * 0.4, y - hh, x + w, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = ink(alpha * 0.25); ctx.beginPath(); ctx.moveTo(x - w * 0.5, y - hh * 0.3); ctx.lineTo(x + w * 0.4, y - hh * 0.45); ctx.stroke();
+    }
+}
+
+// Clay bands: the Painted Hills' rounded mounds striped in red, gold and black ash layers, the stripes swelling and pinching around each hill
+function paintClayBands(yf, x0, x1, base, alpha, seed, n) {
+    const r = rng(seed), top = highest(yf, x0, x1);
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(x0, base);
+    for (let x = x0; x <= x1; x += 2) ctx.lineTo(x, Math.min(base, yf(x)));
+    ctx.lineTo(x1, base); ctx.closePath(); ctx.clip();
+    const ys = []; for (let k = 0; k <= n; k++) ys.push(top + (base - top) * Math.pow(k / n, 0.9) + (r() - 0.5) * (base - top) * 0.04);
+    for (let k = 0; k < n; k++) {
+        const shade = [0.9, 0.22, 0.55, 0.1, 1.05, 0.35][k % 6] * (0.8 + r() * 0.4), ph = r() * 6, amp = (base - top) * 0.02;
+        ctx.fillStyle = ink(alpha * shade);
+        ctx.beginPath();
+        for (let x = x0; x <= x1; x += 3) ctx.lineTo(x, ys[k] + Math.sin(x * 0.04 + ph) * amp);
+        for (let x = x1; x >= x0; x -= 3) ctx.lineTo(x, ys[k + 1] + Math.sin(x * 0.04 + ph + 1) * amp);
+        ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+}
+
+// Wind ripples: long curving lines across open sand, laid crosswise to the wind, following the shape of the dune
+function paintRipples(yf, x0, x1, depth, alpha, seed, n) {
+    const r = rng(seed);
+    ctx.strokeStyle = ink(alpha * 0.45); ctx.lineWidth = 0.5;
+    for (let k = 0; k < n; k++) {
+        const t = (k + 0.5) / n, a = x0 + (x1 - x0) * r() * 0.6, b = a + (x1 - x0) * (0.15 + r() * 0.35), ph = r() * 6;
+        ctx.beginPath();
+        for (let x = a; x <= Math.min(b, x1); x += 3) { const y = yf(x) + depth * t + Math.sin(x * 0.08 + ph) * 0.6; x === a ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+        ctx.stroke();
+    }
 }
 
 function paintLayer(L, W, H, night) {
@@ -13733,6 +14458,355 @@ const SCENES = {
             ridgeTop: x => Math.min(lagunaY, islandY(x), duneY(x), seaY, beachY(x))
         };
     },
+
+    // The Mendocino coast: the old town on its flat terrace with a water tower and wind-shaped cypress, cliffs dropping to the sea, stacks offshore, the forested ridge behind
+    mendocino({ W, HS, U, now }) {
+        const far = noise1D(7101, 4), mid = noise1D(7102, 4), near = noise1D(7103, 3);
+        const m = parts(now).m, whales = [11, 0, 1, 2, 3, 4].includes(m), bloom = [3, 4].includes(m), summerFog = [5, 6, 7].includes(m);
+        const farY = x => HS * 0.618 + far(x / W * 3) * HS * 0.004 - HS * 0.032 * (1 - smooth(W * 0.1, W * 0.9, x)) - HS * 0.008 * bump(x, W * 0.25, W * 0.2);
+        const headY = x => { const t = 1 - smooth(W * 0.5, W * 0.6, x); return t > 0.02 ? HS * 0.646 - HS * 0.012 * t + mid(x / W * 5) * HS * 0.0015 : OFF; };
+        const seaY = HS * 0.648;
+        const nearY = x => HS * 0.695 + near(x / W * 2) * HS * 0.006 - HS * 0.012 * smooth(W * 0.6, W, x);
+        return {
+            back: [{ y: farY, depth: HS * 0.08, alpha: [0.18, 0.17], seed: 7105, firs: { size: HS * 0.016, gap: 2.2, from: -10, to: W + 10 } }],
+            front: [{ y: headY, depth: HS * 0.025, alpha: [0.36, 0.2], seed: 7107, grass: { from: -10, to: W * 0.55 },
+                      extra: (a) => {
+                          paintCliffs(headY, seaY, a * 0.85, 7109, W * 0.4, W * 0.6, HS * 0.012);
+                          paintWaterTower(W * 0.12, headY(W * 0.12) + 1, HS * 0.034, a);
+                          paintWindCypress(W, headY, a, HS * 0.03, 7111, [W * 0.24, W * 0.3, W * 0.36]);
+                          paintFarm(W * 0.05, headY(W * 0.05) + 1, HS * 0.012, a, 7113);
+                      } },
+                    { y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 7115,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.45, foam: true, strokes: 36 },
+                      fog: summerFog ? { y: HS * 0.612, depth: HS * 0.04, alpha: 0.6, from: W * 0.3, to: W + 10 } : null,
+                      extra: (a) => {
+                          paintStack(W * 0.68, seaY + HS * 0.004, HS * 0.026, HS * 0.02, a); paintStack(W * 0.73, seaY + HS * 0.003, HS * 0.012, HS * 0.012, a); paintSeaArch(W * 0.84, seaY + HS * 0.004, HS * 0.02, HS * 0.016, a);
+                          if (whales) paintFluke(W * 0.92, seaY + HS * 0.01, HS * 0.018, a);
+                      } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 7117, grass: { from: -10, to: W + 10 },
+                      extra: (a) => { paintWindCypress(W, nearY, a, HS * 0.07, 7119, [W * 0.86]); if (bloom) paintBloom(W, nearY, a, 7121, W * 0.05, W * 0.7, HS * 0.012, 'carpet', 40); } }],
+            ridgeTop: x => Math.min(farY(x), headY(x), seaY, nearY(x))
+        };
+    },
+
+    // The Sutter Buttes: the jagged little volcano ring alone in the middle of the flat valley, rice checks in front, snow geese rising off the flooded fields in winter
+    sutterbuttes({ W, HS, U, now }) {
+        const far = noise1D(7201, 4), mid = noise1D(7202, 5), near = noise1D(7203, 3);
+        const m = parts(now).m, geese = [9, 10, 11, 0, 1].includes(m), egrets = [4, 5, 6, 7].includes(m);
+        const state = ['water', 'water', 'stubble', 'stubble', 'water', 'green', 'green', 'green', 'gold', 'stubble', 'water', 'water'][m];
+        const buttes = x => Math.max(spireH(x, W * 0.42, U * 0.09, HS * 0.1), spireH(x, W * 0.5, U * 0.08, HS * 0.085), peakH(x, W * 0.34, U * 0.1, HS * 0.06), peakH(x, W * 0.58, U * 0.12, HS * 0.055), peakH(x, W * 0.46, U * 0.3, HS * 0.04));
+        const farY = x => HS * 0.632 + far(x / W * 3) * HS * 0.002 - HS * 0.008 * smooth(W * 0.6, W, x);
+        const buttesY = x => HS * 0.648 + mid(x / W * 18) * HS * 0.002 * Math.min(1, buttes(x) / (HS * 0.02)) - buttes(x);
+        const fieldY = x => HS * 0.664 + near(x / W * 2) * HS * 0.001;
+        const nearY = x => HS * 0.7 + near(x / W * 3) * HS * 0.003;
+        return {
+            back: [{ y: farY, depth: HS * 0.02, alpha: [0.14, 0.15], seed: 7205 }],
+            front: [{ y: buttesY, depth: HS * 0.11, alpha: [0.3, 0.2], seed: 7207 },
+                    { y: fieldY, bare: true, depth: HS * 0.04, alpha: [0.34, 0.2], seed: 7209,
+                      extra: (a) => {
+                          paintPaddies(W, fieldY, a, 7211, -4, W + 4, 5, HS * 0.034, state);
+                          paintGrove(W, fieldY, a, HS * 0.01, 7213, W * 0.72, W * 0.86, 'round', 5);
+                          if (geese) { paintGeese(W * 0.5, HS * 0.575, HS * 0.012, a, 46, 7215, W * 0.6); paintGeese(W * 0.35, fieldY(W * 0.35) + HS * 0.02, HS * 0.01, a, 40, 7217, W * 0.5); }
+                      } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 7219, grass: { from: -10, to: W + 10 },
+                      extra: (a) => { paintGrove(W, nearY, a, HS * 0.035, 7221, W * 0.84, W + 10, 'round', 10); if (egrets) paintEgrets(W * 0.3, nearY(W * 0.3) + 2, HS * 0.04, a, 3, 7223, W * 0.12); } }],
+            ridgeTop: x => Math.min(farY(x), buttesY(x), fieldY(x), nearY(x))
+        };
+    },
+
+    // The Shasta Valley: Mount Shasta and its shoulder cone Shastina filling the sky, the hummocks of an ancient landslide scattered across the valley floor, junipers and pasture
+    shastavalley({ W, HS, U, now }) {
+        const far = noise1D(7301, 5), mid = noise1D(7302, 4), near = noise1D(7303, 3);
+        const m = parts(now).m, line = [0.86, 0.86, 0.84, 0.8, 0.72, 0.56, 0.4, 0.3, 0.28, 0.48, 0.74, 0.84][m];
+        const shastaH = x => Math.max(peakH(x, W * 0.5, U * 0.55, HS * 0.2), cinderH(x, W * 0.36, U * 0.1, HS * 0.13) * smooth(W * 0.27, W * 0.33, x) * (1 - smooth(W * 0.38, W * 0.44, x)));
+        const farY = x => HS * 0.632 + far(x / W * 3) * HS * 0.004 - shastaH(x) - far(x / W * 30) * HS * 0.006 * Math.min(1, shastaH(x) / (HS * 0.06));
+        const snow = [{ cx: W * 0.47, w: U * 0.55, h: HS * 0.2, top: highest(farY, W * 0.2, W * 0.8), line, seed: 7305, wide: true }];
+        const humY = x => HS * 0.662 + mid(x / W * 6) * HS * 0.002 - HS * 0.012 * Math.pow(bump(x, W * 0.18, W * 0.07), 0.6) - HS * 0.009 * Math.pow(bump(x, W * 0.4, W * 0.05), 0.6) - HS * 0.014 * Math.pow(bump(x, W * 0.66, W * 0.08), 0.6) - HS * 0.007 * Math.pow(bump(x, W * 0.86, W * 0.05), 0.6);
+        const nearY = x => HS * 0.7 + near(x / W * 2) * HS * 0.006;
+        return {
+            back: [{ y: farY, depth: HS * 0.12, alpha: [0.2, 0.17], seed: 7307, snow,
+                     firs: [{ size: HS * 0.01, gap: 2.8, from: -10, to: W * 0.16 }, { size: HS * 0.01, gap: 2.8, from: W * 0.84, to: W + 10 }] }],
+            front: [{ y: humY, depth: HS * 0.03, alpha: [0.32, 0.2], seed: 7309, grass: { from: -10, to: W + 10 },
+                      extra: (a) => paintJuniper(W, humY, a, HS * 0.009, 7311, -10, W + 10, 18) },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 7313, grass: { from: -10, to: W + 10 },
+                      extra: (a) => { paintRailFence(W, nearY, a, -10, W * 0.6, HS * 0.01, HS * 0.02); paintJuniper(W, nearY, a, HS * 0.03, 7315, W * 0.8, W + 10, 26); if ([3, 4, 5].includes(m)) paintPronghorn(W * 0.44, nearY(W * 0.44) + 2, HS * 0.032, a); } }],
+            ridgeTop: x => Math.min(farY(x), humY(x), nearY(x))
+        };
+    },
+
+    // Lake Tahoe: the big clear lake ringed by granite peaks, Jeffrey pines and boulders on the near shore
+    tahoe({ W, HS, U, now }) {
+        const far = noise1D(7401, 5), near = noise1D(7403, 3);
+        const m = parts(now).m, winter = [11, 0, 1, 2, 3, 4].includes(m), ospreys = [4, 5, 6, 7].includes(m);
+        const peaks = [[0.1, 0.2, 0.07], [0.28, 0.16, 0.055], [0.72, 0.22, 0.075], [0.9, 0.18, 0.06]];
+        const farY = x => HS * 0.628 + far(x / W * 3) * HS * 0.004 - rangeH(x, peaks, W, U, HS, far, 0.8, HS * 0.012);
+        const lakeY = HS * 0.636;
+        const shoreY = x => HS * 0.69 + near(x / W * 2) * HS * 0.006 - HS * 0.02 * (1 - smooth(-W * 0.1, W * 0.35, x));
+        return {
+            back: [{ y: farY, depth: HS * 0.06, alpha: [0.2, 0.17], seed: 7405, snow: snowCaps(farY, peaks, W, U, HS, winter ? 0.95 : 0.35, 7407),
+                     firs: { size: HS * 0.012, gap: 2.4, from: -10, to: W + 10 } }],
+            front: [{ y: () => lakeY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 7409,
+                      water: { y: lakeY, shore: shoreY, from: -4, to: W + 4, clear: 0.65, foam: false, strokes: 26 },
+                      extra: (a) => { if (ospreys) paintSoarer(W * 0.62, HS * 0.6, HS * 0.02, a); } },
+                    { y: shoreY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 7411, snow: winter ? [{ cx: W / 2, w: W / 2 + 20, h: HS * 0.03, top: highest(shoreY, -10, W + 10), line: 1, seed: 7413, wide: true }] : null,
+                      extra: (a) => {
+                          paintTalus(shoreY, W * 0.3, W * 0.7, HS * 0.02, a, 7415, 18);
+                          paintLodgepole(W, shoreY, a, HS * 0.09, 7417, -10, W * 0.24, 9);
+                          paintLodgepole(W, shoreY, a, HS * 0.08, 7419, W * 0.8, W + 10, 10);
+                      } }],
+            ridgeTop: x => Math.min(farY(x), lakeY, shoreY(x))
+        };
+    },
+
+    // Mono Lake: the Sierra wall rising straight off the basin, the salt lake with its two volcanic islands, tufa towers standing along the shore
+    monolake({ W, HS, U, now }) {
+        const far = noise1D(7501, 5), mid = noise1D(7502, 4), near = noise1D(7503, 3);
+        const m = parts(now).m, snowy = [10, 11, 0, 1, 2, 3, 4, 5].includes(m), grebes = [7, 8, 9, 10].includes(m);
+        const peaks = [[0.08, 0.22, 0.09], [0.24, 0.18, 0.075], [0.4, 0.16, 0.06]];
+        const farY = x => HS * 0.62 + far(x / W * 3) * HS * 0.004 - rangeH(x, peaks, W, U, HS, far, 1, HS * 0.05 * (1 - smooth(W * 0.35, W * 0.65, x))) - HS * 0.01 * smooth(W * 0.7, W, x);
+        const lakeY = HS * 0.642;
+        const isleY = x => { const n = HS * 0.012 * Math.pow(bump(x, W * 0.6, W * 0.11), 0.6), p = HS * 0.007 * Math.pow(bump(x, W * 0.78, W * 0.09), 0.5); return n + p > 0.4 ? lakeY + 0.5 - Math.max(n, p) + mid(x / W * 20) * HS * 0.001 : OFF; };
+        const shoreY = x => HS * 0.69 + near(x / W * 2) * HS * 0.005;
+        return {
+            back: [{ y: farY, depth: HS * 0.1, alpha: [0.2, 0.17], seed: 7505, snow: snowCaps(farY, peaks, W, U, HS, snowy ? 0.8 : 0.3, 7507) }],
+            front: [{ y: isleY, depth: HS * 0.03, alpha: [0.34, 0.2], seed: 7511, },
+                    { y: () => lakeY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 7509,
+                      water: { y: lakeY, shore: shoreY, from: -4, to: W + 4, clear: 0.55, foam: false, strokes: 22 },
+                      extra: (a) => { if (grebes) { ctx.fillStyle = ink(a * 0.7); const r = rng(7513); for (let k = 0; k < 40; k++) { ctx.beginPath(); ctx.arc(r() * W, lakeY + HS * (0.006 + r() * 0.03), 0.8, 0, 2 * PI); ctx.fill(); } } } },
+                    { y: shoreY, depth: HS * 0.1, alpha: [0.42, 0.22], seed: 7515, sage: { band: HS * 0.02 },
+                      extra: (a) => { paintTufa(W, shoreY, a, 7517, W * 0.06, W * 0.6, 5, HS * 0.07); paintTufa(W, x => shoreY(x) - HS * 0.012, a * 0.7, 7519, W * 0.62, W * 0.95, 4, HS * 0.035); } }],
+            ridgeTop: x => Math.min(farY(x), lakeY, isleY(x), shoreY(x))
+        };
+    },
+
+    // The Columbia River Gorge: basalt cliffs on both sides of the great river, a waterfall down the Oregon wall, sailboards out on the water when the wind blows
+    gorge({ W, HS, U, now }) {
+        const far = noise1D(7601, 4), mid = noise1D(7602, 4), near = noise1D(7603, 3);
+        const m = parts(now).m, windy = [4, 5, 6, 7, 8].includes(m), flow = [1, 1, 1, 0.9, 0.8, 0.6, 0.4, 0.3, 0.3, 0.5, 0.8, 1][m], bare = [10, 11, 0, 1, 2].includes(m);
+        const farY = x => HS * 0.628 + far(x / W * 3) * HS * 0.003 - HS * 0.012 * bump(x, W * 0.5, W * 0.4);
+        const riverY = HS * 0.648;
+        const leftY = x => { const t = 1 - smooth(W * 0.02, W * 0.46, x); return t > 0.02 ? riverY - HS * 0.08 * Math.pow(t, 0.7) - HS * 0.01 * bump(x, W * 0.12, W * 0.12) + mid(x / W * 8) * HS * 0.003 * t : OFF; };
+        const rightY = x => { const t = smooth(W * 0.56, W * 0.98, x); return t > 0.02 ? riverY - HS * 0.055 * Math.pow(t, 0.7) - HS * 0.016 * Math.pow(bump(x, W * 0.66, W * 0.035), 0.5) + mid(x / W * 8 + 3) * HS * 0.003 * t : OFF; };
+        const nearY = x => HS * 0.7 + near(x / W * 2) * HS * 0.006;
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.16, 0.16], seed: 7605 },
+                   { y: () => riverY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 7607,
+                     water: { y: riverY, shore: nearY, from: -4, to: W + 4, clear: 0.45, foam: false, strokes: 30 } }],
+            front: [{ y: rightY, depth: HS * 0.05, alpha: [0.32, 0.2], seed: 7609, firs: { size: HS * 0.012, gap: 2.6, from: W * 0.66, to: W + 10 },
+                      extra: (a) => paintCliffs(x => rightY(x) + HS * 0.01, riverY, a * 0.6, 7611, W * 0.6, W + 4, HS * 0.02) },
+                    { y: leftY, depth: HS * 0.08, alpha: [0.38, 0.2], seed: 7613, firs: { size: HS * 0.014, gap: 2.4, from: -10, to: W * 0.4 },
+                      extra: (a) => { paintCliffs(x => leftY(x) + HS * 0.014, riverY, a * 0.6, 7615, -4, W * 0.44, HS * 0.03); paintFall(W * 0.2, leftY(W * 0.2) + HS * 0.006, riverY, Math.min(1, a * 1.6), 7617, flow); } },
+                    { y: () => riverY + 1, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 7619,
+                      extra: (a) => { if (windy) { paintSailboarder(W * 0.5, riverY + HS * 0.018, HS * 0.022, a); paintSailboarder(W * 0.6, riverY + HS * 0.03, HS * 0.026, a, true); paintSailboarder(W * 0.44, riverY + HS * 0.036, HS * 0.018, a); } } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 7621, grass: { from: W * 0.2, to: W * 0.8 },
+                      extra: (a) => { paintFirs(W, nearY, a, HS * 0.05, 4, 7623, -10, W * 0.12); paintFirs(W, nearY, a, HS * 0.05, 4, 7625, W * 0.86, W + 10); } }],
+            ridgeTop: x => Math.min(farY(x), riverY, leftY(x), rightY(x), nearY(x))
+        };
+    },
+
+    // The Palouse: rolling loess hills striped with wheat, peas and fallow along their contours, Steptoe Butte standing up out of them
+    palouse({ W, HS, U, now }) {
+        const far = noise1D(7701, 4), mid = noise1D(7702, 4), near = noise1D(7703, 3);
+        const m = parts(now).m, winter = [11, 0, 1].includes(m), phase = [0, 0, 0, 0, 0, 0, 1, 2, 2, 1, 0, 0][m];
+        const farY = x => HS * 0.632 + far(x / W * 4) * HS * 0.004 - spireH(x, W * 0.72, U * 0.09, HS * 0.05) - HS * 0.006 * bump(x, W * 0.72, W * 0.2);
+        const midY = x => HS * 0.656 + mid(x / W * 2) * HS * 0.003 - HS * 0.016 * Math.pow(bump(x, W * 0.3, W * 0.32), 1.2) - HS * 0.01 * Math.pow(bump(x, W * 0.85, W * 0.25), 1.2);
+        const nearY = x => HS * 0.69 + near(x / W * 2) * HS * 0.004 - HS * 0.028 * Math.pow(bump(x, W * 0.62, W * 0.5), 1.1);
+        return {
+            back: [{ y: farY, depth: HS * 0.03, alpha: [0.18, 0.17], seed: 7705 }],
+            front: [{ y: midY, depth: HS * 0.04, alpha: [winter ? 0.16 : 0.2, 0.2], seed: 7707,
+                      extra: (a) => { if (!winter) paintContours(midY, -4, W + 4, HS * 0.04, a * 1.8, 7709, 9, phase); paintFarm(W * 0.52, midY(W * 0.52) + HS * 0.004, HS * 0.014, a, 7711); paintGrove(W, midY, a, HS * 0.012, 7713, W * 0.48, W * 0.56, 'round', 4); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [winter ? 0.2 : 0.26, 0.22], seed: 7715,
+                      extra: (a) => { if (!winter) paintContours(nearY, -4, W + 4, HS * 0.1, a * 1.25, 7717, 9, phase + 1); paintElevator(W * 0.1, nearY(W * 0.1) + 2, HS * 0.04, a * 1.4, 2); } }],
+            ridgeTop: x => Math.min(farY(x), midY(x), nearY(x))
+        };
+    },
+
+    // The Painted Hills: round clay hills banded red, gold and black, darkest after rain, a rimrock ridge and junipers behind
+    paintedhills({ W, HS, U, now }) {
+        const far = noise1D(7801, 4), near = noise1D(7803, 3);
+        const m = parts(now).m, wet = [10, 11, 0, 1, 2, 3, 4].includes(m), bloom = [3, 4].includes(m);
+        const farY = x => HS * 0.628 + far(x / W * 4) * HS * 0.003 - mesaH(x, W * 0.5, W * 0.48, HS * 0.03) - HS * 0.01 * smooth(W * 0.6, W, x);
+        const hillY = x => HS * 0.665 - Math.max(graniteH(x, W * 0.08, U * 0.1, HS * 0.022), graniteH(x, W * 0.24, U * 0.14, HS * 0.04), graniteH(x, W * 0.4, U * 0.09, HS * 0.026), graniteH(x, W * 0.55, U * 0.13, HS * 0.036), graniteH(x, W * 0.72, U * 0.16, HS * 0.05), graniteH(x, W * 0.9, U * 0.11, HS * 0.03));
+        const nearY = x => HS * 0.7 + near(x / W * 2) * HS * 0.006;
+        return {
+            back: [{ y: farY, depth: HS * 0.04, alpha: [0.2, 0.17], seed: 7805, extra: (a) => paintJuniper(W, farY, a, HS * 0.008, 7807, -10, W + 10, 6) }],
+            front: [{ y: hillY, depth: HS * 0.03, alpha: [wet ? 0.3 : 0.22, 0.18], seed: 7809, bare: false,
+                      extra: (a) => paintClayBands(hillY, -4, W + 4, HS * 0.667, a * (wet ? 2.6 : 2.1), 7811, 9) },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 7813, sage: { band: HS * 0.02 },
+                      extra: (a) => { paintJuniper(W, nearY, a, HS * 0.03, 7815, W * 0.82, W + 10, 24); if (bloom) paintBloom(W, nearY, a, 7817, W * 0.1, W * 0.6, HS * 0.01, 'carpet', 26); } }],
+            ridgeTop: x => Math.min(farY(x), hillY(x), nearY(x))
+        };
+    },
+
+    // The Wallowas: sharp limestone and granite peaks over the long glacial lake, moraines running down either side, larches gold in October, elk in the meadow
+    wallowas({ W, HS, U, now }) {
+        const far = noise1D(7901, 5), mid = noise1D(7902, 4), near = noise1D(7903, 3);
+        const m = parts(now).m, snowy = [9, 10, 11, 0, 1, 2, 3, 4, 5].includes(m), larch = m === 9 ? 'gold' : [10, 11, 0, 1, 2, 3].includes(m) ? 'bare' : 'green', rut = [8, 9].includes(m);
+        const peaks = [[0.3, 0.16, 0.085], [0.46, 0.14, 0.1], [0.6, 0.16, 0.08], [0.78, 0.12, 0.06]];
+        const farY = x => HS * 0.616 + far(x / W * 3) * HS * 0.004 - rangeH(x, peaks, W, U, HS, far, 1.2, HS * 0.02);
+        const moraineY = x => HS * 0.652 + mid(x / W * 4) * HS * 0.002 - HS * 0.04 * (1 - smooth(-W * 0.1, W * 0.4, x)) - HS * 0.032 * smooth(W * 0.62, W * 1.05, x);
+        const lakeY = HS * 0.656;
+        const nearY = x => HS * 0.7 + near(x / W * 2) * HS * 0.006;
+        return {
+            back: [{ y: farY, depth: HS * 0.1, alpha: [0.2, 0.17], seed: 7905, snow: snowCaps(farY, peaks, W, U, HS, snowy ? 0.85 : 0.35, 7907) },
+                   { y: moraineY, depth: HS * 0.03, alpha: [0.3, 0.19], seed: 7909, firs: [{ size: HS * 0.016, gap: 2.4, from: -10, to: W * 0.36 }, { size: HS * 0.014, gap: 2.6, from: W * 0.66, to: W + 10 }] }],
+            front: [{ y: () => lakeY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 7911,
+                      water: { y: lakeY, shore: nearY, from: -4, to: W + 4, clear: 0.6, foam: false, strokes: 22 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 7913, grass: { from: W * 0.15, to: W * 0.8 },
+                      extra: (a) => {
+                          paintLarch(W, nearY, a, HS * 0.08, 7915, -10, W * 0.14, 4, larch);
+                          paintFirs(W, nearY, a, HS * 0.06, 4, 7917, W * 0.84, W + 10);
+                          paintElk(W * 0.4, nearY(W * 0.4) + 2, HS * 0.034, a, false, rut); paintElk(W * 0.5, nearY(W * 0.5) + 3, HS * 0.028, a, true, false);
+                      } }],
+            ridgeTop: x => Math.min(farY(x), moraineY(x), lakeY, nearY(x))
+        };
+    },
+
+    // The Oregon Dunes: the sea at the horizon, mountains of open sand rising toward it with islands of trees stranded among them, shore pines on the deflation plain in front
+    oregondunes({ W, HS, U, now }) {
+        const mid = noise1D(8002, 3), near = noise1D(8003, 3);
+        const m = parts(now).m, plovers = [3, 4, 5, 6].includes(m), summerFog = [5, 6, 7].includes(m);
+        const seaY = HS * 0.618;
+        const slip = (x, c, w, h) => x < c ? h * smooth(c - w, c, x) : h * (1 - smooth(c, c + w * 0.18, x));
+        const duneY = x => HS * 0.658 + mid(x / W * 3) * HS * 0.002 - Math.max(slip(x, W * 0.38, W * 0.4, HS * 0.05), slip(x, W * 0.8, W * 0.32, HS * 0.04), slip(x, W * 0.1, W * 0.2, HS * 0.02));
+        const plainY = x => HS * 0.69 + near(x / W * 2) * HS * 0.004;
+        return {
+            back: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 8005,
+                     water: { y: seaY, shore: duneY, from: -4, to: W + 4, clear: 0.4, foam: true, strokes: 24 },
+                     fog: summerFog ? { y: HS * 0.6, depth: HS * 0.03, alpha: 0.55, from: -10, to: W + 10 } : null }],
+            front: [{ y: duneY, depth: HS * 0.04, alpha: [0.28, 0.18], seed: 8007,
+                      extra: (a) => {
+                          paintRipples(duneY, -4, W + 4, HS * 0.02, a, 8009, 18);
+                          paintFirs(W, duneY, a, HS * 0.014, 2.4, 8011, W * 0.47, W * 0.56);
+                          paintFirs(W, duneY, a, HS * 0.012, 2.6, 8013, W * 0.88, W + 10);
+                      } },
+                    { y: plainY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 8015, grass: { from: W * 0.2, to: W * 0.75 },
+                      extra: (a) => {
+                          paintLodgepole(W, plainY, a, HS * 0.08, 8017, -10, W * 0.18, 8);
+                          paintLodgepole(W, plainY, a, HS * 0.07, 8019, W * 0.82, W + 10, 9);
+                          paintSeaOats(W, plainY, a, 8021, W * 0.2, W * 0.75, 24, HS * 0.02);
+                      } }],
+            ridgeTop: x => Math.min(seaY, duneY(x), plainY(x))
+        };
+    },
+
+    // Mount St. Helens from the northeast: the mountain broken open into a horseshoe crater with the lava dome steaming inside, Spirit Lake's log mat, the blast zone in lupine
+    sthelens({ W, HS, U, now }) {
+        const far = noise1D(8101, 5), mid = noise1D(8102, 4), near = noise1D(8103, 3);
+        const m = parts(now).m, snowy = [10, 11, 0, 1, 2, 3, 4, 5].includes(m), bloom = [5, 6].includes(m), fireweed = m === 7;
+        const cone = x => peakH(x, W * 0.5, U * 0.55, HS * 0.13) * (1 - 0.48 * smooth(W * 0.39, W * 0.44, x) * (1 - smooth(W * 0.56, W * 0.62, x))) + HS * 0.012 * Math.pow(bump(x, W * 0.5, W * 0.05), 0.7) * smooth(W * 0.4, W * 0.45, x);
+        const farY = x => HS * 0.636 + far(x / W * 3) * HS * 0.004 - cone(x) - far(x / W * 24) * HS * 0.004 * Math.min(1, cone(x) / (HS * 0.04));
+        const plainY = x => HS * 0.662 + mid(x / W * 4) * HS * 0.002;
+        const lakeY = HS * 0.666;
+        const nearY = x => HS * 0.7 + near(x / W * 2) * HS * 0.006 - HS * 0.02 * smooth(W * 0.55, W, x);
+        return {
+            back: [{ y: farY, depth: HS * 0.06, alpha: [0.22, 0.17], seed: 8105, snow: [{ cx: W * 0.5, w: U * 0.55, h: HS * 0.13, top: highest(farY, W * 0.2, W * 0.8), line: snowy ? 0.75 : 0.25, seed: 8107, wide: true }],
+                     extra: (a) => paintSteam(W * 0.5, farY(W * 0.5) + 1, HS * 0.03, a, 8109, now) },
+                   { y: plainY, depth: HS * 0.01, alpha: [0.26, 0.18], seed: 8111, extra: (a) => paintSnags(W, plainY, a * 0.7, 8113, -10, W + 10, 40, HS * 0.01) }],
+            front: [{ y: () => lakeY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 8115,
+                      water: { y: lakeY, shore: nearY, from: -4, to: W + 4, clear: 0.5, foam: false, strokes: 18 },
+                      extra: (a) => paintSnags(W, () => lakeY + HS * 0.004, a * 0.5, 8117, W * 0.1, W * 0.5, 50, HS * 0.008) },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 8119, grass: { from: -10, to: W + 10 },
+                      extra: (a) => {
+                          paintSnags(W, nearY, a, 8121, -10, W + 10, 26, HS * 0.05);
+                          if (bloom) paintBloom(W, nearY, a, 8123, -10, W + 10, HS * 0.014, 'carpet', 50);
+                          if (fireweed) paintBloom(W, nearY, a, 8125, W * 0.5, W + 10, HS * 0.02, 'spike', 16);
+                      } }],
+            ridgeTop: x => Math.min(farY(x), plainY(x), lakeY, nearY(x))
+        };
+    },
+
+    // Crater Lake from the rim: the far rim walls dropping to the deep blue water, Wizard Island's cinder cone, hemlocks and whitebark pines bent on the near rim, deep snow most of the year
+    craterlake({ W, HS, U, now }) {
+        const far = noise1D(8201, 5), near = noise1D(8203, 3);
+        const m = parts(now).m, snowy = [10, 11, 0, 1, 2, 3, 4, 5].includes(m);
+        const rimY = x => HS * 0.612 + far(x / W * 6) * HS * 0.005 - HS * 0.022 * Math.pow(bump(x, W * 0.8, W * 0.12), 0.8) - HS * 0.012 * bump(x, W * 0.36, W * 0.2) - HS * 0.008 * bump(x, W * 0.08, W * 0.1);
+        const lakeY = HS * 0.645;
+        const wizY = x => { const h = cinderH(x, W * 0.26, U * 0.11, HS * 0.026); return h > 0.4 ? lakeY + 0.5 - h : OFF; };
+        const nearY = x => HS * 0.69 + near(x / W * 2) * HS * 0.006 - HS * 0.03 * (1 - smooth(-W * 0.1, W * 0.3, x)) - HS * 0.02 * smooth(W * 0.75, W * 1.05, x);
+        return {
+            back: [{ y: rimY, depth: HS * 0.04, alpha: [0.34, 0.2], seed: 8205, snow: snowy ? [{ cx: W / 2, w: W / 2 + 20, h: HS * 0.02, top: highest(rimY, -10, W + 10), line: 0.6, seed: 8207, wide: true }] : null,
+                     extra: (a) => { paintCliffs(x => rimY(x) + HS * 0.006, lakeY, a * 0.7, 8209, -4, W + 4, HS * 0.03); paintFirs(W, rimY, a * 0.8, HS * 0.006, 3, 8211, -10, W + 10); } }],
+            front: [{ y: wizY, depth: HS * 0.03, alpha: [0.42, 0.2], seed: 8215, extra: (a) => paintFirs(W, wizY, a, HS * 0.006, 2.6, 8217, W * 0.2, W * 0.32) },
+                    { y: () => lakeY, bare: true, depth: 1, alpha: [0.38, 0.2], seed: 8213,
+                      water: { y: lakeY, shore: nearY, from: -4, to: W + 4, clear: 0.2, foam: false, strokes: 34 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: 8219, snow: snowy ? [{ cx: W / 2, w: W / 2 + 20, h: HS * 0.05, top: highest(nearY, -10, W + 10), line: 1, seed: 8221, wide: true }] : null,
+                      extra: (a) => { paintKrummholz(W, nearY, a, HS * 0.03, 8223, W * 0.3, W * 0.7, 9); paintSpruce(W, nearY, a, HS * 0.06, 8225, -10, W * 0.2, 7); paintSpruce(W, nearY, a, HS * 0.055, 8227, W * 0.8, W + 10, 8); } }],
+            ridgeTop: x => Math.min(rimY(x), lakeY, wizY(x), nearY(x))
+        };
+    },
+
+    // The Lake Michigan dunes: a perched dune bluff falling to the beach and the big lake, an island far out, dune grass in front, shelf ice along the shore in winter
+    lakemichigan({ W, HS, U, now }) {
+        const mid = noise1D(8302, 4), near = noise1D(8303, 3);
+        const m = parts(now).m, ice = [0, 1, 2].includes(m), snow = [11, 0, 1, 2].includes(m), plovers = [4, 5, 6].includes(m);
+        const seaY = HS * 0.63;
+        const isleY = x => { const h = HS * 0.007 * Math.pow(bump(x, W * 0.7, W * 0.14), 0.5); return h > 0.3 ? seaY + 0.3 - h : OFF; };
+        const bluffY = x => { const t = 1 - smooth(W * 0.34, W * 0.5, x); return t > 0.02 ? HS * 0.665 - HS * 0.06 * t + mid(x / W * 5) * HS * 0.003 * t : OFF; };
+        const beachY = x => HS * 0.672 + near(x / W * 2) * HS * 0.002;
+        const nearY = x => HS * 0.705 + near(x / W * 3) * HS * 0.006 - HS * 0.016 * smooth(W * 0.5, W, x);
+        return {
+            back: [{ y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 8305,
+                     water: { y: seaY, shore: beachY, from: -4, to: W + 4, clear: 0.4, foam: !ice, strokes: 30 } },
+                   { y: isleY, depth: HS * 0.003, alpha: [0.22, 0.17], seed: 8307 }],
+            front: [{ y: bluffY, depth: HS * 0.06, alpha: [0.3, 0.19], seed: 8309, grass: { from: -10, to: W * 0.3 },
+                      snow: snow ? [{ cx: W * 0.2, w: W * 0.3, h: HS * 0.06, top: highest(bluffY, -10, W * 0.5), line: 0.5, seed: 8311, wide: true }] : null,
+                      extra: (a) => { paintDunes(HS * 0.64, W * 0.05, W * 0.48, HS * 0.008, a * 0.5, 8313); paintGrove(W, bluffY, a, HS * 0.018, 8315, -10, W * 0.18, 'round', 6); } },
+                    { y: beachY, bare: true, depth: HS * 0.03, alpha: [0.3, 0.19], seed: 8317,
+                      extra: (a) => { if (ice) paintShelfIce(W * 0.3, W + 4, beachY(W * 0.5) - HS * 0.002, HS * 0.012, a, 8319); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [snow ? 0.3 : 0.4, 0.2], seed: 8321,
+                      extra: (a) => { if (!snow) paintSeaOats(W, nearY, a * 1.3, 8323, -10, W + 10, 40, HS * 0.03); (snow ? paintBare : (W2, y2, a2, s2, sd, f, t, g) => paintGrove(W2, y2, a2, s2 * 0.7, sd, f, t, 'round', g))(W, nearY, a, HS * 0.05, 8325, W * 0.86, W + 10, 14); } }],
+            ridgeTop: x => Math.min(seaY, isleY(x), bluffY(x), beachY(x), nearY(x))
+        };
+    },
+
+    // The northern pine barrens: open sandy ground kept clear by fire, scattered jack pines and scrub oak, blueberries and lupine, sharp-tailed grouse dancing in spring
+    northbarrens({ W, HS, U, now }) {
+        const far = noise1D(8401, 4), mid = noise1D(8402, 3), near = noise1D(8403, 3);
+        const m = parts(now).m, dance = [3, 4].includes(m), leafy = [4, 5, 6, 7, 8, 9].includes(m), lupine = [4, 5].includes(m), snow = [11, 0, 1, 2].includes(m);
+        const farY = x => HS * 0.636 + far(x / W * 3) * HS * 0.003;
+        const midY = x => HS * 0.662 + mid(x / W * 3) * HS * 0.004;
+        const nearY = x => HS * 0.7 + near(x / W * 2) * HS * 0.005;
+        const scrub = (yf, a, seed, from, to, n, s) => { const r = rng(seed); ctx.fillStyle = ink(a * (leafy ? 0.55 : 0.32)); for (let k = 0; k < n; k++) { const x = from + (to - from) * r(), y = yf(x) + 1; ctx.beginPath(); ctx.ellipse(x, y - s * 0.4, s * (0.7 + r() * 0.6), s * (0.35 + r() * 0.2), 0, 0, 2 * PI); ctx.fill(); } };
+        return {
+            back: [{ y: farY, depth: HS * 0.02, alpha: [0.2, 0.17], seed: 8405, firs: { size: HS * 0.007, gap: 2.4, from: -10, to: W + 10 } }],
+            front: [{ y: midY, depth: HS * 0.04, alpha: [snow ? 0.18 : 0.26, 0.18], seed: 8407, grass: { from: -10, to: W + 10 },
+                      extra: (a) => { paintLodgepole(W, midY, a, HS * 0.03, 8409, -10, W + 10, 26); scrub(midY, a, 8411, -10, W + 10, 30, HS * 0.006); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [snow ? 0.26 : 0.4, 0.22], seed: 8413, grass: { from: -10, to: W + 10 },
+                      extra: (a) => {
+                          scrub(nearY, a, 8415, -10, W + 10, 18, HS * 0.012);
+                          paintLodgepole(W, nearY, a, HS * 0.1, 8417, W * 0.76, W + 10, 9);
+                          paintLodgepole(W, nearY, a, HS * 0.08, 8419, -10, W * 0.1, 10);
+                          if (lupine) paintBloom(W, nearY, a, 8421, W * 0.1, W * 0.7, HS * 0.014, 'spike', 22);
+                          if (dance) { paintGrouse(W * 0.34, nearY(W * 0.34) + 2, HS * 0.03, a, false, true); paintGrouse(W * 0.44, nearY(W * 0.44) + 2, HS * 0.03, a, true, true); paintGrouse(W * 0.54, nearY(W * 0.54) + 3, HS * 0.026, a, false, false); }
+                          else if (!snow) paintGrouse(W * 0.4, nearY(W * 0.4) + 2, HS * 0.026, a);
+                      } }],
+            ridgeTop: x => Math.min(farY(x), midY(x), nearY(x))
+        };
+    },
+
+    // The Louisiana and Texas coastal marshes: flat marsh to the horizon cut by bayous, a chenier ridge of live oaks, a shrimp boat in the channel, egrets and spoonbills, an alligator in the warm months
+    gulfmarsh({ W, HS, U, now }) {
+        const far = noise1D(8501, 3), near = noise1D(8503, 3);
+        const m = parts(now).m, warm = [3, 4, 5, 6, 7, 8, 9].includes(m), ducks = [10, 11, 0, 1].includes(m);
+        const farY = x => HS * 0.642 + far(x / W * 3) * HS * 0.001;
+        const chenierY = x => { const t = bump(x, W * 0.24, W * 0.22); return t > 0.02 ? HS * 0.64 - HS * 0.004 * t : OFF; };
+        const bayouY = HS * 0.66;
+        const marshY = x => HS * 0.672 + near(x / W * 2) * HS * 0.002;
+        const nearY = x => HS * 0.705 + near(x / W * 3) * HS * 0.004;
+        return {
+            back: [{ y: farY, depth: HS * 0.02, alpha: [0.22, 0.17], seed: 8505, marsh: { band: HS * 0.01, count: 60 } },
+                   { y: chenierY, depth: HS * 0.006, alpha: [0.3, 0.19], seed: 8507, grove: { size: HS * 0.022, from: W * 0.06, to: W * 0.42, kind: 'round', gap: 4 } }],
+            front: [{ y: () => bayouY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 8511,
+                      water: { y: bayouY, shore: marshY, from: -4, to: W + 4, clear: 0.5, foam: false, strokes: 14 },
+                      extra: (a) => { paintShrimpBoat(W * 0.66, bayouY + HS * 0.006, HS * 0.03, a); if (ducks) paintGeese(W * 0.4, HS * 0.58, HS * 0.009, a, 30, 8513, W * 0.4); } },
+                    { y: marshY, depth: HS * 0.03, alpha: [0.34, 0.2], seed: 8515, marsh: { band: HS * 0.016, count: 140 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.44, 0.22], seed: 8517, marsh: { band: HS * 0.03, count: 120 },
+                      extra: (a) => { paintEgrets(W * 0.3, nearY(W * 0.3) + 2, HS * 0.04, a, 3, 8519, W * 0.14); if (warm) paintGator(W * 0.66, nearY(W * 0.66) + HS * 0.012, HS * 0.05, a); paintHeron(W * 0.84, nearY(W * 0.84) + 2, HS * 0.05, a, true); } }],
+            ridgeTop: x => Math.min(farY(x), chenierY(x), bayouY, marshY(x), nearY(x))
+        };
+    },
+
 
     rolling({ W, HS }) {
         const far = noise1D(151, 4), mid = noise1D(252, 4), near = noise1D(353, 5);
