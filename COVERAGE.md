@@ -48,6 +48,17 @@ These Level IV regions decide which local region a place falls in, because the l
 - **10a Channeled Scablands** → the Channeled Scablands. Coulees, basalt cliffs and plunge-pool lakes; Dry Falls, Coulee City.
 - **80f Owyhee Uplands and Canyons** → the Owyhee canyonlands. Honeycombed rhyolite towers; Leslie Gulch.
 - **4d Cascade Subalpine/Alpine** and **77c North Cascades Subalpine/Alpine** → the Cascade high country. Glaciers and subalpine meadows; Paradise, Timberline.
+- **14i Death Valley/Mojave Central Trough** → Death Valley. Salt pan, badlands and the hottest air in the country; Furnace Creek, Stovepipe Wells.
+- **14o Mojave Playas** and **81d Sand Hills** → the Mojave dune fields. Singing dunes and creosote flats; Kelso Dunes, Glamis.
+- **24g White Sands** → White Sands. Gypsum dunes and soaptree yucca.
+- **22w Grand Canyon** and **14p Lower Grand Canyon** → the Grand Canyon. Banded walls, temples, the river and condors; Phantom Ranch, the South Rim.
+- **23k Sunset Crater Volcanics** → Sunset Crater. A young cinder cone, black cinders and ponderosa.
+- **13a Salt Deserts** → the Bonneville Salt Flats. A white plain of salt, polygons and mirage; Wendover.
+- **12b Lava Fields** → Craters of the Moon. Black lava, spatter cones and talus.
+- **17j Yellowstone Plateau** → Yellowstone. Geyser basins, lodgepole and bison; Old Faithful, Canyon.
+- **17a Black Hills Foothills**, **17b Black Hills Plateau** and **17c Black Hills Core Highlands** → the Black Hills. Granite needles in ponderosa; Custer, Keystone, Rapid City.
+- **21a Alpine Zone**, **19a Alpine Zone** and **17h Alpine Zone** → the alpine tundra of the Rockies. Above the trees, with pikas, elk and bighorn; Trail Ridge, Kings Peak, the Beartooth Plateau.
+- **43h White River Badlands** and **43b Little Missouri Badlands** → the Badlands. Banded spires and grass tables; Interior, Medora.
 
 ## Library of land pieces
 
@@ -56,18 +67,18 @@ Every landscape is built from the same kit of painted pieces, stacked far, middl
 ### Land shapes
 
 - **Ridges and hills** (paintRange): the basic band of land, rough or smooth, with dotted trees on it if asked. Every scene uses it.
-- **Peaks** (rangeH): a jagged range from a list of summits, like the Cascades or the Sierra crest. Used by the lower Willamette and Columbia, the Eastern Sierra, the Colorado Rockies, the Sonoran Desert, the Illinois Valley and 39 more.
-- **Snow on the peaks** (snowCaps, paintSnow): snow lines that come and go with the season. Used by the lower Willamette and Columbia, the Eastern Sierra, the Colorado Rockies, the Sonoran Desert, the Illinois Valley and 41 more.
-- **Mesas and buttes** (mesaH, butteH): flat-topped tables and lone towers. Used by the Rogue Valley, Utah's canyon country, the upper Rio Grande, the Chihuahuan Desert, the southwestern tablelands and 3 more; buttes by Utah's canyon country, the Texas Hill Country, the southwestern tablelands, the Wyoming Basin, the glaciated northern plains and 4 more.
-- **Granite spires** (spireH): narrow horn peaks and teeth, like the Tetons or the Sawtooths. Used by the middle Rockies, the Idaho mountains, the Navajo and Hopi country, the Sierra high country.
+- **Peaks** (rangeH): a jagged range from a list of summits, like the Cascades or the Sierra crest. Used by the lower Willamette and Columbia, the Eastern Sierra, the Colorado Rockies, the Sonoran Desert, the Illinois Valley and 46 more.
+- **Snow on the peaks** (snowCaps, paintSnow): snow lines that come and go with the season. Used by the lower Willamette and Columbia, the Eastern Sierra, the Colorado Rockies, the Sonoran Desert, the Illinois Valley and 46 more.
+- **Mesas and buttes** (mesaH, butteH): flat-topped tables and lone towers. Used by the Rogue Valley, Utah's canyon country, the upper Rio Grande, the Chihuahuan Desert, the southwestern tablelands and 5 more; buttes by Utah's canyon country, the Texas Hill Country, the southwestern tablelands, the Wyoming Basin, the glaciated northern plains and 5 more.
+- **Granite spires** (spireH): narrow horn peaks and teeth, like the Tetons or the Sawtooths. Used by the middle Rockies, the Idaho mountains, the Navajo and Hopi country, the Sierra high country, the Black Hills.
 - **Rock bands** (paintStrata): level bands of color across a badland butte or a canyon wall. Used by the Wyoming Basin, the Yukon uplands, the Navajo and Hopi country, the Colorado Plateau, the Finger Lakes and 2 more.
 - **Playa** (paintPlaya): a dry lake bed lying white and dead flat. Used by the Great Basin, the Carrizo Plain.
-- **Dune field** (paintDunes): crested sand dunes with shaded slip faces. Used by the Mojave Desert.
-- **Lava flow** (paintLava): a dark, jagged tongue of basalt on the plain. Used by the Snake River Plain, Hawaiʻi Island, the Modoc lava beds.
+- **Dune field** (paintDunes): crested sand dunes with shaded slip faces. Used by the Mojave Desert, the Mojave dune fields, White Sands.
+- **Lava flow** (paintLava): a dark, jagged tongue of basalt on the plain. Used by the Snake River Plain, Hawaiʻi Island, the Modoc lava beds, Sunset Crater, Craters of the Moon.
 - **Shield volcanoes** (shieldH): the long, low domes of Hawaiian volcanoes, like Mauna Loa or Haleakalā. Used by Hawaiʻi Island, Maui Nui, the east slope of the Cascades.
 - **Fluted cliffs** (paliH, paintFlutes): a sheer green wall carved into deep vertical grooves, the pali of Oʻahu, Maui and Nā Pali. Used by Maui Nui, Oʻahu, Kauaʻi and Niʻihau.
 - **Granite ledges** (paintLedges): pale slabs sloping into the sea, a dark band of rockweed at the tide line. Used by Downeast and the Maine woods, the high Cascades, the High Sierra.
-- **Tundra polygons** (paintPolygons): flat ground cracked by frost into a net of low ridges and wet troughs. Used by the Arctic slope.
+- **Tundra polygons** (paintPolygons): flat ground cracked by frost into a net of low ridges and wet troughs. Used by the Arctic slope, Death Valley, the Bonneville Salt Flats.
 - **Levee** (leveeH): a long, ruler-straight bank on the horizon. Used by the Mississippi Delta, the Sacramento–San Joaquin Delta.
 - **Bluffs** (paintBluff): a pale limestone face where a wooded slope breaks off, drawn as long ledges. Used by the Driftless, the north-central hardwoods, the great river bottoms, the Cumberland Plateau, the loess bluffs.
 - **Potholes** (paintPotholes): small round glacial ponds scattered over flat ground, reeds at the edges. Used by the Red River Valley and the pothole prairie, the Bering Sea coast, Bristol Bay, the Brooks Range.
@@ -76,52 +87,52 @@ Every landscape is built from the same kit of painted pieces, stacked far, middl
 - **Long even ridges** (ridgeH): the Ridge and Valley's flat-crested ridges running for miles, tapering off where a river cuts through. Used by the Ridge and Valley, the Blue Ridge.
 - **Hoodoos** (paintHoodoos): crowded spires of banded rock, pinched and lumpy, a harder cap on top. Used by the Colorado Plateau.
 - **Half Dome** (halfDomeH): a rounded granite back sheared off into a sheer face. Used by the High Sierra.
-- **Granite dome** (graniteH): a whole smooth granite dome. Used by the High Sierra, the Sierra high country.
-- **Sea cliffs** (paintCliffs) (new): the dark streaked face of a headland dropping to the surf. Used by Point Reyes, Big Sur, the Channel Islands.
-- **Columnar basalt** (paintColumns) (new): a rimrock wall of uneven upright columns with a broken band above and talus below. Used by the Channeled Scablands.
-- **Honeycomb rock** (paintTafoni) (new): pocks and hollows weathered into soft tuff or sandstone. Used by the Owyhee canyonlands.
-- **Cave mouth** (paintCave) (new): a dark arch in a cliff, or the open end of a lava tube. Used by the Channel Islands, the Modoc lava beds.
+- **Granite dome** (graniteH): a whole smooth granite dome. Used by the High Sierra, the Sierra high country, the Black Hills.
+- **Sea cliffs** (paintCliffs): the dark streaked face of a headland dropping to the surf. Used by Point Reyes, Big Sur, the Channel Islands.
+- **Columnar basalt** (paintColumns): a rimrock wall of uneven upright columns with a broken band above and talus below. Used by the Channeled Scablands.
+- **Honeycomb rock** (paintTafoni): pocks and hollows weathered into soft tuff or sandstone. Used by the Owyhee canyonlands.
+- **Cave mouth** (paintCave): a dark arch in a cliff, or the open end of a lava tube. Used by the Channel Islands, the Modoc lava beds.
 
 ### Water
 
-- **Water** (paintSea): ocean, bay, river, creek or spring run, with shore, glints and the occasional fish or boat. Used by the Bay Area, the lower Willamette and Columbia, the Everglades, the Illinois Valley, the Puget Sound lowlands and 64 more.
+- **Water** (paintSea): ocean, bay, river, creek or spring run, with shore, glints and the occasional fish or boat. Used by the Bay Area, the lower Willamette and Columbia, the Everglades, the Illinois Valley, the Puget Sound lowlands and 66 more.
 - **Marsh** (paintMarsh): a band of reeds and cordgrass. Used by the Everglades, the Chesapeake Bay, the Flint Hills, the Lowcountry, the bayous and coastal marsh and 5 more.
 - **Fog** (paintFog): a bank of fog lying in the low ground. Used by west Sonoma County, the Bay Area, San Francisco and the Peninsula, Monterey Bay and the Santa Cruz Mountains, the Central Valley and 10 more.
-- **Steam** (paintSteam): a plume off a geyser basin or hot spring, taller on cold mornings. Used by the middle Rockies, the Idaho mountains, the Aleutians and the Alaska Peninsula, Hawaiʻi Island.
+- **Steam** (paintSteam): a plume off a geyser basin or hot spring, taller on cold mornings. Used by the middle Rockies, the Idaho mountains, the Aleutians and the Alaska Peninsula, Hawaiʻi Island, Yellowstone.
 - **Sea ice** (paintSeaIce): a white shelf on the sea with heaped pressure ridges and dark leads, there or gone with the season. Used by the Arctic slope, the Bering Sea coast.
 - **Braided river** (paintBraided): a glacial river splitting into many channels across a gravel bar. Used by the Alaska Range and the Wrangells, the Brooks Range, the Olympic rain forest valleys.
 - **Tidewater glacier** (paintTidewater): a funnel of ice coming down from a pass to a cracked white wall at the sea, icebergs drifting off. Used by the Chugach and St. Elias mountains.
 - **Waterfall** (paintFall): a pale ribbon down a cliff with spray at its foot, thinning through the summer to a dark wet stain. Used by the High Sierra.
-- **Sea arch** (paintSeaArch) (new): a rock off the point with the sea showing through it. Used by the Channel Islands.
-- **Kelp** (paintKelp) (new): mats of giant kelp lying on the swell. Used by the Channel Islands.
+- **Sea arch** (paintSeaArch): a rock off the point with the sea showing through it. Used by the Channel Islands.
+- **Kelp** (paintKelp): mats of giant kelp lying on the swell. Used by the Channel Islands.
 
 ### Trees
 
-- **Groves** (paintGrove): round broadleaf crowns; also pines and aspens. Used by west Sonoma County, the Bay Area, the Eastern Sierra, the Colorado Rockies, the Illinois Valley and 61 more. Pines in the Illinois Valley, the Oregon high desert, the Sierra foothills, the Chesapeake Bay, the Blue Mountains and Wallowas and 9 more; aspens in the Colorado Rockies, Cook Inlet, interior Alaska, the middle Rockies.
-- **Firs** (paintFirs): dark conifer spires. Used by the Pacific Northwest coast, west Sonoma County, the lower Willamette and Columbia, the Colorado Rockies, the Illinois Valley and 31 more.
+- **Groves** (paintGrove): round broadleaf crowns; also pines and aspens. Used by west Sonoma County, the Bay Area, the Eastern Sierra, the Colorado Rockies, the Illinois Valley and 63 more. Pines in the Illinois Valley, the Oregon high desert, the Sierra foothills, the Chesapeake Bay, the Blue Mountains and Wallowas and 11 more; aspens in the Colorado Rockies, Cook Inlet, interior Alaska, the middle Rockies.
+- **Firs** (paintFirs): dark conifer spires. Used by the Pacific Northwest coast, west Sonoma County, the lower Willamette and Columbia, the Colorado Rockies, the Illinois Valley and 34 more.
 - **Palms** (paintPalms): cabbage and coconut palms. Used by the Everglades, the general hawaii scene, north and central Florida, Hawaiʻi Island, Maui Nui and 3 more.
 - **Live oaks** (paintLiveOaks): low, wide oaks with heavy sideways limbs, hung with Spanish moss (or not). Used by the Lowcountry, north and central Florida, the Gulf coastal prairie, the loess bluffs, the Carolina coastal plain and 2 more.
 - **Longleaf pines** (paintLongleaf): tall bare trunks with a few tufted limbs at the top, open grass below. Used by the longleaf pine plains.
 - **Bald cypress** (paintCypress): flared trunks standing in water, flat feathery crowns, knees around them. Used by the bayous and coastal marsh, the Mississippi Delta.
 - **Paper birches** (paintBirches): slim pale trunks marked dark, with a light crown. Used by the Lake Superior shore, the northern lakes and forests, the northern Appalachians.
-- **Junipers** (paintJuniper): small dark scraggly trees dotted over a slope. Used by the southwestern tablelands, the Great Basin, the Navajo and Hopi country, the Colorado Plateau, the Modoc lava beds, the Owyhee canyonlands.
+- **Junipers** (paintJuniper): small dark scraggly trees dotted over a slope. Used by the southwestern tablelands, the Great Basin, the Navajo and Hopi country, the Colorado Plateau, the Modoc lava beds and 2 more.
 - **Orchards** (paintOrchard): trees in rows. Used by west Sonoma County, the Central Valley, the Lake Ontario plain.
-- **Bare hardwoods** (paintBare): maples and oaks with their leaves down, branching limbs against the snow. Used by the northern Appalachians, the New England coast, the Champlain Valley, Bristol Bay, the Cumberland Plateau and 6 more.
+- **Bare hardwoods** (paintBare): maples and oaks with their leaves down, branching limbs against the snow. Used by the northern Appalachians, the New England coast, the Champlain Valley, Bristol Bay, the Cumberland Plateau and 7 more.
 - **Larches** (paintLarch): narrow conifers that turn gold in October and stand bare in winter, twigs drooping. Used by the northern Rockies.
 - **Black spruce** (paintSpruce): thin ragged spires in clumps, some burned to snags, leaning in the muskeg. Used by the Yukon uplands.
 - **Redwoods and giant sequoias** (paintRedwoods): a straight flared column, bare below, with drooping sprays to a narrow top; the sequoia thicker, its crown in rounded clumps. Used by the High Sierra, the redwood coast.
-- **Lodgepole pines** (paintLodgepole) (new): tall, thin, straight trunks with short tufts near the top. Used by the Sierra high country.
-- **Mossy bigleaf maple** (paintMossTree) (new): a heavy rain-forest maple with moss hanging off every limb. Used by the Olympic rain forest valleys.
+- **Lodgepole pines** (paintLodgepole): tall, thin, straight trunks with short tufts near the top. Used by the Sierra high country, Yellowstone.
+- **Mossy bigleaf maple** (paintMossTree): a heavy rain-forest maple with moss hanging off every limb. Used by the Olympic rain forest valleys.
 
 ### Desert and ground plants
 
 - **Sagebrush** (paintSage). Used by the Eastern Sierra, the Sonoran Desert, the Oregon high desert, Utah's canyon country, the Wasatch Front and 17 more.
 - **Saguaros** (paintSaguaros). Used by the Sonoran Desert.
 - **Joshua trees** (paintJoshua): a short shaggy trunk, crooked arms, spiky tufts. Used by the Mojave Desert.
-- **Creosote** (paintCreosote): round open bushes spaced evenly across the flats. Used by the Mojave Desert.
+- **Creosote** (paintCreosote): round open bushes spaced evenly across the flats. Used by the Mojave Desert, Death Valley, the Mojave dune fields.
 - **Ocotillo and yucca** (paintOcotillo, paintYucca). Used by the Chihuahuan Desert, the sky islands.
 - **Palmetto** (paintPalmetto): low fans of saw palmetto thick on the ground. Used by north and central Florida, the Gulf coast.
-- **Grass** (paintGrass): tall prairie or meadow grass. Used by the Pacific Northwest coast, the Bay Area, the Olympic rain shadow, the Connecticut River valley, the Sierra foothills and 59 more.
+- **Grass** (paintGrass): tall prairie or meadow grass. Used by the Pacific Northwest coast, the Bay Area, the Olympic rain shadow, the Connecticut River valley, the Sierra foothills and 63 more.
 - **Kudzu** (paintKudzu): a smothering blanket of vine over the woods' edge, trailing tendrils. Used by the Cumberland Plateau, the loess bluffs.
 - **Sea oats** (paintSeaOats): tall dune grass with nodding seed heads. Used by the Gulf coast, the Carolina coastal plain.
 - **Mesquite** (paintMesquite): low crooked trunks under a thin, wide, feathery crown. Used by the South Texas brush country.
@@ -129,8 +140,8 @@ Every landscape is built from the same kit of painted pieces, stacked far, middl
 - **Vineyard rows** (paintVines): dotted rows of vines combed over a hill. Used by the Central Coast ranges, the Finger Lakes.
 - **Blue camas** (paintCamas): a spring meadow dotted with camas flowers. Used by the Willamette Valley.
 - **Agave** (paintAgave): a rosette of stiff leaves, and in summer one tall flowering stalk. Used by the sky islands.
-- **Wildflowers** (paintBloom) (new): a superbloom's stippled drifts, or lupine spikes in a meadow. Used by the Carrizo Plain, the Channel Islands, the Sierra high country, the Channeled Scablands, the Cascade high country.
-- **Sword ferns** (paintFerns) (new): clumps of long arching fronds on the forest floor. Used by the Olympic rain forest valleys.
+- **Wildflowers** (paintBloom): a superbloom's stippled drifts, or lupine spikes in a meadow. Used by the Carrizo Plain, the Channel Islands, the Sierra high country, the Channeled Scablands, the Cascade high country and 5 more.
+- **Sword ferns** (paintFerns): clumps of long arching fronds on the forest floor. Used by the Olympic rain forest valleys.
 
 ### Farms, towns and boats
 
@@ -159,23 +170,30 @@ Every landscape is built from the same kit of painted pieces, stacked far, middl
 - **Zigzag rail fence** (paintRailFence): split rails stacked in a zigzag along a field. Used by the Blue Ridge.
 - **Rowing shell** (paintScull): a long thin boat and its rowers on the river. Used by the northern Piedmont.
 - **Rowhouses** (paintRowhouses): a run of brick rowhouses with chimneys. Used by the northern Piedmont.
-- **Arch bridge** (paintArchBridge) (new): a concrete arch across a canyon mouth, posts up to the deck. Used by Big Sur.
+- **Arch bridge** (paintArchBridge): a concrete arch across a canyon mouth, posts up to the deck. Used by Big Sur.
 
 ### Animals
 
 - **Loon** (paintLoon): low on still water in the summer months. Used by the Lake Superior shore, the northern lakes and forests.
-- **Bison** (paintBison): the high hump and low head, out in the grass or sage. Used by the middle Rockies.
-- **Pronghorn** (paintPronghorn): light and leggy, with the white rump. Used by the Great Basin, the Wyoming Basin, the glaciated northern plains, the Carrizo Plain.
+- **Bison** (paintBison): the high hump and low head, out in the grass or sage. Used by the middle Rockies, Yellowstone, the Black Hills.
+- **Pronghorn** (paintPronghorn): light and leggy, with the white rump. Used by the Great Basin, the Wyoming Basin, the glaciated northern plains, the Carrizo Plain, the Badlands.
 - **Caribou** (paintCaribou): the deep chest, pale mane and long swept antlers. Used by the Arctic slope, the Bering Sea coast, the Alaska Range and the Wrangells, the Brooks Range.
 - **Whale flukes** (paintFluke): a tail lifting out of the sea as a whale dives, in its season. Used by the outer lands, the Aleutians and the Alaska Peninsula, Maui Nui, Kauaʻi and Niʻihau, Point Reyes.
 - **Mountain goat and Dall sheep** (paintGoat): white climbers on the rock, beards or curled horns. Used by the Crown of the Continent, the Brooks Range, the North Cascades.
 - **Horse** (paintHorse): grazing or standing in the pasture. Used by the Bluegrass and the Nashville Basin, the blackland prairie and the post oaks.
-- **Elk** (paintElk): a dark neck and pale rump, a bull's swept-back rack in the fall. Used by the Mogollon Rim and the high pines, the redwood coast, Point Reyes, the Olympic rain forest valleys.
+- **Elk** (paintElk): a dark neck and pale rump, a bull's swept-back rack in the fall. Used by the Mogollon Rim and the high pines, the redwood coast, Point Reyes, the Olympic rain forest valleys, the alpine tundra of the Rockies.
 - **Longhorn** (paintLonghorn): a rangy cow with horns wider than she is long. Used by the South Texas brush country, the blackland prairie and the post oaks.
 - **White pelicans** (paintPelicans): big white birds with black wingtips, rafting or gliding in a line. Used by the east slope of the Cascades, Big Sur.
 - **Great blue heron** (paintHeron): standing still at the water's edge. Used by the Lake Ontario plain, the Sacramento–San Joaquin Delta.
-- **Fox** (paintFox) (new): an island fox or kit fox, big ears and a dark-tipped tail. Used by the Carrizo Plain, the Channel Islands.
-- **Sandhill cranes** (paintCranes) (new): tall gray birds standing in the fields or flying with necks out. Used by the Sacramento–San Joaquin Delta.
+- **Fox** (paintFox): an island fox or kit fox, big ears and a dark-tipped tail. Used by the Carrizo Plain, the Channel Islands.
+- **Sandhill cranes** (paintCranes): tall gray birds standing in the fields or flying with necks out. Used by the Sacramento–San Joaquin Delta.
+- **Cinder cone** (cinderH) (new): a young volcano with a dip at the top. Used by Sunset Crater, Craters of the Moon.
+- **Badland bands** (paintBands) (new): level stripes of colored rock across cliffs and spires. Used by Death Valley, the Grand Canyon, the Badlands.
+- **Geyser** (paintGeyser) (new): a sinter mound that steams, then every so often shoots a white column. Used by Yellowstone.
+- **Talus** (paintTalus) (new): broken rock spilling down below the cliffs. Used by Death Valley, the Grand Canyon, the alpine tundra of the Rockies.
+- **Condor** (paintSoarer) (new): a big bird on flat wings, circling the canyon. Used by the Grand Canyon.
+- **Heat mirage** (paintMirage) (new): shimmering water that isn't there, out on the flats. Used by Death Valley, the Bonneville Salt Flats.
+- **Bighorn sheep** (paintBighorn) (new): curled horns on the high rocks. Used by the Badlands.
 
 ## The biggest gaps
 
@@ -190,12 +208,12 @@ The Level III regions with the most land on general lists, largest first:
 1. **1 Coast Range** (Marine West Coast Forest), about 0 thousand km² on general lists
 1. **63 Middle Atlantic Coastal Plain** (Mississippi Alluvial and Southeast USA Coastal Plains), about 0 thousand km² on general lists
 1. **67 Ridge and Valley** (Ozark/Ouachita-Appalachian Forests), about 0 thousand km² on general lists
-1. **17 Middle Rockies** (Western Cordillera), about 0 thousand km² on general lists
 1. **6 Central California Foothills and Coastal Mountains** (Mediterranean California), about 0 thousand km² on general lists
 1. **77 North Cascades** (Western Cordillera), about 0 thousand km² on general lists
 1. **4 Cascades** (Western Cordillera), about 0 thousand km² on general lists
 1. **32 Texas Blackland Prairies** (South Central Semi-Arid Prairies), about 0 thousand km² on general lists
 1. **9 Eastern Cascades Slopes and Foothills** (Western Cordillera), about 0 thousand km² on general lists
+1. **2 Puget Lowland** (Marine West Coast Forest), about 0 thousand km² on general lists
 
 In plainer terms, there are no empty stretches left: every Level III ecoregion in the United States, Alaska and Hawaiʻi included, now has a landscape and lists of its own or shares a close neighbor's.
 
@@ -264,9 +282,9 @@ What's worth doing next is depth rather than gaps:
 - **11 Blue Mountains**: own lists: the Blue Mountains and Wallowas (try Joseph). Local lists inside it: the Oregon high desert
 - **15 Northern Rockies**: own lists: the northern Rockies (try Sandpoint). Local lists inside it: western Montana's valleys, the Channeled Scablands
 - **16 Idaho Batholith**: own lists: the Idaho mountains (try Stanley). Local lists inside it: western Montana's valleys
-- **17 Middle Rockies**: own lists: the middle Rockies (try Jackson Hole). Local lists inside it: western Montana's valleys
-- **19 Wasatch and Uinta Mountains**: own lists: the Wasatch Front (try Salt Lake City)
-- **21 Southern Rockies**: own lists: the Colorado Rockies (try Estes Park). Local lists inside it: the upper Rio Grande, Utah's canyon country
+- **17 Middle Rockies**: own lists: the middle Rockies (try Jackson Hole). Local lists inside it: the alpine tundra of the Rockies, the Black Hills, western Montana's valleys, Yellowstone
+- **19 Wasatch and Uinta Mountains**: own lists: the Wasatch Front (try Salt Lake City). Local lists inside it: the alpine tundra of the Rockies
+- **21 Southern Rockies**: own lists: the Colorado Rockies (try Estes Park). Local lists inside it: the alpine tundra of the Rockies, the upper Rio Grande, Utah's canyon country
 - **41 Canadian Rockies**: own lists: the Crown of the Continent (try West Glacier). Local lists inside it: western Montana's valleys
 - **77 North Cascades**: own lists: the North Cascades (try Newhalem). Local lists inside it: the Cascade high country, the Olympic rain forest valleys, the Channeled Scablands, the Olympic rain shadow
 - **78 Klamath Mountains/California High North Coast Range**: own lists: the Klamath Mountains (try Orleans). Local lists inside it: the Rogue Valley, the Illinois Valley
@@ -349,7 +367,7 @@ What's worth doing next is depth rather than gaps:
 ### 9.3 West-Central Semi-Arid Prairies
 
 - **42 Northwestern Glaciated Plains**: own lists: the glaciated northern plains (try Great Falls)
-- **43 Northwestern Great Plains**: own lists: the northwestern Great Plains (try Wall)
+- **43 Northwestern Great Plains**: own lists: the northwestern Great Plains (try Wall). Local lists inside it: the Badlands, the alpine tundra of the Rockies
 - **44 Nebraska Sand Hills**: own lists: the Nebraska Sand Hills (try Valentine)
 
 ### 9.4 South Central Semi-Arid Prairies
@@ -376,18 +394,18 @@ What's worth doing next is depth rather than gaps:
 ### 10.1 Cold Deserts
 
 - **10 Columbia Plateau**: own lists: the Columbia Plateau (try Pendleton). Local lists inside it: the Channeled Scablands
-- **12 Snake River Plain**: own lists: the Snake River Plain (try Boise)
-- **13 Central Basin and Range**: own lists: the Great Basin (try Reno). Local lists inside it: the Eastern Sierra, the Wasatch Front
-- **18 Wyoming Basin**: own lists: the Wyoming Basin (try Lander). Local lists inside it: the Colorado Rockies
+- **12 Snake River Plain**: own lists: the Snake River Plain (try Boise). Local lists inside it: Craters of the Moon
+- **13 Central Basin and Range**: own lists: the Great Basin (try Reno). Local lists inside it: the Bonneville Salt Flats, the Eastern Sierra, the Wasatch Front
+- **18 Wyoming Basin**: own lists: the Wyoming Basin (try Lander). Local lists inside it: the Colorado Rockies, the alpine tundra of the Rockies
 - **20 Colorado Plateaus**: own lists: the Colorado Plateau (try Bryce Canyon). Local lists inside it: Utah's canyon country, the Colorado Rockies
-- **22 Arizona/New Mexico Plateau**: own lists: the Navajo and Hopi country (try Chinle). Local lists inside it: the Colorado Rockies, the upper Rio Grande
+- **22 Arizona/New Mexico Plateau**: own lists: the Navajo and Hopi country (try Chinle). Local lists inside it: the Colorado Rockies, the upper Rio Grande, the Grand Canyon
 - **80 Northern Basin and Range**: own lists: the northern Great Basin (try Burns). Local lists inside it: the Owyhee canyonlands, the Oregon high desert
 
 ### 10.2 Warm Deserts
 
-- **14 Mojave Basin and Range**: own lists: the Mojave Desert (try Joshua Tree). Local lists inside it: the Eastern Sierra
-- **24 Chihuahuan Deserts**: own lists: the Chihuahuan Desert (try Big Bend)
-- **81 Sonoran Basin and Range**: own lists: the Sonoran Desert (try Tucson)
+- **14 Mojave Basin and Range**: own lists: the Mojave Desert (try Joshua Tree). Local lists inside it: the Eastern Sierra, the Mojave dune fields, Death Valley, the Grand Canyon
+- **24 Chihuahuan Deserts**: own lists: the Chihuahuan Desert (try Big Bend). Local lists inside it: White Sands
+- **81 Sonoran Basin and Range**: own lists: the Sonoran Desert (try Tucson). Local lists inside it: the Mojave dune fields
 
 
 ## 11. Mediterranean California
@@ -411,7 +429,7 @@ What's worth doing next is depth rather than gaps:
 
 ### 13.1 Upper Gila Mountains
 
-- **23 Arizona/New Mexico Mountains**: own lists: the Mogollon Rim and the high pines (try Flagstaff). Local lists inside it: the Sonoran Desert
+- **23 Arizona/New Mexico Mountains**: own lists: the Mogollon Rim and the high pines (try Flagstaff). Local lists inside it: the Sonoran Desert, the Grand Canyon, Sunset Crater
 
 
 ## 15. Tropical Wet Forests
