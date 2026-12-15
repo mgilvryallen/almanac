@@ -1,6 +1,6 @@
 // Offline support: the page from the network when it can, everything else from cache.
 // Bump CACHE when files are added or removed.
-const CACHE = 'almanac-v24';
+const CACHE = 'almanac-v25';
 const FILES = [
     './',
     'index.html',

@@ -471,19 +471,15 @@
             text-wrap: pretty;
         }
 
-        .picks {
+        .place-buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 16px;
+            gap: 8px;
         }
 
-        .sheet-inner .picks button {
-            margin: 0;
-            font-size: 13px;
-            padding: 6px 11px;
-            border-color: rgba(36, 32, 27, 0.22);
-            border-radius: 16px;
+        .sheet-inner .place-buttons button {
+            margin-left: 0;
+            margin-right: 0;
         }
 
         .sheet-inner h2, .sheet-inner details.all summary {
@@ -722,8 +718,10 @@
                     <input id="findBox" type="search" placeholder="Search for a town" aria-label="Search for a town" enterkeyhint="search">
                 </form>
                 <ul id="found" class="found"></ul>
-                <button id="useHere">Use my location</button>
-                <div class="picks" id="picks"></div>
+                <div class="place-buttons">
+                    <button id="useHere">Use my location</button>
+                    <button id="randomPlace" type="button">Random</button>
+                </div>
             </div>
             <div id="details"></div>
             <details class="all">
@@ -15279,8 +15277,7 @@ function loadTerritories(p) {
         .catch(() => {});
 }
 
-// The top of the sheet: where this is, a search, the way back to where you are and a few landscapes to try
-const PICKS = ['canyon', 'everglades', 'insidepassage', 'chihuahuan', 'flinthills', 'islands', 'sonoran', 'chesapeake', 'appalachia', 'newmexico', 'rockies', 'maine', 'arctic', 'kauai', 'glacier'];
+// The top of the sheet: where this is, a search, the way back to where you are and a random landscape
 function fillPlace(region) {
     const p = state.place;
     const here = p.name === 'here';
@@ -15296,11 +15293,6 @@ function fillPlace(region) {
     const home = getHome();
     const btn = document.getElementById('useHere');
     if (!btn.dataset.busy) btn.textContent = here ? 'Update my location' : home ? 'Back to my location' : 'Use my location';
-    // a few landscapes to try, a different few each day, never the one you're in
-    const day = Math.floor(state.now / 864e5);
-    const picks = PICKS.map(id => REGIONS.find(r => r.id === id)).filter(r => r && r !== region);
-    const few = Array.from({ length: 4 }, (_, j) => picks[(day + j * 3) % picks.length]).filter((r, j, a) => a.indexOf(r) === j);
-    document.getElementById('picks').innerHTML = few.map(r => '<button type="button" data-try="' + r.id + '">Try ' + escapeHtml(r.name) + '</button>').join('');
     // every landscape, folded away at the bottom
     const one = r => '<li><button type="button" data-try="' + r.id + '"' + (r === region ? ' class="current"' : '') + '>' + escapeHtml(capFirst(r.name))
         + (r.name.includes(r.try.name) ? '' : '<em>' + escapeHtml(r.try.name) + '</em>') + '</button></li>';
@@ -15454,7 +15446,19 @@ document.getElementById('found').addEventListener('click', e => {
     document.getElementById('sheet').scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// The landscapes to try, at the top and in the list at the bottom
+// Random: any landscape but the one you're in, shown at once
+document.getElementById('randomPlace').addEventListener('click', () => {
+    const current = regionFor(state.place);
+    const others = REGIONS.filter(r => r !== current && r.try);
+    const r = others[Math.floor(Math.random() * others.length)];
+    if (!r) return;
+    localStorage.setItem('almanac-place', JSON.stringify(r.try));
+    draw(); fillDetails();
+    closeSheet();
+    sheet.scrollTo({ top: 0 });
+});
+
+// The landscapes in the list at the bottom
 sheet.addEventListener('click', e => {
     const b = e.target.closest('button[data-try]');
     const r = b && REGIONS.find(x => x.id === b.dataset.try);
