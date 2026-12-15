@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 102 other American bioregions, from Utqiaġvik and Honolulu to Bar Harbor, Crater Lake, the Mojave and the bayous. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 113 other American bioregions, from Utqiaġvik and Honolulu to Bar Harbor, Yosemite, the Mojave and the bayous. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names and the peoples and nations whose land it is. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -1879,7 +1879,7 @@ const REGIONS = [
     {
         id: 'coast', name: 'the Pacific Northwest coast', scene: 'coast',
         try: { lat: 45.892, lon: -123.961, name: 'Cannon Beach', label: 'Cannon Beach, Oregon', tz: 'America/Los_Angeles' },
-        match: p => p.lat > 40 && p.lat < 48.5 && p.lon < -123.45,
+        match: p => p.lat > 40 && p.lat < 48.5 && p.lon < -123.45 && !(ecoAt(p) === 78 || (p.lat < 42 && ecoAt(p) === 1)),
         season: [
             ['Gray whales heading south', 'King tides on the beaches', 'Sea lions hauled out on the rocks', 'Agates turning up after storms'],
             ['Skunk cabbage yellow in the wet hollows', 'Winter steelhead in the coastal rivers', 'Red-flowering currant starting', 'Beachcombing after storms'],
@@ -2774,7 +2774,7 @@ const REGIONS = [
         ]
     },
     {
-        id: 'pineplains', name: 'the longleaf pine plains', scene: 'pineplains', l3: [65, 35],
+        id: 'pineplains', name: 'the longleaf pine plains', scene: 'pineplains', l3: [65, 35, 75],
         try: { lat: 30.8366, lon: -83.9788, name: 'Thomasville', label: 'Thomasville, Georgia', tz: 'America/New_York' },
         season: [
             ['Quail season on the old plantations', 'Robins by the thousand', 'Mild days between cold fronts', 'Longleaf green over brown wiregrass'],
@@ -4224,6 +4224,273 @@ const REGIONS = [
             ['08-01', '09-30', 'Clark\'s nutcrackers harvesting whitebark pine seeds and burying them for winter'],
             ['09-01', '10-31', 'Elk and deer moving down from the high country'],
             ['10-15', '05-31', 'Snow, often forty feet of it over a winter']
+        ]
+    },
+    {
+        id: "northcascades", name: "the North Cascades", scene: "northcascades", l3: [77],
+        try: { lat: 48.6726, lon: -121.2465, name: "Newhalem", label: "Newhalem, Washington", tz: "America/Los_Angeles" },
+        season: [
+            ["Deep snow over the passes, the highway shut", "Bald eagles on the Skagit eating spent salmon", "Rain at the dams, snow above", "Short gray days"],
+            ["Eagles still on the river", "Avalanches in the high basins", "Snow piling up by the foot", "Steelhead in the river"],
+            ["The snowpack near its deepest", "Varied thrushes singing in the forest", "Skunk cabbage in the low bogs", "Rain turning to snow"],
+            ["Crews plowing the North Cascades Highway", "Waterfalls starting on the cliffs", "Trilliums under the firs", "The first hummingbirds"],
+            ["The highway open again", "Snowmelt filling the lakes", "The lakes turning their milky green", "Black bears on the avalanche slopes"],
+            ["Waterfalls pouring off every wall", "Wildflowers in the low meadows", "Snow still deep in the high country", "Mosquitoes"],
+            ["Meadows blooming in the high basins", "Mountain goats on the ridges", "Glacier melt making the lakes greenest", "Pikas calling in the rocks"],
+            ["Huckleberries ripening", "The high trails mostly clear of snow", "Smoke some days", "Marmots whistling"],
+            ["Larches turning gold on the east side", "Huckleberry leaves going red", "The first snow up high", "Bears fattening on berries"],
+            ["Larches at their brightest", "Rain coming back", "Chinook and coho in the Skagit", "Snow down to the passes"],
+            ["The highway closing for winter", "Chum salmon spawning in the Skagit", "Bald eagles arriving", "Rain and fog"],
+            ["Eagles gathering by the hundreds on the upper Skagit", "Deep snow above the dams", "The shortest days", "Steelhead in the river"]
+        ],
+        moves: [
+            ["12-01", "02-15", "Bald eagles gathering on the upper Skagit River to feed on spawned-out chum salmon"],
+            ["04-15", "05-31", "Rufous hummingbirds arriving and moving up the valleys as flowers open"],
+            ["07-01", "09-15", "Mountain goats and marmots up in the high country"],
+            ["08-15", "11-30", "Chinook, coho and chum salmon running up the Skagit"],
+            ["09-15", "10-31", "Hawks and eagles passing south along the Cascade crest"]
+        ]
+    },
+    {
+        id: "highsierra", name: "the High Sierra", scene: "highsierra", l3: [5],
+        try: { lat: 37.7456, lon: -119.5936, name: "Yosemite Valley", label: "Yosemite Valley, California", tz: "America/Los_Angeles" },
+        season: [
+            ["Snow on the valley floor some days", "An ice cone growing at the foot of Upper Yosemite Fall", "Coyotes crossing the meadows", "Tioga Road closed for winter"],
+            ["Horsetail Fall glowing at sunset on clear evenings", "Snow many feet deep in the high country", "Steller's jays and ravens", "The waterfalls starting to wake"],
+            ["The waterfalls building", "Manzanita blooming in the foothills", "Snow off the valley floor", "Rain and late storms"],
+            ["The waterfalls roaring", "Dogwoods starting to bloom", "Mule deer on the new grass", "Snowmelt filling the Merced"],
+            ["Yosemite Falls at its biggest", "Dogwoods white under the pines", "Moonbows in the spray at full moon", "Black bears out"],
+            ["Tioga Road opening", "Meadows green and wet", "Spray blowing off the falls", "Wildflowers moving up the mountains"],
+            ["Wildflowers in the high meadows", "Thunderstorms over the crest some afternoons", "Climbers on the big walls", "The falls shrinking"],
+            ["Yosemite Falls often dry", "Warm dusty days in the valley", "Smoke some days", "Meadows going gold"],
+            ["The falls dry or a trickle", "Clear cool nights", "Acorns ripening on the black oaks", "Bears eating acorns"],
+            ["Black oaks and maples turning yellow", "Tarantulas crossing the foothill roads", "The first snow up high", "Quiet trails"],
+            ["Snow closing Tioga Road", "The first winter storms", "Waterfalls waking after rain", "Bare dogwoods with red berries"],
+            ["Snow on Half Dome", "The shortest days, the valley in shadow", "Frost on the meadows", "Coyotes and ravens"]
+        ],
+        moves: [
+            ["04-01", "06-30", "Snowmelt sending the waterfalls to their peak"],
+            ["04-15", "06-15", "Mule deer moving up from the foothills to summer range in the high country"],
+            ["08-15", "10-15", "Hummingbirds and warblers passing south along the Sierra"],
+            ["10-15", "12-15", "Mule deer moving back down to winter range"]
+        ]
+    },
+    {
+        id: "klamath", name: "the Klamath Mountains", scene: "klamath", l3: [78],
+        try: { lat: 41.3029, lon: -123.5409, name: "Orleans", label: "Orleans, California", tz: "America/Los_Angeles" },
+        season: [
+            ["Rain and high muddy water", "Winter steelhead in the river", "Snow on the Marble Mountains", "Fog in the canyon"],
+            ["Steelhead", "Fog lifting by afternoon", "Snow down to the ridgetops", "Chorus frogs calling"],
+            ["Dogwood and redbud blooming", "The rivers high with rain and melt", "Bald eagles nesting", "Wildflowers on the south slopes"],
+            ["Spring chinook starting up the river", "Lamprey running", "Oaks leafing out", "Wildflowers"],
+            ["Spring chinook", "Lamprey moving upriver", "Madrone in bloom", "Wildflowers moving up to the high meadows"],
+            ["Warm days, cold river", "Swimmers and rafters", "Elderberries flowering", "The high country opening"],
+            ["Hot afternoons in the canyon", "Fire season starting", "Blackberries ripening", "Dippers bobbing on the rocks"],
+            ["Fall chinook gathering at the river mouth", "Smoke some summers", "Low clear water", "Heat"],
+            ["Fall chinook coming up past the falls", "Acorns ripening on the tanoaks and black oaks", "Bears in the oaks", "Cooler nights"],
+            ["Acorn gathering", "Coho moving up the creeks", "Bigleaf maples turning yellow", "Rain coming back"],
+            ["Coho spawning in the creeks", "Rain", "The first snow on the peaks", "Steelhead arriving"],
+            ["Rain and high water", "Winter steelhead", "Fog in the canyon", "Snow on the high ridges"]
+        ],
+        moves: [
+            ["03-15", "06-15", "Spring chinook and Pacific lamprey running up the Klamath and Salmon rivers"],
+            ["08-15", "10-31", "Fall chinook running up the Klamath"],
+            ["10-15", "12-31", "Coho salmon spawning in the creeks"],
+            ["11-15", "03-15", "Winter steelhead in the river"]
+        ]
+    },
+    {
+        id: "redwoods", name: "the redwood coast", scene: "redwoods", l3: [1],
+        try: { lat: 40.8665, lon: -124.0828, name: "Arcata", label: "Arcata, California", tz: "America/Los_Angeles" },
+        season: [
+            ["Rain and storms off the ocean", "Gray whales passing south", "Mushrooms in the redwood duff", "Elk herds in the prairies"],
+            ["Rain", "Trilliums in the forest", "Brant geese on Humboldt Bay", "Banana slugs out on wet days"],
+            ["Gray whales heading north", "Redwood sorrel blooming", "Brant gathering on the bay", "Rain"],
+            ["Rhododendrons starting to bloom", "Brant on the bay by the thousands", "Harbor seal pups on the sandbars", "Gray whales and calves going north"],
+            ["Rhododendrons in bloom under the redwoods", "Elk calving in the prairies", "Fog starting to come in", "Salmonberries ripe"],
+            ["Summer fog most mornings", "Elk calves with the herds", "Huckleberries flowering", "Cool gray days on the coast"],
+            ["Fog dripping off the redwoods", "Brown pelicans along the coast", "Huckleberries ripening", "Warm inland, cool on the coast"],
+            ["Fog", "Huckleberries", "Shearwaters offshore", "Low tides at dawn"],
+            ["The clearest days of the year", "Elk bugling in the prairies", "Salmon gathering at the river mouths", "Shorebirds on the bay"],
+            ["The elk rut", "The first rains", "Chinook running up the rivers", "Mushrooms coming up"],
+            ["Rain", "Coho in the creeks", "Ducks and geese on the bay", "Mushroom season"],
+            ["Storms and big surf", "Gray whales starting south", "Salmon spawning in the creeks", "Short dark days under the trees"]
+        ],
+        moves: [
+            ["12-01", "02-15", "Gray whales passing south to Baja"],
+            ["03-01", "05-15", "Gray whales and calves passing north"],
+            ["03-15", "05-15", "Pacific brant gathering on Humboldt Bay on their way north"],
+            ["09-01", "10-31", "Roosevelt elk bugling and rutting in the prairies"],
+            ["10-01", "01-31", "Chinook and coho salmon running up the coastal rivers"]
+        ]
+    },
+    {
+        id: "willamette", name: "the Willamette Valley", scene: "willamette", l3: [3],
+        try: { lat: 44.0521, lon: -123.0868, name: "Eugene", label: "Eugene, Oregon", tz: "America/Los_Angeles" },
+        season: [
+            ["Rain most days", "Swans and geese in the flooded fields", "Moss green on the oaks", "Fog in the valley"],
+            ["Rain", "Hazel catkins swinging", "The first frogs calling", "Snowdrops and crocuses"],
+            ["Plum and cherry blossoms", "Ospreys back on their nests", "Rain and sun by the hour", "Osoberry leafing out first in the woods"],
+            ["Camas blooming blue in the wet prairies", "Oaks leafing out", "Swallows back", "Rain showers"],
+            ["Camas and buttercups", "Grass-seed fields tall and green", "Rhododendrons", "Western tanagers passing through"],
+            ["Strawberries", "Grass seed going gold", "Long dry days starting", "Snow melting off the Sisters"],
+            ["Grass-seed harvest", "Blackberries ripening", "Dry heat", "The Sisters nearly bare"],
+            ["Blackberries", "Hazelnuts filling out", "Smoke some summers", "Dry gold hills"],
+            ["Hazelnut harvest starting", "Grape harvest", "Vaux's swifts pouring into chimneys at dusk", "The first rain"],
+            ["Bigleaf maples turning gold", "Rain coming back", "Geese arriving", "Mushrooms"],
+            ["Rain", "Geese in the fields by the thousands", "Bare oaks with mistletoe", "Fog"],
+            ["Rain", "Snow on the Cascades", "Geese and swans in the fields", "Short gray days"]
+        ],
+        moves: [
+            ["03-01", "09-30", "Ospreys nesting along the river"],
+            ["04-15", "05-31", "Western tanagers, warblers and other songbirds passing north through the valley"],
+            ["09-01", "09-30", "Vaux's swifts swirling into chimneys at dusk on their way south"],
+            ["10-15", "03-15", "Cackling and Canada geese, tundra swans and ducks wintering in the valley fields"]
+        ]
+    },
+    {
+        id: "lakeplain", name: "the Lake Ontario plain", scene: "lakeplain", l3: [83],
+        try: { lat: 43.0481, lon: -76.1474, name: "Syracuse", label: "Syracuse, New York", tz: "America/New_York" },
+        season: [
+            ["Lake-effect snow by the foot", "Snowbanks along every road", "Eagles at open water", "Gray days off the lake"],
+            ["More lake-effect snow", "Ice fishing on Oneida Lake", "Owls calling", "Maple sugaring starting"],
+            ["Maple syrup season", "Red-winged blackbirds back", "Snow going to mud", "Hawks streaming east along the lake shore"],
+            ["Geese and ducks passing north by the thousands", "Spring peepers", "Lake ice breaking up", "Forsythia"],
+            ["Apple orchards in blossom", "Warblers passing through", "Lilacs", "Fields being planted"],
+            ["Strawberries", "Fireflies", "Roses out", "Long green evenings"],
+            ["Sweet corn", "Thunderstorms", "Warm lake water", "Herons in the shallows"],
+            ["Sweet corn and tomatoes", "The state fair in Syracuse", "Late summer heat", "Monarchs on the milkweed"],
+            ["Apple picking starting", "Monarchs heading south", "Goldenrod and asters", "Cool nights"],
+            ["Apple harvest", "Leaves turning", "Geese heading south", "The first frost"],
+            ["Bare trees and gray skies", "The first lake-effect snow", "Ducks on the lakes", "Deer season"],
+            ["Lake-effect snow", "Short dark days", "Snow squalls off Lake Ontario", "Eagles at open water"]
+        ],
+        moves: [
+            ["03-10", "04-30", "Snow geese, Canada geese and ducks passing north over the lake plain, many stopping at Montezuma"],
+            ["03-15", "04-30", "Hawks passing east along the south shore of Lake Ontario, past Derby Hill"],
+            ["04-25", "05-31", "Warblers and other songbirds stopping along the lake shore before crossing"],
+            ["09-01", "10-10", "Monarch butterflies gathering along the lake shore on their way south"],
+            ["10-15", "12-15", "Ducks and geese passing south"]
+        ]
+    },
+    {
+        id: "fingerlakes", name: "the Finger Lakes", scene: "fingerlakes", l3: [60],
+        try: { lat: 42.444, lon: -76.5019, name: "Ithaca", label: "Ithaca, New York", tz: "America/New_York" },
+        season: [
+            ["Snow on the hills", "Frozen waterfalls in the gorges", "Gray days", "The deep lakes still open water"],
+            ["Ice in the gorges", "Maple sugaring", "Owls calling", "Snow and thaw"],
+            ["Snow geese stopping on Cayuga Lake by the thousands", "Maple syrup", "The gorges loud with meltwater", "Mud"],
+            ["The waterfalls at their fullest", "Spring peepers", "Trout lilies and hepatica in the woods", "Geese heading north"],
+            ["Trilliums", "Warblers in the woods", "Apple blossoms", "Vineyards leafing out"],
+            ["Strawberries", "Fireflies", "Long evenings on the lake", "Cherries"],
+            ["Warm days on the lake", "Thunderstorms", "The waterfalls down to trickles", "Black raspberries"],
+            ["Sweet corn", "Grapes coloring on the vines", "Hot afternoons", "Herons along the shore"],
+            ["Grape harvest starting", "Apples", "Goldenrod", "Monarchs passing"],
+            ["Leaves turning on the hills", "The wine harvest", "Geese passing south", "Frost"],
+            ["Bare hills", "Ducks on the lakes", "The first snow", "Gray skies"],
+            ["Snow", "Short days", "Ice starting in the gorges", "Bald eagles at the lakes"]
+        ],
+        moves: [
+            ["03-01", "04-15", "Snow geese, Canada geese and ducks stopping on Cayuga Lake and at Montezuma on their way north"],
+            ["05-01", "05-31", "Warblers passing north through the woods"],
+            ["09-01", "10-15", "Monarchs passing south"],
+            ["10-15", "12-15", "Ducks and geese stopping on the lakes on their way south"]
+        ]
+    },
+    {
+        id: "northpiedmont", name: "the northern Piedmont", scene: "northpiedmont", l3: [64],
+        try: { lat: 39.9526, lon: -75.1652, name: "Philadelphia", label: "Philadelphia, Pennsylvania", tz: "America/New_York" },
+        season: [
+            ["Cold gray days, a little snow", "Gulls on the Delaware", "Eagles along the rivers", "Bare sycamores"],
+            ["Snow some years, slush more often", "Skunk cabbage in the creek bottoms", "Owls nesting", "Days getting longer"],
+            ["Crocuses and daffodils", "Shad starting to run", "Red maples flowering", "Rowers back on the Schuylkill"],
+            ["Cherry blossoms", "American shad running up the Schuylkill", "Dogwoods and redbuds", "Warblers arriving"],
+            ["Warblers in the Wissahickon", "Rowing regattas on the Schuylkill", "Fireflies starting", "Strawberries"],
+            ["Fireflies", "Hydrangeas", "Humid evenings", "Cicadas some years"],
+            ["Heat and humidity", "Thunderstorms", "Cicadas singing", "Peaches"],
+            ["Heat", "Tomatoes and corn", "Katydids at night", "Storms from the tropics some years"],
+            ["Hawks passing over the ridges", "Monarchs", "Cooler nights", "Apples"],
+            ["Leaves turning", "The Head of the Schuylkill regatta", "Sparrows passing through", "Pumpkins"],
+            ["Leaves down", "Ducks on the rivers", "Gray days", "The first frost"],
+            ["Short cold days", "Lights on the rowhouses", "Gulls and eagles", "Snow some years"]
+        ],
+        moves: [
+            ["04-01", "05-31", "American shad running up the Delaware and Schuylkill"],
+            ["04-20", "05-25", "Warblers and other songbirds passing through the Wissahickon and the river parks"],
+            ["09-01", "10-15", "Monarchs passing south"],
+            ["09-01", "11-15", "Hawks passing south along the Kittatinny Ridge to the northwest"]
+        ]
+    },
+    {
+        id: "blueridge", name: "the Blue Ridge", scene: "blueridge", l3: [66],
+        try: { lat: 38.5193, lon: -78.4361, name: "Shenandoah", label: "Skyland, Shenandoah National Park, Virginia", tz: "America/New_York" },
+        season: [
+            ["Rime ice on the high trees", "Skyline Drive closed some days for snow", "Ravens over the ridges", "Clear cold views"],
+            ["Snow and ice up top", "Long views through the bare trees", "Owls calling", "Sap rising"],
+            ["Red maples flowering", "The first wildflowers in the hollows", "Wind and late snow", "Woodcocks displaying at dusk"],
+            ["Bloodroot, trillium and spring beauties", "Green moving up the slopes", "Warblers arriving", "Redbuds in the valley"],
+            ["Pink azalea and dogwood in bloom", "Warblers singing", "Fawns", "Morning haze"],
+            ["Mountain laurel in bloom", "Fireflies", "Black bears in the meadows", "Big Meadows green"],
+            ["Blueberries ripening in Big Meadows", "Thunderstorms", "Haze on the ridges", "Black bear cubs"],
+            ["Blueberries and blackberries", "Hot hazy days", "Katydids", "Goldenrod starting"],
+            ["Hawks passing over the ridge", "Clearer air", "Asters", "Acorns falling"],
+            ["Leaves at their brightest", "Crowds on Skyline Drive", "Frost", "Bears fattening on acorns"],
+            ["Leaves down", "Long views again", "Deer season", "The first snow up top"],
+            ["Snow and ice on the ridge", "Bare woods", "Short days", "Ravens"]
+        ],
+        moves: [
+            ["04-15", "05-31", "Warblers and other songbirds arriving to nest in the mountains"],
+            ["09-01", "10-31", "Broad-winged hawks and other raptors passing south along the Blue Ridge"],
+            ["10-01", "11-15", "Monarchs and songbirds passing south"]
+        ]
+    },
+    {
+        id: "skyislands", name: "the sky islands", scene: "skyislands", l3: [79],
+        try: { lat: 31.4482, lon: -109.9284, name: "Bisbee", label: "Bisbee, Arizona", tz: "America/Phoenix" },
+        season: [
+            ["Snow on the high peaks some years", "Clear cold nights", "Sandhill cranes in the Sulphur Springs Valley", "Juncos in the oaks"],
+            ["Cranes still in the valley", "Warm afternoons, frosty mornings", "Wind", "Owls nesting"],
+            ["Cranes heading north", "Wind", "The first hummingbirds", "Wildflowers in wet years"],
+            ["Elegant trogons back in the canyons", "Wind and dust", "Oaks dropping old leaves and leafing out", "Hummingbirds arriving"],
+            ["The driest, hottest weeks before the rains", "Yuccas blooming", "Agave stalks shooting up", "Fire season"],
+            ["Heat and dry lightning", "Agaves in bloom", "Waiting for the monsoon", "Fire season"],
+            ["Monsoon storms most afternoons", "Hummingbirds by the dozen in the canyons", "Grass greening overnight", "Toads singing after rain"],
+            ["Monsoon storms", "Hummingbirds at their peak", "Nectar bats at the agave flowers", "Wildflowers in the grassland"],
+            ["The last storms", "Grass in seed", "Hummingbirds heading south", "Coatis in the canyons"],
+            ["Clear dry days", "Sycamores turning in the canyons", "Cranes arriving", "Cool nights"],
+            ["Thousands of sandhill cranes in the valley", "Bigtooth maples red in the canyons", "The first frost", "Clear skies"],
+            ["Cranes", "Snow on the high peaks some years", "Cold nights, sunny days", "The shortest days"]
+        ],
+        moves: [
+            ["10-15", "02-28", "Sandhill cranes wintering in the Sulphur Springs Valley by the tens of thousands"],
+            ["04-01", "09-30", "Elegant trogons nesting in the canyons of the Chiricahuas and Huachucas"],
+            ["07-01", "09-15", "Lesser long-nosed bats coming up from Mexico to feed at agave flowers"],
+            ["07-15", "09-15", "Hummingbirds of a dozen kinds passing through the canyons"]
+        ]
+    },
+    {
+        id: "socalcoast", name: "the Southern California coast", scene: "socalcoast", l3: [85],
+        try: { lat: 32.7157, lon: -117.1611, name: "San Diego", label: "San Diego, California", tz: "America/Los_Angeles" },
+        season: [
+            ["Winter rain some weeks", "Gray whales passing south", "Green hills", "Big surf on the reefs"],
+            ["Gray whales", "The hills at their greenest", "Wildflowers starting in wet years", "Mild sunny days between storms"],
+            ["Gray whales heading north with calves", "Wildflowers on the mesas", "Cliff swallows back", "Rain now and then"],
+            ["Grunion running on the beaches at night", "Coastal sage in bloom", "Jacaranda buds", "Gray whales going north"],
+            ["Low clouds most mornings", "Jacarandas starting to bloom", "Grunion runs", "Hills going gold"],
+            ["Gray mornings, sunny afternoons", "Jacarandas purple", "Grunion runs", "Pelicans along the cliffs"],
+            ["Sunny warm days", "Leopard sharks in the La Jolla shallows", "Warm water", "Dry hills"],
+            ["The warmest ocean of the year", "Leopard sharks", "Dry brush and fire season", "Humid evenings some years"],
+            ["Heat waves", "Fire season", "Warm ocean", "Migrating songbirds on the point"],
+            ["Santa Ana winds some days", "Fire season", "Spiny lobster season opening", "Clear dry days"],
+            ["The first rains some years", "Ducks on the bay", "Santa Anas", "Shorebirds on the mudflats"],
+            ["Gray whales starting south", "Rain some weeks", "Hills turning green", "Clear cold nights"]
+        ],
+        moves: [
+            ["12-15", "02-28", "Gray whales passing south off Point Loma to the lagoons of Baja"],
+            ["02-15", "05-15", "Gray whales and calves passing north close to shore"],
+            ["03-15", "08-31", "California grunion spawning on the beaches at night after the highest tides"],
+            ["07-01", "10-31", "Leopard sharks gathering in the shallows off La Jolla"],
+            ["09-01", "11-30", "Songbirds stopping on Point Loma on their way south"]
         ]
     }
 ];
@@ -6213,6 +6480,127 @@ const LAND = {
             { lat: 46.85, lon: -121.76, km: 35, short: 'Land around Takhóma',
               names: [['Takhóma', 'Lushootseed and others', 'Mount Rainier, as the park service spells it; the tribes around the mountain have their own spellings', true]],
               people: 'Nisqually, Puyallup, Muckleshoot, Cowlitz, Squaxin Island and Yakama', today: 'The tribes the park service lists as tied to the mountain' }
+        ]
+    },
+    northcascades: {
+        short: "Upper Skagit, Sauk-Suiattle and Swinomish land",
+        people: "Upper Skagit people up the Skagit River into the mountains; Sauk-Suiattle on the Sauk and Suiattle rivers; Swinomish toward the river mouth; Wenatchi on the east side of the crest",
+        today: "Upper Skagit Indian Tribe; Sauk-Suiattle Indian Tribe; Swinomish Indian Tribal Community; Wenatchi descendants among the Colville and Yakama",
+        note: "Seattle City Light gives the Lushootseed meaning of the river's name as \"place of sanctuary.\"",
+        src: "Seattle City Light, First Peoples of the Skagit; Upper Skagit Indian Tribe; Wikipedia (Wenatchi)",
+        places: [
+            { lat: 48.68, lon: -121.22, km: 30, short: "Upper Skagit land", names: [["Kʼwabacáb", "Lushootseed", "a run of three villages from Damnation Creek up to Newhalem, as Seattle City Light gives it; it gives no meaning"]], people: "Upper Skagit", today: "Upper Skagit Indian Tribe" },
+            { lat: 47.58, lon: -120.67, km: 25, short: "Wenatchi land", names: [["Šnp̍əšqʷáw̉šəxʷi", "Wenatchi", "\"people in the between\", the Wenatchi name for themselves"], ["Wenatchapam", "Wenatchi", "the fishery where Icicle Creek meets the Wenatchee River, by Leavenworth"]], people: "Wenatchi", today: "Wenatchi descendants among the Colville and Yakama" }
+        ]
+    },
+    highsierra: {
+        short: "Miwuk, Paiute and Mono land",
+        people: "Southern Sierra Miwuk, the Ahwahneechee of Yosemite Valley among them, on the west slope; Paiute and the Mono Lake Kootzaduka'a east of the crest; Mono and Chukchansi to the south",
+        today: "The seven tribes the park names as traditionally associated with Yosemite: Bishop Paiute Tribe, Bridgeport Indian Colony, Mono Lake Kootzaduka'a Tribe, North Fork Rancheria of Mono Indians, Picayune Rancheria of the Chukchansi Indians, Southern Sierra Miwuk Nation, Tuolumne Band of Me-Wuk Indians",
+        note: "In 1851 the Mariposa Battalion, a militia, came into the valley to drive the Ahwahneechee onto reservations.",
+        src: "National Park Service, Yosemite (tribal relations; people)",
+        places: [
+            { lat: 37.745, lon: -119.59, km: 20, short: "Ahwahneechee land", names: [["Ahwahnee", "Southern Sierra Miwok", "the old name of Yosemite Valley; the park gives no meaning for it", true]], people: "Ahwahneechee (Southern Sierra Miwuk)", today: "Southern Sierra Miwuk Nation and the other associated tribes" }
+        ]
+    },
+    klamath: {
+        short: "Karuk, Shasta and Wintu land",
+        people: "Karuk along the middle Klamath, from above Seiad Valley down to Bluff Creek past Weitchpec, and up the Salmon River, in more than 120 villages; Yurok downriver; Shasta upriver, from the Seiad Valley and Marble Mountains east to Mount Shasta; Wintu on the upper Trinity, McCloud and Sacramento",
+        today: "Karuk Tribe, based at Happy Camp, with offices at Orleans and Yreka; Quartz Valley Indian Reservation; Winnemem Wintu; Redding Rancheria",
+        note: "The Karuk language is Ararahih Kich, \"the People's Language.\"",
+        src: "Wikipedia (Karuk people, Shasta people, Wintu people); Karuk Tribe",
+        places: [
+            { lat: 41.3, lon: -123.54, km: 30, short: "Karuk land", people: "Karuk, with villages along the Klamath and up the Salmon River past Somes Bar", today: "Karuk Tribe, Orleans office" },
+            { lat: 41.6, lon: -122.6, km: 50, short: "Shasta land", people: "Shasta bands of the Klamath, Shasta and Scott rivers; the villages between Happy Camp and Hamburg were disputed with the Karuk", today: "Quartz Valley Indian Reservation; Shasta descendants in Yreka, the Karuk Tribe, Grand Ronde and Siletz" },
+            { lat: 40.9, lon: -122.6, km: 50, short: "Wintu land", people: "Wintu, on the upper Trinity, McCloud and Sacramento rivers; the Winnemem, \"Middle Water people\", on the McCloud", today: "Winnemem Wintu; Redding Rancheria; Round Valley" }
+        ]
+    },
+    redwoods: {
+        short: "Wiyot and Yurok land",
+        people: "Wiyot around Humboldt Bay, where Arcata stands; Yurok along the coast from Trinidad north almost to Crescent City and up the lower Klamath, in more than fifty villages",
+        today: "Wiyot Tribe; Yurok Tribe",
+        note: "The name Yurok comes from the Karuk word yúruk, \"down river.\" The Lower Klamath reservation set up in 1855 became the Yurok Indian Reservation in 1988.",
+        src: "Cal Poly Humboldt (land acknowledgment); Yurok Tribe (our history); California State Parks; Wikipedia (Yurok)",
+        places: [
+            { lat: 40.87, lon: -124.08, km: 20, short: "Wiyot land", people: "Wiyot", today: "Wiyot Tribe" },
+            { lat: 41.3, lon: -124.05, km: 45, short: "Yurok land", names: [["Oohl", "Yurok", "\"Indian people\", what the Yurok call themselves"]], people: "Yurok", today: "Yurok Tribe" }
+        ]
+    },
+    willamette: {
+        short: "Kalapuya land",
+        names: [["Kalapuya Ilihi", "Chinuk Wawa", "\"Kalapuya land\", the homeland of the Kalapuya people, as the University of Oregon gives it", true]],
+        people: "Kalapuya, eight groups speaking three related languages: the Winefelly along the McKenzie, Mohawk and Coast Fork at Eugene; Santiam, Luckiamute, Chepenefa and others in the middle valley; Tualatin and Yamhill to the north",
+        today: "Confederated Tribes of Grand Ronde and Confederated Tribes of Siletz Indians, where most Kalapuya descendants are",
+        note: "The Kalapuya burned the valley prairies each fall, clearing brush and leaving seed dried on the ash, and women dug camas. The 1855 treaty at Dayton gave up the whole Willamette drainage, and most Kalapuya were moved to the Grand Ronde Reservation.",
+        src: "University of Oregon (land acknowledgment); Wikipedia (Kalapuya)",
+        places: [
+            { lat: 44.05, lon: -123.09, km: 25, short: "Winefelly Kalapuya land", people: "Winefelly band of the Kalapuya", today: "Grand Ronde and Siletz" }
+        ]
+    },
+    lakeplain: {
+        short: "Onondaga and Haudenosaunee land",
+        people: "Onondaga, firekeepers of the Haudenosaunee, around Syracuse; Cayuga and Seneca to the west along the lake plain; Oneida and Mohawk to the east",
+        today: "Onondaga Nation, south of Syracuse; the Haudenosaunee Confederacy of six nations: Mohawk, Oneida, Onondaga, Cayuga, Seneca and Tuscarora",
+        note: "Haudenosaunee history places the founding of the Confederacy on the shore of Onondaga Lake, where the Peacemaker brought the warring nations together under the Great Law of Peace. The Onondaga still keep the Central Fire.",
+        src: "Syracuse University (land acknowledgment); Wikipedia (Onondaga Lake)",
+        places: [
+            { lat: 43.08, lon: -76.18, km: 20, short: "Onondaga land", people: "Onondaga", today: "Onondaga Nation" },
+            { lat: 43.16, lon: -77.61, km: 40, short: "Seneca land", people: "Seneca", today: "Seneca Nation of Indians; Tonawanda Seneca Nation" }
+        ]
+    },
+    fingerlakes: {
+        short: "Cayuga land",
+        names: [["Gayogo̱hó꞉nǫɁ", "Cayuga", "the Cayuga Nation's own name, as Cornell writes it"]],
+        people: "Gayogo̱hó꞉nǫɁ (Cayuga) around Cayuga Lake; Seneca to the west; Onondaga to the east; all three members of the Haudenosaunee",
+        today: "Cayuga Nation; Cayuga families also in the Seneca-Cayuga Nation and at Six Nations of the Grand River",
+        note: "Cornell acknowledges \"the painful history of Gayogo̱hó꞉nǫɁ dispossession.\"",
+        src: "Cornell University (land acknowledgment)",
+        places: [
+            { lat: 42.44, lon: -76.5, km: 30, short: "Gayogo̱hó꞉nǫɁ land", people: "Gayogo̱hó꞉nǫɁ (Cayuga)", today: "Cayuga Nation" }
+        ]
+    },
+    northpiedmont: {
+        short: "Lenape land",
+        names: [["Lenapehokink", "Lenape", "the Lenape homeland, as Drexel gives it; Lenape is translated \"real or original person\""]],
+        people: "Lenape (Delaware) along the Delaware River and its valleys; Susquehannock to the west",
+        today: "Delaware Tribe of Indians and the Delaware Nation in Oklahoma; Stockbridge-Munsee Community in Wisconsin; Lenape families still in the region",
+        note: "Tradition holds that William Penn and the Lenape leader Tamanend made a treaty of peace under an elm at Shackamaxon in 1682; no written copy survives.",
+        src: "Drexel University Libraries (land acknowledgment); Wikipedia (Shackamaxon)",
+        places: [
+            { lat: 39.97, lon: -75.13, km: 5, short: "Shackamaxon", names: [["Shackamaxon", "Lenape", "perhaps \"place where chiefs are made\", or \"place of eels\"", true]], people: "Lenape", today: "Delaware Tribe of Indians; Delaware Nation" }
+        ]
+    },
+    blueridge: {
+        short: "Monacan and Cherokee land",
+        people: "Monacan, whose country took in most of the Virginia Piedmont and parts of the Blue Ridge above the falls of the James; Cherokee in the southern Blue Ridge",
+        today: "Monacan Indian Nation, at Bear Mountain in Amherst County, recognized by Virginia in 1989 and by the United States in 2018",
+        note: "Before 1607 the Monacan's main town was Rassaweck, on the James.",
+        src: "Encyclopedia Virginia (Monacan Indian Nation); UNC Asheville, with the Eastern Band of Cherokee Indians",
+        places: [
+            { lat: 38.3, lon: -78.6, km: 200, short: "Monacan land", people: "Monacan", today: "Monacan Indian Nation" },
+            { lat: 35.6, lon: -83.0, km: 220, short: "Cherokee land", people: "Cherokee (Anikituwagi)", today: "Eastern Band of Cherokee Indians, Cherokee Nation, United Keetoowah Band of Cherokee Indians" }
+        ]
+    },
+    skyislands: {
+        short: "Chiricahua Apache land",
+        people: "Chiricahua Apache in four bands: Chokonen around Apache Pass and the Dragoon Mountains, Chihenne to the east, Bedonkohe close kin of the Chihenne, and Nehdni in northern Mexico",
+        today: "Fort Sill Apache Tribe; Mescalero Apache Tribe, where about 130 Chiricahua were allowed to move in 1913",
+        note: "After Geronimo surrendered in 1886 the Chiricahua, scouts included, were sent as prisoners to Florida, Alabama and then Oklahoma.",
+        src: "National Park Service (Fort Bowie: the Chiricahua Apache; Chiricahua: Cochise)",
+        places: [
+            { lat: 31.95, lon: -109.9, km: 45, short: "Chokonen land", people: "Chokonen Chiricahua, the band of Cochise", today: "Fort Sill Apache Tribe; Mescalero Apache Tribe" }
+        ]
+    },
+    socalcoast: {
+        short: "Kumeyaay, Tongva and Chumash land",
+        people: "Kumeyaay (Iipay and Tiipay) from Oceanside south into Baja and east to the Colorado River; Luiseño and Juaneño (Acjachemen) peoples between San Diego and Los Angeles; Tongva in the Los Angeles basin and on the southern Channel Islands; Chumash from Malibu up to Morro Bay and on the northern islands",
+        today: "The thirteen Kumeyaay reservations of San Diego County, and Kumiai communities in Baja California; Tongva (Gabrielino) groups, recognized by California but not by the United States; the Santa Ynez Band of Chumash Indians",
+        note: "The Spanish built San Diego's presidio and mission over the Kumeyaay village of Kosaʼaay after 1769, and Los Angeles began in 1781 at the Tongva village of Yaanga.",
+        src: "San Diego State University (Kumeyaay land acknowledgement); UCLA (Tovaangar); UC Santa Barbara; Wikipedia (Kumeyaay, Tongva, Chumash)",
+        places: [
+            { lat: 32.75, lon: -117.19, km: 35, short: "Kumeyaay land", names: [["Kosaʼaay", "Kumeyaay", "the village where the presidio and mission were built; the Spanish wrote it Cosoy"]], people: "Kumeyaay", today: "Kumeyaay Nation" },
+            { lat: 34.05, lon: -118.24, km: 55, short: "Tongva land", names: [["Tovaangar", "Tongva", "the Tongva homeland, the Los Angeles basin and southern Channel Islands, as UCLA gives it"], ["Yaanga", "Tongva", "the village by the Los Angeles River where the town began in 1781"]], people: "Tongva (Gabrielino); some descendants use the name Kizh", today: "Tongva groups recognized by California" },
+            { lat: 34.42, lon: -119.7, km: 60, short: "Chumash land", people: "Chumash, who crossed to the islands in plank canoes", today: "Santa Ynez Band of Chumash Indians" }
         ]
     },
     ozarks: {
@@ -8205,6 +8593,187 @@ function ridgeH(x, ridges, W, HS) {
         h = Math.max(h, HS * ht * smooth(x0, x0 + taper, x) * (1 - smooth(x1 - taper, x1, x)));
     }
     return h;
+}
+
+// a granite dome cut in half: a rounded back on the left, a sheer face dropping on the right, talus below
+function halfDomeH(x, cx, w, h) {
+    if (x <= cx) { const u = (cx - x) / w; return u < 1 ? h * Math.pow(1 - u * u, 0.55) : 0; }
+    const d = x - cx;
+    return Math.max(h * (1 - smooth(0, w * 0.07, d)), h * 0.22 * (1 - smooth(0, w * 0.5, d)));
+}
+// a whole granite dome, smooth and steep-sided
+const graniteH = (x, cx, w, h) => { const u = Math.abs(x - cx) / w; return u < 1 ? h * Math.pow(1 - u * u, 0.7) : 0; };
+function paintFall(x, top, bottom, alpha, seed, flow = 1) {
+    // a waterfall: a pale ribbon down a cliff, streaks in it, a puff of spray at the foot; a dry season leaves a dark stain
+    const r = rng(seed), hgt = bottom - top;
+    if (flow <= 0.05) {
+        ctx.strokeStyle = ink(alpha * 0.3); ctx.lineWidth = Math.max(0.6, hgt * 0.02);
+        ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x + hgt * 0.01, bottom); ctx.stroke();
+        return;
+    }
+    const w0 = Math.max(0.8, hgt * 0.018 * flow), w1 = Math.max(1.5, hgt * 0.05 * flow);
+    ctx.fillStyle = paper(0.9);
+    ctx.beginPath(); ctx.moveTo(x - w0, top); ctx.lineTo(x + w0, top); ctx.lineTo(x + w1, bottom); ctx.lineTo(x - w1, bottom); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = ink(alpha * 0.22); ctx.lineWidth = 0.4;
+    ctx.beginPath();
+    for (let k = 0; k < 4; k++) { const f = r() * 1.6 - 0.8; ctx.moveTo(x + f * w0, top + hgt * r() * 0.2); ctx.lineTo(x + f * w1, bottom - hgt * r() * 0.15); }
+    ctx.stroke();
+    ctx.fillStyle = paper(0.7);
+    for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.ellipse(x + (r() - 0.5) * w1 * 3, bottom - r() * w1, w1 * (0.8 + r()), w1 * (0.4 + r() * 0.4), 0, 0, 2 * PI); ctx.fill(); }
+}
+function paintRedwoods(W, yf, alpha, size, seed, from, to, gap, kind = 'redwood') {
+    // coast redwoods: straight columns flaring at the foot, bare for half their height, then feathery drooping sprays to a narrow top;
+    // a giant sequoia is thicker, its crown in a few big rounded clumps
+    const r = rng(seed), seq = kind === 'sequoia';
+    for (let x = from; x < to; x += gap * (0.7 + r() * 0.8)) {
+        const y = yf(x) + 1, h = size * (0.75 + r() * 0.35), tw = size * (seq ? 0.06 : 0.032) * (0.8 + r() * 0.4);
+        const a = Math.min(1, alpha * (0.95 + r() * 0.3));
+        ctx.fillStyle = ink(a * 0.9);
+        ctx.beginPath(); ctx.moveTo(x - tw * 1.6, y); ctx.quadraticCurveTo(x - tw, y - h * 0.04, x - tw * 0.9, y - h * 0.12);
+        ctx.lineTo(x - tw * 0.3, y - h); ctx.lineTo(x + tw * 0.3, y - h); ctx.lineTo(x + tw * 0.9, y - h * 0.12);
+        ctx.quadraticCurveTo(x + tw, y - h * 0.04, x + tw * 1.6, y); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = paper(0.22);                                              // bark grooves catching light
+        for (let k = -1; k <= 1; k++) ctx.fillRect(x + k * tw * 0.4, y - h * 0.5, Math.max(0.4, tw * 0.08), h * 0.42);
+        ctx.fillStyle = ink(a);
+        if (seq) {
+            for (let k = 0; k < 7; k++) {
+                const t = 0.5 + k * 0.075, side = k % 2 ? 1 : -1, cr = size * (0.1 - k * 0.008) * (0.8 + r() * 0.4);
+                const cx = x + side * cr * (0.5 + r() * 0.5), cy = y - h * t;
+                for (let j = 0; j < 4; j++) { ctx.beginPath(); ctx.arc(cx + (r() - 0.5) * cr, cy + (r() - 0.5) * cr * 0.5, cr * (0.45 + r() * 0.3), 0, 2 * PI); ctx.fill(); }
+            }
+            ctx.beginPath(); ctx.arc(x, y - h * 1.0, size * 0.05, 0, 2 * PI); ctx.fill();
+        } else {
+            for (let t = 0.4; t <= 0.98; t += 0.035) {
+                const yy = y - h * t, reach = size * 0.17 * (1.06 - t);
+                for (const side of [-1, 1]) {
+                    if (r() < 0.22) continue;                                       // gaps where limbs broke off
+                    for (let j = 0; j < 3; j++) {
+                        const bw = reach * (0.55 + r() * 0.6), lift = (r() - 0.3) * reach * 0.12, sag = reach * (0.18 + r() * 0.14);
+                        ctx.beginPath(); ctx.moveTo(x + side * tw * 0.3, yy + lift);
+                        ctx.quadraticCurveTo(x + side * bw * 0.55, yy + lift - sag * 0.5, x + side * bw, yy + lift + sag);
+                        ctx.quadraticCurveTo(x + side * bw * 0.45, yy + lift + sag * 1.2, x + side * tw * 0.3, yy + lift + sag * 0.9);
+                        ctx.closePath(); ctx.fill();
+                    }
+                }
+            }
+        }
+    }
+}
+function paintScaffold(x, y, s, alpha) {
+    // a fishing scaffold over a falls: poles leaning out from the rocks, a plank deck, a long dip net held over the water
+    ctx.fillStyle = ink(alpha * 0.75);
+    ctx.beginPath(); ctx.ellipse(x, y - s * 0.06, s * 0.3, s * 0.1, 0, PI, 2 * PI); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x + s * 0.25, y - s * 0.04, s * 0.16, s * 0.07, 0, PI, 2 * PI); ctx.fill();
+    ctx.strokeStyle = ink(alpha * 0.8); ctx.lineWidth = Math.max(0.6, s * 0.03);
+    ctx.beginPath();
+    ctx.moveTo(x - s * 0.15, y - s * 0.1); ctx.lineTo(x + s * 0.45, y - s * 0.4);
+    ctx.moveTo(x + s * 0.05, y - s * 0.12); ctx.lineTo(x + s * 0.5, y - s * 0.3);
+    ctx.moveTo(x + s * 0.3, y - s * 0.38); ctx.lineTo(x + s * 0.62, y - s * 0.38);
+    ctx.stroke();
+    ctx.lineWidth = Math.max(0.5, s * 0.02);
+    ctx.beginPath(); ctx.moveTo(x + s * 0.45, y - s * 0.42); ctx.lineTo(x + s * 1.05, y + s * 0.05); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x + s * 1.05, y + s * 0.07, s * 0.09, s * 0.04, 0.4, 0, 2 * PI); ctx.stroke();
+    ctx.fillStyle = ink(alpha * 0.85);                                          // the fisher on the deck
+    ctx.beginPath(); ctx.arc(x + s * 0.42, y - s * 0.58, s * 0.05, 0, 2 * PI); ctx.fill();
+    ctx.fillRect(x + s * 0.38, y - s * 0.53, s * 0.08, s * 0.15);
+}
+function paintCamas(W, yf, alpha, seed, from, to, count) {
+    // camas in bloom across a wet prairie: thin stalks topped with little clusters of flowers
+    const r = rng(seed);
+    for (let k = 0; k < count; k++) {
+        const x = from + r() * (to - from), y = yf(x) + 1 + r() * 4, h = 2.5 + r() * 3;
+        ctx.strokeStyle = ink(alpha * 0.35); ctx.lineWidth = 0.4;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - h); ctx.stroke();
+        ctx.fillStyle = ink(alpha * (0.45 + r() * 0.3));
+        for (let j = 0; j < 3; j++) { ctx.beginPath(); ctx.arc(x + (r() - 0.5) * 1.4, y - h + j * 0.9, 0.6, 0, 2 * PI); ctx.fill(); }
+    }
+}
+function paintAgave(x, y, s, alpha, seed, bloom = false) {
+    // an agave: a rosette of stiff pointed leaves; once in its life a tall stalk with flat-topped clusters of flowers
+    const r = rng(seed);
+    ctx.fillStyle = ink(alpha * 0.75);
+    for (let k = 0; k < 9; k++) {
+        const ang = -PI * (0.08 + 0.84 * k / 8) + (r() - 0.5) * 0.15, len = s * (0.3 + r() * 0.2) * (1 - 0.3 * Math.abs(Math.cos(ang)));
+        const tx = x + Math.cos(ang) * len, ty = y + Math.sin(ang) * len, nx = -Math.sin(ang) * s * 0.035, ny = Math.cos(ang) * s * 0.035;
+        ctx.beginPath(); ctx.moveTo(x + nx, y + ny); ctx.lineTo(tx, ty); ctx.lineTo(x - nx, y - ny); ctx.closePath(); ctx.fill();
+    }
+    if (bloom) {
+        ctx.strokeStyle = ink(alpha * 0.8); ctx.lineWidth = Math.max(0.6, s * 0.03);
+        ctx.beginPath(); ctx.moveTo(x, y - s * 0.1); ctx.lineTo(x + s * 0.04, y - s * 1.6); ctx.stroke();
+        for (let t = 0.55; t <= 1; t += 0.11) {
+            const yy = y - s * 1.6 * t, bw = s * 0.16 * (1.2 - t);
+            ctx.beginPath(); ctx.moveTo(x + s * 0.04 * t, yy); ctx.lineTo(x + bw, yy - s * 0.05); ctx.moveTo(x + s * 0.04 * t, yy); ctx.lineTo(x - bw, yy - s * 0.05); ctx.stroke();
+            ctx.fillStyle = ink(alpha * 0.85);
+            for (const sx of [bw, -bw]) { ctx.beginPath(); ctx.ellipse(x + sx, yy - s * 0.07, s * 0.05, s * 0.025, 0, 0, 2 * PI); ctx.fill(); }
+        }
+    }
+}
+function paintSailboat(x, y, s, alpha, flip = false) {
+    // a small sailboat: a dark hull, a tall mainsail and a jib, white against the water
+    ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1);
+    ctx.fillStyle = ink(alpha * 0.8);
+    ctx.beginPath(); ctx.moveTo(-s * 0.5, -s * 0.08); ctx.lineTo(s * 0.5, -s * 0.08); ctx.lineTo(s * 0.36, 0); ctx.lineTo(-s * 0.4, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = paper(0.95); ctx.strokeStyle = ink(alpha * 0.7); ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.moveTo(-s * 0.02, -s * 1.05); ctx.lineTo(-s * 0.02, -s * 0.14); ctx.lineTo(-s * 0.42, -s * 0.14); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(s * 0.03, -s * 0.95); ctx.lineTo(s * 0.4, -s * 0.14); ctx.lineTo(s * 0.03, -s * 0.14); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+}
+function paintRailFence(W, yf, alpha, from, to, drop, h) {
+    // a split-rail fence zigzagging along a field edge, three rails stacked at each crossing
+    const step = h * 1.6;
+    ctx.strokeStyle = ink(alpha * 0.6); ctx.lineWidth = Math.max(0.5, h * 0.08);
+    ctx.beginPath();
+    let k = 0;
+    for (let x = from; x < to; x += step, k++) {
+        const y0 = yf(x) + drop + (k % 2 ? h * 0.3 : 0), y1 = yf(x + step) + drop + (k % 2 ? 0 : h * 0.3);
+        for (let j = 1; j <= 3; j++) { ctx.moveTo(x, y0 - h * 0.3 * j); ctx.lineTo(x + step, y1 - h * 0.3 * j); }
+    }
+    ctx.stroke();
+}
+function paintScull(x, y, s, alpha, n = 4) {
+    // a rowing shell: a hull as thin as a needle, a line of rowers, oars reaching out on both sides
+    ctx.strokeStyle = ink(alpha * 0.8); ctx.lineWidth = Math.max(0.6, s * 0.03);
+    ctx.beginPath(); ctx.moveTo(x - s, y); ctx.lineTo(x + s, y); ctx.stroke();
+    ctx.lineWidth = Math.max(0.4, s * 0.012);
+    ctx.fillStyle = ink(alpha * 0.85);
+    for (let k = 0; k < n; k++) {
+        const rx = x - s * 0.6 + k * s * 1.2 / Math.max(1, n - 1);
+        ctx.beginPath(); ctx.arc(rx, y - s * 0.09, s * 0.035, 0, 2 * PI); ctx.fill();
+        ctx.fillRect(rx - s * 0.02, y - s * 0.06, s * 0.04, s * 0.06);
+        ctx.beginPath(); ctx.moveTo(rx, y - s * 0.03); ctx.lineTo(rx - s * 0.18, y + s * 0.07); ctx.stroke();
+    }
+}
+function paintRowhouses(W, yf, alpha, seed, from, to, h) {
+    // a block of brick rowhouses: flat roofs with a cornice, rows of pale windows, stoops, a chimney here and there
+    const r = rng(seed);
+    for (let x = from; x < to;) {
+        const w = h * (0.45 + r() * 0.25), hh = h * (0.85 + r() * 0.35), y = Math.max(yf(x), yf(x + w)) + 1;
+        ctx.fillStyle = ink(alpha * (0.6 + r() * 0.25));
+        ctx.fillRect(x, y - hh, w - 0.4, hh);
+        ctx.fillRect(x - 0.6, y - hh - h * 0.04, w + 0.6, h * 0.04);
+        if (r() < 0.35) ctx.fillRect(x + w * 0.7, y - hh - h * 0.14, w * 0.12, h * 0.1);
+        ctx.fillStyle = paper(0.55);
+        const floors = hh > h * 1.05 ? 3 : 2;
+        for (let f = 0; f < floors; f++) for (let c = 0; c < 2; c++)
+            ctx.fillRect(x + w * (0.16 + c * 0.42), y - hh + hh * (0.14 + f * 0.27), w * 0.2, hh * 0.13);
+        ctx.fillStyle = paper(0.35); ctx.fillRect(x + w * 0.6, y - hh * 0.2, w * 0.22, hh * 0.2);
+        x += w;
+    }
+}
+function paintHeron(x, y, s, alpha, flip = false) {
+    // a great blue heron standing in the shallows: long legs, an S-curved neck, a dagger bill, a plume at the back of the head
+    ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1);
+    const c = ink(alpha * 0.8);
+    ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(0.4, s * 0.025);
+    ctx.beginPath(); ctx.moveTo(-s * 0.02, 0); ctx.lineTo(0, -s * 0.42); ctx.moveTo(s * 0.06, 0); ctx.lineTo(s * 0.03, -s * 0.42); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, -s * 0.52, s * 0.16, s * 0.08, -0.5, 0, 2 * PI); ctx.fill();
+    ctx.lineWidth = Math.max(0.5, s * 0.04);
+    ctx.beginPath(); ctx.moveTo(s * 0.1, -s * 0.58); ctx.quadraticCurveTo(s * 0.02, -s * 0.72, s * 0.1, -s * 0.82); ctx.quadraticCurveTo(s * 0.16, -s * 0.9, s * 0.12, -s * 0.95); ctx.stroke();
+    ctx.beginPath(); ctx.arc(s * 0.13, -s * 0.96, s * 0.03, 0, 2 * PI); ctx.fill();
+    ctx.lineWidth = Math.max(0.4, s * 0.02);
+    ctx.beginPath(); ctx.moveTo(s * 0.15, -s * 0.96); ctx.lineTo(s * 0.32, -s * 0.94); ctx.moveTo(s * 0.11, -s * 0.97); ctx.lineTo(-s * 0.02, -s * 0.93); ctx.stroke();
+    ctx.restore();
 }
 
 function paintLayer(L, W, H, night) {
@@ -10539,6 +11108,255 @@ const SCENES = {
             ridgeTop: x => Math.min(rimY(x), lakeY, nearY(x))
         };
     },
+    // The North Cascades over Diablo Lake: a jagged wall of peaks hung with glaciers, a milky green lake, old-growth firs
+    northcascades({ W, HS, U, now }) {
+        const far = noise1D(3301, 6), mid = noise1D(3302, 4), near = noise1D(3303, 3);
+        const m = parts(now).m;
+        const peaks = [[0.06, 0.1, 0.11], [0.18, 0.08, 0.15], [0.29, 0.09, 0.12], [0.44, 0.07, 0.17], [0.55, 0.1, 0.13], [0.7, 0.08, 0.16], [0.84, 0.1, 0.12], [0.96, 0.08, 0.1]];
+        const farY = x => HS * 0.6 + far(x / W * 6) * HS * 0.006 - rangeH(x, peaks, W, U, HS, far, 5, HS * 0.05);
+        const snow = snowCaps(farY, peaks, W, U, HS, [6, 7, 8].includes(m) ? 0.4 : [5, 9].includes(m) ? 0.6 : 0.95, 3305);
+        const midY = x => HS * 0.632 + mid(x / W * 4) * HS * 0.006 - HS * 0.04 * (1 - smooth(0, W * 0.35, x)) - HS * 0.03 * smooth(W * 0.7, W, x);
+        const lakeY = HS * 0.648;
+        const nearY = x => HS * 0.686 + near(x / W * 2) * HS * 0.01 - HS * 0.03 * (1 - smooth(0, W * 0.25, x));
+        return {
+            back: [{ y: farY, depth: HS * 0.16, alpha: [0.2, 0.17], seed: 3307, snow,
+                     extra: (a) => { paintGlacier(farY, W * 0.4, W * 0.48, HS * 0.02, a, 3309); paintGlacier(farY, W * 0.66, W * 0.74, HS * 0.018, a, 3311); paintGlacier(farY, W * 0.14, W * 0.22, HS * 0.016, a, 3313); } }],
+            front: [{ y: midY, depth: HS * 0.08, alpha: [0.32, 0.2], seed: 3315, firs: { size: HS * 0.022, gap: 2.6, from: -10, to: W + 10 },
+                      extra: (a) => paintGoat(W * 0.1, midY(W * 0.1) - HS * 0.012, HS * 0.022, a) },
+                    { y: () => lakeY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 3317,
+                      water: { y: lakeY, shore: nearY, from: -4, to: W + 4, clear: [11, 0, 1].includes(m) ? 0.7 : 0.5, foam: false, strokes: 30 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.52, 0.22], seed: 3319,
+                      firs: [{ size: HS * 0.09, gap: 5, from: -20, to: W * 0.28 }, { size: HS * 0.065, gap: 6, from: W * 0.86, to: W + 20 }] }],
+            ridgeTop: x => Math.min(farY(x), midY(x), lakeY, nearY(x))
+        };
+    },
+
+    // Yosemite Valley: Half Dome at the head of the valley, El Capitan's prow, a waterfall down the north wall, pines and oaks on the meadow, two sequoias
+    highsierra({ W, HS, U, now }) {
+        const far = noise1D(3321, 5), mid = noise1D(3322, 4), near = noise1D(3323, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.6 + far(x / W * 4) * HS * 0.004 - HS * 0.028 * bump(x, W * 0.5, W * 0.55) - halfDomeH(x, W * 0.64, U * 0.2, HS * 0.1) - graniteH(x, W * 0.86, U * 0.1, HS * 0.045);
+        const snow = [11, 0, 1, 2, 3].includes(m) ? [{ cx: W * 0.6, w: W * 0.45, h: HS * 0.1, top: highest(farY, W * 0.2, W), line: 0.45, seed: 3325, wide: true }] : [];
+        const capH = x => x <= W * 0.22 ? HS * 0.11 * smooth(-W * 0.2, W * 0.12, x) * (1 + 0.04 * Math.sin(x / U * 30)) : Math.max(HS * 0.11 * (1 - smooth(0, U * 0.025, x - W * 0.22)), HS * 0.02 * (1 - smooth(0, U * 0.12, x - W * 0.22)));
+        const wallY = x => HS * 0.64 + mid(x / W * 4) * HS * 0.004 - capH(x) - HS * 0.045 * bump(x, W * 0.44, W * 0.13) - HS * 0.02 * smooth(W * 0.75, W, x);
+        const floorY = HS * 0.662;
+        const flow = [0.3, 0.4, 0.7, 1, 1, 0.8, 0.35, 0.1, 0, 0.05, 0.2, 0.3][m];
+        const nearY = x => HS * 0.68 + near(x / W * 2) * HS * 0.008;
+        return {
+            back: [{ y: farY, depth: HS * 0.12, alpha: [0.18, 0.17], seed: 3327, snow,
+                     extra: (a) => paintLedges(W, x => farY(x) + HS * 0.03, a * 0.6, 3329, W * 0.3, W * 0.56, 4, HS * 0.012) }],
+            front: [{ y: wallY, depth: HS * 0.06, alpha: [0.34, 0.2], seed: 3331,
+                      extra: (a) => { paintFall(W * 0.42, wallY(W * 0.42) + 1, floorY, Math.min(1, a * 1.6), 3333, flow); paintFirs(W, wallY, a * 0.8, HS * 0.01, 3, 3335, W * 0.48, W * 0.7); } },
+                    { y: x => floorY + mid(x / W * 6) * HS * 0.002, depth: HS * 0.03, alpha: [0.36, 0.2], seed: 3337, grove: { size: HS * 0.03, from: -10, to: W + 10, kind: 'pine', gap: 6 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.48, 0.22], seed: 3339, grass: { from: W * 0.18, to: W * 0.72 },
+                      grove: [{ size: HS * 0.07, from: -10, to: W * 0.16, kind: 'pine', gap: 11 }, { size: HS * 0.05, from: W * 0.72, to: W * 0.84, kind: 'round', gap: 12 }],
+                      extra: (a) => paintRedwoods(W, nearY, a, HS * 0.2, 3341, W * 0.86, W + 10, 22, 'sequoia') }],
+            ridgeTop: x => Math.min(farY(x), wallY(x), nearY(x))
+        };
+    },
+
+    // The Klamath Mountains: steep timbered ridges folding down to the river, a fishing scaffold on the rocks at the falls, oaks and madrone on the near bank
+    klamath({ W, HS, U, now }) {
+        const far = noise1D(3351, 5), mid = noise1D(3352, 4), near = noise1D(3353, 3);
+        const m = parts(now).m;
+        const peaks = [[0.16, 0.2, 0.07], [0.4, 0.16, 0.085], [0.66, 0.2, 0.075], [0.9, 0.18, 0.08]];
+        const farY = x => HS * 0.6 + far(x / W * 5) * HS * 0.005 - rangeH(x, peaks, W, U, HS, far, 2.5, HS * 0.03);
+        const snow = snowCaps(farY, peaks, W, U, HS, [11, 0, 1, 2].includes(m) ? 0.4 : [3, 10].includes(m) ? 0.2 : 0, 3355);
+        const midY = x => HS * 0.628 + mid(x / W * 5) * HS * 0.006 - HS * 0.06 * (1 - smooth(0, W * 0.42, x)) - HS * 0.05 * smooth(W * 0.56, W, x);
+        const riverY = HS * 0.658;
+        const nearY = x => HS * 0.692 + near(x / W * 2) * HS * 0.008 - HS * 0.04 * (1 - smooth(0, W * 0.3, x)) - HS * 0.025 * smooth(W * 0.74, W, x);
+        const foggy = [9, 10, 11, 0, 1, 2].includes(m);
+        return {
+            back: [{ y: farY, depth: HS * 0.12, alpha: [0.18, 0.17], seed: 3357, snow, dots: true }],
+            front: [{ y: midY, depth: HS * 0.1, alpha: [0.32, 0.2], seed: 3359, firs: { size: HS * 0.02, gap: 2.2, from: -10, to: W + 10 },
+                      fog: foggy ? { y: HS * 0.64, depth: HS * 0.025, alpha: 0.5, from: W * 0.15, to: W * 0.85 } : null },
+                    { y: () => riverY, bare: true, depth: 1, alpha: [0.32, 0.2], seed: 3361,
+                      water: { y: riverY, shore: nearY, from: -4, to: W + 4, clear: 0.45, foam: true, strokes: 32 },
+                      extra: (a) => paintScaffold(W * 0.36, riverY + HS * 0.016, HS * 0.065, Math.min(1, a * 1.5)) },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.52, 0.22], seed: 3363,
+                      firs: { size: HS * 0.08, gap: 6, from: -20, to: W * 0.22 }, grove: { size: HS * 0.045, from: W * 0.76, to: W + 10, kind: 'round', gap: 10 } }],
+            ridgeTop: x => Math.min(farY(x), midY(x), riverY, nearY(x))
+        };
+    },
+
+    // The redwood coast: sea stacks off a foggy shore, the redwood forest standing over everything, Roosevelt elk in a prairie under the giants
+    redwoods({ W, HS, U, now }) {
+        const far = noise1D(3371, 4), mid = noise1D(3372, 4), near = noise1D(3373, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.61 + far(x / W * 3) * HS * 0.005 - HS * 0.03 * smooth(W * 0.25, W * 0.6, x);
+        const seaY = HS * 0.64;
+        const forestY = x => { const t = smooth(W * 0.3, W * 0.42, x); return t > 0.02 ? HS * 0.641 - HS * 0.016 * t + mid(x / W * 6) * HS * 0.003 : OFF; };
+        const nearY = x => HS * 0.69 + near(x / W * 2) * HS * 0.006 - HS * 0.01 * smooth(W * 0.6, W, x);
+        const summerFog = [5, 6, 7, 8].includes(m);
+        return {
+            back: [{ y: farY, depth: HS * 0.1, alpha: [0.18, 0.17], seed: 3375, dots: true }],
+            front: [{ y: forestY, depth: HS * 0.05, alpha: [0.34, 0.2], seed: 3379,
+                      firs: { size: HS * 0.05, gap: 2.6, from: W * 0.33, to: W + 10 } },
+                    { y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 3377,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.5, foam: true, strokes: 26 },
+                      fog: summerFog ? { y: HS * 0.6, depth: HS * 0.045, alpha: 0.55, from: -10, to: W + 10 } : null,
+                      extra: (a) => { ctx.fillStyle = ink(a * 0.8); for (const [sx, sw, sh] of [[0.06, 0.018, 0.03], [0.13, 0.01, 0.018], [0.22, 0.014, 0.024]]) { ctx.beginPath(); ctx.moveTo(W * (sx - sw), seaY + 1); ctx.quadraticCurveTo(W * (sx - sw * 0.6), seaY - HS * sh * 1.1, W * sx, seaY - HS * sh); ctx.quadraticCurveTo(W * (sx + sw * 0.7), seaY - HS * sh * 0.9, W * (sx + sw), seaY + 1); ctx.closePath(); ctx.fill(); } } },
+
+                    { y: nearY, depth: HS * 0.1, alpha: [0.5, 0.22], seed: 3383, grass: { from: W * 0.2, to: W * 0.78 },
+                      extra: (a) => { paintRedwoods(W, nearY, a, HS * 0.25, 3385, W * 0.03, W * 0.17, 26); paintRedwoods(W, nearY, a, HS * 0.25, 3387, W * 0.83, W + 10, 28);
+                                      paintElk(W * 0.42, nearY(W * 0.42) + 2, HS * 0.04, a, false, [8, 9, 10, 11, 0, 1].includes(m)); paintElk(W * 0.55, nearY(W * 0.55) + 3, HS * 0.034, a, true, false); paintElk(W * 0.62, nearY(W * 0.62) + 2, HS * 0.032, a, false, false); } }],
+            ridgeTop: x => Math.min(farY(x), seaY, forestY(x), nearY(x))
+        };
+    },
+
+    // The Willamette Valley at Eugene: the Three Sisters white on the Cascades, Spencer Butte, grass-seed fields and oak savanna, camas in spring
+    willamette({ W, HS, U, now }) {
+        const far = noise1D(3401, 4), mid = noise1D(3402, 4), near = noise1D(3403, 3);
+        const m = parts(now).m;
+        const sisters = [[0.7, 0.08, 0.04], [0.78, 0.07, 0.046], [0.86, 0.08, 0.038]];
+        const farY = x => HS * 0.6 + far(x / W * 3) * HS * 0.004 - Math.max(...sisters.map(([c, w, h]) => coneH(x, W * c, U * w, HS * h))) - HS * 0.012 * bump(x, W * 0.78, W * 0.4) - HS * 0.016 * bump(x, W * 0.1, W * 0.22);
+        const snow = snowCaps(farY, sisters, W, U, HS, [6, 7, 8, 9].includes(m) ? 0.35 : 0.8, 3405);
+        const midY = x => HS * 0.632 + mid(x / W * 3) * HS * 0.004 - coneH(x, W * 0.28, U * 0.16, HS * 0.036);
+        const fieldY = x => HS * 0.652 + mid(x / W * 8) * HS * 0.001;
+        const nearY = x => HS * 0.682 + near(x / W * 2) * HS * 0.008;
+        return {
+            back: [{ y: farY, depth: HS * 0.09, alpha: [0.17, 0.17], seed: 3407, snow }],
+            front: [{ y: midY, depth: HS * 0.05, alpha: [0.3, 0.2], seed: 3409, firs: { size: HS * 0.016, gap: 2.4, from: W * 0.18, to: W * 0.38 },
+                      grove: { size: HS * 0.016, from: W * 0.42, to: W + 10, kind: 'round', gap: 9 } },
+                    { y: fieldY, depth: HS * 0.03, alpha: [0.3, 0.2], seed: 3411,
+                      extra: (a) => { paintStrips(W, fieldY, a * 0.7, 3413, -10, W + 10, 9, HS * 0.022); paintFarm(W * 0.66, fieldY(W * 0.66), HS * 0.03, a, 3415); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.48, 0.22], seed: 3417, grass: { from: -10, to: W + 10 },
+                      grove: [{ size: HS * 0.075, from: -10, to: W * 0.2, kind: 'round', gap: 18 }, { size: HS * 0.065, from: W * 0.8, to: W + 10, kind: 'round', gap: 16 }],
+                      extra: (a) => { if ([3, 4].includes(m)) paintCamas(W, nearY, a, 3419, W * 0.2, W * 0.8, Math.round(W * 0.5)); } }],
+            ridgeTop: x => Math.min(farY(x), midY(x), nearY(x))
+        };
+    },
+
+    // The lake plain around Syracuse: low drumlins in rows, Onondaga Lake with the city on the far shore, an apple orchard, a heron at the water
+    lakeplain({ W, HS, U, now }) {
+        const far = noise1D(3431, 4), mid = noise1D(3432, 4), near = noise1D(3433, 3);
+        const m = parts(now).m;
+        const drum = [0.06, 0.2, 0.34, 0.5, 0.66, 0.8, 0.94];
+        const farY = x => HS * 0.612 + far(x / W * 3) * HS * 0.003 - Math.max(...drum.map((c, i) => HS * (0.014 + 0.006 * (i % 3)) * Math.pow(bump(x, W * c, W * 0.085), 0.6)));
+        const lakeY = HS * 0.638;
+        const nearY = x => HS * 0.678 + near(x / W * 2) * HS * 0.008 - HS * 0.016 * smooth(W * 0.55, W, x);
+        const winter = [11, 0, 1, 2].includes(m);
+        return {
+            back: [{ y: farY, depth: HS * 0.07, alpha: [0.18, 0.17], seed: 3435, dots: !winter,
+                     snow: winter ? [{ cx: W * 0.5, w: W * 0.6, h: HS * 0.03, top: highest(farY, 0, W), line: 1.5, seed: 3437, wide: true }] : null }],
+            front: [{ y: () => lakeY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 3439,
+                      water: { y: lakeY, shore: nearY, from: -4, to: W + 4, clear: winter ? 0.85 : 0.5, foam: false, strokes: winter ? 6 : 30 },
+                      extra: (a) => { paintSkyline(lakeY - 0.5, W * 0.58, W * 0.76, HS, U, a * 0.7, 3441, [[W * 0.66, W * 0.05, 1.2]]); if (m >= 3 && m <= 9) paintHeron(W * 0.36, nearY(W * 0.36) + 1, HS * 0.04, a); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.48, 0.22], seed: 3443, grass: winter ? null : { from: -10, to: W * 0.45 },
+                      orchard: { from: W * 0.52, to: W + 6, rows: 3 },
+                      snow: winter ? [{ cx: W * 0.5, w: W * 0.7, h: HS * 0.05, top: highest(nearY, 0, W), line: 1.5, seed: 3445, wide: true }] : null,
+                      extra: (a) => paintFarm(W * 0.16, nearY(W * 0.16) + 1, HS * 0.05, a, 3447) }],
+            ridgeTop: x => Math.min(farY(x), lakeY, nearY(x))
+        };
+    },
+
+    // The Finger Lakes: a long narrow lake running off between steep hills, vineyard rows on the slope, a waterfall in a shale gorge
+    fingerlakes({ W, HS, U, now }) {
+        const far = noise1D(3461, 4), mid = noise1D(3462, 4), near = noise1D(3463, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.616 + far(x / W * 3) * HS * 0.003 - HS * 0.024 * smooth(W * 0.2, W * 0.9, x) - HS * 0.006 * bump(x, W * 0.6, W * 0.2);
+        const lakeY = HS * 0.64;
+        const headY = x => { const t = 1 - smooth(W * 0.18, W * 0.5, x); return t > 0.02 ? lakeY + 0.5 - HS * 0.05 * Math.pow(t, 0.8) + mid(x / W * 4) * HS * 0.003 : OFF; };
+        const nearY = x => HS * 0.69 + near(x / W * 2) * HS * 0.006 - HS * 0.04 * (1 - smooth(W * 0.05, W * 0.3, x)) - HS * 0.02 * smooth(W * 0.6, W, x);
+        const winter = [11, 0, 1, 2].includes(m);
+        const flow = [0.5, 0.5, 0.9, 1, 0.9, 0.6, 0.3, 0.2, 0.3, 0.6, 0.7, 0.5][m];
+        return {
+            back: [{ y: farY, depth: HS * 0.06, alpha: [0.2, 0.17], seed: 3465, dots: true,
+                     extra: (a) => { if (!winter) paintVines(W, farY, a, 3473, W * 0.5, W * 0.95, 8, HS * 0.018); } }],
+            front: [{ y: headY, depth: HS * 0.06, alpha: [0.34, 0.2], seed: 3469, dots: !winter,
+                      water: { y: lakeY, shore: nearY, from: -4, to: W + 4, clear: 0.5, foam: false, strokes: 34 },
+                      snow: winter ? [{ cx: W * 0.2, w: W * 0.3, h: HS * 0.05, top: highest(headY, 0, W * 0.5), line: 1.5, seed: 3471, wide: true }] : null },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.5, 0.22], seed: 3475, grass: winter ? null : { from: W * 0.3, to: W * 0.75 },
+                      snow: winter ? [{ cx: W * 0.5, w: W * 0.7, h: HS * 0.07, top: highest(nearY, 0, W), line: 1.5, seed: 3477, wide: true }] : null,
+                      extra: (a) => { paintStrata(-4, W * 0.22, nearY(W * 0.12) + HS * 0.006, HS * 0.035, 5, a, 3479);
+                                      if (m >= 4 && m <= 9) paintGrove(W, nearY, a, HS * 0.06, 3483, W * 0.8, W + 10, 'round', 12); else paintBare(W, nearY, a, HS * 0.06, 3483, W * 0.8, W + 10, 12); } }],
+            ridgeTop: x => Math.min(farY(x), lakeY, headY(x), nearY(x))
+        };
+    },
+
+    // Philadelphia: Center City's towers over the Piedmont, the Schuylkill with a rowing shell, a block of brick rowhouses, sycamores on the bank
+    northpiedmont({ W, HS, U, now }) {
+        const far = noise1D(3501, 4), mid = noise1D(3502, 4), near = noise1D(3503, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.616 + far(x / W * 3) * HS * 0.004 - HS * 0.012 * bump(x, W * 0.18, W * 0.25) - HS * 0.01 * bump(x, W * 0.86, W * 0.2);
+        const riverY = HS * 0.646;
+        const nearY = x => HS * 0.686 + near(x / W * 2) * HS * 0.006;
+        const leafy = m >= 4 && m <= 9;
+        return {
+            back: [{ y: farY, depth: HS * 0.06, alpha: [0.18, 0.17], seed: 3505, dots: true,
+                     extra: (a) => paintSkyline(HS * 0.636, W * 0.36, W * 0.7, HS, U, Math.min(1, a * 2.2), 3507, [[W * 0.52, W * 0.08, 1.3], [W * 0.45, W * 0.04, 1]]) }],
+            front: [{ y: () => riverY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 3509,
+                      water: { y: riverY, shore: nearY, from: -4, to: W + 4, clear: 0.5, foam: false, strokes: 30 },
+                      extra: (a) => { if (m >= 2 && m <= 10) paintScull(W * 0.58, riverY + HS * 0.018, HS * 0.05, a, 4); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.48, 0.22], seed: 3511,
+                      extra: (a) => { paintRowhouses(W, nearY, a, 3513, -4, W * 0.44, HS * 0.055);
+                                      if (leafy) paintGrove(W, nearY, a, HS * 0.07, 3515, W * 0.66, W + 10, 'round', 14); else paintBare(W, nearY, a, HS * 0.07, 3515, W * 0.66, W + 10, 14); } }],
+            ridgeTop: x => Math.min(farY(x), riverY, nearY(x))
+        };
+    },
+
+    // The Blue Ridge in Shenandoah: ridge behind ridge going pale into the haze, a split-rail fence along a high meadow
+    blueridge({ W, HS, U, now }) {
+        const far = noise1D(3531, 4), mid = noise1D(3532, 4), near = noise1D(3533, 3);
+        const m = parts(now).m;
+        const r1 = x => HS * 0.6 + far(x / W * 3) * HS * 0.006 - ridgeH(x, [[-0.1, 0.62, 0.036], [0.4, 1.1, 0.03]], W, HS);
+        const r2 = x => HS * 0.616 + mid(x / W * 3) * HS * 0.006 - ridgeH(x, [[0.18, 1.12, 0.032]], W, HS);
+        const r3 = x => HS * 0.634 + far(x / W * 3 + 11) * HS * 0.006 - ridgeH(x, [[-0.12, 0.58, 0.034], [0.7, 1.1, 0.02]], W, HS);
+        const nearY = x => HS * 0.676 + near(x / W * 2) * HS * 0.008 - HS * 0.012 * smooth(W * 0.6, W, x);
+        const leafy = m >= 4 && m <= 9;
+        return {
+            back: [{ y: r1, depth: HS * 0.06, alpha: [0.13, 0.15], seed: 3535, dots: true }],
+            front: [{ y: r2, depth: HS * 0.06, alpha: [0.2, 0.18], seed: 3537, dots: true, fog: { y: HS * 0.63, depth: HS * 0.016, alpha: 0.4, from: -10, to: W + 10 } },
+                    { y: r3, depth: HS * 0.07, alpha: [0.28, 0.2], seed: 3539, dots: true, fog: { y: HS * 0.652, depth: HS * 0.016, alpha: 0.35, from: -10, to: W + 10 } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.48, 0.22], seed: 3541, grass: { from: -10, to: W * 0.7 },
+                      snow: [0, 1].includes(m) ? [{ cx: W * 0.5, w: W * 0.7, h: HS * 0.04, top: highest(nearY, 0, W), line: 1.5, seed: 3543, wide: true }] : null,
+                      extra: (a) => { paintRailFence(W, nearY, Math.min(1, a * 1.4), W * 0.04, W * 0.7, HS * 0.014, HS * 0.02);
+                                      if (leafy) paintGrove(W, nearY, a, HS * 0.07, 3545, W * 0.74, W + 10, 'round', 12); else paintBare(W, nearY, a, HS * 0.07, 3545, W * 0.74, W + 10, 12); } }],
+            ridgeTop: x => Math.min(r1(x), r2(x), r3(x), nearY(x))
+        };
+    },
+
+    // The sky islands: the Chiricahuas rising out of desert grassland, rhyolite pinnacles and oaks on the slope, agave and ocotillo in front
+    skyislands({ W, HS, U, now }) {
+        const far = noise1D(3561, 4), mid = noise1D(3562, 4), near = noise1D(3563, 3);
+        const m = parts(now).m;
+        const peaks = [[0.6, 0.24, 0.075], [0.73, 0.18, 0.095], [0.86, 0.2, 0.07]];
+        const farY = x => HS * 0.6 + far(x / W * 3) * HS * 0.004 - rangeH(x, peaks, W, U, HS, far, 2, 0) - HS * 0.026 * bump(x, W * 0.14, W * 0.14);
+        const snow = snowCaps(farY, peaks, W, U, HS, [0, 1].includes(m) ? 0.3 : [11, 2].includes(m) ? 0.12 : 0, 3565);
+        const midY = x => HS * 0.636 + mid(x / W * 3) * HS * 0.004 - HS * 0.03 * smooth(W * 0.42, W * 0.82, x);
+        const nearY = x => HS * 0.678 + near(x / W * 2) * HS * 0.008;
+        const bloom = [5, 6, 7].includes(m);
+        return {
+            back: [{ y: farY, depth: HS * 0.1, alpha: [0.18, 0.17], seed: 3567, snow, dots: true }],
+            front: [{ y: midY, depth: HS * 0.07, alpha: [0.32, 0.2], seed: 3569, grove: { size: HS * 0.016, from: -10, to: W * 0.5, kind: 'round', gap: 7 },
+                      extra: (a) => paintGrove(W, midY, a, HS * 0.022, 3571, W * 0.6, W * 0.9, "round", 9) },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.48, 0.22], seed: 3573, grass: { from: -10, to: W + 10 },
+                      extra: (a) => { paintAgave(W * 0.18, nearY(W * 0.18) + 1, HS * 0.05, a, 3575, bloom); paintAgave(W * 0.66, nearY(W * 0.66) + 2, HS * 0.04, a, 3577, false);
+                                      paintOcotillo(W, nearY, a, HS * 0.06, 3579, [W * 0.42]); paintYucca(W, nearY, a, HS * 0.045, 3581, [W * 0.88]); } }],
+            ridgeTop: x => Math.min(farY(x), midY(x), nearY(x))
+        };
+    },
+
+    // San Diego: the Point Loma headland with its old lighthouse, sailboats on the bay, mesas and the back-country mountains, palms and coastal sage
+    socalcoast({ W, HS, U, now, night }) {
+        const far = noise1D(3601, 4), mid = noise1D(3602, 4), near = noise1D(3603, 3);
+        const m = parts(now).m;
+        const farY = x => HS * 0.612 + far(x / W * 3) * HS * 0.004 - HS * 0.032 * bump(x, W * 0.8, W * 0.3) - HS * 0.014 * bump(x, W * 0.5, W * 0.18);
+        const pointY = x => { const t = 1 - smooth(W * 0.2, W * 0.36, x); return t > 0.02 ? HS * 0.638 - HS * 0.04 * t + mid(x / W * 6) * HS * 0.003 : OFF; };
+        const seaY = HS * 0.642;
+        const nearY = x => HS * 0.688 + near(x / W * 2) * HS * 0.008 - HS * 0.02 * smooth(W * 0.7, W, x);
+        return {
+            back: [{ y: farY, depth: HS * 0.08, alpha: [0.17, 0.17], seed: 3605 }],
+            front: [{ y: pointY, depth: HS * 0.03, alpha: [0.4, 0.2], seed: 3607,
+                      extra: (a, n) => paintLighthouse(W * 0.08, pointY(W * 0.08) + 0.5, HS * 0.04, Math.min(1, a * 1.5), 'dark', n) },
+                    { y: () => seaY, bare: true, depth: 1, alpha: [0.3, 0.2], seed: 3609,
+                      water: { y: seaY, shore: nearY, from: -4, to: W + 4, clear: 0.5, foam: true, strokes: 36 },
+                      extra: (a) => { paintSailboat(W * 0.46, seaY + HS * 0.012, HS * 0.028, a); paintSailboat(W * 0.62, seaY + HS * 0.006, HS * 0.02, a, true); } },
+                    { y: nearY, depth: HS * 0.1, alpha: [0.48, 0.22], seed: 3611, sage: { band: HS * 0.025 }, palms: { size: HS * 0.11, xs: [W * 0.74, W * 0.8, W * 0.92] } }],
+            ridgeTop: x => Math.min(farY(x), pointY(x), seaY, nearY(x))
+        };
+    },
+
     rolling({ W, HS }) {
         const far = noise1D(151, 4), mid = noise1D(252, 4), near = noise1D(353, 5);
         const farY = x => HS * 0.552 + far(x / W * 3) * HS * 0.04;
