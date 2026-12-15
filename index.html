@@ -38,8 +38,17 @@
         }
 
         body.night {
-            --text: #e6dfcf;
-            --text-soft: rgba(230, 223, 207, 0.6);
+            --text: #efe8d9;
+            --text-soft: rgba(239, 232, 217, 0.8);
+        }
+
+        /* a soft dark halo keeps the light words readable while the sky is still grey */
+        body.night .layer {
+            text-shadow: 0 1px 6px rgba(20, 18, 15, 0.55);
+        }
+
+        body.night .seal .num {
+            text-shadow: none;
         }
 
         * {
@@ -122,7 +131,7 @@
             white-space: nowrap;
             font-size: 11px;
             line-height: 1.35;
-            color: var(--soft);
+            color: var(--text-soft);
             letter-spacing: 0.02em;
         }
 
@@ -154,7 +163,7 @@
             text-align: center;
             font-size: 13px;
             line-height: 1.4;
-            color: var(--soft);
+            color: var(--text-soft);
             transform: translateX(-50%);
             white-space: nowrap;
         }
@@ -195,7 +204,7 @@
             text-wrap: balance;
             font-size: 12px;
             margin-top: 6px;
-            color: var(--soft);
+            color: var(--text-soft);
         }
 
         .light .weather {
@@ -646,7 +655,7 @@
 
         .season li.where {
             font-size: 13px;
-            color: var(--soft);
+            color: var(--text-soft);
         }
 
         .close {
@@ -15031,7 +15040,7 @@ function draw() {
         const fs = Math.round(Math.max(10, Math.min(12, U * 0.026)));
         ctx.font = `${fs}px 'Lumios Typewriter', Georgia, serif`;
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = lit ? paper(0.42) : ink(0.42);
+        ctx.fillStyle = lit ? paper(0.75) : ink(0.42);
         const taken = lights.map(q => [q.x - size / 2, q.y - size / 2, q.x + size / 2, q.y + size / 2]);
         const clear = b => b[0] > 2 && b[2] < W - 2 && !taken.some(k => b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1]);
         for (const l of lights) {
