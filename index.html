@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Almanac</title>
-    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 161 other American landscapes, from Utqiaġvik and Honolulu to Crater Lake, Yellowstone, the Smokies and the Florida Keys. Every place in the US is sorted into the EPA's tree of ecoregions, with its Native names, the peoples and nations whose land it is and the territories on Native Land Digital's map. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
+    <meta name="description" content="Tonight's moon and planets, the light left in the day and the days to the solstice, painted in ink over the Rogue Valley hills or 161 other American landscapes, from Utqiaġvik and Honolulu to Crater Lake, Yellowstone, the Smokies and the Florida Keys. Every place in the US is sorted into the EPA's tree of ecoregions down to its Level IV region, which has its own name, a note on the ground there and often its own landscape, with its Native names, the peoples and nations whose land it is and the territories on Native Land Digital's map. Also the wheel of the year, frost and rain, Japan's 72 microseasons, what's migrating through and a few things in season. Search for any town to see its sky on its own clock.">
     <meta name="theme-color" content="#eee7d8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -6483,11 +6483,13 @@ GENERAL['3.2'].season = GENERAL['6.1'].season; GENERAL['3.2'].moves = GENERAL['6
 
 function decodeGrid(g) {
     if (g.cells) return g.cells;
-    const bin = atob(g.data), cells = new Uint8Array(g.W * g.H);
+    const bin = atob(g.data), cells = new (g.wide ? Uint16Array : Uint8Array)(g.W * g.H);
     let i = 0;
-    for (let k = 0; k < bin.length; k += 2) {
-        const n = bin.charCodeAt(k + 1);
-        cells.fill(bin.charCodeAt(k), i, i + n);
+    // narrow grids: a byte value and a byte count; wide ones (more than 255 regions): two bytes of value, then the count
+    const step = g.wide ? 3 : 2;
+    for (let k = 0; k < bin.length; k += step) {
+        const n = bin.charCodeAt(k + step - 1);
+        cells.fill(g.wide ? bin.charCodeAt(k) | bin.charCodeAt(k + 1) << 8 : bin.charCodeAt(k), i, i + n);
         i += n;
     }
     return g.cells = cells;
@@ -6529,9 +6531,39 @@ function l4At(p) {
     if (!L4_SEEN.has(key)) {
         let v = gridAt(ECO_L4_GRID, p.lat, p.lon, 1);
         for (const g of ECO_L4_MORE) if (!v) v = gridAt(g, p.lat, p.lon, 1);
-        L4_SEEN.set(key, v ? ECO_L4_LIST[v - 1] : null);
+        const full = v ? null : l4Code(p);
+        L4_SEEN.set(key, v ? ECO_L4_LIST[v - 1] : full ? [full, L4.info[full] ? L4.info[full][0] : ''] : null);
     }
     return L4_SEEN.get(key);
+}
+
+// Every Level IV region in the lower 48: names, landscapes and notes, in l4.js, loaded after the first painting
+let L4 = null;
+function l4Code(p) {
+    if (!L4) return null;
+    const v = gridAt(L4.grid, p.lat, p.lon, 1);
+    return v ? L4.codes[v - 1] : null;
+}
+// This place's Level IV region with what the almanac knows of it, or null:
+// {code, name, say (as you'd say it), recipe (its own landscape, or '' for the Level III one), note}
+function l4Here(p) {
+    const l4 = l4At(p);
+    const e = l4 && L4 && L4.info[l4[0]];
+    if (!e) return null;
+    const [name, recipe, note, say] = e;
+    return { code: l4[0], name, recipe, note, say: say || 'the ' + name.replace(/\//g, ' and ') };
+}
+function loadL4() {
+    const el = document.createElement('script');
+    el.src = 'l4.js';
+    el.onload = () => {
+        if (!window.L4DATA) return;
+        L4 = window.L4DATA;
+        L4_SEEN.clear();
+        draw();
+        if (sheet.classList.contains('open')) fillDetails();
+    };
+    document.head.appendChild(el);
 }
 const l4In = (p, codes) => { const l4 = l4At(p); return !!l4 && codes.includes(l4[0]); };
 
@@ -14882,6 +14914,253 @@ const SCENES = {
     }
 };
 
+// ---------------------------------------------------------------------------
+// Level IV landscapes. Each Level IV region that differs from its Level III
+// scene has a short recipe in l4.js: what stands far off, what lies in the
+// middle (and any water), and what grows or stands close by, as "far|mid|near",
+// each a list of library pieces. The same painters as the hand-drawn scenes,
+// put together by this one function, so every new piece helps every region.
+// ---------------------------------------------------------------------------
+const L4_SCENE_SEEN = new Map();
+const TREE_TOKENS = ['firs', 'spruce', 'lodgepole', 'pine', 'oak', 'hardwood', 'juniper', 'palms', 'redwood', 'aspen', 'birch', 'larch',
+    'longleaf', 'liveoak', 'cypress', 'mangrove', 'bare', 'krummholz', 'mesquite', 'moss', 'sequoia', 'windcypress'];
+function l4Scene(code, recipe) {
+    if (L4_SCENE_SEEN.has(code)) return L4_SCENE_SEEN.get(code);
+    const [farT, midT, nearT] = recipe.split('|').map(s => (s || '').split(',').map(t => t.trim()).filter(Boolean));
+    const has = (list, t) => list.includes(t);
+    let h = 0;
+    for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+    const S = 20000 + h * 7;
+    const fn = ({ W, HS, U, now, place }) => {
+        const r = rng(S), far = noise1D(S + 1, 4), mid = noise1D(S + 2, 4), near = noise1D(S + 3, 3);
+        const m = parts(now).m, lat = place ? place.lat : 40;
+        const south = lat < 33, leafy = south ? m >= 2 && m <= 10 : m >= 4 && m <= 9;
+        const spring = south ? [1, 2, 3].includes(m) : [3, 4, 5].includes(m);
+        const winterSnow = (lat > 41.5 && [11, 0, 1].includes(m)) || (lat > 44 && m === 2) || has(nearT, 'cold') && [10, 11, 0, 1, 2, 3].includes(m);
+        const flip = r() < 0.5;
+        const X = f => flip ? W * (1 - f) : W * f;
+        // far: the horizon
+        const fk = farT[0] || 'flat';
+        let peaks = null;
+        const tall = has(farT, 'high') ? 1.35 : has(farT, 'low') ? 0.6 : 1;
+        let farShape = () => 0;
+        if (fk === 'peaks') {
+            const n = 3 + Math.floor(r() * 3), x0 = 0.15 + r() * 0.2;
+            peaks = [...Array(n)].map((_, i) => [x0 + i * (0.65 / n) + (r() - 0.5) * 0.06, 0.12 + r() * 0.08, (0.05 + r() * 0.05) * tall]);
+            farShape = x => rangeH(x, peaks, W, U, HS, far, 1.4, HS * 0.012 * tall);
+        } else if (fk === 'volcano') {
+            const cx = flip ? 0.36 : 0.64; peaks = [[cx, 0.3, 0.12 * tall]];
+            farShape = x => rangeH(x, peaks, W, U, HS, far, 0.6, 0) + HS * 0.008 * bump(x, W * 0.2, W * 0.3);
+        } else if (fk === 'mesa') {
+            const a = 0.2 + r() * 0.2, b = 0.62 + r() * 0.2;
+            farShape = x => Math.max(mesaH(x, W * a, W * (0.12 + r() * 0), HS * 0.032 * tall), mesaH(x, W * b, W * 0.16, HS * 0.026 * tall));
+        } else if (fk === 'buttes') {
+            const bs = [0.12 + r() * 0.12, 0.42 + r() * 0.14, 0.74 + r() * 0.16].map(c => [c, 0.02 + r() * 0.05, 0.022 + r() * 0.03]);
+            if (r() < 0.6) bs.splice(Math.floor(r() * 3), 1);
+            farShape = x => Math.max(...bs.map(([c, w, ht]) => butteH(x, W * c, W * w, HS * ht * tall)));
+        } else if (fk === 'ridges') {
+            const a = r() * 0.4 - 0.2;
+            farShape = x => Math.max(ridgeH(x, [[a - 0.1, a + 0.6, 0.032 * tall], [a + 0.45, 1.3, 0.026 * tall]], W, HS), ridgeH(x, [[0.15, 1.1, 0.02 * tall]], W, HS));
+        } else if (fk === 'hills') {
+            const cs = [r() * 0.3, 0.35 + r() * 0.3, 0.75 + r() * 0.3];
+            farShape = x => HS * 0.03 * tall * Math.max(...cs.map(c => Math.pow(bump(x, W * c, W * 0.28), 1.3)));
+        } else if (fk === 'domes') {
+            const cs = [0.2 + r() * 0.1, 0.45 + r() * 0.1, 0.72 + r() * 0.1];
+            farShape = x => Math.max(...cs.map((c, i) => graniteH(x, W * c, U * (0.1 + i * 0.02), HS * (0.03 + i * 0.012) * tall)));
+        } else if (fk === 'shield') {
+            farShape = x => shieldH(x, X(0.55), W * 0.5, HS * 0.05 * tall);
+        } else if (fk === 'spires') {
+            const cs = [0.3, 0.38, 0.46, 0.55, 0.66].map(c => c + (r() - 0.5) * 0.05);
+            farShape = x => Math.max(...cs.map((c, i) => spireH(x, W * c, U * (0.05 + r() * 0), HS * (0.05 + (i % 2) * 0.03) * tall)));
+        } else if (fk === 'flat') {
+            farShape = x => HS * 0.004 * bump(x, W * 0.5, W * 0.6);
+        }
+        const seaFar = fk === 'sea';
+        const farY = x => HS * 0.612 + far(x / W * 4) * HS * 0.004 - farShape(x);
+        const snowLine = has(farT, 'snowy') ? ([6, 7, 8].includes(m) ? 0.6 : 0.95) : has(farT, 'snow')
+            ? ([11, 0, 1, 2, 3].includes(m) ? 0.85 : [4, 10].includes(m) ? 0.6 : [5, 9].includes(m) ? 0.35 : 0.15) : 0;
+        const back = [];
+        if (!seaFar && fk !== 'none') back.push({ y: farY, depth: HS * 0.08, alpha: [0.17, 0.16], seed: S + 5, dots: has(farT, 'dots'),
+            snow: peaks && snowLine ? snowCaps(farY, peaks, W, U, HS, snowLine, S + 6) : null,
+            firs: has(farT, 'firs') ? [{ size: HS * 0.01, gap: 2.4, from: -10, to: W + 10 }] : null,
+            extra: (a) => {
+                if (has(farT, 'strata')) paintBands(farY, -4, W + 4, HS * 0.612, a * 1.4, S + 7, 7);
+                if (has(farT, 'glacier') && peaks) { const p = peaks.reduce((x, y) => y[2] > x[2] ? y : x); paintGlacier(farY, W * p[0] - U * p[1] * 0.5, W * p[0] + U * p[1] * 0.4, HS * 0.02, a, S + 8); }
+                if (has(farT, 'steam')) paintSteam(X(0.3), farY(X(0.3)) + HS * 0.01, HS * 0.05, a, S + 9, now);
+            } });
+        // middle ground
+        const mk = midT[0] || 'hills';
+        const wt = ['lake', 'river', 'sea', 'bay', 'marsh', 'swamp', 'pond'].find(t => has(midT, t) || (t === 'sea' && seaFar));
+        let midShape = () => 0;
+        if (mk === 'hills' || mk === 'rolling') { const a = r(), b = r(); midShape = x => HS * (mk === 'hills' ? 0.026 : 0.014) * (Math.pow(bump(x, W * (a * 0.4), W * 0.35), 1.2) + 0.8 * Math.pow(bump(x, W * (0.6 + b * 0.4), W * 0.3), 1.2)); }
+        else if (mk === 'ridges') midShape = x => ridgeH(x, [[-0.3, 0.38, 0.026], [0.66, 1.4, 0.022]], W, HS);
+        else if (mk === 'mesa') midShape = x => mesaH(x, X(0.28), W * 0.22, HS * 0.03);
+        else if (mk === 'bluff') midShape = x => HS * 0.03 * (1 - smooth(W * 0.3, W * 0.42, flip ? W - x : x));
+        else if (mk === 'canyon') midShape = x => HS * 0.05 * (1 - smooth(W * 0.22, W * 0.32, x)) + HS * 0.046 * smooth(W * 0.66, W * 0.76, x);
+        else if (mk === 'dunes') midShape = x => HS * 0.012 * Math.abs(Math.sin(x / W * 9 + 1.3));
+        const coast = wt === 'sea' || wt === 'bay';
+        const midLand = x => HS * 0.64 + mid(x / W * 3) * HS * 0.004 - midShape(x);
+        const midY = coast ? x => { const u = flip ? W - x : x; return u < W * 0.42 ? midLand(x) - HS * 0.012 * (1 - smooth(W * 0.25, W * 0.42, u)) + HS * 0.012 : OFF; } : midLand;
+        const waterY = HS * 0.662;
+        const nearY = x => HS * 0.692 + near(x / W * 2) * HS * 0.006 - HS * 0.012 * (1 - smooth(0, W * 0.25, flip ? W - x : x));
+        const leafOrBare = (yf, a, size, seed, from, to, gap) => leafy ? paintGrove(W, yf, a, size, seed, from, to, 'round', gap) : paintBare(W, yf, a, size, seed, from, to, gap);
+        const trees = (t, yf, a, size, seed, from, to, gap) => {
+            if (t === 'firs') paintFirs(W, yf, a, size, gap * 0.35, seed, from, to);
+            else if (t === 'spruce') paintSpruce(W, yf, a, size, seed, from, to, gap);
+            else if (t === 'lodgepole') paintLodgepole(W, yf, a, size, seed, from, to, gap);
+            else if (t === 'pine') paintGrove(W, yf, a, size, seed, from, to, 'pine', gap);
+            else if (t === 'aspen') paintGrove(W, yf, a, size, seed, from, to, 'aspen', gap);
+            else if (t === 'sequoia') paintRedwoods(W, yf, a, size, seed, from, to, gap, 'sequoia');
+            else if (t === 'oak') paintGrove(W, yf, a, size, seed, from, to, 'round', gap * 1.4);
+            else if (t === 'hardwood') leafOrBare(yf, a, size, seed, from, to, gap);
+            else if (t === 'bare') paintBare(W, yf, a, size, seed, from, to, gap);
+            else if (t === 'juniper') paintJuniper(W, yf, a, size * 0.6, seed, from, to, gap);
+            else if (t === 'mesquite') paintMesquite(W, yf, a, size * 0.7, seed, from, to, gap);
+            else if (t === 'larch') paintLarch(W, yf, a, size, seed, from, to, gap, m === 9 ? 'gold' : [10, 11, 0, 1, 2, 3].includes(m) ? 'bare' : 'green');
+            else if (t === 'longleaf') paintLongleaf(W, yf, a, size, seed, from, to, gap);
+            else if (t === 'redwood') paintRedwoods(W, yf, a, size, seed, from, to, gap);
+            else if (t === 'krummholz') paintKrummholz(W, yf, a, size * 0.4, seed, from, to, gap);
+            else {
+                const xs = []; for (let x = from + gap * 0.5; x < to; x += gap * (0.8 + r() * 0.8)) xs.push(x);
+                if (t === 'palms') paintPalms(W, yf, a, size, seed, xs);
+                else if (t === 'liveoak') paintLiveOaks(W, yf, a, size * 0.8, seed, xs.slice(0, 2), lat < 34);
+                else if (t === 'cypress') paintCypress(W, yf, a, size, seed, xs, lat < 34);
+                else if (t === 'mangrove') paintMangroves(W, yf, a, size * 0.5, seed, from, to, gap);
+                else if (t === 'birch') paintBirches(W, yf, a, size, seed, xs);
+                else if (t === 'moss') paintMossTree(W, yf, a, size, seed, xs.slice(0, 1));
+                else if (t === 'windcypress') paintWindCypress(W, yf, a, size, seed, xs.slice(0, 2));
+            }
+        };
+        const midTrees = midT.filter(t => TREE_TOKENS.includes(t));
+        const front = [];
+        front.push({ y: midY, depth: HS * 0.05, alpha: [0.26, 0.19], seed: S + 11, dots: has(midT, 'dots') || has(midT, 'hardwood') && !leafy ? false : has(midT, 'dots'),
+            fog: has(midT, 'fog') ? { y: HS * 0.632, depth: HS * 0.016, alpha: 0.4, from: -10, to: W + 10 } : null,
+            sage: has(midT, 'sage') ? { band: HS * 0.012 } : null,
+            extra: (a) => {
+                midTrees.forEach((t, i) => { const half = midTrees.length > 1, cut = X(0.55), lo = flip ? cut : -10, hi = flip ? W + 10 : cut;
+                    trees(t, midY, a, HS * 0.014, S + 12 + i, !half ? -10 : i ? (flip ? -10 : cut) : lo, !half ? W + 10 : i ? (flip ? cut : W + 10) : hi, 6); });
+                if (has(midT, 'strata')) paintBands(midY, -4, W + 4, HS * 0.64, a * 1.6, S + 14, 6);
+                if (has(midT, 'columns')) paintColumns(X(0.1), X(0.45), midY(X(0.28)), HS * 0.016, a, S + 15);
+                if (has(midT, 'playa')) paintPlaya(HS * 0.648, W * 0.2, W * 0.8, HS * 0.008, a, S + 16);
+                if (has(midT, 'dunes')) paintDunes(HS * 0.652, -4, W + 4, HS * 0.02, a, S + 17);
+                if (has(midT, 'lava')) paintLava(midY, a, S + 18, W * 0.1, W * 0.7, HS * 0.01);
+                if (has(midT, 'farm')) paintFarm(X(0.5), midY(X(0.5)) + 1, HS * 0.014, a, S + 19);
+                if (has(midT, 'fields')) paintRows(W, midY, a, S + 20, -10, W + 10, 6, HS * 0.02);
+                if (has(midT, 'strips')) paintStrips(W, midY, a, S + 21, -10, W + 10, 6, HS * 0.02);
+                if (has(midT, 'orchard')) paintOrchard(W, midY, a, S + 22, W * 0.2, W * 0.8, 3);
+                if (has(midT, 'vines')) paintVines(W, midY, a, S + 23, W * 0.15, W * 0.85, 5, HS * 0.02);
+                if (has(midT, 'elevator')) paintElevator(X(0.7), midY(X(0.7)) + 1, HS * 0.03, a, 2);
+                if (has(midT, 'city')) paintSkyline(midY(W * 0.5), W * 0.32, W * 0.62, HS, U, a, S + 24, [[W * 0.47, W * 0.06, 0.8]]);
+                if (has(midT, 'hoodoos')) paintHoodoos(W, midY, a, S + 25, W * 0.15, W * 0.6, HS * 0.03);
+                if (has(midT, 'bluffface')) paintBluff(X(0.05), X(0.4), midY(X(0.2)), HS * 0.014, a, S + 26);
+                if (has(midT, 'snags')) paintSnags(W, midY, a, S + 27, -10, W + 10, 20, HS * 0.01);
+                if (has(midT, 'tufa')) paintTufa(W, midY, a, S + 28, W * 0.3, W * 0.6, 5, HS * 0.02);
+                if (has(midT, 'steam')) paintSteam(X(0.62), midY(X(0.62)), HS * 0.04, a, S + 29, now);
+                if (has(midT, 'fall')) paintFall(X(0.22), midY(X(0.22)), HS * 0.656, a, S + 30, spring ? 1 : 0.5);
+                if (has(midT, 'mound')) paintMound(X(0.62), midY(X(0.62)) + 1, HS * 0.05, HS * 0.012, a);
+            } });
+        if (wt) {
+            const wy = wt === 'sea' || wt === 'bay' ? HS * 0.646 : waterY;
+            front.push({ y: () => wy, bare: true, depth: 1, alpha: [0.3, 0.2], seed: S + 31,
+                water: { y: wy, shore: nearY, from: -4, to: W + 4, clear: wt === 'sea' ? 0.7 : 0.55, foam: wt === 'sea', strokes: wt === 'river' ? 40 : 24 },
+                marsh: wt === 'marsh' || wt === 'swamp' ? { band: HS * 0.012, count: 140 } : null,
+                extra: (a, n) => {
+                    if (wt === 'swamp') paintCypress(W, () => wy, a, HS * 0.05, S + 32, [X(0.3), X(0.42), X(0.6)], lat < 34);
+                    if (has(midT, 'boat')) paintSailboat(X(0.58), wy + HS * 0.008, HS * 0.022, a);
+                    if (has(midT, 'barge')) paintBarge(X(0.5), wy + HS * 0.006, HS * 0.02, a);
+                    if (has(midT, 'loon')) paintLoon(X(0.6), wy + HS * 0.012, HS * 0.012, a);
+                    if (has(midT, 'lilies')) paintLilies(W, wy, HS * 0.02, a, S + 33, W * 0.2, W * 0.7, 18, leafy);
+                    if (has(midT, 'stack')) paintStack(X(0.75), wy, W * 0.04, HS * 0.03, a);
+                    if (has(midT, 'cliffs')) paintCliffs(midY, wy, a * 0.85, S + 34, X(0.6) - W * 0.12, X(0.6) + W * 0.12, HS * 0.014);
+                    if (has(midT, 'lighthouse')) paintLighthouse(X(0.12), midY(X(0.12)) + 1, HS * 0.04, Math.min(1, a * 1.5), 'spiral', n);
+                    if (has(midT, 'bridge')) paintBridge(X(0.2), X(0.55), wy - HS * 0.01, a, 2);
+                    if (has(midT, 'pelicans')) paintPelicans(X(0.4), wy - HS * 0.02, HS * 0.01, a, 4, S + 35, true);
+                    if (has(midT, 'kelp')) paintKelp(W, wy, HS * 0.01, a, S + 36, W * 0.2, W * 0.8, 6);
+                } });
+        }
+        // near ground
+        const nt = nearT;
+        const nearTrees = nt.filter(t => TREE_TOKENS.includes(t));
+        const snowNear = winterSnow && !has(nt, 'nosnow');
+        front.push({ y: nearY, depth: HS * 0.1, alpha: [0.46, 0.22], seed: S + 41,
+            grass: has(nt, 'grass') || has(nt, 'bloom') && !spring ? { from: -10, to: W + 10 } : null,
+            sage: has(nt, 'sage') ? { band: HS * 0.02 } : null,
+            marsh: has(nt, 'marsh') ? { band: HS * 0.03, count: 160 } : null,
+            snow: snowNear ? [{ cx: W * 0.5, w: W * 0.7, h: HS * 0.04, top: highest(nearY, 0, W), line: 1.5, seed: S + 42, wide: true }] : null,
+            extra: (a, n) => {
+                const y = x => nearY(x) + 1;
+                if (has(nt, 'bloom') && spring) paintBloom(W, nearY, a, S + 43, W * 0.1, W * 0.9, HS * 0.014, 'carpet', 26);
+                if (has(nt, 'desertbloom') && [2, 3].includes(m)) paintBloom(W, nearY, a, S + 43, W * 0.1, W * 0.9, HS * 0.01, 'carpet', 20);
+                if (has(nt, 'creosote')) paintCreosote(W, nearY, a, S + 44, -10, W + 10, 26, HS * 0.06);
+                if (has(nt, 'ferns')) paintFerns(W, nearY, a, S + 45, W * 0.2, W * 0.8, HS * 0.03, 8);
+                if (has(nt, 'palmetto')) paintPalmetto(W, nearY, a, HS * 0.03, S + 46, W * 0.25, W * 0.75, 6);
+                if (has(nt, 'seaoats')) paintSeaOats(W, nearY, a, S + 47, -10, W + 10, 30, HS * 0.03);
+                if (has(nt, 'kudzu')) paintKudzu(W, nearY, a, S + 48, X(0.7), X(1) + 10, HS * 0.05);
+                if (has(nt, 'talus')) paintTalus(nearY, W * 0.1, W * 0.9, HS * 0.04, a, S + 49, 30);
+                if (has(nt, 'sinkholes')) paintSinkholes(W, nearY, a, S + 50, W * 0.2, W * 0.8, 3, HS * 0.05);
+                if (has(nt, 'potholes')) paintPotholes(W, nearY, a, S + 51, W * 0.1, W * 0.9, 6, HS * 0.06);
+                if (has(nt, 'polygons')) paintPolygons(W, nearY, a, S + 52, -10, W + 10, HS * 0.08);
+                if (has(nt, 'rows')) paintRows(W, nearY, a, S + 53, -10, W + 10, 10, HS * 0.06);
+                if (has(nt, 'strips')) paintStrips(W, nearY, a, S + 54, -10, W + 10, 8, HS * 0.06);
+                if (has(nt, 'vines')) paintVines(W, nearY, a, S + 55, W * 0.1, W * 0.9, 7, HS * 0.06);
+                if (has(nt, 'orchard')) paintOrchard(W, nearY, a, S + 56, W * 0.1, W * 0.9, 4);
+                if (has(nt, 'paddies')) paintPaddies(W, nearY, a, S + 57, -10, W + 10, 5, HS * 0.06, ['water', 'water', 'stubble', 'stubble', 'water', 'green', 'green', 'green', 'gold', 'stubble', 'water', 'water'][m]);
+                if (has(nt, 'camas') && spring) paintCamas(W, nearY, a, S + 58, W * 0.2, W * 0.8, 30);
+                if (has(nt, 'lava')) paintLava(nearY, a, S + 59, W * 0.1, W * 0.6, HS * 0.02);
+                if (has(nt, 'dunes')) paintDunes(HS * 0.7, -4, W + 4, HS * 0.03, a, S + 60);
+                const NEAR_SIZE = { redwood: 0.12, sequoia: 0.1, oak: 0.036, hardwood: 0.04, pine: 0.05, juniper: 0.055, palms: 0.07, liveoak: 0.055, bare: 0.045, aspen: 0.05, birch: 0.06, mesquite: 0.05 };
+                nearTrees.forEach((t, i) => { const [p, q] = i ? [X(0.84), X(1)] : [X(0), X(0.2)];
+                    trees(t, nearY, a, HS * (NEAR_SIZE[t] || 0.065), S + 61 + i, Math.min(p, q) - 10, Math.max(p, q) + 10, 12); });
+                if (has(nt, 'saguaro')) paintSaguaros(W, nearY, a, HS * 0.07, S + 63, W * 0.15, W * 0.85, 4);
+                if (has(nt, 'yucca')) paintYucca(W, nearY, a, HS * 0.04, S + 64, [X(0.3), X(0.7)]);
+                if (has(nt, 'joshua')) paintJoshua(W, nearY, a, HS * 0.06, S + 65, [X(0.25), X(0.72)]);
+                if (has(nt, 'ocotillo')) paintOcotillo(W, nearY, a, HS * 0.05, S + 66, [X(0.62)]);
+                if (has(nt, 'agave')) paintAgave(X(0.3), y(X(0.3)), HS * 0.04, a, S + 67, [4, 5].includes(m));
+                if (has(nt, 'cactus')) paintPricklyPear(X(0.36), y(X(0.36)), HS * 0.03, a, S + 68);
+                // a building
+                const bx = X(0.66);
+                if (has(nt, 'barn')) paintFarm(bx, y(bx), HS * 0.04, a, S + 69);
+                if (has(nt, 'bankbarn')) paintBankBarn(bx, y(bx), HS * 0.05, a);
+                if (has(nt, 'tobacco')) paintTobaccoBarn(bx, y(bx), HS * 0.04, a);
+                if (has(nt, 'windmill')) paintWindmill(X(0.12), y(X(0.12)), HS * 0.08, a);
+                if (has(nt, 'elevator')) paintElevator(bx, y(bx), HS * 0.06, a * 1.3, 3);
+                if (has(nt, 'pumpjack')) paintPumpjack(bx, y(bx), HS * 0.03, a, now);
+                if (has(nt, 'hogan')) paintHogan(bx, y(bx), HS * 0.03, a);
+                if (has(nt, 'lighthouse')) paintLighthouse(bx, y(bx), HS * 0.07, a, 'spiral', n);
+                if (has(nt, 'cairn')) paintCairn(bx, y(bx), HS * 0.02, a);
+                if (has(nt, 'stonewall')) paintStoneWall(W, nearY, a, S + 70, W * 0.05, W * 0.7, HS * 0.014);
+                if (has(nt, 'railfence')) paintRailFence(W, nearY, Math.min(1, a * 1.4), W * 0.04, W * 0.6, HS * 0.014, HS * 0.02);
+                if (has(nt, 'fence')) paintPlankFence(W, nearY, a, W * 0.05, W * 0.6, HS * 0.012, HS * 0.016);
+                if (has(nt, 'cave')) paintCave(X(0.3), y(X(0.3)), HS * 0.02, HS * 0.016, a);
+                // an animal
+                const ax = X(0.44), ay = y(ax) + 1;
+                if (has(nt, 'elk')) paintElk(ax, ay, HS * 0.032, a, flip, true);
+                if (has(nt, 'deer')) paintElk(ax, ay, HS * 0.026, a, flip, false);
+                if (has(nt, 'bison')) paintBison(ax, ay, HS * 0.034, a, flip);
+                if (has(nt, 'pronghorn')) paintPronghorn(ax, ay, HS * 0.026, a, flip);
+                if (has(nt, 'bighorn')) paintBighorn(ax, ay, HS * 0.026, a, flip);
+                if (has(nt, 'goat')) paintGoat(ax, ay, HS * 0.024, a, flip);
+                if (has(nt, 'caribou')) paintCaribou(ax, ay, HS * 0.03, a, flip);
+                if (has(nt, 'horse')) paintHorse(ax, ay, HS * 0.03, a, flip, true);
+                if (has(nt, 'longhorn')) paintLonghorn(ax, ay, HS * 0.03, a, flip);
+                if (has(nt, 'fox')) paintFox(ax, ay, HS * 0.016, a, flip);
+                if (has(nt, 'heron')) paintHeron(ax, ay, HS * 0.03, a, flip);
+                if (has(nt, 'egrets')) paintEgrets(ax, ay, HS * 0.02, a, 3, S + 71, W * 0.1);
+                if (has(nt, 'cranes')) paintCranes(ax, ay, HS * 0.028, a, 3, S + 72);
+                if (has(nt, 'geese')) paintGeese(ax, ay - HS * 0.04, HS * 0.008, a, 14, S + 73, W * 0.2);
+                if (has(nt, 'gator')) paintGator(ax, ay, HS * 0.03, a, flip);
+                if (has(nt, 'grouse')) paintGrouse(ax, ay, HS * 0.014, a, flip, spring);
+                if (has(nt, 'turtle')) paintTurtle(ax, ay, HS * 0.016, a, false, S + 74);
+                if (has(nt, 'soarer')) paintSoarer(X(0.5), HS * 0.5, HS * 0.02, a * 0.8, flip);
+            } });
+        const ridgeTop = x => Math.min(seaFar || fk === 'none' ? midY(x) : farY(x), midY(x), wt ? HS * 0.646 : 1e9, nearY(x));
+        return { back, front, ridgeTop };
+    };
+    L4_SCENE_SEEN.set(code, fn);
+    return fn;
+}
+
+
 let state = null;
 
 function compute(now, place) {
@@ -14961,7 +15240,8 @@ function draw() {
     }
 
     // the land: this place's bioregion, put together far to near from SCENES
-    const scene = SCENES[regionFor(place).scene]({ W, HS, U, now });
+    const reg = regionFor(place), l4 = l4Here(place);
+    const scene = (l4 && l4.recipe && !reg.match ? l4Scene(l4.code, l4.recipe) : SCENES[reg.scene])({ W, HS, U, now, place });
     const ridgeTop = scene.ridgeTop;
     for (const L of scene.back) paintLayer(L, W, H, night);
     // the sun's road across today, and where it is now
@@ -15334,7 +15614,8 @@ function fillPlace(region) {
     const town = isValley(p) ? 'The Rogue Valley' : here ? (region.name ? capFirst(region.name) : 'Where you are') : (p.label || p.name || '').split(',')[0];
     document.getElementById('hereTitle').textContent = town;
     const land = landFor(p);
-    const sub = [region.name && !town.toLowerCase().includes(region.name.replace(/^the /, '').toLowerCase()) ? capFirst(region.name) : null,
+    const l4 = l4Here(p), l4say = l4 && !region.match ? capFirst(l4.say) : null;
+    const sub = [l4say, region.name && !town.toLowerCase().includes(region.name.replace(/^the /, '').toLowerCase()) ? capFirst(region.name) : null,
                  land ? land.here || land.short : null,
                  !isValley(p) && !here && p.tz && p.tz !== Intl.DateTimeFormat().resolvedOptions().timeZone ? 'times on its own clock' : null,
                  ].filter(Boolean);
@@ -15355,7 +15636,9 @@ function fillPlace(region) {
 function landHTML(p) {
     const land = landFor(p), region = regionFor(p);
     const town = isValley(p) ? null : p.name === 'here' ? null : (p.label || p.name || '').split(',')[0];
-    let html = '<h3>Whose land</h3>';
+    const l4 = l4Here(p);
+    let html = l4 && l4.note ? '<h3>This ground</h3><p class="land"><b>' + escapeHtml(capFirst(l4.say)) + '.</b> ' + escapeHtml(l4.note) + '</p>' : '';
+    html += '<h3>Whose land</h3>';
     const nld = 'Native Land Digital (<a href="https://native-land.ca/" target="_blank" rel="noopener">native-land.ca</a>) maps whose land this is, nation by nation, with each nation\'s own names where it has them.';
     if (!land) {
         html += '<p class="note">No Native names written for here yet. ' + nld + '</p>';
@@ -15429,7 +15712,9 @@ function placeWords(p) {
 
 // "Seattle, Washington · the Puget Sound lowlands · Dzidzilalich": the town, its bioregion and a Native name or whose land it is
 function whereWords(p) {
-    const land = landFor(p), region = regionFor(p);
+    const land = landFor(p), l4 = l4Here(p);
+    let region = regionFor(p);
+    if (l4 && !region.match) region = { name: l4.say };
     const town = isValley(p) ? null : (p.label || p.name || '').replace(/, United States$/, '') || (p.lat.toFixed(2) + ', ' + p.lon.toFixed(2));
     const native = land ? land.here || land.short : null;
     return [town, region.name && !(town && town.toLowerCase().includes(region.name.replace(/^the /, '').toLowerCase())) ? region.name : null, native].filter(Boolean).join(' · ');
@@ -15536,6 +15821,7 @@ window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTi
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(); schedule(); } });
 
 draw();
+loadL4();
 schedule();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 

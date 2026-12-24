@@ -1,6 +1,6 @@
 // Offline support: the page from the network when it can, everything else from cache.
 // Bump CACHE when files are added or removed.
-const CACHE = 'almanac-v26';
+const CACHE = 'almanac-v27';
 const FILES = [
     './',
     'index.html',
@@ -10,7 +10,8 @@ const FILES = [
     'icons/icon-192.png',
     'icons/icon-512.png',
     'fonts/TAYRugPull.otf',
-    'fonts/LumiosTypewriter-Old.ttf'
+    'fonts/LumiosTypewriter-Old.ttf',
+    'l4.js'
 ];
 
 self.addEventListener('install', event => {
