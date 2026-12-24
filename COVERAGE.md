@@ -93,74 +93,11 @@ A few special places aren't Level IV regions at all, and are drawn by a shape on
 
 Every one of the EPA's 967 Level IV regions in the lower 48 is in `l4.js`: a 2 km grid of the whole map, and for each region its name, a short note on the ground there and, where it looks different from its Level III region, its own landscape as a recipe of library pieces (`far|middle|near`). The main screen names the Level IV region; the details open on its note.
 
-- 409 of 967 have a note.
-- 373 have their own landscape; the rest use their Level III region's (or a hand-drawn local region's) landscape.
+- 967 of 967 have a note.
+- 891 have their own landscape; the rest use their Level III region's (or a hand-drawn local region's) landscape.
 - Where a hand-drawn local region covers a place (the Rogue Valley, the Bay Area, the special places above), its landscape and lists win, and the Level IV note shows in the details.
 
-Left to write, by Level III region:
-
-- **6 Central California Foothills and Coastal Mountains**: 6s
-- **11 Blue Mountains**: 11a, 11e, 11m
-- **12 Snake River Plain**: 12b
-- **27 Central Great Plains**: 27a, 27b, 27c, 27d, 27e, 27f, 27g, 27h, 27i, 27j, 27k, 27l, 27m, 27n, 27o, 27p, 27q, 27r
-- **28 Flint Hills**: 28a
-- **29 Cross Timbers**: 29a, 29b, 29c, 29d, 29e, 29f, 29g, 29h, 29i
-- **30 Edwards Plateau**: 30a, 30b, 30c, 30d
-- **31 Southern Texas Plains**: 31a, 31b, 31c, 31d
-- **32 Texas Blackland Prairies**: 32a, 32b, 32c
-- **33 East Central Texas Plains**: 33a, 33b, 33c, 33d, 33e, 33f
-- **34 Western Gulf Coastal Plain**: 34a, 34b, 34c, 34d, 34e, 34f, 34g, 34h, 34i, 34j
-- **35 South Central Plains**: 35a, 35b, 35c, 35d, 35e, 35f, 35g, 35h
-- **36 Ouachita Mountains**: 36a, 36b, 36c, 36d, 36e, 36f
-- **37 Arkansas Valley**: 37a, 37b, 37c, 37d, 37e
-- **38 Boston Mountains**: 38a, 38b
-- **39 Ozark Highlands**: 39a, 39b, 39c, 39d, 39e, 39f, 39g, 39h, 39i, 39j, 39k
-- **40 Central Irregular Plains**: 40a, 40b, 40c, 40d, 40e
-- **41 Canadian Rockies**: 41a, 41b, 41c, 41d, 41e
-- **42 Northwestern Glaciated Plains**: 42a, 42b, 42c, 42d, 42e, 42f, 42g, 42h, 42i, 42j, 42k, 42l, 42m, 42n, 42o, 42p, 42q, 42r
-- **43 Northwestern Great Plains**: 43a, 43b, 43c, 43d, 43e, 43f, 43g, 43h, 43i, 43j, 43k, 43l, 43m, 43n, 43o, 43p, 43q, 43r, 43s, 43t, 43u, 43v, 43w, 43x
-- **44 Nebraska Sand Hills**: 44a, 44b, 44c, 44d
-- **45 Piedmont**: 45a, 45b, 45c, 45d, 45e, 45f, 45g, 45h, 45i
-- **46 Northern Glaciated Plains**: 46a, 46b, 46c, 46d, 46e, 46f, 46g, 46h, 46i, 46j, 46k, 46l, 46m, 46n, 46o
-- **47 Western Corn Belt Plains**: 47a, 47b, 47c, 47d, 47e, 47f, 47g, 47h, 47i, 47j, 47k, 47l, 47m
-- **48 Lake Agassiz Plain**: 48a, 48b, 48c, 48d
-- **49 Northern Minnesota Wetlands**: 49a, 49b
-- **50 Northern Lakes and Forests**: 50a, 50b, 50c, 50d, 50e, 50f, 50g, 50h, 50i, 50j, 50k, 50l, 50m, 50n, 50o, 50p, 50q, 50r, 50s, 50t, 50u, 50v, 50w, 50x, 50y, 50z, 50aa, 50ab, 50ac, 50ad, 50ae, 50af, 50ag, 50ah
-- **51 North Central Hardwood Forests**: 51a, 51b, 51c, 51d, 51e, 51f, 51g, 51h, 51i, 51j, 51k, 51l, 51m, 51n
-- **52 Driftless Area**: 52a, 52b, 52c
-- **53 Southeastern Wisconsin Till Plains**: 53a, 53b, 53c, 53d
-- **54 Central Corn Belt Plains**: 54a, 54b, 54c, 54d, 54e, 54f, 54g
-- **55 Eastern Corn Belt Plains**: 55a, 55b, 55c, 55d, 55e, 55f
-- **56 Southern Michigan/Northern Indiana Drift Plains**: 56a, 56b, 56c, 56d, 56f, 56g, 56h
-- **57 Huron/Erie Lake Plains**: 57a, 57b, 57c, 57d, 57e
-- **58 Northeastern Highlands**: 58a, 58b, 58c, 58d, 58e, 58f, 58g, 58h, 58i, 58j, 58k, 58l, 58m, 58n, 58o, 58p, 58q, 58r, 58s, 58t, 58u, 58v, 58w, 58x, 58y, 58z, 58aa, 58ab, 58ac, 58ad, 58ae, 58af, 58ag
-- **59 Northeastern Coastal Zone**: 59a, 59b, 59c, 59d, 59e, 59f, 59g, 59h, 59i
-- **60 Northern Allegheny Plateau**: 60a, 60b, 60c, 60d, 60e, 60f
-- **61 Erie Drift Plain**: 61b, 61c, 61d, 61e
-- **62 North Central Appalachians**: 62a, 62b, 62c, 62d
-- **63 Middle Atlantic Coastal Plain**: 63a, 63b, 63c, 63d, 63e, 63f, 63g, 63h, 63n
-- **64 Northern Piedmont**: 64a, 64b, 64c, 64d, 64e, 64f, 64g
-- **65 Southeastern Plains**: 65a, 65b, 65c, 65d, 65e, 65f, 65g, 65h, 65i, 65j, 65k, 65l, 65m, 65n, 65o, 65p, 65q, 65r
-- **66 Blue Ridge**: 66a, 66b, 66c, 66d, 66e, 66f, 66g, 66i, 66j, 66k, 66l, 66m
-- **67 Ridge and Valley**: 67a, 67b, 67c, 67d, 67e, 67f, 67g, 67h, 67i, 67j, 67k, 67l, 67m
-- **68 Southwestern Appalachians**: 68a, 68b, 68c, 68d, 68e, 68f
-- **69 Central Appalachians**: 69a, 69b, 69c, 69d, 69e
-- **70 Western Allegheny Plateau**: 70a, 70b, 70c, 70d, 70e, 70f, 70g, 70h
-- **71 Interior Plateau**: 71a, 71b, 71c, 71d, 71e, 71f, 71g, 71h, 71i, 71j, 71k, 71l, 71m, 71n
-- **72 Interior River Valleys and Hills**: 72a, 72b, 72c, 72d, 72e, 72f, 72g, 72h, 72i, 72j, 72k, 72l, 72m
-- **73 Mississippi Alluvial Plain**: 73a, 73b, 73c, 73d, 73e, 73f, 73g, 73h, 73i, 73j, 73k, 73l, 73m, 73n, 73o
-- **74 Mississippi Valley Loess Plains**: 74a, 74b, 74c, 74d
-- **75 Southern Coastal Plain**: 75a, 75b, 75c, 75d, 75e, 75f, 75g, 75h, 75i, 75j, 75k, 75l
-- **76 Southern Florida Coastal Plain**: 76a, 76b, 76c, 76d
-- **77 North Cascades**: 77a, 77b, 77c, 77d, 77e, 77f, 77g, 77h, 77i
-- **78 Klamath Mountains/California High North Coast Range**: 78a, 78b, 78c, 78d, 78e, 78f, 78g, 78h, 78i, 78j, 78k, 78l, 78m, 78n, 78o, 78p, 78q, 78r
-- **79 Madrean Archipelago**: 79a, 79b, 79c, 79d, 79e
-- **80 Northern Basin and Range**: 80a, 80b, 80c, 80d, 80e, 80f, 80g, 80h, 80i, 80j, 80k, 80l, 80m
-- **81 Sonoran Basin and Range**: 81a, 81b, 81c, 81d, 81e, 81f, 81g, 81h, 81i, 81j, 81k, 81l, 81m, 81n, 81o
-- **82 Acadian Plains and Hills**: 82a, 82b, 82c, 82d, 82e, 82f, 82g, 82h
-- **83 Eastern Great Lakes Lowlands**: 83a, 83b, 83c, 83d, 83e, 83f
-- **84 Atlantic Coastal Pine Barrens**: 84a, 84b, 84c, 84d
-- **85 Southern California/Northern Baja Coast**: 85a, 85b, 85c, 85d, 85e, 85f, 85g, 85h, 85i, 85j, 85k, 85l, 85m
+What's left: the Level IV regions share their Level III region's in-season lists and migrations, so the next step is lists of their own for the ones that differ most (mountain tops, coasts, river bottoms). The EPA has no Level IV map for Alaska or Hawaiʻi.
 
 ## Library of land pieces
 

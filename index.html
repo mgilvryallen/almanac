@@ -15637,7 +15637,9 @@ function landHTML(p) {
     const land = landFor(p), region = regionFor(p);
     const town = isValley(p) ? null : p.name === 'here' ? null : (p.label || p.name || '').split(',')[0];
     const l4 = l4Here(p);
-    let html = l4 && l4.note ? '<h3>This ground</h3><p class="land"><b>' + escapeHtml(capFirst(l4.say)) + '.</b> ' + escapeHtml(l4.note) + '</p>' : '';
+    // the note names its region itself where it can; otherwise the name goes in front
+    const named = l4 && l4.note && l4.note.toLowerCase().includes(l4.name.split(/[\/ ]/)[0].toLowerCase());
+    let html = l4 && l4.note ? '<h3>This ground</h3><p class="land">' + (named ? '' : '<b>' + escapeHtml(capFirst(l4.say)) + '.</b> ') + escapeHtml(l4.note) + '</p>' : '';
     html += '<h3>Whose land</h3>';
     const nld = 'Native Land Digital (<a href="https://native-land.ca/" target="_blank" rel="noopener">native-land.ca</a>) maps whose land this is, nation by nation, with each nation\'s own names where it has them.';
     if (!land) {
