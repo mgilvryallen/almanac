@@ -97,6 +97,8 @@ Every one of the EPA's 967 Level IV regions in the lower 48 is in `l4.js`: a 2 k
 - 891 have their own landscape; the rest use their Level III region's (or a hand-drawn local region's) landscape.
 - Where a hand-drawn local region covers a place (the Rogue Valley, the Bay Area, the special places above), its landscape and lists win, and the Level IV note shows in the details.
 
+How place-true they are: the 162 hand-drawn regions (114 bioregions and 48 special places) are painted for their place, landmarks and all, and 222 Level IV regions fall inside one of them. The other Level IV landscapes are put together from generic pieces: a kind of horizon, a middle ground and near plants and animals chosen for the region, with the rock drawn darker where the ground is basalt or lava and paler on limestone, granite, gypsum or sand. Real landmarks stand on the horizon of 26 of them (`lm:` in the recipe; the silhouettes are in `LANDMARKS`), and 12 more recipes name one but sit inside a hand-drawn region that wins. The landmarks: Mount Hood, Rainier, Adams, Baker, Shasta, Lassen, Jefferson, the Three Sisters, Mount Taylor, the San Francisco Peaks, Pikes Peak, the Tetons, Shiprock, Devils Tower, Enchanted Rock, Monadnock, Katahdin, Pilot Mountain, Chief Mountain, Steens Mountain, San Jacinto, the Spanish Peaks and Capulin. Still on the wish list: more landmarks (the Crazy Mountains, Mount Whitney from the east, Mount Mitchell, Bear Butte), plants the kit lacks (hemlock and cedar, sugar maple and other hardwoods by shape, Gambel oak, cholla, palo verde, beargrass, tupelo and sweetgum), and regional light and sky (desert haze, valley inversions, coastal overcast).
+
 What's left: the Level IV regions share their Level III region's in-season lists and migrations, so the next step is lists of their own for the ones that differ most (mountain tops, coasts, river bottoms). The EPA has no Level IV map for Alaska or Hawaiʻi.
 
 ## Library of land pieces
@@ -132,6 +134,8 @@ Every landscape is built from the same kit of painted pieces, stacked far, middl
 - **Honeycomb rock** (paintTafoni): pocks and hollows weathered into soft tuff or sandstone. Used by the Owyhee canyonlands.
 - **Cave mouth** (paintCave): a dark arch in a cliff, or the open end of a lava tube. Used by the Channel Islands, the Modoc lava beds, Mammoth Cave and the karst.
 
+- **Landmarks** (LANDMARKS, landmarkH): real mountain and rock silhouettes for the horizon of a Level IV landscape, from Mount Hood to Shiprock and Devils Tower, with seasonal snow on the peaks. (new)
+
 ### Water
 
 - **Water** (paintSea): ocean, bay, river, creek or spring run, with shore, glints and the occasional fish or boat. Used by the Bay Area, the lower Willamette and Columbia, the Everglades, the Illinois Valley, the Puget Sound lowlands and 85 more.
@@ -163,6 +167,8 @@ Every landscape is built from the same kit of painted pieces, stacked far, middl
 - **Lodgepole pines** (paintLodgepole): tall, thin, straight trunks with short tufts near the top. Used by the Sierra high country, Yellowstone, the Pine Barrens, Lake Tahoe, the Oregon Dunes, the northern pine barrens.
 - **Mossy bigleaf maple** (paintMossTree): a heavy rain-forest maple with moss hanging off every limb. Used by the Olympic rain forest valleys.
 
+- **Pinyon pines** (paintPinyon): short, round, bushy pines with a lumpy crown, for the pinyon-juniper woodland of the Southwest. (new)
+- **Tallgrass prairie** (paintPrairie): big bluestem standing chest-high by late summer with turkey-foot seed heads, short in spring, bent and pale in winter. (new)
 ### Desert and ground plants
 
 - **Sagebrush** (paintSage). Used by the Eastern Sierra, the Sonoran Desert, the Oregon high desert, Utah's canyon country, the Wasatch Front and 19 more.
