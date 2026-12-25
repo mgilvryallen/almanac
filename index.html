@@ -15651,8 +15651,8 @@ function fillDetails() {
     loadTerritories(s.place);
 }
 
-// Native Land Digital's map of territories for this place, asked through a small helper on Sky's
-// api.mgilvryallen.com helper that holds the API key. Kept only in memory for this visit, since Native Land asks
+// Native Land Digital's map of territories for this place, asked through a small helper at
+// api.mgilvryallen.com that holds the API key. Kept only in memory for this visit, since Native Land asks
 // that its data isn't stored, and left out quietly if it can't be reached.
 const TERRITORIES = 'https://api.mgilvryallen.com/almanac/territories';
 const territoryCache = new Map();
