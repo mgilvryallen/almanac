@@ -655,6 +655,7 @@ scene.add(stars);
 const PAPER_C = [238, 231, 216], INK_C = [36, 32, 27];
 const inkOn = a => PAPER_C.map((p, i) => Math.round(p + (INK_C[i] - p) * a));
 let skyNow = null, overcast = 0;
+const puffColor = new THREE.Color(1, 1, 1);
 function light(s) {
     skyNow = s;
     const top = inkOn(0.05 + s.night * 0.72), mid = inkOn(0.02 + s.night * 0.5), low = inkOn(s.night * 0.36);
@@ -676,7 +677,7 @@ function light(s) {
         key.color.set(0xb4c0d6);
         key.intensity = moonUp ? 0.45 * (0.3 + s.ill.fraction) : 0.12;
     }
-    hemi.intensity = mix(0.85 + 0.25 * overcast, 0.18, s.night);
+    hemi.intensity = mix(0.85 + 0.25 * overcast, 0.34, s.night);
     hemi.color.setRGB(...inkOn(s.night * 0.6).map(v => v / 255), THREE.SRGBColorSpace);
 
     sunSprite.visible = s.sunDeg > -3;
@@ -686,7 +687,9 @@ function light(s) {
     if (moonSprite.material.map) moonSprite.material.map.dispose();
     moonSprite.material.map = moonTexture(s.ill.phase);
     moonSprite.material.needsUpdate = true;
-    stars.material.opacity = smooth(0.55, 0.95, s.night) * 0.9;
+    stars.material.opacity = smooth(0.55, 0.95, s.night) * 0.9 * (1 - overcast * 0.8);
+    puffColor.setRGB(...inkOn(0.04 + s.night * 0.62).map(v => v / 255), THREE.SRGBColorSpace);
+    if (island) island.group.traverse(o => { if (o.isSprite) o.material.color.copy(puffColor); });
 }
 
 // ---------------------------------------------------------------------------
@@ -931,7 +934,7 @@ function frame() {
         // thin out any cloud the camera comes close to, so it never fills the view
         const near = smooth(0.6, 1.4, c.position.distanceTo(camera.position));
         const over = Math.hypot(c.position.x, c.position.z) < 1.1 ? 0.5 : 1;
-        for (const sp of c.children) sp.material.opacity = 0.85 * near * over;
+        for (const sp of c.children) { sp.material.opacity = 0.85 * near * over; sp.material.color.copy(puffColor); }
     }
     if (precip) {
         const p = precip.obj.geometry.attributes.position;
