@@ -88,7 +88,7 @@ function sway(mat) {
 
 const PAL = {
     low: new THREE.Color('#bdb487'), mid: new THREE.Color('#a39e78'), high: new THREE.Color('#9a8f7b'),
-    rock: new THREE.Color('#847a6c'), sand: new THREE.Color('#d6cba9'), snow: new THREE.Color('#f5f0e6'),
+    rock: new THREE.Color('#847a6c'), sand: new THREE.Color('#d6cba9'), snow: new THREE.Color('#fffcf5'),
     soil: new THREE.Color('#4d3c2e'), field: new THREE.Color('#7d7a55'),
     strata: ['#a3845f', '#c4a97c', '#7d6450', '#d4c094', '#6a5644', '#b48f66', '#ddcca4', '#5c4a3b'].map(c => new THREE.Color(c))
 };
@@ -140,6 +140,7 @@ function build(place, now, river) {
         return L ? { z: L.z, kind: c.fn } : null;
     }).filter(Boolean);
 
+    const bandZ = cap.calls.filter(c => /^paint(Bands|Strata|ClayBands)$/.test(c.fn)).map(c => (m.land.find(l => l.i === c.layer) || {}).z).filter(z => z != null);
     const colors = new Float32Array(pos.length);
     const nrm = topGeo.attributes.normal;
     const col = new THREE.Color();
@@ -154,6 +155,11 @@ function build(place, now, river) {
                 const band = Math.exp(-Math.pow((Z - f.z) / 0.16, 2));
                 const stripe = 0.5 + 0.5 * Math.sin((X * 0.7 + Z * 0.3) * (f.kind === 'paintVines' ? 90 : 60));
                 col.lerp(PAL.field, band * stripe * 0.45 * (1 - slope));
+            }
+            for (const bz of bandZ) {
+                const near = Math.exp(-Math.pow((Z - bz) / 0.3, 2)) * smooth(0.04, 0.2, slope + (h - hMin) * 0.5);
+                const band = PAL.strata[((Math.floor(h * 60 + fbm(N2, X * 4, Z * 4, 2) * 1.5) % 8) + 8) % 8];
+                col.lerp(band, near * 0.75);
             }
             if (m.waters.length || m.river) col.lerp(PAL.sand, (1 - smooth(m.level + 0.002, m.level + 0.016, h)) * 0.85);
             if (snowH != null) {
@@ -460,6 +466,7 @@ function plants(cap, m, r, hMax, rim, group) {
             band(kind, c.layer, a[5], a[6], DENSITY[kind]); continue;
         }
         if (c.fn === 'paintFog') { fogBand(group, zFor(c.layer), m, r); continue; }
+        if (c.fn === 'paintSteam' || c.fn === 'paintGeyser') { steam(group, a[0] / W2 * 2 - 1, zFor(c.layer) + (r() - 0.5) * 0.2, m, r); continue; }
         if (c.fn === 'paintSkyline') { city(want, m, (a[1] / W2) * 2 - 1, (a[2] / W2) * 2 - 1, zFor(c.layer), r); continue; }
         if (/^paint(Farm|BankBarn|TobaccoBarn|Hogan|Elevator|Lighthouse)$/.test(c.fn)) { push('house', a[0] / W2 * 2 - 1, zFor(c.layer) + (r() - 0.5) * 0.1, 1); continue; }
         const kind = KIND_OF[c.fn];
@@ -538,6 +545,19 @@ function fogBand(group, z0, m, r) {
         s.scale.set(0.5 + r() * 0.4, 0.16 + r() * 0.08, 1);
         group.add(s);
     }
+}
+
+// steam rising off hot ground, a column of puffs that drift up and fade
+function steam(group, X, Z, m, r) {
+    const g = new THREE.Group();
+    g.position.set(X, m.height(X, Z), Z);
+    for (let k = 0; k < 7; k++) {
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff(), transparent: true, depthWrite: false, opacity: 0.6 }));
+        s.userData.k = k / 7 + r() * 0.1;
+        g.add(s);
+    }
+    g.userData.steam = true;
+    group.add(g);
 }
 
 // a few small islands of rock drifting nearby
@@ -896,6 +916,13 @@ function frame() {
             rk.rotation.y += u.sp * dt * 0.6;
         }
         if (island.wet.falls) island.wet.falls.userData.map.offset.y += dt * 0.9;
+        for (const g of island.group.children) if (g.userData.steam) for (const sp of g.children) {
+            const u = (sp.userData.k + t * 0.08) % 1;
+            sp.position.set(wind.x * u * 25, u * 0.28, wind.y * u * 25);
+            const sz = 0.05 + u * 0.16;
+            sp.scale.set(sz, sz, 1);
+            sp.material.opacity = 0.65 * Math.sin(u * Math.PI);
+        }
     }
     for (const c of clouds) {
         c.position.x += wind.x * dt * 6; c.position.z += wind.y * dt * 6;
