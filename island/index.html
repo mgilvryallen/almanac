@@ -67,6 +67,7 @@
     <p class="note">Or one of the almanac's landscapes:</p>
     <ul id="tries"></ul>
 </section>
+<script>addEventListener('error', e => { const l = document.getElementById('loading'); if (l) l.textContent = "The island didn't load: " + (e.message || 'a file is missing'); }, true);</script>
 <script type="importmap">
 { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
