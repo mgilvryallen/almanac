@@ -183,7 +183,7 @@ function build(place, now, river) {
             const th = i / NS * TAU, R0 = rim(th);
             const D = depthAt(th);
             const y = d === 0 ? rimTop(i) : rimTop(i) * (1 - smooth(0, 0.15, t)) + m.level * smooth(0, 0.15, t) - 0.012 - D * Math.pow(t, 1.15);
-            let s = d === 0 ? 1 : (1.015 - 0.015 * t) * Math.pow(1 - t, 0.62 + 0.25 * Math.sin(th * 2 + seed));
+            let s = d === 0 ? 1 : (1.015 - 0.015 * t) * (0.1 + 0.9 * Math.pow(1 - t, 0.62 + 0.25 * Math.sin(th * 2 + seed)));
             s *= 1 + fbm(N3, Math.cos(th) * 2.2 + 5, Math.sin(th) * 2.2 + t * 5, 3) * 0.18 * Math.min(1, t * 5);
             const X = R0 * s * Math.cos(th), Z = R0 * s * Math.sin(th);
             upos.push(X, y, Z);
@@ -196,7 +196,9 @@ function build(place, now, river) {
         }
     }
     const tipI = upos.length / 3;
-    upos.push(0, m.level - 1.35, 0); ucol.push(0.2, 0.16, 0.13);
+    let lowY = 0;
+    for (let k = 1; k < upos.length; k += 3) lowY = Math.min(lowY, upos[k]);
+    upos.push(0, lowY - 0.12, 0); ucol.push(0.2, 0.16, 0.13);
     for (let d = 0; d < ND; d++) for (let i = 0; i < NS; i++) {
         const a = d * NS + i, b = d * NS + (i + 1) % NS, c = (d + 1) * NS + i, e = (d + 1) * NS + (i + 1) % NS;
         uidx.push(a, c, e, a, e, b);
