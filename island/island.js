@@ -35,9 +35,9 @@ renderer.setClearColor(0x000000, 0);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 60);
-camera.position.set(0.55, 1.05, 2.9);
+camera.position.set(0.7, 1.25, 3.6);
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0, 0.02, 0);
+controls.target.set(0, -0.12, 0);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.enablePan = false;
@@ -87,10 +87,10 @@ function sway(mat) {
 // ---------------------------------------------------------------------------
 
 const PAL = {
-    low: new THREE.Color('#a9a17a'), mid: new THREE.Color('#8d896a'), high: new THREE.Color('#857a68'),
-    rock: new THREE.Color('#6f665b'), sand: new THREE.Color('#d6cba9'), snow: new THREE.Color('#f5f0e6'),
+    low: new THREE.Color('#bdb487'), mid: new THREE.Color('#a39e78'), high: new THREE.Color('#9a8f7b'),
+    rock: new THREE.Color('#847a6c'), sand: new THREE.Color('#d6cba9'), snow: new THREE.Color('#f5f0e6'),
     soil: new THREE.Color('#4d3c2e'), field: new THREE.Color('#7d7a55'),
-    strata: ['#8b7055', '#a88d66', '#6c5646', '#baa47c', '#5a4a3c', '#9b7b5a', '#c2ae88', '#4b3d32'].map(c => new THREE.Color(c))
+    strata: ['#a3845f', '#c4a97c', '#7d6450', '#d4c094', '#6a5644', '#b48f66', '#ddcca4', '#5c4a3b'].map(c => new THREE.Color(c))
 };
 
 let island = null; // { group, m, snowAt, recolor, ... }
@@ -175,7 +175,7 @@ function build(place, now, river) {
     const ND = SMALL ? 26 : 38;
     const upos = [], ucol = [], uidx = [];
     const rimTop = i => H[1 + (NR - 1) * NS + i];
-    const depthAt = th => 0.95 + 0.25 * Math.sin(th * 3 + seed) + 0.12 * Math.sin(th * 7 + seed * 2);
+    const depthAt = th => 0.9 + 0.22 * Math.sin(th * 3 + seed) + 0.1 * Math.sin(th * 7 + seed * 2);
     const N3 = noise2D(seed + 23);
     for (let d = 0; d <= ND; d++) {
         const t = d / ND;
@@ -184,13 +184,13 @@ function build(place, now, river) {
             const D = depthAt(th);
             const y = d === 0 ? rimTop(i) : rimTop(i) * (1 - smooth(0, 0.15, t)) + m.level * smooth(0, 0.15, t) - 0.012 - D * Math.pow(t, 1.15);
             let s = d === 0 ? 1 : (1.015 - 0.015 * t) * Math.pow(1 - t, 0.62 + 0.25 * Math.sin(th * 2 + seed));
-            s *= 1 + fbm(N3, th * 3, t * 6, 3) * 0.16 * Math.min(1, t * 5);
+            s *= 1 + fbm(N3, Math.cos(th) * 2.2 + 5, Math.sin(th) * 2.2 + t * 5, 3) * 0.18 * Math.min(1, t * 5);
             const X = R0 * s * Math.cos(th), Z = R0 * s * Math.sin(th);
             upos.push(X, y, Z);
             // strata: banded by height, the bands warped a little
-            const yy = y * 13 + fbm(N3, th * 2.5, y * 3, 3) * 1.6;
+            const yy = y * 11 + fbm(N3, Math.cos(th) * 1.8 + y * 2, Math.sin(th) * 1.8, 3) * 1.4;
             const band = PAL.strata[((Math.floor(yy) % 8) + 8) % 8];
-            col.copy(band).multiplyScalar(1 - 0.5 * t);
+            col.copy(band).multiplyScalar(1.08 - 0.42 * t);
             if (d <= 1) col.copy(PAL.soil);
             ucol.push(col.r, col.g, col.b);
         }
@@ -207,7 +207,7 @@ function build(place, now, river) {
     ugeo.setAttribute('color', new THREE.Float32BufferAttribute(ucol, 3));
     ugeo.setIndex(uidx);
     ugeo.computeVertexNormals();
-    const under = new THREE.Mesh(ugeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true }));
+    const under = new THREE.Mesh(ugeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
     under.castShadow = under.receiveShadow = true;
     group.add(under);
 
@@ -328,7 +328,7 @@ const KIND_OF = {
     paintPalmetto: 'shrub', paintFerns: 'shrub', paintSnags: 'bare'
 };
 const DENSITY = { fir: 260, krummholz: 120, pine: 90, redwood: 90, juniper: 110, bare: 110, round: 120, liveoak: 40, cypress: 60,
-    aspen: 110, palm: 20, column: 30, shrub: 340, reed: 260, orchard: 120, dots: 70 };
+    aspen: 110, palm: 20, column: 30, shrub: 340, reed: 260, orchard: 120, dots: 150 };
 const TINT = { fir: '#33402f', krummholz: '#3b4634', pine: '#3d4a36', redwood: '#3a3a2a', juniper: '#4b5440', bare: '#5b4d40',
     round: '#56603c', liveoak: '#4a5236', cypress: '#3c4632', aspen: '#8b8a52', palm: '#5d6a3e', column: '#66724a',
     shrub: '#8b9075', reed: '#7b7a52', orchard: '#5f6a3e', dots: '#5a6040', house: '#d8cdb5', city: '#9a9184' };
@@ -619,7 +619,7 @@ scene.add(stars);
 
 const PAPER_C = [238, 231, 216], INK_C = [36, 32, 27];
 const inkOn = a => PAPER_C.map((p, i) => Math.round(p + (INK_C[i] - p) * a));
-let skyNow = null;
+let skyNow = null, overcast = 0;
 function light(s) {
     skyNow = s;
     const top = inkOn(0.05 + s.night * 0.72), mid = inkOn(0.02 + s.night * 0.5), low = inkOn(s.night * 0.36);
@@ -636,12 +636,12 @@ function light(s) {
     if (sunUp) {
         const lowSun = 1 - smooth(2, 25, s.sunDeg);
         key.color.setRGB(1, 0.95 - 0.2 * lowSun, 0.88 - 0.38 * lowSun);
-        key.intensity = 2.4 * smooth(-4, 8, s.sunDeg);
+        key.intensity = 2.6 * smooth(-4, 8, s.sunDeg) * (1 - 0.6 * overcast);
     } else {
         key.color.set(0xb4c0d6);
         key.intensity = moonUp ? 0.45 * (0.3 + s.ill.fraction) : 0.12;
     }
-    hemi.intensity = mix(0.75, 0.16, s.night);
+    hemi.intensity = mix(0.9 + 0.5 * overcast, 0.18, s.night);
     hemi.color.setRGB(...inkOn(s.night * 0.6).map(v => v / 255), THREE.SRGBColorSpace);
 
     sunSprite.visible = s.sunDeg > -3;
@@ -787,17 +787,20 @@ function readings(live, how) {
 let ALM = null, snapshot = null, current = null;
 const live = { data: null };
 
-async function getLive(p) {
+const SOURCES = 'Open-Meteo, iNaturalist, USGS and NOAA';
+// today's readings, a part at a time as each source answers
+async function getLive(p, coast, onPart) {
     const k = p.lat.toFixed(2) + ',' + p.lon.toFixed(2);
-    if (snapshot) return snapshot[k] ? { data: snapshot[k], how: 'Readings captured ' + timeWords(new Date(snapshot[k].at)) + ' for this preview, from Open-Meteo, iNaturalist, USGS and NOAA' } : null;
+    const all = (data, how) => { for (const [part, v] of Object.entries(data)) if (part !== 'at') onPart(part, v); return how; };
+    if (snapshot) return snapshot[k] ? all(snapshot[k], 'Readings captured ' + timeWords(new Date(snapshot[k].at)) + ' for this preview, from ' + SOURCES) : null;
     const cacheKey = 'island-live-' + k;
     try {
         const c = JSON.parse(localStorage.getItem(cacheKey));
-        if (c && Date.now() - Date.parse(c.at) < 20 * 60000) return { data: c, how: 'Live from Open-Meteo, iNaturalist, USGS and NOAA · read ' + timeWords(new Date(c.at)) };
+        if (c && Date.now() - Date.parse(c.at) < 20 * 60000) return all(c, 'Live from ' + SOURCES + ' · read ' + timeWords(new Date(c.at)));
     } catch (e) {}
-    const data = await gather(p, url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))));
+    const data = await gather(p, url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))), new Date(), onPart, { coast });
     try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch (e) {}
-    return { data, how: 'Live from Open-Meteo, iNaturalist, USGS and NOAA · read ' + timeWords(new Date(data.at)) };
+    return 'Live from ' + SOURCES + ' · read ' + timeWords(new Date(data.at));
 }
 
 function dispose(obj) {
@@ -812,36 +815,43 @@ async function show(place) {
     if (island) { scene.remove(island.group); dispose(island.group); }
     island = build(place, now);
     scene.add(island.group);
+    island.addWater();
     placeWords(place, island.cap);
-    light(sky(place, now));
+    const sk = sky(place, now);
+    overcast = 0;
+    light(sk);
     setWeather(null); setBirds(null); readings(null);
     current = place;
     $('loading').classList.add('gone');
 
-    let got = null;
-    try { got = await getLive(place); } catch (e) { got = null; }
+    const got = {};
+    const sea = () => island.m.waters.some(w => w.sea);
+    const apply = () => {
+        if (got.snow) island.recolor(island.snowH(got.snow.line, got.snow));
+        if (got.tide && sea()) {
+            const t = (got.tide.ft - got.tide.lo) / Math.max(0.5, got.tide.hi - got.tide.lo);
+            island.wet.set(island.m.level + (t - 0.5) * 0.02);
+        }
+    };
+    const onPart = (k, v) => {
+        if (current !== place) return;
+        got[k] = v;
+        if (k === 'river' && v && !island.m.waters.length) {
+            // a river with a gauge nearby: build the land again with the river cut through it
+            scene.remove(island.group); dispose(island.group);
+            island = build(place, now, v);
+            scene.add(island.group);
+            island.addWater();
+        }
+        if (k === 'weather') { overcast = v ? smooth(40, 100, v.cloud) : 0; light(sk); setWeather(v); }
+        if (k === 'birds') setBirds(v);
+        apply();
+        readings(got, 'Reading today\u2019s weather, snow, river and birds…');
+    };
+    let how = null;
+    try { how = await getLive(place, sea(), onPart); } catch (e) { how = null; }
     if (current !== place) return;
-    if (!got) {
-        island.addWater();
-        readings({}, snapshot ? 'Live readings show on the page on your own site; this preview has them for the Rogue Valley only.' : "Couldn't reach today's readings just now.");
-        return;
-    }
-    const L = got.data;
-    if (L.river && !island.m.waters.length) {
-        // a river with a gauge nearby: build the land again with the river cut through it
-        scene.remove(island.group); dispose(island.group);
-        island = build(place, now, L.river);
-        scene.add(island.group);
-    }
-    island.addWater();
-    if (L.tide && island.m.waters.some(w => w.sea)) {
-        const t = (L.tide.ft - L.tide.lo) / Math.max(0.5, L.tide.hi - L.tide.lo);
-        island.wet.set(island.m.level + (t - 0.5) * 0.02);
-    }
-    if (L.snow) island.recolor(island.snowH(L.snow.line, L.snow));
-    setWeather(L.weather);
-    setBirds(L.birds);
-    readings(L, got.how);
+    readings(got, how || (snapshot ? 'Live readings show on the page on your own site; this preview has them for a few places only.' : "Couldn't reach today's readings just now."));
 }
 
 // ---------------------------------------------------------------------------

@@ -27,6 +27,8 @@
         #pick { font: inherit; color: var(--text); background: none; border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; min-height: 44px; margin-top: 10px; cursor: pointer; opacity: 0.8; }
         #pick:hover, #pick:focus-visible { opacity: 1; }
         #readings { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 20px max(16px, env(safe-area-inset-bottom)); pointer-events: none; display: grid; gap: 2px; font-size: 14px; color: var(--text-soft); }
+        #readings > div { text-shadow: 0 0 8px var(--paper), 0 0 3px var(--paper); }
+        body.night #readings > div { text-shadow: 0 0 8px #24201b, 0 0 3px #24201b; }
         #readings b { color: var(--text); font-weight: 400; }
         #readings .src { font-size: 13px; opacity: 0.8; margin-top: 6px; }
         #tip { position: fixed; pointer-events: none; padding: 4px 10px; border-radius: 3px; background: var(--paper); color: #24201b; font-size: 14px; transform: translate(-50%, -140%); opacity: 0; transition: opacity 0.3s; box-shadow: 0 1px 0 rgba(36,32,27,.3); white-space: nowrap; }

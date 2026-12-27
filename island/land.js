@@ -78,7 +78,7 @@ export function model(cap, seed) {
         const sorted = ok.slice().sort((a, b) => a - b);
         const base = sorted[Math.floor(sorted.length * 0.2)];
         const f = n > 1 ? i / (n - 1) : 1;
-        const lift = 1 + 2.3 * Math.pow(1 - f, 1.25);
+        const lift = 1 + 1.15 * Math.pow(1 - f, 1.2);
         let top = 0, flat = 0;
         for (let k = 0; k < NX; k++) if (!isNaN(prof[k])) { prof[k] = Math.max(0, prof[k] - base) * lift; top = Math.max(top, prof[k]); }
         for (let k = 0; k < NX; k++) if (prof[k] > top * 0.86) flat++;
@@ -114,7 +114,7 @@ export function model(cap, seed) {
         return land[land.length - 1].ground;
     };
     const lowest = land.length ? Math.min(...land.map(l => l.ground)) : 0;
-    const level = lowest - 0.004;
+    const level = lowest - 0.022;
     const m = { land, waters, level, river: null, riverZ: null };
 
     // how much a water body pulls the ground down at X, Z
@@ -126,21 +126,21 @@ export function model(cap, seed) {
             s = Math.max(s, xm * zm);
         }
         if (m.river) {
-            const zc = m.riverZ + 0.06 * Math.sin(X * 3.1 + 0.7) + 0.025 * Math.sin(X * 7.3);
+            const zc = m.riverZ + 0.1 * Math.sin(X * 3.1 + 0.7) + 0.035 * Math.sin(X * 7.3);
             const head = smooth(m.river.start - 0.05, m.river.start + 0.1, X * m.river.dir);
-            s = Math.max(s, Math.exp(-Math.pow((Z - zc) / 0.045, 2)) * head);
+            s = Math.max(s, Math.exp(-Math.pow((Z - zc) / 0.032, 2)) * head);
         }
         return s;
     };
     m.height = (X, Z) => {
-        let base = groundAt(Z) + fbm(N2, X * 2.2, Z * 2.2, 4) * 0.014 + fbm(N2, X * 9, Z * 9, 2) * 0.003;
+        let base = groundAt(Z) + (fbm(N2, X * 1.6, Z * 1.6, 4) * 0.5 + 0.5) * 0.03 + Math.pow(Math.abs(fbm(N2, X * 3.4 + 9, Z * 3.4, 3)), 1.5) * 0.035 + fbm(N2, X * 9, Z * 9, 2) * 0.004;
         const s = sink(X, Z);
         if (s > 0) base = mix(base, level - 0.035, s);
         let h = base;
         for (const l of land) {
             const R = prof(l, X);
             if (!(R > 0)) continue;
-            const w = 0.07 + 0.8 * R;
+            const w = 0.05 + 0.5 * R;
             const t = (Z - l.z) / w;
             const g = l.plateau ? Math.exp(-t * t * t * t) : Math.exp(-t * t);
             const roughen = 1 + fbm(N2, X * 6 + l.i, Z * 6, 3) * 0.12;

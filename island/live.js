@@ -7,17 +7,18 @@ const DAY = 86400000;
 const iso = d => d.toISOString().slice(0, 10);
 const ymd = d => iso(d).replace(/-/g, '');
 
-export async function gather(p, getJson, now = new Date()) {
+export async function gather(p, getJson, now = new Date(), onPart = () => {}, opts = {}) {
     const out = { at: now.toISOString() };
     const tasks = {
         weather: () => weather(p, getJson),
         snow: () => snowLine(p, getJson),
         birds: () => birds(p, getJson, now),
         river: () => river(p, getJson),
-        tide: () => tide(p, getJson, now)
+        tide: () => opts.coast ? tide(p, getJson, now) : null
     };
     await Promise.all(Object.entries(tasks).map(async ([k, f]) => {
         try { out[k] = await f(); } catch (e) { out[k] = null; }
+        onPart(k, out[k]);
     }));
     return out;
 }
