@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-almanac="../index.html" data-l4="../l4.js">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Almanac island</title>
+    <meta name="claude:search" content="A 3D floating island of land built from an ink-wash almanac's bioregion layers. Drag to turn it; today's snow line, wind, clouds, river, tide and birds seen this week live on it, and the light follows the sun. Like a diorama or a terrarium of a place.">
+    <meta name="description" content="Your almanac's place as a floating island: its far, middle and near land stacked into a chunk of earth with the rock showing underneath, and today's snow line, wind, clouds, river, tide and birds living on it.">
+    <meta name="theme-color" content="#eee7d8">
+    <style>
+        @font-face { font-family: 'Rug Pull'; src: url('../fonts/TAYRugPull.otf') format('opentype'); font-display: swap; }
+        @font-face { font-family: 'Lumios Typewriter'; src: url('../fonts/LumiosTypewriter-Old.ttf') format('truetype'); font-display: swap; }
+        :root { --paper: #eee7d8; --ink: #24201b; --soft: rgba(36, 32, 27, 0.62); --seal: #a8352a; --text: var(--ink); --text-soft: var(--soft); color-scheme: light; }
+        body.night { --text: #efe8d9; --text-soft: rgba(239, 232, 217, 0.78); }
+        * { box-sizing: border-box; min-width: 0; }
+        html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); }
+        body { font: 15px/1.45 'Lumios Typewriter', Georgia, serif; color: var(--text); transition: color 2s; -webkit-tap-highlight-color: transparent; }
+        #sky { position: fixed; inset: 0; transition: background 2s; }
+        #grain { position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0.55; background-size: cover; }
+        body.night #grain { opacity: 0.22; }
+        canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+        canvas#view:active { cursor: grabbing; }
+        header { position: fixed; top: 0; left: 0; right: 0; padding: max(16px, env(safe-area-inset-top)) 20px 0; pointer-events: none; }
+        h1 { font: 400 clamp(30px, 6vw, 48px)/1.05 'Rug Pull', Georgia, serif; margin: 0; }
+        #where { margin: 6px 0 0; color: var(--text-soft); max-width: 46ch; }
+        header button { pointer-events: auto; }
+        #pick { font: inherit; color: var(--text); background: none; border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; min-height: 44px; margin-top: 10px; cursor: pointer; opacity: 0.8; }
+        #pick:hover, #pick:focus-visible { opacity: 1; }
+        #readings { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 20px max(16px, env(safe-area-inset-bottom)); pointer-events: none; display: grid; gap: 2px; font-size: 14px; color: var(--text-soft); }
+        #readings b { color: var(--text); font-weight: 400; }
+        #readings .src { font-size: 13px; opacity: 0.8; margin-top: 6px; }
+        #tip { position: fixed; pointer-events: none; padding: 4px 10px; border-radius: 3px; background: var(--paper); color: #24201b; font-size: 14px; transform: translate(-50%, -140%); opacity: 0; transition: opacity 0.3s; box-shadow: 0 1px 0 rgba(36,32,27,.3); white-space: nowrap; }
+        #tip.on { opacity: 1; }
+        #loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--soft); transition: opacity 0.8s; pointer-events: none; }
+        #loading.gone { opacity: 0; }
+        #sheet { position: fixed; inset: auto 0 0 0; max-height: 78vh; overflow: auto; background: var(--paper); color: #24201b; padding: 20px 20px max(24px, env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform 0.35s; box-shadow: 0 -1px 0 rgba(36,32,27,.25), 0 -20px 40px rgba(36,32,27,.12); }
+        #sheet.open { transform: none; }
+        #sheet h2 { font: 400 28px/1.1 'Rug Pull', Georgia, serif; margin: 0 0 12px; }
+        #sheet form { display: flex; gap: 8px; }
+        #sheet input { flex: 1; font: 16px 'Lumios Typewriter', Georgia, serif; padding: 10px 12px; border: 1px solid rgba(36,32,27,.4); background: #f6f1e6; color: #24201b; border-radius: 3px; min-height: 44px; }
+        #sheet button { font: inherit; background: none; border: 1px solid rgba(36,32,27,.4); color: #24201b; border-radius: 3px; padding: 8px 14px; min-height: 44px; cursor: pointer; text-align: left; }
+        #sheet ul { list-style: none; padding: 0; margin: 10px 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 6px; }
+        #sheet li button { width: 100%; border-color: rgba(36,32,27,.18); }
+        #sheet .note { color: rgba(36,32,27,.62); font-size: 14px; }
+        #close { position: absolute; top: 14px; right: 14px; }
+        :focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+        @media (max-width: 600px) { #readings { font-size: 13px; } }
+    </style>
+</head>
+<body>
+<div id="sky"></div>
+<canvas id="view" aria-label="A floating island of this place's land. Drag to turn it, pinch or scroll to come closer."></canvas>
+<div id="grain"></div>
+<header>
+    <h1 id="title">Almanac island</h1>
+    <p id="where"></p>
+    <button id="pick" type="button">Another place</button>
+</header>
+<div id="readings" aria-live="polite"></div>
+<div id="tip"></div>
+<div id="loading">Gathering the land…</div>
+<section id="sheet" aria-label="Choose a place">
+    <button id="close" type="button">Close</button>
+    <h2>Choose a place</h2>
+    <form id="findForm"><input id="findBox" type="search" placeholder="A town, or town, state" autocomplete="off" aria-label="Find a town"><button type="submit">Find</button></form>
+    <ul id="found"></ul>
+    <p class="note">Or one of the almanac's landscapes:</p>
+    <ul id="tries"></ul>
+</section>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="island.js"></script>
+</body>
+</html>
