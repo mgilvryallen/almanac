@@ -215,16 +215,20 @@ function build(place, now, river) {
     const wet = { mesh: null, falls: null, level: m.level };
     function addWater() {
         if (!m.waters.length && !m.river) return;
-        const wpos = [0, 0, 0], widx = [];
-        for (let j = 1; j <= 24; j++) for (let i = 0; i < NS; i++) {
-            const th = i / NS * TAU, R = rim(th) * 0.998 * j / 24;
-            wpos.push(R * Math.cos(th), 0, R * Math.sin(th));
+        // a fine grid over the island, kept only where the land dips under the water
+        const NW = SMALL ? 120 : 200, wpos = [], widx = [], wetAt = [];
+        for (let j = 0; j <= NW; j++) for (let i = 0; i <= NW; i++) {
+            const X = i / NW * 2.2 - 1.1, Z = j / NW * 2.2 - 1.1, th = Math.atan2(Z, X);
+            const R = Math.hypot(X, Z), lim = rim(th) * 0.998;
+            const k = R > lim ? lim / R : 1;
+            wpos.push(X * k, 0, Z * k);
+            wetAt.push(R < lim + 0.02 && m.height(X * k, Z * k) < m.level + 0.004);
         }
-        for (let i = 0; i < NS; i++) widx.push(0, 1 + (i + 1) % NS, 1 + i);
-        for (let j = 1; j < 24; j++) for (let i = 0; i < NS; i++) {
-            const a = 1 + (j - 1) * NS + i, b = 1 + (j - 1) * NS + (i + 1) % NS, c = a + NS, d = b + NS;
-            widx.push(a, b, d, a, d, c);
+        for (let j = 0; j < NW; j++) for (let i = 0; i < NW; i++) {
+            const a = j * (NW + 1) + i, b = a + 1, c = a + NW + 1, d = c + 1;
+            if (wetAt[a] || wetAt[b] || wetAt[c] || wetAt[d]) widx.push(a, c, d, a, d, b);
         }
+        if (!widx.length) return;
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.Float32BufferAttribute(wpos, 3));
         g.setIndex(widx); g.computeVertexNormals();
@@ -997,5 +1001,6 @@ async function boot() {
     } catch (e) {}
     $('tries').innerHTML = ALM.REGIONS.filter(r => r.try && r.name).map(r => `<li><button type="button" data-try="${esc(r.id)}">${esc(r.name.replace(/^the /, ''))}</button></li>`).join('');
     await show(ALM.getPlace());
+    window.__island = () => island;
 }
 boot().catch(e => { $('loading').textContent = "The land didn't load: " + e.message; console.error(e); });
