@@ -96,6 +96,8 @@ export function model(cap, seed) {
         waters.push({ z: zOf(c.layer), from: from / W2 * 2 - 1, to: to / W2 * 2 - 1, sea: !!sea, river: (opt.strokes || 0) >= 40 });
     }
 
+    const seaZ = waters.filter(w => w.sea).map(w => w.z);
+    if (seaZ.length) for (const l of land) if (l.z > Math.min(...seaZ)) l.ground += 0.045;
     const N2 = noise2D(seed);
     const prof = (l, X) => {
         const u = (X + 1) / 2 * (NX - 1);
@@ -122,7 +124,7 @@ export function model(cap, seed) {
         let s = 0;
         for (const w of waters) {
             const xm = smooth(w.from - 0.06, w.from + 0.06, X) * (1 - smooth(w.to - 0.06, w.to + 0.06, X));
-            const zm = w.sea ? 1 - smooth(w.z + 0.12, w.z + 0.34, Z) : Math.exp(-Math.pow((Z - w.z - 0.05 * Math.sin(X * 4.2)) / (w.river ? 0.07 : 0.15), 4));
+            const zm = w.sea ? 1 - smooth(w.z + 0.1, w.z + 0.2, Z) : Math.exp(-Math.pow((Z - w.z - 0.05 * Math.sin(X * 4.2)) / (w.river ? 0.07 : 0.15), 4));
             s = Math.max(s, xm * zm);
         }
         if (m.river) {

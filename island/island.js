@@ -216,13 +216,15 @@ function build(place, now, river) {
     function addWater() {
         if (!m.waters.length && !m.river) return;
         // a fine grid over the island, kept only where the land dips under the water
-        const NW = SMALL ? 120 : 200, wpos = [], widx = [], wetAt = [];
+        const NW = SMALL ? 120 : 200, wpos = [], widx = [], wetAt = [], depth = [];
         for (let j = 0; j <= NW; j++) for (let i = 0; i <= NW; i++) {
             const X = i / NW * 2.2 - 1.1, Z = j / NW * 2.2 - 1.1, th = Math.atan2(Z, X);
             const R = Math.hypot(X, Z), lim = rim(th) * 0.998;
             const k = R > lim ? lim / R : 1;
             wpos.push(X * k, 0, Z * k);
-            wetAt.push(R < lim + 0.02 && m.height(X * k, Z * k) < m.level + 0.004);
+            const hh = m.height(X * k, Z * k);
+            depth.push(m.level - hh);
+            wetAt.push(R < lim + 0.02 && hh < m.level + 0.004);
         }
         for (let j = 0; j < NW; j++) for (let i = 0; i < NW; i++) {
             const a = j * (NW + 1) + i, b = a + 1, c = a + NW + 1, d = c + 1;
@@ -231,14 +233,21 @@ function build(place, now, river) {
         if (!widx.length) return;
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.Float32BufferAttribute(wpos, 3));
+        g.setAttribute('depth', new THREE.Float32BufferAttribute(depth, 1));
         g.setIndex(widx); g.computeVertexNormals();
-        const mat = new THREE.MeshStandardMaterial({ color: 0xa7b9b3, roughness: 0.18, metalness: 0.05, transparent: true, opacity: 0.9 });
+        const mat = new THREE.MeshStandardMaterial({ color: 0x9fb6b2, roughness: 0.16, metalness: 0.05, transparent: true, opacity: 0.92 });
+        // foam where the water is shallow, and a slow shimmer
         mat.onBeforeCompile = sh => {
             sh.uniforms.uTime = uniforms.uTime;
-            sh.fragmentShader = 'uniform float uTime;\n' + sh.fragmentShader.replace('#include <color_fragment>', `
+            sh.vertexShader = 'attribute float depth; varying float vDepth; varying vec2 vW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vDepth = depth; vW = position.xz;');
+            sh.fragmentShader = 'uniform float uTime; varying float vDepth; varying vec2 vW;\n' + sh.fragmentShader.replace('#include <color_fragment>', `
                 #include <color_fragment>
-                float rip = sin(vViewPosition.x * 60.0 + uTime * 1.3) * sin(vViewPosition.y * 47.0 - uTime * 0.9);
-                diffuseColor.rgb *= 0.97 + 0.05 * rip;`);
+                float rip = sin(vW.x * 70.0 + uTime * 1.3 + sin(vW.y * 23.0)) * sin(vW.y * 57.0 - uTime * 0.9);
+                diffuseColor.rgb *= 0.96 + 0.06 * rip;
+                float shore = 1.0 - smoothstep(0.0, 0.012, vDepth);
+                float lace = 0.5 + 0.5 * sin(vDepth * 900.0 - uTime * 1.6 + vW.x * 30.0);
+                diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.96, 0.95, 0.91), shore * (0.55 + 0.45 * lace));
+                diffuseColor.a = mix(diffuseColor.a, 1.0, shore * 0.5);`);
         };
         wet.mesh = new THREE.Mesh(g, mat);
         wet.mesh.position.y = m.level;
