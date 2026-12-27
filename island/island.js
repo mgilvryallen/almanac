@@ -688,7 +688,7 @@ function light(s) {
     moonSprite.material.map = moonTexture(s.ill.phase);
     moonSprite.material.needsUpdate = true;
     stars.material.opacity = smooth(0.55, 0.95, s.night) * 0.9 * (1 - overcast * 0.8);
-    puffColor.setRGB(...inkOn(0.04 + s.night * 0.62).map(v => v / 255), THREE.SRGBColorSpace);
+    puffColor.setRGB(...inkOn(0.04 + s.night * 0.42).map(v => v / 255), THREE.SRGBColorSpace);
     if (island) island.group.traverse(o => { if (o.isSprite) o.material.color.copy(puffColor); });
 }
 

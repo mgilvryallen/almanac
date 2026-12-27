@@ -83,7 +83,7 @@ async function river(p, getJson) {
         const v = s.values && s.values[0] && s.values[0].value;
         const last = v && v[v.length - 1];
         const cfs = last ? parseFloat(last.value) : NaN;
-        if (!isFinite(cfs) || cfs < 0) continue;
+        if (!isFinite(cfs) || cfs < 0 || Date.now() - Date.parse(last.dateTime) > 3 * DAY) continue; // some gauges listed as active stopped reporting years ago
         if (!best || cfs > best.cfs) best = { cfs, name: tidyName(s.sourceInfo.siteName), at: last.dateTime };
     }
     return best;
