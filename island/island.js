@@ -538,7 +538,7 @@ function floaters(r, seed, level) {
             const f = 1 + fbm(N3, x * 2 + k * 5, z * 2 + y, 3) * 0.35;
             y = y > 0 ? y * 0.25 : y * (1.4 + 0.4 * r());
             p.setXYZ(i, x * f, y * f, z * f);
-            const c = y > 0.05 ? PAL.low : PAL.strata[(Math.floor(-y * 6) + k) % 8];
+            const c = y > 0.05 ? PAL.low : PAL.strata[(((Math.floor(-y * 6) + k) % 8) + 8) % 8];
             cols.push(c.r, c.g, c.b);
         }
         geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
@@ -603,6 +603,7 @@ function moonTexture(phase) {
 }
 const moonSprite = new THREE.Sprite(new THREE.SpriteMaterial({ fog: false, transparent: true }));
 moonSprite.scale.setScalar(0.42);
+moonSprite.visible = sunSprite.visible = false;
 scene.add(moonSprite);
 
 const stars = (() => {
@@ -981,6 +982,6 @@ async function boot() {
         $('grain').style.backgroundImage = `url(${paper.toDataURL('image/jpeg', 0.8)})`;
     } catch (e) {}
     $('tries').innerHTML = ALM.REGIONS.filter(r => r.try && r.name).map(r => `<li><button type="button" data-try="${esc(r.id)}">${esc(r.name.replace(/^the /, ''))}</button></li>`).join('');
-    show(ALM.getPlace());
+    await show(ALM.getPlace());
 }
 boot().catch(e => { $('loading').textContent = "The land didn't load: " + e.message; console.error(e); });
